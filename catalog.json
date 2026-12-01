@@ -1,0 +1,1379 @@
+[
+  {
+    "name": "alibaba-product-search-scraper",
+    "title": "Alibaba Scraper & API - Products, Prices, MOQ & Suppliers",
+    "category": "b2b-suppliers",
+    "description": "Alibaba scraper and API: search Alibaba.com by keyword and get one row per product with price range, quantity price tiers, MOQ, supplier name, country, years, Verified/Gold/Trade Assurance flags and rating. Filter by price, MOQ and country. For B2B sourcing and dropshipping. $1.50 per 1,000 results.",
+    "price": "$1.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/alibaba-product-search-scraper",
+    "storeUrl": "https://apify.com/rel8ble/alibaba-product-search-scraper"
+  },
+  {
+    "name": "vinted-search-scraper",
+    "title": "Vinted Scraper & API - Listings, Prices, Brands, 23 Markets",
+    "category": "classifieds",
+    "description": "Vinted scraper and API: search second-hand Vinted listings on 23 country sites by keyword, brand, size, condition, colour, category and price, or paste Vinted URLs. One row per listing: title, brand, size, condition, price, total with fee, photos, favourites, URL. No start fee. $0.15 per 1,000.",
+    "price": "$0.15 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/vinted-search-scraper",
+    "storeUrl": "https://apify.com/rel8ble/vinted-search-scraper"
+  },
+  {
+    "name": "amazon-bestsellers-scraper",
+    "title": "Amazon Bestsellers Scraper - Best Sellers & New Releases API",
+    "category": "ecommerce",
+    "description": "Amazon Bestsellers scraper and API: top 100 Best Sellers or New Releases for any category on any Amazon marketplace (.com, .co.uk, .de ...). Give list URLs or category IDs, with subcategories. One row per product: rank, ASIN, title, price, rating, reviews. Daily rank tracking, $0.20 per 1,000.",
+    "price": "$0.20 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/amazon-bestsellers-scraper",
+    "storeUrl": "https://apify.com/rel8ble/amazon-bestsellers-scraper"
+  },
+  {
+    "name": "alibaba-supplier-store-scraper",
+    "title": "Alibaba Supplier Scraper & API - Store Catalogs, MOQ, Prices",
+    "category": "b2b-suppliers",
+    "description": "Alibaba supplier scraper: every product an Alibaba supplier store lists, by store URL, product URL or keyword. One row per product: price, MOQ, certificates, sold count, store category, plus supplier verification, rating, years, staff, rankings and capabilities. $0.80 per 1,000, no start fee.",
+    "price": "$0.80 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/alibaba-supplier-store-scraper",
+    "storeUrl": "https://apify.com/rel8ble/alibaba-supplier-store-scraper"
+  },
+  {
+    "name": "global-sources-scraper",
+    "title": "Global Sources Scraper & API: Products, MOQ & Suppliers",
+    "category": "b2b-suppliers",
+    "description": "Global Sources scraper and API for GlobalSources.com products: keywords with price, MOQ, supplier country, manufacturer and certificate filters. One row per product: FOB price, MOQ, lead time, FOB port, supplier, ranking, verified badges, URL. $0.70 per 1,000, no start fee, lowest on 30 Nov 2026.",
+    "price": "$0.70 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/global-sources-scraper",
+    "storeUrl": "https://apify.com/rel8ble/global-sources-scraper"
+  },
+  {
+    "name": "amazon-search-scraper",
+    "title": "Amazon Search Scraper & API - Products, Prices, ASINs, Ranks",
+    "category": "ecommerce",
+    "description": "Amazon search scraper and Amazon search results API: search Amazon by keyword or URL on any marketplace (.com, .co.uk, .de, .co.jp, .in...). One row per product: rank, ASIN, title, price, list price, rating, ratings count, bought last month, sponsored/badge flags. $0.50 per 1,000; details optional.",
+    "price": "$0.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/amazon-search-scraper",
+    "storeUrl": "https://apify.com/rel8ble/amazon-search-scraper"
+  },
+  {
+    "name": "aliexpress-search-scraper",
+    "title": "AliExpress Scraper - Product Search, Prices & Orders Sold",
+    "category": "ecommerce",
+    "description": "AliExpress scraper and API for product and dropshipping research: search by keyword, URL or category. One row per product: price, original price, discount, rating, exact orders sold, store, Choice and ad flags, delivery days, images, URL. Any ship-to country and currency. $0.10 per 1,000.",
+    "price": "$0.10 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/aliexpress-search-scraper",
+    "storeUrl": "https://apify.com/rel8ble/aliexpress-search-scraper"
+  },
+  {
+    "name": "google-flights-scraper",
+    "title": "Google Flights Scraper & API - Flight Prices & Fare Tracker",
+    "category": "travel",
+    "description": "Google Flights scraper and API for flight prices: airport codes, dates, one-way or round trip, many routes per run. One row per itinerary: total price, Google low/typical/high price level, airlines, flight numbers, stops, layovers, times, CO2. $0.05 per 1,000 itineraries, no API key.",
+    "price": "$0.05 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/google-flights-scraper",
+    "storeUrl": "https://apify.com/rel8ble/google-flights-scraper"
+  },
+  {
+    "name": "alibaba-product-details-scraper",
+    "title": "Alibaba Product Details Scraper & API - Specs & Suppliers",
+    "category": "b2b-suppliers",
+    "description": "Alibaba product details scraper and API: full Alibaba.com product pages by URL, ID or keyword. One row per product: price tiers, MOQ, SKUs, specs, certificates, lead times, samples, plus supplier verification, ratings, revenue, staff and factory size. No login. $0.95 per 1,000 products.",
+    "price": "$0.95 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/alibaba-product-details-scraper",
+    "storeUrl": "https://apify.com/rel8ble/alibaba-product-details-scraper"
+  },
+  {
+    "name": "ebay-search-scraper",
+    "title": "eBay Scraper & API - Search Listings, Prices & Sellers",
+    "category": "ecommerce",
+    "description": "eBay scraper and search API for 18 eBay sites (US, UK, DE, AU ...): keywords or eBay search URLs with price, condition, auction / Buy It Now, shipping and sort filters. One row per listing: price, shipping, condition, bids, sold count, seller feedback, URL. No login. $0.45 per 1,000, no start fee.",
+    "price": "$0.45 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/ebay-search-scraper",
+    "storeUrl": "https://apify.com/rel8ble/ebay-search-scraper"
+  },
+  {
+    "name": "telegram-channel-scraper",
+    "title": "Telegram Channel Scraper & API - Messages, Views, No Login",
+    "category": "web-data",
+    "description": "Telegram channel scraper and API, no login or API key: give it public channel names or t.me links, with an optional keyword and date cutoff. One row per post (text, date, views, reactions, engagement rate, media URLs, forwards, replies) plus a channel row with subscribers. $0.04 per 1,000 posts.",
+    "price": "$0.04 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/telegram-channel-scraper",
+    "storeUrl": "https://apify.com/rel8ble/telegram-channel-scraper"
+  },
+  {
+    "name": "app-reviews-scraper",
+    "title": "App Store Reviews Scraper & Google Play Reviews API",
+    "category": "web-data",
+    "description": "App Store reviews scraper and Google Play reviews API. Give it app URLs or IDs, with country, star and date filters. One row per review, iOS and Android in one table: rating, title, text, date, app version, reviewer, developer reply, app info. No login. $0.02 per 1,000 reviews.",
+    "price": "$0.02 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/app-reviews-scraper",
+    "storeUrl": "https://apify.com/rel8ble/app-reviews-scraper"
+  },
+  {
+    "name": "website-tech-stack-detector",
+    "title": "Website Tech Stack Detector - Wappalyzer & BuiltWith Lookup",
+    "category": "web-data",
+    "description": "Website tech stack detector and BuiltWith / Wappalyzer alternative API for domain lists: one row per site with CMS, ecommerce platform, frameworks, analytics, ads, CDN, hosting, email provider and DNS, each with confidence and evidence. Bulk lookups. $0.20 per 1,000 websites, no API key.",
+    "price": "$0.20 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/website-tech-stack-detector",
+    "storeUrl": "https://apify.com/rel8ble/website-tech-stack-detector"
+  },
+  {
+    "name": "capterra-reviews-scraper",
+    "title": "Capterra Reviews Scraper & API - Pros, Cons & Ratings",
+    "category": "web-data",
+    "description": "Capterra reviews scraper and API. Input: product URLs or names on Capterra, GetApp or Software Advice, with star, company size, keyword and date filters. Output: one row per review: rating, pros, cons, sentiment, sub-ratings, industry, company size, date, vendor reply. No login. $0.75 per 1,000.",
+    "price": "$0.75 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/capterra-reviews-scraper",
+    "storeUrl": "https://apify.com/rel8ble/capterra-reviews-scraper"
+  },
+  {
+    "name": "google-news-scraper",
+    "title": "Google News Scraper & API - News Monitoring, Publisher URLs",
+    "category": "web-data",
+    "description": "Google News scraper and API: keywords, Google News topics or cities in any language and country, with hour-to-year or date-range filters. One row per article: headline, source, publish date, Google link, real publisher URL and optional full text (free). $0.20 per 1,000 articles, no start fee.",
+    "price": "$0.20 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/google-news-scraper",
+    "storeUrl": "https://apify.com/rel8ble/google-news-scraper"
+  },
+  {
+    "name": "dhgate-scraper",
+    "title": "DHgate Scraper & API - Wholesale Products, Prices, MOQ",
+    "category": "b2b-suppliers",
+    "description": "DHgate scraper and API: search DHgate.com wholesale products by keyword with price, MOQ, free-shipping, rating and sold filters. One row per product: price range, discount %, MOQ, sold count, rating, seller and feedback %, URL. Daily price monitoring. No login, no start fee. $0.15 per 1,000.",
+    "price": "$0.15 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/dhgate-scraper",
+    "storeUrl": "https://apify.com/rel8ble/dhgate-scraper"
+  },
+  {
+    "name": "houzz-professionals-scraper",
+    "title": "Houzz Scraper & API - Contractor & Designer Leads, Phones",
+    "category": "lead-gen",
+    "description": "Houzz scraper and API for contractor and designer leads: Houzz pros by category (contractors, designers, remodelers) and US or Canada city or ZIP. One row per business: name, rating, reviews, phone, address, price level, license; website with details. Weekly refresh. $0.60 per 1,000, no start fee.",
+    "price": "$0.60 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/houzz-professionals-scraper",
+    "storeUrl": "https://apify.com/rel8ble/houzz-professionals-scraper"
+  },
+  {
+    "name": "alibaba-supplier-search-scraper",
+    "title": "Alibaba Supplier Search Scraper - Verified Manufacturers",
+    "category": "b2b-suppliers",
+    "description": "Alibaba supplier search scraper and API: find suppliers and manufacturers for any product keyword. One row per supplier: country, maker or trader, years, Verified / Gold / Trade Assurance, rating, response rate, staff, revenue band, price range, MOQ. No login, no start fee. $0.60 per 1,000.",
+    "price": "$0.60 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/alibaba-supplier-search-scraper",
+    "storeUrl": "https://apify.com/rel8ble/alibaba-supplier-search-scraper"
+  },
+  {
+    "name": "tradekorea-scraper",
+    "title": "TradeKorea Scraper & API - Korean Suppliers, FOB Price, MOQ",
+    "category": "b2b-suppliers",
+    "description": "TradeKorea scraper and API (KITA): Korea B2B exporters and products by keyword. FOB price, MOQ, HS code, specs, payment terms, lead time, business type, year established, employees, address, export markets. Supplier profiles included. $1.50 per 1,000, no start fee, lowest on 30 Nov 2026.",
+    "price": "$1.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/tradekorea-scraper",
+    "storeUrl": "https://apify.com/rel8ble/tradekorea-scraper"
+  },
+  {
+    "name": "gelbe-seiten-scraper",
+    "title": "Gelbe Seiten Scraper & API - German Business Leads & Emails",
+    "category": "lead-gen",
+    "description": "Gelbe Seiten scraper and API: German B2B leads and emails from gelbeseiten.de by Branche and city. One row per business: name, phone, email, website, address, rating, reviews, opening hours, services, fax, social links. Emails included, no start fee. Weekly lead lists. $0.35 per 1,000.",
+    "price": "$0.35 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/gelbe-seiten-scraper",
+    "storeUrl": "https://apify.com/rel8ble/gelbe-seiten-scraper"
+  },
+  {
+    "name": "indiamart-scraper",
+    "title": "IndiaMART Scraper & API - Indian Suppliers, Phones, GST",
+    "category": "b2b-suppliers",
+    "description": "IndiaMART scraper and API: Indian B2B supplier leads by product keyword. One row per product + supplier: company, phone, city, address, GSTIN, TrustSEAL, rating, years in business, employees, turnover, price, specs. Weekly lead lists. No login, no start fee. $0.60 per 1,000, profile included.",
+    "price": "$0.60 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/indiamart-scraper",
+    "storeUrl": "https://apify.com/rel8ble/indiamart-scraper"
+  },
+  {
+    "name": "koelnmesse-exhibitors-scraper",
+    "title": "Koelnmesse Exhibitor List Scraper: Anuga, interzum, IDS, ISM",
+    "category": "trade-fairs",
+    "description": "Koelnmesse exhibitor list scraper for Cologne fairs (Anuga, interzum, IDS, ISM, Anuga FoodTec, Kind + Jugend, ORGATEC or all) with keyword, country and hall filters. One row per exhibitor: company, website, address, country, hall, stand, product groups. $0.90 per 1,000, lowest on 1 Dec 2026.",
+    "price": "$0.90 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/koelnmesse-exhibitors-scraper",
+    "storeUrl": "https://apify.com/rel8ble/koelnmesse-exhibitors-scraper"
+  },
+  {
+    "name": "shopify-store-products-scraper",
+    "title": "Shopify Products Scraper & API - Prices, Variants, Stock",
+    "category": "ecommerce",
+    "description": "Shopify scraper and products API: give it Shopify store, collection or product URLs. One row per product or variant: title, price, compare-at price, discount, stock flag, variants, SKUs, options, vendor, tags, images, dates. No login or start fee, failed stores free. Just $0.12 per 1,000 products.",
+    "price": "$0.12 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/shopify-store-products-scraper",
+    "storeUrl": "https://apify.com/rel8ble/shopify-store-products-scraper"
+  },
+  {
+    "name": "product-hunt-scraper",
+    "title": "Product Hunt Scraper - Daily Launches, Leaderboard & Leads",
+    "category": "lead-gen",
+    "description": "Product Hunt scraper and API for daily launches and weekly, monthly or yearly leaderboards. One row per launch: rank, name, tagline, votes, comments, topics, real website URL, plus description, X/LinkedIn/GitHub links, reviews, followers. Startup leads, no login, no start fee. $0.40 per 1,000.",
+    "price": "$0.40 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/product-hunt-scraper",
+    "storeUrl": "https://apify.com/rel8ble/product-hunt-scraper"
+  },
+  {
+    "name": "website-contact-extractor",
+    "title": "Website Contact Details Scraper & Email Extractor - Phones",
+    "category": "lead-gen",
+    "description": "Website contact details scraper and email extractor: company websites or domains in, one row per website out with emails, phones, LinkedIn, Facebook, Instagram, X and TikTok links, address, company name and contact page, from the homepage, contact and imprint pages. $0.55 per 1,000 websites.",
+    "price": "$0.55 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/website-contact-extractor",
+    "storeUrl": "https://apify.com/rel8ble/website-contact-extractor"
+  },
+  {
+    "name": "kleinanzeigen-scraper",
+    "title": "Kleinanzeigen Scraper & API: eBay Kleinanzeigen Ads & Prices",
+    "category": "classifieds",
+    "description": "Kleinanzeigen scraper and API (formerly eBay Kleinanzeigen): search German classifieds by keyword, category, city/PLZ + radius, price, seller type. One result = one ad: title, price, place, date, shop, photos, URL. Details included, no start fee. $0.20 per 1,000, lowest paid price, 27 Nov 2026.",
+    "price": "$0.20 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/kleinanzeigen-scraper",
+    "storeUrl": "https://apify.com/rel8ble/kleinanzeigen-scraper"
+  },
+  {
+    "name": "dice-jobs-scraper",
+    "title": "Dice.com Jobs Scraper - US Tech Jobs, Salaries & Skills API",
+    "category": "jobs",
+    "description": "Dice.com jobs scraper and API for US tech jobs: search by keywords, locations, filters or Dice URLs. One row per job: title, company, location, salary (parsed), contract/full-time, remote/hybrid, date, URL; optional full description, skills and company profile. Past the 10k cap. $0.25 per 1,000.",
+    "price": "$0.25 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/dice-jobs-scraper",
+    "storeUrl": "https://apify.com/rel8ble/dice-jobs-scraper"
+  },
+  {
+    "name": "woolworths-scraper",
+    "title": "Woolworths Scraper: Australian Grocery Prices & Specials API",
+    "category": "ecommerce",
+    "description": "Woolworths scraper and API: woolworths.com.au grocery prices by keyword, category, specials list, stock code or URL. One row per product: name, brand, size, price, was price, unit price, special, barcode, stock, category, ingredients. $0.19 per 1,000, no start fee. Daily price monitoring.",
+    "price": "$0.19 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/woolworths-scraper",
+    "storeUrl": "https://apify.com/rel8ble/woolworths-scraper"
+  },
+  {
+    "name": "aldi-au-scraper",
+    "title": "ALDI Australia Scraper & API - Prices & Special Buys",
+    "category": "ecommerce",
+    "description": "ALDI Australia scraper and prices API: aldi.com.au grocery prices by keyword, category, Special Buys, product URL or the whole range (about 3,200 products). One row per product: name, brand, size, price, unit price, category, Special Buy date, images, URL. Daily price monitoring. $0.20 per 1,000.",
+    "price": "$0.20 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/aldi-au-scraper",
+    "storeUrl": "https://apify.com/rel8ble/aldi-au-scraper"
+  },
+  {
+    "name": "seek-jobs-scraper",
+    "title": "SEEK Jobs Scraper & API - Australia & NZ Jobs, Salaries",
+    "category": "jobs",
+    "description": "SEEK jobs scraper and SEEK API for seek.com.au and seek.co.nz. Search by keyword, location, category, salary or URL; get Australia and New Zealand job listings: title, company, parsed salary, work type, remote, date, URL, optional description. No 550-job cap. $0.15 per 1,000 jobs, no start fee.",
+    "price": "$0.15 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/seek-jobs-scraper",
+    "storeUrl": "https://apify.com/rel8ble/seek-jobs-scraper"
+  },
+  {
+    "name": "xing-jobs-scraper",
+    "title": "XING Jobs Scraper - DACH Job Ads, Salaries & Hiring API",
+    "category": "jobs",
+    "description": "XING jobs scraper and API for Germany, Austria and Switzerland: search by keywords, cities, filters or XING URLs. One row per job: title, company, location, salary, employment type, career level, remote, date, URL; optional full description. Past the 1,000 cap. No login. $0.08 per 1,000 jobs.",
+    "price": "$0.08 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/xing-jobs-scraper",
+    "storeUrl": "https://apify.com/rel8ble/xing-jobs-scraper"
+  },
+  {
+    "name": "reed-jobs-scraper",
+    "title": "Reed.co.uk Jobs Scraper - UK Jobs, Salaries & Recruiters API",
+    "category": "jobs",
+    "description": "Reed.co.uk jobs scraper and API for UK jobs: search by keywords, locations, filters or Reed URLs. One row per job: title, company, agency or employer, location, salary (parsed), contract type, remote/hybrid, date, URL; optional full description, skills and company profile. $0.19 per 1,000 jobs.",
+    "price": "$0.19 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/reed-jobs-scraper",
+    "storeUrl": "https://apify.com/rel8ble/reed-jobs-scraper"
+  },
+  {
+    "name": "ecer-scraper",
+    "title": "ECER Scraper & API - China Suppliers, Products, MOQ & Prices",
+    "category": "b2b-suppliers",
+    "description": "ECER scraper and China supplier API: search by product keyword, one row per ECER.com product + supplier: price, MOQ, payment terms, supply ability, lead time, specs, business type, revenue, employees, year founded, address, certificates. Only ECER actor. No login, no start fee. $1.00 per 1,000.",
+    "price": "$1.00 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/ecer-scraper",
+    "storeUrl": "https://apify.com/rel8ble/ecer-scraper"
+  },
+  {
+    "name": "gobizkorea-scraper",
+    "title": "GobizKOREA Scraper & API - Korean Suppliers, Products & MOQ",
+    "category": "b2b-suppliers",
+    "description": "GobizKOREA scraper and API for Korean export suppliers (KOSME): keywords or URLs; manufacturer, years, price and MOQ filters. One row per product + supplier: FOB prices, MOQ, payment terms, supply ability, business type, revenue, website. $1.50 per 1,000. No other GobizKOREA actor in Store search.",
+    "price": "$1.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/gobizkorea-scraper",
+    "storeUrl": "https://apify.com/rel8ble/gobizkorea-scraper"
+  },
+  {
+    "name": "herold-scraper",
+    "title": "Herold.at Scraper & API - Austria Yellow Pages, Emails",
+    "category": "lead-gen",
+    "description": "Herold.at scraper and API for Austrian B2B leads: search Herold (Gelbe Seiten Austria) by category and city or Bundesland. One row per business: name, phone, email, website, address, Bezirk, rating, Firmenbuchnummer, founding year, hours. Weekly lead refreshes, no login. $0.70 per 1,000.",
+    "price": "$0.70 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/herold-scraper",
+    "storeUrl": "https://apify.com/rel8ble/herold-scraper"
+  },
+  {
+    "name": "buykorea-scraper",
+    "title": "buyKOREA Scraper & API - Korean Suppliers, Products & Prices",
+    "category": "b2b-suppliers",
+    "description": "buyKOREA scraper and API for KOTRA's Korean B2B marketplace: search by keyword or URL with price, MOQ and halal filters. One row per product + Korean supplier: USD price tiers, MOQ, HS code, website, employees, revenue, export markets. $1.50 per 1,000. No other buyKOREA actor in Store search.",
+    "price": "$1.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/buykorea-scraper",
+    "storeUrl": "https://apify.com/rel8ble/buykorea-scraper"
+  },
+  {
+    "name": "everychina-scraper",
+    "title": "EveryChina Scraper & API - China Suppliers, Products & MOQ",
+    "category": "b2b-suppliers",
+    "description": "EveryChina scraper and API for China suppliers: keywords or URLs, with verified, manufacturer, price and MOQ filters. One row per product + supplier: price, MOQ, payment terms, supply ability, lead time, business type, founded, employees, sales. $1 per 1,000. Sole EveryChina actor in Store search.",
+    "price": "$1.00 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/everychina-scraper",
+    "storeUrl": "https://apify.com/rel8ble/everychina-scraper"
+  },
+  {
+    "name": "tradeindia-scraper",
+    "title": "TradeIndia Scraper & API - Indian Suppliers, Prices, MOQ",
+    "category": "b2b-suppliers",
+    "description": "TradeIndia scraper and API: Indian B2B suppliers by product keyword. One row per listing: supplier, company URL, city, business type, years in business, TrustStamp, product, price, MOQ, specs, payment terms, delivery time. No login, no start fee. $0.70 per 1,000, lowest paid on 30 Nov 2026.",
+    "price": "$0.70 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/tradeindia-scraper",
+    "storeUrl": "https://apify.com/rel8ble/tradeindia-scraper"
+  },
+  {
+    "name": "sortlist-scraper",
+    "title": "Sortlist Scraper & API - Marketing, Design & IT Agency Leads",
+    "category": "lead-gen",
+    "description": "Sortlist scraper and API for B2B agency leads by service and country or city. One row per marketing, design or IT agency: website, team size, budget, founded, revenue, offices, social links, rating, reviews. Details included, no login, no start fee. $0.60 per 1,000, lowest on 1 Dec 2026.",
+    "price": "$0.60 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/sortlist-scraper",
+    "storeUrl": "https://apify.com/rel8ble/sortlist-scraper"
+  },
+  {
+    "name": "northdata-scraper",
+    "title": "North Data Scraper & API - EU Company Register & Officers",
+    "category": "company-registers",
+    "description": "North Data scraper and API for EU company register data: look up companies by name or URL on northdata.com. One row per company: register number, LEI, address, founded, status, officers, revenue, earnings, employees, history. No login, no start fee. $0.70 per 1,000. Weekly status checks.",
+    "price": "$0.70 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/northdata-scraper",
+    "storeUrl": "https://apify.com/rel8ble/northdata-scraper"
+  },
+  {
+    "name": "exportersindia-scraper",
+    "title": "ExportersIndia Scraper & API - Indian Suppliers, GSTIN, MOQ",
+    "category": "b2b-suppliers",
+    "description": "ExportersIndia scraper and API for Indian suppliers: search products by keyword with GST, Verified, manufacturer, city and MOQ filters. One row per product + supplier: company, address, PIN, GSTIN, business type, year, employees, rating, price, MOQ, specs. $1.50 per 1,000, lowest on 30 Nov 2026.",
+    "price": "$1.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/exportersindia-scraper",
+    "storeUrl": "https://apify.com/rel8ble/exportersindia-scraper"
+  },
+  {
+    "name": "domeggook-scraper",
+    "title": "Domeggook Scraper & API - Korean Wholesale, MOQ, Suppliers",
+    "category": "b2b-suppliers",
+    "description": "Domeggook scraper and API for Korean wholesale products and suppliers (도매꾹) by keyword or URL. One row per product: KRW price tiers, MOQ, stock, origin, shipping, dispatch time, supplier company, business number, address, phone, e-mail. Daily price and stock monitoring, no login. $1.50 per 1,000.",
+    "price": "$1.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/domeggook-scraper",
+    "storeUrl": "https://apify.com/rel8ble/domeggook-scraper"
+  },
+  {
+    "name": "thitruongsi-scraper",
+    "title": "Thitruongsi Scraper & API: Vietnam Wholesale, MOQ, Suppliers",
+    "category": "b2b-suppliers",
+    "description": "Thitruongsi scraper and API for Vietnamese wholesale products and suppliers (Thị Trường Sỉ, hàng sỉ). One row per product: VND price tiers, MOQ, stock, variants, specs, shop, province, phone, verified badge. Price monitoring, no login. $1.20 per 1,000. Only Thitruongsi actor in Store search.",
+    "price": "$1.20 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/thitruongsi-scraper",
+    "storeUrl": "https://apify.com/rel8ble/thitruongsi-scraper"
+  },
+  {
+    "name": "chemnet-scraper",
+    "title": "ChemNet Scraper & API - Chemical Suppliers by CAS, E-mails",
+    "category": "b2b-suppliers",
+    "description": "ChemNet scraper and API for chemical suppliers by chemical name or CAS number. One row per supplier: company, country, e-mail, phone, fax, website, address, manufacturer and Gold flags, plus CAS, EINECS, formula and hazard data. No login. $1.50 per 1,000. Only ChemNet actor in a 30 Nov Store search.",
+    "price": "$1.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/chemnet-scraper",
+    "storeUrl": "https://apify.com/rel8ble/chemnet-scraper"
+  },
+  {
+    "name": "companies-house-scraper",
+    "title": "Companies House Scraper - UK Company Data & New Companies",
+    "category": "company-registers",
+    "description": "Companies House scraper and API for UK company data: search by name, SIC code, town or postcode, status, type or incorporation date (new companies daily), past the 5,000 cap. One row per company: number, name, status, address, postcode, SIC codes. No API key, no start fee. $0.20 per 1,000.",
+    "price": "$0.20 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/companies-house-scraper",
+    "storeUrl": "https://apify.com/rel8ble/companies-house-scraper"
+  },
+  {
+    "name": "rightmove-scraper",
+    "title": "Rightmove Scraper & API - UK Property for Sale, Rent, Agents",
+    "category": "real-estate",
+    "description": "Rightmove scraper and API: UK property listings by place name, outcode or search URL, for sale, to rent, commercial. One row per property: address, price, beds, type, status, dates, agent + phone, lat/lng, images; optional details. No login, no start fee. $0.19 per 1,000. Daily new-listing alerts.",
+    "price": "$0.19 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/rightmove-scraper",
+    "storeUrl": "https://apify.com/rel8ble/rightmove-scraper"
+  },
+  {
+    "name": "autoscout24-scraper",
+    "title": "AutoScout24 Scraper & API - Car Listings, Prices & Dealers",
+    "category": "classifieds",
+    "description": "AutoScout24 scraper and API: car listings from DE, AT, BE, ES, FR, IT, LU and NL by make, model, filters or search URL. One row per listing: title, year, km, fuel, gearbox, power, price with AutoScout24's price rating, dealer and phone, URL. Daily new-listing feeds. $0.19 per 1,000, no start fee.",
+    "price": "$0.19 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/autoscout24-scraper",
+    "storeUrl": "https://apify.com/rel8ble/autoscout24-scraper"
+  },
+  {
+    "name": "importyeti-scraper",
+    "title": "ImportYeti Scraper - US Import Records & Bills of Lading API",
+    "category": "b2b-suppliers",
+    "description": "ImportYeti scraper and US import records API: US importers and their overseas suppliers from US customs data (bills of lading), by product, company or URL. One row per importer: address, website, shipments, top suppliers, HS codes, origin countries, carriers, lanes. $0.29 per 1,000, no start fee.",
+    "price": "$0.29 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/importyeti-scraper",
+    "storeUrl": "https://apify.com/rel8ble/importyeti-scraper"
+  },
+  {
+    "name": "google-hotels-scraper",
+    "title": "Google Hotels Scraper & API - Google Travel Hotel Prices",
+    "category": "travel",
+    "description": "Google Hotels scraper and API (Google Travel): a city or \"hotels near\" search plus dates in; one row per hotel out with nightly and total price incl. taxes, deal badge, stars, rating, reviews, amenities, GPS. Daily hotel price monitoring. $0.08 per 1,000 hotels, platform usage included.",
+    "price": "$0.08 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/google-hotels-scraper",
+    "storeUrl": "https://apify.com/rel8ble/google-hotels-scraper"
+  },
+  {
+    "name": "central-bank-exchange-rates",
+    "title": "Currency Exchange Rates API - ECB & Central Bank FX Rates",
+    "category": "web-data",
+    "description": "Currency exchange rates API with official central bank FX rates (ECB, NBP Poland, CNB Czech, Bank of Canada, Norges Bank): latest or historical daily rates, 150+ currencies, any base currency. One row per date and pair: rate, inverse rate, source bank. No login or API key. $0.15 per 1,000 rates.",
+    "price": "$0.15 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/central-bank-exchange-rates",
+    "storeUrl": "https://apify.com/rel8ble/central-bank-exchange-rates"
+  },
+  {
+    "name": "portal-drazeb-scraper",
+    "title": "Portal Drazeb Scraper & API - Czech Auctions, Property, Cars",
+    "category": "real-estate",
+    "description": "Portál dražeb (portaldrazeb.cz) scraper and Czech auctions API: filter by auction type (flats, houses, land, cars), region, price, date or keyword. One row per auction (dražba): appraisal, minimum bid, % of appraisal, deposit, date, GPS, photos, documents. Lowest on 30 Nov 2026: $1.00 per 1,000.",
+    "price": "$1.00 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/portal-drazeb-scraper",
+    "storeUrl": "https://apify.com/rel8ble/portal-drazeb-scraper"
+  },
+  {
+    "name": "malaysia-halal-directory-scraper",
+    "title": "Malaysia Halal Directory Scraper - JAKIM Companies, Products",
+    "category": "certifications",
+    "description": "Malaysia halal directory scraper and API (JAKIM / MYeHALAL): search halal certified companies or products by keyword, category and state. One row per company or product: certificate expiry, address, phone, e-mail, website, products, brands. Only JAKIM actor on the Store. No login. $1.50 per 1,000.",
+    "price": "$1.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/malaysia-halal-directory-scraper",
+    "storeUrl": "https://apify.com/rel8ble/malaysia-halal-directory-scraper"
+  },
+  {
+    "name": "eu-organic-operators-scraper",
+    "title": "EU Organic Certified Suppliers & Importers Scraper - TRACES",
+    "category": "certifications",
+    "description": "EU organic operators scraper and API (TRACES NT): one row per organic certificate of a supplier, importer, exporter or processor in the EU, Norway and Iceland: status, address, activities, products, expiry, control body, PDF link. Only TRACES actor in Store search. No login. $1.00 per 1,000.",
+    "price": "$1.00 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/eu-organic-operators-scraper",
+    "storeUrl": "https://apify.com/rel8ble/eu-organic-operators-scraper"
+  },
+  {
+    "name": "eu-ecolabel-products-scraper",
+    "title": "EU Ecolabel Scraper - Certified Products & Licence Holders",
+    "category": "certifications",
+    "description": "EU Ecolabel scraper and API: filter the European Commission catalogue by product group, country, company or text. One row per certified product or licence holder: licence number, holder, VAT, criteria, expiry, countries sold, EAN, image, link. No login. Lowest on 27 Nov 2026: $1.00 per 1,000.",
+    "price": "$1.00 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/eu-ecolabel-products-scraper",
+    "storeUrl": "https://apify.com/rel8ble/eu-ecolabel-products-scraper"
+  },
+  {
+    "name": "canadian-importers-database-scraper",
+    "title": "Canadian Importers Database Scraper - Importers by HS Code",
+    "category": "b2b-suppliers",
+    "description": "Canadian importers database scraper and API (ISED, 2024): filter by HS code, product words, province, city or origin country. One row per importer: company, city, province, postal code, HS6 products, origin countries. Only actor for this database on the Store. No login. $1.00 per 1,000.",
+    "price": "$1.00 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/canadian-importers-database-scraper",
+    "storeUrl": "https://apify.com/rel8ble/canadian-importers-database-scraper"
+  },
+  {
+    "name": "blue-angel-ecolabel-scraper",
+    "title": "Blue Angel Ecolabel Scraper - Blauer Engel Firms & Products",
+    "category": "certifications",
+    "description": "Blue Angel (Blauer Engel) ecolabel scraper and API: filter by product group, DE-UZ number, country, company or product words. One row per licence holder or certified product: address, e-mail, phone, website, product groups, DE-UZ, links. Only Blue Angel actor on the Store. No login. $1.50 per 1,000.",
+    "price": "$1.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/blue-angel-ecolabel-scraper",
+    "storeUrl": "https://apify.com/rel8ble/blue-angel-ecolabel-scraper"
+  },
+  {
+    "name": "nordic-swan-ecolabel-scraper",
+    "title": "Nordic Swan Ecolabel Scraper - Products, GTIN & Licences",
+    "category": "certifications",
+    "description": "Nordic Swan Ecolabel (Svanen) scraper and API: filter svanen.se by product group, company, brand or licence number. One row per product or licence holder: GTIN, licence number, company, brand, type, group, link, holder website. Only Nordic Swan actor on the Store. No login. $1.00 per 1,000.",
+    "price": "$1.00 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/nordic-swan-ecolabel-scraper",
+    "storeUrl": "https://apify.com/rel8ble/nordic-swan-ecolabel-scraper"
+  },
+  {
+    "name": "eima-exhibitors-scraper",
+    "title": "EIMA Exhibitor List Scraper & API: Farm Machinery Makers",
+    "category": "trade-fairs",
+    "description": "EIMA International exhibitor list scraper and API (Bologna farm machinery fair, ~1,810 exhibitors). One row per exhibitor: company, hall + stand, address, country, website, phone, e-mail, product types, socials. Filter by sector, product, country, hall. $0.90 per 1,000, no start fee.",
+    "price": "$0.90 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/eima-exhibitors-scraper",
+    "storeUrl": "https://apify.com/rel8ble/eima-exhibitors-scraper"
+  },
+  {
+    "name": "hktdc-fair-exhibitors-scraper",
+    "title": "HKTDC Exhibitor List Scraper - Hong Kong Fair Suppliers",
+    "category": "trade-fairs",
+    "description": "HKTDC exhibitor list scraper for Hong Kong trade fairs (Electronics, Lighting, Gifts, Toys, Jewellery ... ~18,000 exhibitors, or \"all\"), with search words and country / zone / business-type filters. One row per exhibitor: company, website, country, booth, zone, OEM / ODM, products. $0.90 per 1,000.",
+    "price": "$0.90 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/hktdc-fair-exhibitors-scraper",
+    "storeUrl": "https://apify.com/rel8ble/hktdc-fair-exhibitors-scraper"
+  },
+  {
+    "name": "global-sources-supplier-scraper",
+    "title": "Global Sources Supplier Scraper & API - China Manufacturers",
+    "category": "b2b-suppliers",
+    "description": "Global Sources supplier scraper and API: search by product keyword, filter by location, type, ranking or certificate. One row per verified supplier: name, website, location, business type, employees, export markets, certificates, P0-P6 ranking. No login. Lowest on 30 Nov 2026: $0.70 per 1,000.",
+    "price": "$0.70 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/global-sources-supplier-scraper",
+    "storeUrl": "https://apify.com/rel8ble/global-sources-supplier-scraper"
+  },
+  {
+    "name": "gitex-gulfood-exhibitors-scraper",
+    "title": "GITEX & Gulfood Exhibitor List Scraper: Dubai Trade Shows",
+    "category": "trade-fairs",
+    "description": "GITEX and Gulfood exhibitor list scraper and API: GITEX Global, Europe, Asia, Africa, Nigeria, Gulfood, Gulfood Manufacturing or any Xporience list URL. One row per exhibitor: company, country, stand, hall, sectors, website, LinkedIn, products, brands. $0.90 per 1,000, lowest on 30 Nov 2026.",
+    "price": "$0.90 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/gitex-gulfood-exhibitors-scraper",
+    "storeUrl": "https://apify.com/rel8ble/gitex-gulfood-exhibitors-scraper"
+  },
+  {
+    "name": "event-cloud-exhibitors-scraper",
+    "title": "Trade Fair Exhibitor List Scraper: SMM, INTERNORGA, LogiMAT",
+    "category": "trade-fairs",
+    "description": "Trade fair exhibitor list scraper and API for Event Cloud fairs: SMM Hamburg, INTERNORGA, WindEnergy, LogiMAT, CMT, IAA, Agritechnica, InnoTrans, ITB. One row per exhibitor: company, website, phone, e-mail, address, country, hall/stand, socials. $0.90 per 1,000, no start fee. New-exhibitor alerts.",
+    "price": "$0.90 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/event-cloud-exhibitors-scraper",
+    "storeUrl": "https://apify.com/rel8ble/event-cloud-exhibitors-scraper"
+  },
+  {
+    "name": "ieg-exhibitors-scraper",
+    "title": "IEG Exhibitor List Scraper: Ecomondo, TTG, RiminiWellness",
+    "category": "trade-fairs",
+    "description": "IEG (Italian Exhibition Group) exhibitor list scraper and API: Ecomondo, TTG Travel Experience, RiminiWellness, OroArezzo, Enada, Venditalia or any IEG URL. One row per exhibitor: company, stand, website, phone, e-mail, address, country, categories, brands. $0.90 per 1,000, lowest on 30 Nov 2026.",
+    "price": "$0.90 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/ieg-exhibitors-scraper",
+    "storeUrl": "https://apify.com/rel8ble/ieg-exhibitors-scraper"
+  },
+  {
+    "name": "expofp-exhibitors-scraper",
+    "title": "ExpoFP Exhibitor List Scraper & API: Trade Show Floor Plans",
+    "category": "trade-fairs",
+    "description": "ExpoFP exhibitor list scraper and API for any trade show floor plan: show codes or URLs (big5global2026, adlm2026), venues or show-name words. One row per exhibitor: company, website, booth, categories, description, socials, phone / address where published. $0.90 per 1,000, no start fee.",
+    "price": "$0.90 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/expofp-exhibitors-scraper",
+    "storeUrl": "https://apify.com/rel8ble/expofp-exhibitors-scraper"
+  },
+  {
+    "name": "australia-company-register",
+    "title": "Australia Company Register Scraper - ASIC ACN & ABN List",
+    "category": "company-registers",
+    "description": "Australia company register scraper and API (ASIC open data): search 4M companies by name words, registration date, status, type or an ACN / ABN list. One row per company: ACN, ABN, name, former names, type, class, status, registration date, ABN Lookup link. No login or API key. $0.70 per 1,000.",
+    "price": "$0.70 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/australia-company-register",
+    "storeUrl": "https://apify.com/rel8ble/australia-company-register"
+  },
+  {
+    "name": "messe-berlin-exhibitors-scraper",
+    "title": "Messe Berlin Exhibitor List Scraper: ITB, InnoTrans, IFA",
+    "category": "trade-fairs",
+    "description": "Messe Berlin exhibitor list scraper for ITB Berlin, InnoTrans, FRUIT LOGISTICA, Gruene Woche, ILA and IFA (or all six), with country and keyword filters. One row per exhibitor: company, website, phone, address, country, hall, stand, products, categories. Lowest on 1 Dec 2026: $0.90 per 1,000.",
+    "price": "$0.90 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/messe-berlin-exhibitors-scraper",
+    "storeUrl": "https://apify.com/rel8ble/messe-berlin-exhibitors-scraper"
+  },
+  {
+    "name": "ralali-scraper",
+    "title": "Ralali Scraper - Indonesia B2B Wholesale Prices & MOQ",
+    "category": "b2b-suppliers",
+    "description": "Ralali scraper and API for Indonesia B2B wholesale prices: search by keyword, category, store or product URL. One row per product: price (IDR), wholesale tiers, MOQ, unit, stock, category path, supplier city and membership. No login. Only Ralali actor in Store search. $0.80 per 1,000.",
+    "price": "$0.80 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/ralali-scraper",
+    "storeUrl": "https://apify.com/rel8ble/ralali-scraper"
+  },
+  {
+    "name": "poland-krs-company-register",
+    "title": "Poland KRS Company Register Scraper - New Polish Companies",
+    "category": "company-registers",
+    "description": "Poland KRS company register scraper and API: new Polish companies registered each day and companies with fresh KRS entries, by voivodeship, town, legal form and PKD code. One row per company: KRS, NIP, REGON, address, website, e-mail, PKD, capital. Daily new-company feed, no login. $0.75 per 1,000.",
+    "price": "$0.75 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/poland-krs-company-register",
+    "storeUrl": "https://apify.com/rel8ble/poland-krs-company-register"
+  },
+  {
+    "name": "taiwan-company-register",
+    "title": "Taiwan Company Register Scraper & API - MOEA GCIS Industries",
+    "category": "company-registers",
+    "description": "Taiwan company register scraper and API (official MOEA open data): filter by business activity (158, e.g. machinery wholesale), city, district, name words, capital or tax ID. One row per company: tax ID, name, status, address, city, capital. No login. $0.80 per 1,000, lowest paid on 30 Nov 2026.",
+    "price": "$0.80 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/taiwan-company-register",
+    "storeUrl": "https://apify.com/rel8ble/taiwan-company-register"
+  },
+  {
+    "name": "singapore-acra-company-register",
+    "title": "Singapore ACRA Company Register Scraper - UEN & SSIC Search",
+    "category": "company-registers",
+    "description": "Singapore ACRA company register scraper (data.gov.sg open data). Search by name words, UEN, SSIC code, entity type, registration date or postal sector. One row per entity: UEN, name, type, status, date, address, SSIC, officer count. Monthly new-company feed, no login. $0.80 per 1,000.",
+    "price": "$0.80 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/singapore-acra-company-register",
+    "storeUrl": "https://apify.com/rel8ble/singapore-acra-company-register"
+  },
+  {
+    "name": "rx-exhibitors-scraper",
+    "title": "RX Reed Exhibitions Exhibitor List Scraper: WTM, IBTM, FIBO",
+    "category": "trade-fairs",
+    "description": "RX (Reed Exhibitions) exhibitor list scraper: WTM London, IBTM World, IFTM, FIBO, EuroBLECH, PSI, all shows or any RX directory URL. One row per exhibitor: company, website, phone, company e-mail, country, stand, brands, categories. No login. Lowest on 1 Dec 2026: $0.90 per 1,000.",
+    "price": "$0.90 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/rx-exhibitors-scraper",
+    "storeUrl": "https://apify.com/rel8ble/rx-exhibitors-scraper"
+  },
+  {
+    "name": "a2z-exhibitors-scraper",
+    "title": "A2Z Events Exhibitor List Scraper: FABTECH, CEDIA, KBIS",
+    "category": "trade-fairs",
+    "description": "A2Z Events / Small World Labs exhibitor list scraper: a show code (fabtech2026, kbis2027, cedia2026, hitec2027 ...) or directory URL, with country and category filters. One row per exhibitor: company, website, phone, address, booth, hall, categories. $0.90 per 1,000 full rows, no start fee.",
+    "price": "$0.90 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/a2z-exhibitors-scraper",
+    "storeUrl": "https://apify.com/rel8ble/a2z-exhibitors-scraper"
+  },
+  {
+    "name": "suppliergo-scraper",
+    "title": "SupplierGO Scraper - China Suppliers, Products, Prices & MOQ",
+    "category": "b2b-suppliers",
+    "description": "SupplierGO scraper and API (formerly Goldsupplier.com) for China suppliers: search by product keyword, category or store URL. One row per product + supplier: price range, MOQ, specs, payment, port, membership, business type, founded, employees, address. Only SupplierGO actor. $0.80 per 1,000.",
+    "price": "$0.80 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/suppliergo-scraper",
+    "storeUrl": "https://apify.com/rel8ble/suppliergo-scraper"
+  },
+  {
+    "name": "deutsche-messe-exhibitors-scraper",
+    "title": "Hannover Messe Exhibitor List Scraper - Deutsche Messe Fairs",
+    "category": "trade-fairs",
+    "description": "Hannover Messe exhibitor scraper for Deutsche Messe fairs (HANNOVER MESSE, LIGNA, INTERSCHUTZ, DOMOTEX, Surface Technology or all) with country, keyword or type filters. One row per exhibitor: company, phone, website, address, business type, employees, stand. Lowest on 1 Dec 2026: $0.90 per 1,000.",
+    "price": "$0.90 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/deutsche-messe-exhibitors-scraper",
+    "storeUrl": "https://apify.com/rel8ble/deutsche-messe-exhibitors-scraper"
+  },
+  {
+    "name": "bazos-scraper",
+    "title": "Bazos Scraper - Bazos.cz, .sk, .pl, .at Listings & Prices",
+    "category": "classifieds",
+    "description": "Bazos scraper for bazos.cz, bazos.sk, bazos.pl and bazos.at: newest second-hand listings by section or sub-category, filtered by keywords, price, place and date. One row per ad: title, price, condition, place, postcode, date, views, photos, URL. Scheduled new-ad alerts. No login. $0.30 per 1,000.",
+    "price": "$0.30 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/bazos-scraper",
+    "storeUrl": "https://apify.com/rel8ble/bazos-scraper"
+  },
+  {
+    "name": "nuernbergmesse-exhibitors-scraper",
+    "title": "Nuremberg Messe Exhibitor Scraper: BIOFACH, embedded world",
+    "category": "trade-fairs",
+    "description": "NuernbergMesse (Nürnberg / Nuremberg) exhibitor scraper: BIOFACH, embedded world, FACHPACK, Interzoo, Chillventa, it-sa, GaLaBau, IWA exhibitor lists. One row per exhibitor: company, phone, website, address, country, hall and stand, categories. $0.90 per 1,000, lowest on 30 Nov 2026.",
+    "price": "$0.90 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/nuernbergmesse-exhibitors-scraper",
+    "storeUrl": "https://apify.com/rel8ble/nuernbergmesse-exhibitors-scraper"
+  },
+  {
+    "name": "seccionamarilla-scraper",
+    "title": "Sección Amarilla Scraper & API - Mexican Business Leads",
+    "category": "lead-gen",
+    "description": "Sección Amarilla scraper and API for Mexico B2B leads: search by category or keyword, state or city, or Sección Amarilla URLs. One row per business: name, phone, WhatsApp, email, website, address, coordinates, hours, services. No login. Lowest on 27 Nov 2026: $1.50 per 1,000.",
+    "price": "$1.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/seccionamarilla-scraper",
+    "storeUrl": "https://apify.com/rel8ble/seccionamarilla-scraper"
+  },
+  {
+    "name": "us-state-business-registry",
+    "title": "Secretary of State New LLC Leads Scraper - NY, CO, CT",
+    "category": "company-registers",
+    "description": "Secretary of State new LLC leads scraper and API for New York, Colorado and Connecticut. Filter by formed in the last N days or dates, name words, company type, city, ZIP or NAICS. One row per company: registry ID, name, formed date, type, status, address. Daily new-LLC feed, $0.39 per 1,000.",
+    "price": "$0.39 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/us-state-business-registry",
+    "storeUrl": "https://apify.com/rel8ble/us-state-business-registry"
+  },
+  {
+    "name": "fda-device-suppliers-scraper",
+    "title": "FDA Medical Device Registration Scraper - openFDA Suppliers",
+    "category": "certifications",
+    "description": "FDA medical device registration scraper and openFDA API: filter by device words, country, US state, role, product code or class. One row per registered listing or supplier: firm, address, owner, brand names, product codes, class, 510(k). No login. $0.09 per 1,000. Monthly new-site checks.",
+    "price": "$0.09 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/fda-device-suppliers-scraper",
+    "storeUrl": "https://apify.com/rel8ble/fda-device-suppliers-scraper"
+  },
+  {
+    "name": "g-cloud-suppliers-scraper",
+    "title": "G-Cloud Scraper - UK Digital Marketplace Suppliers, Services",
+    "category": "certifications",
+    "description": "G-Cloud scraper and API for the UK Digital Marketplace: search by words, lot (IaaS, PaaS, SaaS, support) or supplier. One row per cloud service or supplier: features, rate card, volume discounts, certifications, pricing PDF, phone. No login. $1.50 per 1,000. No other G-Cloud actor in Store search.",
+    "price": "$1.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/g-cloud-suppliers-scraper",
+    "storeUrl": "https://apify.com/rel8ble/g-cloud-suppliers-scraper"
+  },
+  {
+    "name": "france-company-data",
+    "title": "France Company Data & SIRENE Scraper - SIREN, SIRET, NAF",
+    "category": "company-registers",
+    "description": "France company data and SIRENE scraper and API for B2B lead lists. Search by name words, NAF code, department, size or revenue range. One row per company: SIREN, SIRET, NAF, employees, revenue, VAT, directors, address, GPS, labels. Official register, no login. Weekly lead lists. $0.45 per 1,000.",
+    "price": "$0.45 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/france-company-data",
+    "storeUrl": "https://apify.com/rel8ble/france-company-data"
+  },
+  {
+    "name": "sec-form-d-funding-leads-scraper",
+    "title": "SEC Form D Scraper - Funding Leads, Recently Funded Startups",
+    "category": "company-registers",
+    "description": "SEC Form D scraper and API for recently funded US companies and startup funding leads: filter by last N days or dates, state, industry and minimum raise. One row per Form D filing: company, amount raised, investor count, industry, address, phone, officers. Daily feed, no login. $0.90 per 1,000.",
+    "price": "$0.90 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/sec-form-d-funding-leads-scraper",
+    "storeUrl": "https://apify.com/rel8ble/sec-form-d-funding-leads-scraper"
+  },
+  {
+    "name": "exportpages-scraper",
+    "title": "Exportpages Scraper & API - B2B Suppliers & Manufacturers",
+    "category": "b2b-suppliers",
+    "description": "Exportpages scraper for B2B supplier leads: search by product terms or URLs, countries and business types. One row per supplier: company, type, phone, website, address, certificates, founded year, employees, products. Monthly refreshes, no login. $1.00 per 1,000. Sole Exportpages actor in search.",
+    "price": "$1.00 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/exportpages-scraper",
+    "storeUrl": "https://apify.com/rel8ble/exportpages-scraper"
+  },
+  {
+    "name": "macraes-blue-book-scraper",
+    "title": "MacRAE's Blue Book Scraper - US/Canada Industrial Suppliers",
+    "category": "company-registers",
+    "description": "MacRAE's Blue Book scraper and API: US and Canadian industrial suppliers by product, company or state. One row per supplier: company, phone, fax, address, website, business type, certifications, product headings. ThomasNet alternative. No login. $1.50 per 1,000; the other MacRAE's actor charges $20.",
+    "price": "$1.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/macraes-blue-book-scraper",
+    "storeUrl": "https://apify.com/rel8ble/macraes-blue-book-scraper"
+  },
+  {
+    "name": "messe-frankfurt-exhibitors-scraper",
+    "title": "Messe Frankfurt Exhibitor List Scraper: Automechanika, ISH",
+    "category": "trade-fairs",
+    "description": "Messe Frankfurt exhibitor list scraper for trade fairs worldwide: Automechanika, Ambiente, Heimtextil, Light + Building, ISH, Techtextil, SPS, Formnext. One result = one exhibitor: company, e-mail, phone, website, address, hall and stand, categories. $0.90 per 1,000 (lowest, 27 Nov 2026).",
+    "price": "$0.90 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/messe-frankfurt-exhibitors-scraper",
+    "storeUrl": "https://apify.com/rel8ble/messe-frankfurt-exhibitors-scraper"
+  },
+  {
+    "name": "findchips-scraper",
+    "title": "Findchips Scraper - Electronic Component Prices, Stock & MOQ",
+    "category": "b2b-suppliers",
+    "description": "Findchips scraper and API for electronic component prices and BOM quotes. Enter part numbers; one row per distributor offer: distributor, stock, MOQ, price breaks, lead time, packaging, RoHS, authorized flag, buy link. Quote any order quantity. Stock alerts. $0.45 per 1,000, lowest on 1 Dec 2026.",
+    "price": "$0.45 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/findchips-scraper",
+    "storeUrl": "https://apify.com/rel8ble/findchips-scraper"
+  },
+  {
+    "name": "recycleinme-scraper",
+    "title": "RecycleInMe Scraper - Scrap Metal Buyers, Sellers & Offers",
+    "category": "b2b-suppliers",
+    "description": "RecycleInMe scraper for scrap metal, plastic and paper trade leads: sell offers, buy offers or companies by keyword and country. One row per offer or company: material, quantity, port, company, e-mail, phone, website, verified flag. No login. $1.50 per 1,000. Only RecycleInMe actor in Store search.",
+    "price": "$1.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/recycleinme-scraper",
+    "storeUrl": "https://apify.com/rel8ble/recycleinme-scraper"
+  },
+  {
+    "name": "een-partnering-opportunities-scraper",
+    "title": "Enterprise Europe Network Scraper - EEN Partnering Leads",
+    "category": "b2b-suppliers",
+    "description": "Enterprise Europe Network (EEN) partnering opportunities scraper and API. Search by phrase, profile and partnership type, country or date. One row per EU business offer or request: company country, partner sought, description, sector keywords. Only EEN actor in Store search. $1.50 per 1,000.",
+    "price": "$1.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/een-partnering-opportunities-scraper",
+    "storeUrl": "https://apify.com/rel8ble/een-partnering-opportunities-scraper"
+  },
+  {
+    "name": "doe-certified-equipment-scraper",
+    "title": "DOE Certified Appliances & Equipment Scraper - CCMS",
+    "category": "certifications",
+    "description": "DOE Compliance Certification Database (CCMS) scraper and API: US certified models of compressors, pumps, transformers, HVAC, water heaters and 70+ more groups. One row per model: brand, model numbers, every certified rating. New-model checks. Only CCMS actor on the Store. $0.50 per 1,000.",
+    "price": "$0.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/doe-certified-equipment-scraper",
+    "storeUrl": "https://apify.com/rel8ble/doe-certified-equipment-scraper"
+  },
+  {
+    "name": "smartway-partners-scraper",
+    "title": "EPA SmartWay Carriers & Shippers Scraper - DOT, MC, SCAC",
+    "category": "certifications",
+    "description": "EPA SmartWay scraper: trucking companies, freight carriers, 3PLs and shippers in the US and Canada by type, state and category. One row per company or fleet: location, US DOT, MC, SCAC (to enrich in FMCSA), CO2 / NOx / PM ranks. Cheapest of 2 SmartWay actors on 1 Dec. $1 per 1,000, no start fee.",
+    "price": "$1.00 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/smartway-partners-scraper",
+    "storeUrl": "https://apify.com/rel8ble/smartway-partners-scraper"
+  },
+  {
+    "name": "asc-seafood-farms-scraper",
+    "title": "ASC Certified Seafood Farms Scraper - Aquaculture Suppliers",
+    "category": "certifications",
+    "description": "ASC certified seafood farms scraper and API: aquaculture suppliers from the public ASC register by species (shrimp, salmon, tilapia, pangasius, seaweed), country, standard and status. One row per certificate: company, validity, certifier, sites, PDF link. $1.50 per 1,000, lowest on 1 Dec 2026.",
+    "price": "$1.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/asc-seafood-farms-scraper",
+    "storeUrl": "https://apify.com/rel8ble/asc-seafood-farms-scraper"
+  },
+  {
+    "name": "oeko-tex-suppliers-scraper",
+    "title": "OEKO-TEX Scraper - Certified Textile Suppliers, Buying Guide",
+    "category": "certifications",
+    "description": "OEKO-TEX certified textile suppliers scraper and API (public Buying Guide). Filter by standard, country, product level and type, material or words. One row per mill or factory: address, website, role e-mail, phone, labels, certified products. Only Oeko Tex actor on the Store. No login. $2 per 1,000.",
+    "price": "$2.00 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/oeko-tex-suppliers-scraper",
+    "storeUrl": "https://apify.com/rel8ble/oeko-tex-suppliers-scraper"
+  },
+  {
+    "name": "kosher-certified-products-scraper",
+    "title": "Kosher Certified Products & Suppliers Scraper - OU Kosher",
+    "category": "certifications",
+    "description": "Kosher certified products and suppliers scraper and API for the OU Kosher directory: product words (gelatin, cocoa), country, designation and Passover filters. One row per product (brand, designation, Passover, company, country) or supplier. $1.00 per 1,000. No other kosher actor in Store search.",
+    "price": "$1.00 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/kosher-certified-products-scraper",
+    "storeUrl": "https://apify.com/rel8ble/kosher-certified-products-scraper"
+  },
+  {
+    "name": "sba-small-business-search-scraper",
+    "title": "SBA Small Business Search Scraper - DSBS Federal Contractors",
+    "category": "certifications",
+    "description": "SBA Small Business Search (DSBS) scraper and API for federal contractors in SAM.gov: keywords, states, NAICS codes or SBA certifications (8(a), HUBZone, WOSB, SDVOSB). One row per profile: UEI, CAGE, NAICS, capabilities, website, e-mail, phone. $0.80 per 1,000, lowest DSBS price on 1 Dec 2026.",
+    "price": "$0.80 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/sba-small-business-search-scraper",
+    "storeUrl": "https://apify.com/rel8ble/sba-small-business-search-scraper"
+  },
+  {
+    "name": "uk-food-hygiene-ratings-scraper",
+    "title": "UK Food Hygiene Ratings Scraper & API - FSA FHRS Leads",
+    "category": "certifications",
+    "description": "UK food hygiene ratings scraper and API (FSA FHRS) for food business leads. Filter by business type, council, rating, inspection date or postcode radius. One row per business: address, postcode, rating, sub-scores, coordinates, rating link. No phones or emails. $0.25 per 1,000. Weekly new ratings.",
+    "price": "$0.25 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/uk-food-hygiene-ratings-scraper",
+    "storeUrl": "https://apify.com/rel8ble/uk-food-hygiene-ratings-scraper"
+  },
+  {
+    "name": "health-canada-device-suppliers-scraper",
+    "title": "Health Canada MDALL Scraper: Medical Device Licences, Makers",
+    "category": "certifications",
+    "description": "Health Canada MDALL scraper and API: search by device words, maker country or name, risk class, licence type or first licensed date. One row per licensed device or manufacturer: device name, class, licence type and date, company address. No login. Lowest MDALL price on 27 Nov 2026: $0.75 per 1,000.",
+    "price": "$0.75 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/health-canada-device-suppliers-scraper",
+    "storeUrl": "https://apify.com/rel8ble/health-canada-device-suppliers-scraper"
+  },
+  {
+    "name": "energy-star-products-scraper",
+    "title": "ENERGY STAR Certified Products & Manufacturers Scraper",
+    "category": "certifications",
+    "description": "ENERGY STAR certified products scraper and API (EPA Model Index). Filter by category, words, brand, manufacturer, market or certified date. One row per model or supplier: manufacturer, brand, model name and number, type, certified date, markets, UPC. No login. $0.25 per 1,000, lowest on 30 Nov 2026.",
+    "price": "$0.25 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/energy-star-products-scraper",
+    "storeUrl": "https://apify.com/rel8ble/energy-star-products-scraper"
+  },
+  {
+    "name": "finland-company-register",
+    "title": "Finland Company Register Scraper - PRH / YTJ Business Data",
+    "category": "company-registers",
+    "description": "Finland company register scraper and API (PRH / YTJ open data): search by industry code, town, post code, company form, registration date or Business ID. One row per Finnish company: Y-tunnus, name, industry, website, address, VAT and employer flags. No login, no start fee. $0.45 per 1,000.",
+    "price": "$0.45 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/finland-company-register",
+    "storeUrl": "https://apify.com/rel8ble/finland-company-register"
+  },
+  {
+    "name": "yellowpages-ca-scraper",
+    "title": "YellowPages.ca Scraper & API - Canada Business Leads, Phones",
+    "category": "lead-gen",
+    "description": "YellowPages.ca scraper and API for Canadian business leads: search by term and city (plumber, Toronto ON) or paste yellowpages.ca URLs. One row per business: name, phones, website, address, rating, hours, services, social links. No login. $0.50 per 1,000. Weekly lead refreshes.",
+    "price": "$0.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/yellowpages-ca-scraper",
+    "storeUrl": "https://apify.com/rel8ble/yellowpages-ca-scraper"
+  },
+  {
+    "name": "firmy-cz-scraper",
+    "title": "Firmy.cz Scraper & API - Czech Business Leads with E-mail",
+    "category": "lead-gen",
+    "description": "Firmy.cz scraper and API for Czech B2B leads: scrape firmy.cz (Seznam) by category, kraj or keyword. One result = one business: name, phones, e-mail, website, IČO, address, GPS, rating, categories, opening hours. No login, no start fee. $0.20 per 1,000, details included.",
+    "price": "$0.20 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/firmy-cz-scraper",
+    "storeUrl": "https://apify.com/rel8ble/firmy-cz-scraper"
+  },
+  {
+    "name": "go4worldbusiness-scraper",
+    "title": "go4WorldBusiness Scraper & API - B2B Suppliers & Exporters",
+    "category": "b2b-suppliers",
+    "description": "go4WorldBusiness scraper and API: B2B supplier and exporter leads by product keyword and country. One row per product + supplier: company, country, website, address, phone if shown, business type, year founded, annual sales, verified documents, price, MOQ. $2 per 1,000, no start fee.",
+    "price": "$2.00 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/go4worldbusiness-scraper",
+    "storeUrl": "https://apify.com/rel8ble/go4worldbusiness-scraper"
+  },
+  {
+    "name": "yc-companies-scraper",
+    "title": "Y Combinator Scraper & API - YC Companies & Founders",
+    "category": "company-registers",
+    "description": "Y Combinator scraper and YC companies API. Filter YC startups by batch (W24, S25), status, industry, region, tag, team size, hiring. Get website, one-liner, team size, location, tags; optional founders and LinkedIn. New-batch monitoring. $0.03 per 1,000 with founders; whole directory about $0.19.",
+    "price": "$0.03 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/yc-companies-scraper",
+    "storeUrl": "https://apify.com/rel8ble/yc-companies-scraper"
+  },
+  {
+    "name": "google-ads-transparency-scraper",
+    "title": "Google Ads Transparency Center Scraper & API - Ad Library",
+    "category": "lead-gen",
+    "description": "Google Ads Transparency Center scraper and ad library API: competitor domains, advertiser names or IDs, with region, format and date filters. One row per ad: advertiser, format, first/last shown, days shown, creative, ad link, regions. Daily new-ad monitoring. $0.045 per 1,000 ads.",
+    "price": "$0.05 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/google-ads-transparency-scraper",
+    "storeUrl": "https://apify.com/rel8ble/google-ads-transparency-scraper"
+  },
+  {
+    "name": "ats-job-boards-scraper",
+    "title": "ATS Jobs API & Scraper - Greenhouse, Lever, Workday, Ashby",
+    "category": "jobs",
+    "description": "ATS jobs scraper API for Greenhouse, Lever, Ashby and Workday, plus SmartRecruiters, Workable, Recruitee, Personio, Teamtailor, BambooHR. Paste board URLs, careers pages or company names. One row per open job: title, location, remote, salary, date, description. $0.09 per 1,000. Daily new-job feed.",
+    "price": "$0.09 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/ats-job-boards-scraper",
+    "storeUrl": "https://apify.com/rel8ble/ats-job-boards-scraper"
+  },
+  {
+    "name": "hktdc-sourcing-scraper",
+    "title": "HKTDC Sourcing Scraper & API - Hong Kong & China Suppliers",
+    "category": "b2b-suppliers",
+    "description": "HKTDC Sourcing scraper and API: Hong Kong, China and Asian B2B suppliers and products by keyword. Price, MOQ, lead time, specs, certificates, verification level, business type, year, employees, turnover, markets, address. No login, no start fee. $1.50 per 1,000, profiles included.",
+    "price": "$1.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/hktdc-sourcing-scraper",
+    "storeUrl": "https://apify.com/rel8ble/hktdc-sourcing-scraper"
+  },
+  {
+    "name": "yiwugo-scraper",
+    "title": "Yiwugo Scraper & API - Yiwu Wholesale Products & Suppliers",
+    "category": "b2b-suppliers",
+    "description": "Yiwugo scraper and API for Yiwu market (义乌购) wholesale products: search by keyword or URL, filter by price, MOQ, phone, e-mail and years. One row per product: CNY price tiers, MOQ, stock, specs, shop, market, floor, booth, mobile, e-mail, WeChat, WhatsApp. $0.80 per 1,000. Daily price monitoring.",
+    "price": "$0.80 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/yiwugo-scraper",
+    "storeUrl": "https://apify.com/rel8ble/yiwugo-scraper"
+  },
+  {
+    "name": "remote-jobs-aggregator",
+    "title": "Remote Jobs Aggregator & Scraper - Remote OK, WWR, Himalayas",
+    "category": "jobs",
+    "description": "Remote jobs scraper and aggregator API: Remote OK, We Work Remotely, Remotive, Himalayas, Jobicy, Working Nomads and Arbeitnow in one deduplicated list. Filter by keyword, location, salary, days. One row per job: title, company, salary, who can apply, type, date, URLs. No login. $0.25 per 1,000.",
+    "price": "$0.25 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/remote-jobs-aggregator",
+    "storeUrl": "https://apify.com/rel8ble/remote-jobs-aggregator"
+  },
+  {
+    "name": "sephora-products-scraper",
+    "title": "Sephora Scraper & API - Products, Prices, Shades & Stock",
+    "category": "ecommerce",
+    "description": "Sephora scraper and API: Sephora US and Canada beauty products by keyword, category, brand or URL. One row per product: brand, name, price, sale price, rating, reviews, badges, shades / sizes with stock, ingredients, images, URL. $0.85 per 1,000, no start fee.",
+    "price": "$0.85 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/sephora-products-scraper",
+    "storeUrl": "https://apify.com/rel8ble/sephora-products-scraper"
+  },
+  {
+    "name": "craigslist-scraper",
+    "title": "Craigslist Scraper & API - Listings, Prices, Cars, Housing",
+    "category": "classifieds",
+    "description": "Craigslist scraper and API for any Craigslist site (US, CA, UK, worldwide): keywords, areas, categories, price, ZIP + radius or search URLs, past the 10,000 cap. One row per listing: title, price, place, date, photos, URL; details included. New-listing alerts. $0.35 per 1,000, no start fee.",
+    "price": "$0.35 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/craigslist-scraper",
+    "storeUrl": "https://apify.com/rel8ble/craigslist-scraper"
+  },
+  {
+    "name": "google-trends-scraper",
+    "title": "Google Trends Scraper & API - Interest, Related Queries",
+    "category": "web-data",
+    "description": "Google Trends scraper and API: keywords (compare up to 5), country and time range in; interest over time (0-100), by region, top and rising related queries and topics, plus trending searches out. No API key or browser. $0.29 per 1,000 keyword reports; the most-used rival charges $6.00 (1 Dec 2026).",
+    "price": "$0.29 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/google-trends-scraper",
+    "storeUrl": "https://apify.com/rel8ble/google-trends-scraper"
+  },
+  {
+    "name": "yellowpages-scraper",
+    "title": "Yellow Pages US Scraper & API: Business Leads, Phones, Email",
+    "category": "lead-gen",
+    "description": "Yellow Pages US scraper and API for business leads: keyword (plumber) plus US city or ZIP, or YellowPages URLs. One row per business: name, phone, address, website, categories, rating, hours, years in business; optional email, socials, GPS. Detail pages included. Weekly lead feeds. $0.95 per 1,000.",
+    "price": "$0.95 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/yellowpages-scraper",
+    "storeUrl": "https://apify.com/rel8ble/yellowpages-scraper"
+  },
+  {
+    "name": "coles-scraper",
+    "title": "Coles Scraper & API - Australia Grocery Prices & Specials",
+    "category": "ecommerce",
+    "description": "Coles scraper and Coles API: coles.com.au grocery prices by keyword, category, weekly specials or URL. One row per product: price, was price, unit price, half-price / multibuy special, stock, category; barcode, nutrition and store prices free. $0.29 per 1,000. Weekly specials monitoring.",
+    "price": "$0.29 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/coles-scraper",
+    "storeUrl": "https://apify.com/rel8ble/coles-scraper"
+  },
+  {
+    "name": "internet-archive-scraper",
+    "title": "Internet Archive Scraper - archive.org Books, PDFs & Media",
+    "category": "web-data",
+    "description": "Internet Archive scraper and archive.org search API: keywords, advanced queries, whole collections or item IDs, filtered by media type, year, language. One row per item: title, creator, year, subjects, license, downloads, rating, optional PDF/EPUB/MP3 links. No login. $0.19 per 1,000 items.",
+    "price": "$0.19 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/internet-archive-scraper",
+    "storeUrl": "https://apify.com/rel8ble/internet-archive-scraper"
+  },
+  {
+    "name": "bbb-business-scraper",
+    "title": "BBB Scraper & API - Better Business Bureau Leads & Ratings",
+    "category": "lead-gen",
+    "description": "BBB scraper for Better Business Bureau (bbb.org) leads in the US and Canada: search by keywords, cities or ZIPs, filters or BBB URLs; deep search goes past BBB's 225 cap. One row per business: name, category, BBB rating, accreditation, phone, address, profile URL. No login. $0.40 per 1,000.",
+    "price": "$0.40 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/bbb-business-scraper",
+    "storeUrl": "https://apify.com/rel8ble/bbb-business-scraper"
+  },
+  {
+    "name": "welcome-to-the-jungle-scraper",
+    "title": "Welcome to the Jungle Jobs Scraper & API - WTTJ Job Ads",
+    "category": "jobs",
+    "description": "Welcome to the Jungle jobs scraper and WTTJ API. Search by keyword, country, city, contract, remote, profession or company, or WTTJ URLs. One row per job: title, company, size, sector, location, salary, contract, remote, date, URL; optional description. $0.15 per 1,000. Daily new-job feed.",
+    "price": "$0.15 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/welcome-to-the-jungle-scraper",
+    "storeUrl": "https://apify.com/rel8ble/welcome-to-the-jungle-scraper"
+  },
+  {
+    "name": "jobstreet-jobsdb-scraper",
+    "title": "JobStreet & JobsDB Scraper & API: MY/SG/PH/ID/HK/TH Jobs",
+    "category": "jobs",
+    "description": "JobStreet and JobsDB scraper and API for Malaysia, Singapore, Philippines, Indonesia, Hong Kong and Thailand. Search by keyword, location, category, salary or URL: title, company, salary, work type, remote, date, URL, optional description. $0.15 per 1,000 jobs, no start fee. Daily new-job feed.",
+    "price": "$0.15 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/jobstreet-jobsdb-scraper",
+    "storeUrl": "https://apify.com/rel8ble/jobstreet-jobsdb-scraper"
+  },
+  {
+    "name": "messe-duesseldorf-exhibitors-scraper",
+    "title": "Messe Düsseldorf Exhibitor List Scraper: MEDICA, K, ProWein",
+    "category": "trade-fairs",
+    "description": "Messe Düsseldorf exhibitor list scraper for trade fair leads: MEDICA 2026, COMPAMED, K, interpack, ProWein, wire, EuroShop, A+A, boot. One result = one exhibitor: company, e-mail, phone, website, address, country, hall and stand, categories. No login. $0.95 per 1,000, lowest on 27 Nov 2026.",
+    "price": "$0.95 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/messe-duesseldorf-exhibitors-scraper",
+    "storeUrl": "https://apify.com/rel8ble/messe-duesseldorf-exhibitors-scraper"
+  },
+  {
+    "name": "latvia-company-register",
+    "title": "Latvia Company Register & Financials Scraper - UR Open Data",
+    "category": "company-registers",
+    "description": "Latvia company register scraper and API (UR open data): Latvian B2B company lists for Baltic leads by town, legal form and registration date, with financials. One row per company: reg. number, name, address, status, employees, turnover, profit. $0.90 per 1,000, lowest paid on 30 Nov 2026.",
+    "price": "$0.90 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/latvia-company-register",
+    "storeUrl": "https://apify.com/rel8ble/latvia-company-register"
+  },
+  {
+    "name": "olx-classifieds-scraper",
+    "title": "OLX Scraper & API - Romania, Portugal, Bulgaria, Ukraine Ads",
+    "category": "classifieds",
+    "description": "OLX.ro, OLX.pt, OLX.bg and OLX.ua scraper and API (Romania, Portugal, Bulgaria, Ukraine): search by keyword, category, city, URL, filter by price, seller and date. One row per ad: title, full description, price, condition, private or business, attributes, city, posted time, photos. $0.40 per 1,000.",
+    "price": "$0.40 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/olx-classifieds-scraper",
+    "storeUrl": "https://apify.com/rel8ble/olx-classifieds-scraper"
+  },
+  {
+    "name": "fiera-milano-exhibitors-scraper",
+    "title": "Fiera Milano Exhibitor Scraper: HostMilano, MCE, PLAST",
+    "category": "trade-fairs",
+    "description": "Fiera Milano exhibitor list scraper for HostMilano, MCE Expocomfort, PLAST, MICAM, MADE expo, BI-MU, LAMIERA, SICUREZZA, TUTTOFOOD, XYLEXPO, BIT and more. One result = one exhibitor: company, e-mail, phone, website, address, hall, stand, sectors, categories. $0.80 per 1,000.",
+    "price": "$0.80 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/fiera-milano-exhibitors-scraper",
+    "storeUrl": "https://apify.com/rel8ble/fiera-milano-exhibitors-scraper"
+  },
+  {
+    "name": "rightmove-estate-agents-scraper",
+    "title": "Rightmove Estate Agents Scraper - UK Agent Phones & Leads",
+    "category": "lead-gen",
+    "description": "Rightmove estate agents scraper and API: every UK estate and letting agent branch by town, borough or postcode, with brand, company, address, sales / lettings / main phones, live listing counts, lat/lng and memberships. For B2B leads and weekly monitoring. $0.50 per 1,000 branches, no start fee.",
+    "price": "$0.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/rightmove-estate-agents-scraper",
+    "storeUrl": "https://apify.com/rel8ble/rightmove-estate-agents-scraper"
+  },
+  {
+    "name": "alibaba-wholesale-scraper",
+    "title": "Alibaba Wholesale Scraper - Ready to Ship, MOQ & Price Tiers",
+    "category": "b2b-suppliers",
+    "description": "Alibaba wholesale / Ready to Ship scraper: keywords in, in-stock products out with price tiers, MOQ, min order value, units sold, dispatch days, promotions and supplier orders, sales band, rating and country. Up to 4,000 per keyword. $0.80 per 1,000, no start fee.",
+    "price": "$0.80 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/alibaba-wholesale-scraper",
+    "storeUrl": "https://apify.com/rel8ble/alibaba-wholesale-scraper"
+  },
+  {
+    "name": "scrap-yards-scraper",
+    "title": "Scrap Yard Scraper - US Scrap Metal Yards, Phones & Hours",
+    "category": "lead-gen",
+    "description": "Scrap yard scraper for the US: every scrap metal yard and recycling center on scrapyards.io by city, state or all 50 states. One row per yard: name, address, ZIP, phone, website, opening hours, services, latitude / longitude. Call lists and new-yard checks. $1.00 per 1,000 yards.",
+    "price": "$1.00 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/scrap-yards-scraper",
+    "storeUrl": "https://apify.com/rel8ble/scrap-yards-scraper"
+  },
+  {
+    "name": "kijiji-scraper",
+    "title": "Kijiji Scraper & API - Canada Classifieds, Prices, Cars",
+    "category": "classifieds",
+    "description": "Kijiji.ca scraper and API: search Canadian classifieds by keyword, category, province or city, or paste URLs; filter by price, condition, seller type and date. One row per ad: title, price, condition, city, posted time, photos, URL; car make / year / km. Scheduled new-ad alerts. $0.50 per 1,000.",
+    "price": "$0.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/kijiji-scraper",
+    "storeUrl": "https://apify.com/rel8ble/kijiji-scraper"
+  },
+  {
+    "name": "exportersindia-buy-leads-scraper",
+    "title": "ExportersIndia Buy Leads Scraper - Indian Buyer Requirements",
+    "category": "b2b-suppliers",
+    "description": "Use this to get Indian B2B buy leads (buyer requirements / RFQs) from ExportersIndia by product keyword. One result = one lead: product, quantity, unit, buyer city / state / country, date posted, urgency, frequency, payment mode, what else the buyer buys. No buyer names or phones. $1 per 1,000.",
+    "price": "$1.00 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/exportersindia-buy-leads-scraper",
+    "storeUrl": "https://apify.com/rel8ble/exportersindia-buy-leads-scraper"
+  },
+  {
+    "name": "onthemarket-scraper",
+    "title": "OnTheMarket Scraper & API - UK Property for Sale & to Rent",
+    "category": "real-estate",
+    "description": "OnTheMarket scraper for UK property: homes for sale, to rent and new homes by town, borough or postcode. One row per listing: price, beds, baths, type, address, lat / lng, features, photos, agent, phone; optional tenure, council tax, EPC. Daily new-listing alerts. $0.40 per 1,000.",
+    "price": "$0.40 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/onthemarket-scraper",
+    "storeUrl": "https://apify.com/rel8ble/onthemarket-scraper"
+  },
+  {
+    "name": "kleinanzeigen-immobilien-scraper",
+    "title": "Kleinanzeigen Immobilien Scraper - Wohnungen & Häuser API",
+    "category": "real-estate",
+    "description": "Kleinanzeigen Immobilien scraper and API: German apartments, houses, WG rooms, land and commercial property by city/PLZ + radius, price, m², rooms and features. Rows: rent or price, m², rooms, EUR/m², warm rent, deposit, energy class, agency. $0.30 per 1,000, no start fee.",
+    "price": "$0.30 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/kleinanzeigen-immobilien-scraper",
+    "storeUrl": "https://apify.com/rel8ble/kleinanzeigen-immobilien-scraper"
+  },
+  {
+    "name": "alibaba-top-ranking-scraper",
+    "title": "Alibaba Top Ranking Scraper - Best Sellers & Trending",
+    "category": "b2b-suppliers",
+    "description": "Alibaba Top Ranking scraper: hot-selling, most-popular and best-reviewed products per Alibaba.com category. One row per ranked product: rank, niche, price, MOQ, orders, units sold, views, score, country. Input: category names, IDs or ranking URLs. Schedule it for trends. $1.00 per 1,000.",
+    "price": "$1.00 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/alibaba-top-ranking-scraper",
+    "storeUrl": "https://apify.com/rel8ble/alibaba-top-ranking-scraper"
+  },
+  {
+    "name": "mercari-japan-scraper",
+    "title": "Mercari Japan Scraper & API - Sold Prices & Yen Listings",
+    "category": "classifieds",
+    "description": "Mercari Japan (メルカリ) scraper and API: search jp.mercari.com by keyword or URL. One row per item: title, yen price, on sale or sold, condition, brand, photos, shipping, link; optional description and likes. Sold-price research, resale sourcing, new-listing alerts. No login. $0.50 per 1,000 items.",
+    "price": "$0.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/mercari-japan-scraper",
+    "storeUrl": "https://apify.com/rel8ble/mercari-japan-scraper"
+  },
+  {
+    "name": "ohne-makler-scraper",
+    "title": "Ohne-Makler Scraper - German FSBO Real Estate, No Agents",
+    "category": "real-estate",
+    "description": "Ohne-Makler.net scraper for German FSBO real estate from private owners (no agent commission): flats, houses, land, offices for sale or rent in Berlin, Munich, Hamburg and every state. One row per listing: EUR price, €/m², rooms, area, postcode, city; optional costs, energy, GPS. $0.30 / 1,000.",
+    "price": "$0.30 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/ohne-makler-scraper",
+    "storeUrl": "https://apify.com/rel8ble/ohne-makler-scraper"
+  },
+  {
+    "name": "imot-bg-scraper",
+    "title": "Imot.bg Scraper - Bulgaria Real Estate Listings & Prices",
+    "category": "real-estate",
+    "description": "imot.bg scraper for Bulgarian real estate: apartments, houses, plots and offices for sale or rent by city, province and type. One row per listing: price in EUR, price per m², area, floor, build year, district, agency; optional description, features, views. No login. $1.00 per 1,000.",
+    "price": "$1.00 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/imot-bg-scraper",
+    "storeUrl": "https://apify.com/rel8ble/imot-bg-scraper"
+  },
+  {
+    "name": "enterprise-ats-jobs-scraper",
+    "title": "Oracle HCM & Eightfold Jobs Scraper - Rippling, Jobvite, Gem",
+    "category": "jobs",
+    "description": "Oracle HCM (Oracle Recruiting Cloud), Eightfold AI, Rippling, Gem and Jobvite jobs scraper and API: paste career-site URLs, filter by title, location, country, remote and date. One row per open job: title, company, location, remote, department, salary, posted date, description. $0.39 per 1,000.",
+    "price": "$0.39 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/enterprise-ats-jobs-scraper",
+    "storeUrl": "https://apify.com/rel8ble/enterprise-ats-jobs-scraper"
+  },
+  {
+    "name": "bezrealitky-scraper",
+    "title": "Bezrealitky Scraper - Czech Real Estate for Sale & Rent",
+    "category": "real-estate",
+    "description": "Bezrealitky.cz scraper for Czech real estate from private owners: flats, houses, land, cottages for sale or rent in Prague, Brno and every region. One row per listing: CZK price, price per m², layout, area, address, GPS; optional deposit, energy class. Daily new-listing feed. $0.25 per 1,000.",
+    "price": "$0.25 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/bezrealitky-scraper",
+    "storeUrl": "https://apify.com/rel8ble/bezrealitky-scraper"
+  },
+  {
+    "name": "magento-store-products-scraper",
+    "title": "Magento Scraper & API - Products, Prices, Stock, SKUs, Variants",
+    "category": "ecommerce",
+    "description": "Magento products scraper and API (Magento 2 / Adobe Commerce): paste store, category or product URLs, filter by keyword, SKU, price, sale or stock. One row per product: name, SKU, final and regular price, discount, stock, options, variants, images. No login. Daily price monitoring. $0.70 per 1,000.",
+    "price": "$0.70 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/magento-store-products-scraper",
+    "storeUrl": "https://apify.com/rel8ble/magento-store-products-scraper"
+  },
+  {
+    "name": "uk-waste-sites-scraper",
+    "title": "UK Waste Sites & Carriers Scraper - EA Permits & Recyclers",
+    "category": "certifications",
+    "description": "UK waste sites and waste carriers scraper: every Environment Agency permitted waste site in England (transfer stations, MRFs, metal recycling, landfill, composting) plus registered waste carriers and brokers. Business, permit no., site type, status, address, lat / lng, company no. No browser.",
+    "price": "$0.02 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/uk-waste-sites-scraper",
+    "storeUrl": "https://apify.com/rel8ble/uk-waste-sites-scraper"
+  },
+  {
+    "name": "rightmove-sold-prices-scraper",
+    "title": "Rightmove Sold House Prices Scraper - UK Land Registry Data",
+    "category": "real-estate",
+    "description": "Rightmove sold house prices scraper and API: UK Land Registry sold prices by town, postcode district or postcode. Address, type, beds, last sold price + date, tenure, new build, previous sale, % change, sale history, lat/lng. For comps and monthly monitoring. $0.30 per 1,000, no start fee.",
+    "price": "$0.30 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/rightmove-sold-prices-scraper",
+    "storeUrl": "https://apify.com/rel8ble/rightmove-sold-prices-scraper"
+  },
+  {
+    "name": "uk-scrap-metal-dealers-scraper",
+    "title": "UK Scrap Metal Dealer Scraper: Licensed Yards & Car Breakers",
+    "category": "certifications",
+    "description": "UK scrap metal dealer scraper: every licensed scrap metal yard, mobile collector and car breaker (ATF) in England from the official public registers. Business, licence number, status, expiry, council, address, postcode, lat / lng. Bulk councils, postcodes, licence checks. No browser.",
+    "price": "$0.02 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/uk-scrap-metal-dealers-scraper",
+    "storeUrl": "https://apify.com/rel8ble/uk-scrap-metal-dealers-scraper"
+  },
+  {
+    "name": "suppliergo-rfq-scraper",
+    "title": "SupplierGO RFQ Scraper - Global Buying Requests & Buyer Leads",
+    "category": "b2b-suppliers",
+    "description": "Use this to get global B2B buying requests (RFQs) from SupplierGO by category or \"latest\". One result = one buyer request: product, buyer country, date posted, request text, quantity, target price, payment terms, category. For China / export suppliers hunting buyers. No contact data. $1 per 1,000.",
+    "price": "$1.00 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/suppliergo-rfq-scraper",
+    "storeUrl": "https://apify.com/rel8ble/suppliergo-rfq-scraper"
+  },
+  {
+    "name": "ecuador-company-register",
+    "title": "Ecuador Company Register - New Companies & RUC (Supercias)",
+    "category": "company-registers",
+    "description": "Ecuador company register scraper and API (official Supercias directory, 230,000 firms, updated daily): filter by incorporation date, province, city, company type, CIIU code or RUC list. One row per company: RUC, name, status, type, address, phone, capital, CIIU. Daily new firms. $0.80 per 1,000.",
+    "price": "$0.80 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/ecuador-company-register",
+    "storeUrl": "https://apify.com/rel8ble/ecuador-company-register"
+  },
+  {
+    "name": "marktplaats-scraper",
+    "title": "Marktplaats Scraper & API - 2dehands, 2ememain Ads & Prices",
+    "category": "jobs",
+    "description": "Marktplaats.nl, 2dehands.be and 2ememain.be scraper and API: search second-hand ads by keyword, category or URL, filter by price, condition, seller type and date. One row per ad: title, price, condition, city, date, photos; views and full text with details. Scheduled new-ad alerts. $0.50 per 1,000.",
+    "price": "$0.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/marktplaats-scraper",
+    "storeUrl": "https://apify.com/rel8ble/marktplaats-scraper"
+  },
+  {
+    "name": "messe-frankfurt-products-scraper",
+    "title": "Messe Frankfurt Product Scraper: Ambiente, Automechanika",
+    "category": "trade-fairs",
+    "description": "Trade fair product scraper for Messe Frankfurt fairs worldwide: Ambiente, Automechanika, Heimtextil, Light + Building, ISH, Techtextil. One row per exhibitor product: name, description, pictures, novelty flag, product link, exhibitor, country, hall and stand. No start fee. $0.50 per 1,000.",
+    "price": "$0.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/messe-frankfurt-products-scraper",
+    "storeUrl": "https://apify.com/rel8ble/messe-frankfurt-products-scraper"
+  },
+  {
+    "name": "woocommerce-store-products-scraper",
+    "title": "WooCommerce Products Scraper - Prices, Stock, SKUs, Variants",
+    "category": "ecommerce",
+    "description": "WooCommerce products scraper and API: paste store, category or product URLs, filter by keyword, category, price, sale or stock. One row per product: name, SKU, price, sale price, stock qty, categories, attributes, variations, rating, images. No login. Daily price monitoring. $0.45 per 1,000.",
+    "price": "$0.45 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/woocommerce-store-products-scraper",
+    "storeUrl": "https://apify.com/rel8ble/woocommerce-store-products-scraper"
+  },
+  {
+    "name": "landwirt-scraper",
+    "title": "Landwirt.com Scraper - Used Tractors & Farm Machinery",
+    "category": "classifieds",
+    "description": "Scrape landwirt.com used tractors, combines, farm, forestry and construction machinery (AT, DE + 20 countries): price, year, hours, power, dealer, location, photos; optional specs, equipment. Bulk terms, categories, URLs. $0.50 / 1,000.",
+    "price": "$0.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/landwirt-scraper",
+    "storeUrl": "https://apify.com/rel8ble/landwirt-scraper"
+  },
+  {
+    "name": "wohnnet-scraper",
+    "title": "Austria Real Estate Scraper - wohnnet.at Rent & Buy Listings",
+    "category": "real-estate",
+    "description": "Austria real estate scraper for wohnnet.at: flats and houses to rent or buy, plots and commercial property in Vienna and every state. EUR price, price per m², area, rooms, postcode, agency; optional energy class, operating costs, deposit. Schedule it for new listings. $0.75 per 1,000, no start fee.",
+    "price": "$0.75 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/wohnnet-scraper",
+    "storeUrl": "https://apify.com/rel8ble/wohnnet-scraper"
+  },
+  {
+    "name": "france-property-sold-prices-scraper",
+    "title": "France Sold Property Prices Scraper - DVF House Prices",
+    "category": "real-estate",
+    "description": "France sold property prices from DVF, the official register of every property sale: date, price, EUR per m2, house / flat / land, living area, rooms, land area, address, coordinates. Bulk cities, postcodes, departments; 2021 to 2026. $0.30 per 1,000.",
+    "price": "$0.30 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/france-property-sold-prices-scraper",
+    "storeUrl": "https://apify.com/rel8ble/france-property-sold-prices-scraper"
+  },
+  {
+    "name": "trefac-scraper",
+    "title": "TREFAC Scraper - Treasure Factory Japan Second-Hand Fashion",
+    "category": "classifieds",
+    "description": "Scrape trefac.jp (Treasure Factory, Japan's second-hand fashion chain): title, brand, size, colour, price in JPY, sale badge, store, photos; optional model number, condition rank, accessories. Bulk keywords, categories, URLs. $0.80 / 1,000.",
+    "price": "$0.80 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/trefac-scraper",
+    "storeUrl": "https://apify.com/rel8ble/trefac-scraper"
+  },
+  {
+    "name": "france-recycling-facilities-scraper",
+    "title": "France Recycling & Scrap Facilities Scraper - ICPE Sites",
+    "category": "certifications",
+    "description": "French recycling and scrap facility scraper: scrap metal yards, car breakers (VHU), e-waste, paper / plastic recyclers and waste centres from the official ICPE register. Company, SIRET, address, lat / lng, permits, inspections. $0.50 per 1,000.",
+    "price": "$0.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/france-recycling-facilities-scraper",
+    "storeUrl": "https://apify.com/rel8ble/france-recycling-facilities-scraper"
+  },
+  {
+    "name": "ihgf-delhi-fair-exhibitors-scraper",
+    "title": "IHGF Delhi Fair Exhibitor List Scraper: Indian Exporters",
+    "category": "trade-fairs",
+    "description": "IHGF Delhi Fair exhibitor list (EPCH, India Expo Centre): 2,200+ Indian handicraft, home decor, furniture, gift and textile exporters with hall + stand, city, state, phone, website, company e-mail, categories. Filter by keyword, category, city, hall. Only IHGF actor in Store search. $0.90 per 1,000.",
+    "price": "$0.90 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/ihgf-delhi-fair-exhibitors-scraper",
+    "storeUrl": "https://apify.com/rel8ble/ihgf-delhi-fair-exhibitors-scraper"
+  },
+  {
+    "name": "event-cloud-products-scraper",
+    "title": "Trade Fair Product Scraper: SMM, ITB, InnoTrans, CMT",
+    "category": "trade-fairs",
+    "description": "Trade fair product catalogue scraper for Event Cloud fairs: SMM, ITB Berlin, InnoTrans, CMT, Spielwarenmesse, INTERNORGA, WindEnergy, IFA. One result = one exhibitor product: name, description, picture, PDFs, company, website, phone, address, country, stand. $0.50 per 1,000, no start fee.",
+    "price": "$0.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/event-cloud-products-scraper",
+    "storeUrl": "https://apify.com/rel8ble/event-cloud-products-scraper"
+  },
+  {
+    "name": "achema-exhibitors-scraper",
+    "title": "ACHEMA 2027 Exhibitor List Scraper: Process Industry Leads",
+    "category": "trade-fairs",
+    "description": "ACHEMA 2027 / 2024 exhibitor list (Frankfurt; chemical, pharma, lab and process equipment): company, hall + stand, address, website, phone, company e-mail, groups, product keywords. Filter by keyword, country, group, hall. Only ACHEMA actor in Store search. $0.90 per 1,000.",
+    "price": "$0.90 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/achema-exhibitors-scraper",
+    "storeUrl": "https://apify.com/rel8ble/achema-exhibitors-scraper"
+  },
+  {
+    "name": "rightmove-overseas-scraper",
+    "title": "Rightmove Overseas Property Scraper - Spain, France, Portugal",
+    "category": "real-estate",
+    "description": "Rightmove Overseas scraper: property for sale abroad (Spain, France, Portugal, Cyprus, Dubai, Florida, 100+ places). One row per property: price in listing currency + GBP / EUR / USD, beds, type, size, address, lat/lng, agent phone. $0.50 per 1,000 properties, no start fee.",
+    "price": "$0.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/rightmove-overseas-scraper",
+    "storeUrl": "https://apify.com/rel8ble/rightmove-overseas-scraper"
+  },
+  {
+    "name": "latvia-insolvency-risk-scraper",
+    "title": "Latvia Insolvency & Company Risk Scraper - UR Open Data",
+    "category": "company-registers",
+    "description": "Latvia insolvency and company risk monitor (UR open data): new bankruptcies, legal protection, liquidations, tax suspensions, bailiff liens, mergers and sanctions flags. Weekly feed or KYB check by reg. number. One row per event: company, date, court, outcome. No start fee. $0.80 per 1,000.",
+    "price": "$0.80 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/latvia-insolvency-risk-scraper",
+    "storeUrl": "https://apify.com/rel8ble/latvia-insolvency-risk-scraper"
+  },
+  {
+    "name": "spotahome-scraper",
+    "title": "Spotahome Scraper - Monthly Rentals in Europe, Rooms & Flats",
+    "category": "real-estate",
+    "description": "Spotahome scraper for furnished mid-term rentals in 230+ European cities (Madrid, Barcelona, London, Paris, Rome, Milan, Lisbon, Dublin...): flats, rooms, studios, residences. One row per listing: monthly rent, bills, move-in date, address, GPS; optional deposit, stay rules. $0.40 per 1,000.",
+    "price": "$0.40 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/spotahome-scraper",
+    "storeUrl": "https://apify.com/rel8ble/spotahome-scraper"
+  }
+]

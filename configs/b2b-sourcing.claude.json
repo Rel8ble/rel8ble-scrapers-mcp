@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "rel8ble-b2b-sourcing": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=rel8ble/alibaba-product-search-scraper,rel8ble/alibaba-supplier-search-scraper,rel8ble/alibaba-product-details-scraper,rel8ble/global-sources-scraper,rel8ble/indiamart-scraper,rel8ble/tradekorea-scraper,rel8ble/dhgate-scraper,rel8ble/importyeti-scraper",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
+    }
+  }
+}

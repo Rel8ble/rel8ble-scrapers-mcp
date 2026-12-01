@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Rel8ble/rel8ble-scrapers-mcp",
+  "title": "rel8ble Scrapers",
+  "description": "153 pay-per-result web scrapers: leads, trade-fair exhibitors, registers, B2B suppliers, jobs.",
+  "version": "1.0.0",
+  "websiteUrl": "https://github.com/Rel8ble/rel8ble-scrapers-mcp",
+  "repository": {
+    "url": "https://github.com/Rel8ble/rel8ble-scrapers-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?tools=rel8ble/alibaba-product-search-scraper,rel8ble/alibaba-product-details-scraper,rel8ble/alibaba-supplier-store-scraper,rel8ble/ebay-search-scraper,rel8ble/vinted-search-scraper,rel8ble/global-sources-scraper,rel8ble/alibaba-supplier-search-scraper,rel8ble/messe-frankfurt-exhibitors-scraper,rel8ble/alibaba-top-ranking-scraper,rel8ble/amazon-search-scraper,rel8ble/aliexpress-search-scraper,rel8ble/google-flights-scraper",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Your Apify API token as 'Bearer <token>' (console.apify.com/settings/integrations)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

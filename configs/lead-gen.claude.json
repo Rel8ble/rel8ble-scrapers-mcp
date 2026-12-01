@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "rel8ble-lead-gen": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=rel8ble/yellowpages-scraper,rel8ble/gelbe-seiten-scraper,rel8ble/yellowpages-ca-scraper,rel8ble/bbb-business-scraper,rel8ble/houzz-professionals-scraper,rel8ble/website-contact-extractor,rel8ble/sortlist-scraper,rel8ble/firmy-cz-scraper",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
+    }
+  }
+}

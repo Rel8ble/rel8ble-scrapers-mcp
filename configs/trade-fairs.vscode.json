@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "apify-token",
+      "description": "Apify API token",
+      "password": true
+    }
+  ],
+  "servers": {
+    "rel8ble-trade-fairs": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=rel8ble/messe-frankfurt-exhibitors-scraper,rel8ble/messe-duesseldorf-exhibitors-scraper,rel8ble/koelnmesse-exhibitors-scraper,rel8ble/deutsche-messe-exhibitors-scraper,rel8ble/messe-berlin-exhibitors-scraper,rel8ble/nuernbergmesse-exhibitors-scraper,rel8ble/rx-exhibitors-scraper,rel8ble/a2z-exhibitors-scraper,rel8ble/expofp-exhibitors-scraper,rel8ble/hktdc-fair-exhibitors-scraper",
+      "headers": {
+        "Authorization": "Bearer ${input:apify-token}"
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "rel8ble-jobs": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=rel8ble/dice-jobs-scraper,rel8ble/seek-jobs-scraper,rel8ble/xing-jobs-scraper,rel8ble/reed-jobs-scraper,rel8ble/ats-job-boards-scraper,rel8ble/remote-jobs-aggregator,rel8ble/welcome-to-the-jungle-scraper,rel8ble/jobstreet-jobsdb-scraper,rel8ble/enterprise-ats-jobs-scraper,rel8ble/marktplaats-scraper",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
+    }
+  }
+}

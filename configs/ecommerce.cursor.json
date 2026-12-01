@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "rel8ble-ecommerce": {
+      "url": "https://mcp.apify.com?tools=rel8ble/amazon-search-scraper,rel8ble/amazon-bestsellers-scraper,rel8ble/ebay-search-scraper,rel8ble/aliexpress-search-scraper,rel8ble/shopify-store-products-scraper,rel8ble/woocommerce-store-products-scraper",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
+    }
+  }
+}

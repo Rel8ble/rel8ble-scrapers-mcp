@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "rel8ble-real-estate": {
+      "url": "https://mcp.apify.com?tools=rel8ble/rightmove-scraper,rel8ble/rightmove-sold-prices-scraper,rel8ble/onthemarket-scraper,rel8ble/kleinanzeigen-immobilien-scraper,rel8ble/bezrealitky-scraper,rel8ble/france-property-sold-prices-scraper",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
+    }
+  }
+}

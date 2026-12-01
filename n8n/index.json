@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "new-contractor-licenses-to-google-sheets-and-email",
+    "name": "New contractor licences to Google Sheets and email digest",
+    "actor": "us-contractor-license-scraper",
+    "desc": "Every morning, pull newly issued US contractor licences, append them to a Google Sheet and email yourself a digest. Great for selling insurance, software, supplies or financing to brand-new contractors."
+  },
+  {
+    "slug": "sec-form-d-fundings-to-slack",
+    "name": "Fresh SEC Form D fundings to Slack",
+    "actor": "sec-form-d-funding-leads-scraper",
+    "desc": "Posts every startup that filed a Form D (raised $1M+) in the last day to a Slack channel. Sales, VC scouts and recruiters reach funded companies first."
+  },
+  {
+    "slug": "trade-fair-exhibitors-to-hubspot",
+    "name": "Trade-fair exhibitors to HubSpot companies",
+    "actor": "messe-duesseldorf-exhibitors-scraper",
+    "desc": "Turns the exhibitor list of a Messe Duesseldorf trade fair (MEDICA, drupa, K, boot, interpack...) into HubSpot companies so your team can book meetings before the show."
+  },
+  {
+    "slug": "companies-house-new-companies-to-google-sheets",
+    "name": "New UK companies (Companies House) to Google Sheets",
+    "actor": "companies-house-scraper",
+    "desc": "Daily list of UK companies from Companies House (name, number, status, address, SIC, officers) appended to a Google Sheet for lead lists and KYC."
+  },
+  {
+    "slug": "yellowpages-leads-with-email-to-airtable",
+    "name": "Yellow Pages leads with email to Airtable",
+    "actor": "yellowpages-scraper",
+    "desc": "Weekly local-business lead list from YellowPages.com (category + city), filtered to rows with an email, saved to Airtable as a lightweight CRM."
+  },
+  {
+    "slug": "amazon-bestsellers-tracker-to-google-sheets",
+    "name": "Amazon Best Sellers rank tracker to Google Sheets",
+    "actor": "amazon-bestsellers-scraper",
+    "desc": "Snapshot the top-100 Amazon Best Sellers of any category every day into Google Sheets to track rank and price movement over time."
+  },
+  {
+    "slug": "remote-jobs-to-slack",
+    "name": "New remote jobs to Slack",
+    "actor": "remote-jobs-aggregator",
+    "desc": "Posts new remote job openings matching your keywords to a Slack channel each morning, for job seekers, recruiters and community managers."
+  },
+  {
+    "slug": "rightmove-new-listings-email-alert",
+    "name": "Rightmove new property listings email alert",
+    "actor": "rightmove-scraper",
+    "desc": "Daily email with UK property listings from Rightmove for your saved search, for investors, agents and buyers who want listings before the portals send them."
+  },
+  {
+    "slug": "website-contacts-enrichment-google-sheets",
+    "name": "Enrich a list of websites with emails, phones and socials",
+    "actor": "website-contact-extractor",
+    "desc": "Paste company websites into the JSON body, get back emails, phone numbers and social profiles for each and append them to Google Sheets."
+  }
+]

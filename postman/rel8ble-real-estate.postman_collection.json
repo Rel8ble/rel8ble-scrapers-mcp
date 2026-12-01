@@ -1,0 +1,1161 @@
+{
+  "info": {
+    "name": "Rel8ble Scrapers - Real Estate Listings",
+    "description": "Ready-to-run requests for 12 rel8ble scrapers on Apify (Real Estate Listings).\n\n**Setup:** set the collection variable `APIFY_TOKEN` to your Apify API token (free account at https://apify.com, $5/month free credit). Every request runs an Actor and returns the scraped rows as JSON. You pay only per result, from your own Apify account.\n\nAll 153 rel8ble actors: https://apify.com/rel8ble  -  GitHub catalog: https://github.com/Rel8ble/rel8ble-scrapers-mcp",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Rightmove Scraper & API - UK Property for Sale, Rent, Agents",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"locations\": [\n    \"Manchester\"\n  ],\n  \"listingType\": \"sale\",\n  \"radius\": \"0.0\",\n  \"sortBy\": \"default\",\n  \"includeSoldOrLetAgreed\": false,\n  \"includeDetails\": false,\n  \"deepSearch\": false,\n  \"maxResultsPerSearch\": 10,\n  \"maxResults\": 10,\n  \"maxConcurrency\": 3,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~rightmove-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~rightmove-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Rightmove scraper and API: UK property listings by place name, outcode or search URL, for sale, to rent, commercial. One row per property: address, price, beds, type, status, dates, agent + phone, lat/lng, images; optional details. No login, no start fee. $0.19 per 1,000. Daily new-listing alerts.\n\n**Pricing:** pay per result ($0.19 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/rightmove-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~rightmove-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/rightmove-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"locations\": [\n    \"Manchester\"\n  ],\n  \"listingType\": \"sale\",\n  \"radius\": \"0.0\",\n  \"sortBy\": \"default\",\n  \"includeSoldOrLetAgreed\": false,\n  \"includeDetails\": false,\n  \"deepSearch\": false,\n  \"maxResultsPerSearch\": 10,\n  \"maxResults\": 10,\n  \"maxConcurrency\": 3,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~rightmove-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~rightmove-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Rightmove scraper and API: UK property listings by place name, outcode or search URL, for sale, to rent, commercial. One row per property: address, price, beds, type, status, dates, agent + phone, lat/lng, images; optional details. No login, no start fee. $0.19 per 1,000. Daily new-listing alerts.\n\n**Pricing:** pay per result ($0.19 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/rightmove-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~rightmove-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/rightmove-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": \"94416450\",\n    \"url\": \"https://www.rightmove.co.uk/properties/94416450\",\n    \"listingType\": \"sale\",\n    \"transactionType\": \"buy\",\n    \"address\": \"Imperial Point, The Quays, Salford, Greater Manchester, M50\",\n    \"propertyType\": \"2 bedroom duplex for sale\",\n    \"propertySubType\": \"Duplex\",\n    \"bedrooms\": 2,\n    \"bathrooms\": 3,\n    \"price\": 550000,\n    \"priceText\": \"£550,000\",\n    \"priceQualifier\": \"Offers Over\",\n    \"priceFrequency\": null,\n    \"priceSecondaryText\": null,\n    \"currency\": \"GBP\",\n    \"status\": null,\n    \"isSoldSTC\": false,\n    \"isLetAgreed\": false,\n    \"isReduced\": false,\n    \"listingUpdateReason\": \"new\",\n    \"listingUpdateDate\": \"2026-10-16T17:59:23Z\",\n    \"addedOrReduced\": \"Added on 16/10/2026\",\n    \"addedOn\": \"2026-10-16T17:53:24Z\",\n    \"reducedOn\": null,\n    \"updatedOn\": \"2026-10-21T00:41:33Z\",\n    \"letAvailableDate\": null,\n    \"tenure\": \"LEASEHOLD\",\n    \"size\": \"1,272 sq. ft.\",\n    \"summary\": \"Stunning duplex penthouse in Imperial Point, with amazing water views, sizeable 32ft terrace and tandem parking bay (two spaces)!\",\n    \"keyFeatures\": [\n      \"Duplex penthouse\",\n      \"Porcelanosa bathrooms\",\n      \"Ease of access to Old Trafford only one mile away!\",\n      \"Tandem parking bay (two spaces)\",\n      \"Air conditioning\"\n    ],\n    \"label\": null,\n    \"lozenges\": [],\n    \"isPremiumListing\": false,\n    \"isFeatured\": true,\n    \"isEnhancedListing\": false,\n    \"isAuction\": false,\n    \"isNewHome\": false,\n    \"isCommercial\": false,\n    \"isResidential\": true,\n    \"isStudent\": false,\n    \"isBuildToRent\": false,\n    \"feesApply\": false,\n    \"onlineViewingsAvailable\": false,\n    \"hasFloorplan\": true,\n    \"hasVirtualTour\": true,\n    \"imageCount\": 29,\n    \"mainImage\": \"https://media.rightmove.co.uk/dir/crop/10:9-16:9/property-photo/0ce251b0a/94416450/0ce251b0ae29763b3afe71d2b9d6bbfc_max_476x317.jpeg\",\n    \"images\": [\n      \"https://media.rightmove.co.uk/property-photo/0ce251b0a/94416450/0ce251b0ae29763b3afe71d2b9d6bbfc.jpeg\",\n      \"https://media.rightmove.co.uk/property-photo/03843c167/94416450/03843c1675d0d2aa4943253e7ccdb06e.jpeg\",\n      \"https://media.rightmove.co.uk/property-photo/4dedd828b/94416450/4dedd828b7bb4f6cfc303dd0b16e60b2.jpeg\",\n      \"https://media.rightmove.co.uk/property-photo/5f06e659d/94416450/5f06e659d276820ae7a181bd1a38a3d3.jpeg\",\n      \"https://media.rightmove.co.uk/property-photo/7eb358e8c/94416450/7eb358e8c884c2d60274d68ee7bc9dff.jpeg\"\n    ],\n    \"latitude\": 53.470944,\n    \"longitude\": -2.293955,\n    \"distanceMiles\": null,\n    \"agentName\": \"Savills\",\n    \"agentBranch\": \"Savills, Manchester\",\n    \"agentBranchId\": \"201614\",\n    \"agentPhone\": \"0161 524 3346\",\n    \"agentUrl\": \"https://www.rightmove.co.uk/estate-agents/agent/Savills/Manchester-201614.html\",\n    \"agentLogo\": \"https://media.rightmove.co.uk/partner-logo/13328-PRODUCTS_LOGO-1766064025.jpeg\",\n    \"agentIsDeveloper\": false,\n    \"detailsIncluded\": false,\n    \"position\": 1,\n    \"sourceType\": \"location\",\n    \"sourceQuery\": \"Manchester\",\n    \"sourceLabel\": \"For sale (residential): Manchester, Greater Manchester (REGION^904)\",\n    \"scrapedAt\": \"2026-10-23T18:06:29.126Z\"\n  },\n  {\n    \"id\": \"94405431\",\n    \"url\": \"https://www.rightmove.co.uk/properties/94405431\",\n    \"listingType\": \"sale\",\n    \"transactionType\": \"buy\",\n    \"address\": \"Great Bridgewater Street, Manchester\",\n    \"propertyType\": \"3 bedroom penthouse for sale\",\n    \"propertySubType\": \"Penthouse\",\n    \"bedrooms\": 3,\n    \"bathrooms\": 2,\n    \"price\": 3500000,\n    \"priceText\": \"£3,500,000\",\n    \"priceQualifier\": \"Guide Price\",\n    \"priceFrequency\": null,\n    \"priceSecondaryText\": null,\n    \"currency\": \"GBP\",\n    \"status\": null,\n    \"isSoldSTC\": false,\n    \"isLetAgreed\": false,\n    \"isReduced\": false,\n    \"listingUpdateReason\": \"new\",\n    \"listingUpdateDate\": \"2026-10-16T15:50:09Z\",\n    \"addedOrReduced\": \"Added on 16/10/2026\",\n    \"addedOn\": \"2026-10-16T15:44:47Z\",\n    \"reducedOn\": null,\n    \"updatedOn\": \"2026-10-16T15:50:09Z\",\n    \"letAvailableDate\": null,\n    \"tenure\": \"LEASEHOLD\",\n    \"size\": \"3,237 sq. ft.\",\n    \"summary\": \"***A rare opportunity to acquire one of Manchester's most significant luxury homes. ***\",\n    \"keyFeatures\": [],\n    \"label\": null,\n    \"lozenges\": [\n      \"NEW_HOME\"\n    ],\n    \"isPremiumListing\": false,\n    \"isFeatured\": false,\n    \"isEnhancedListing\": false,\n    \"isAuction\": false,\n    \"isNewHome\": true,\n    \"isCommercial\": false,\n    \"isResidential\": true,\n    \"isStudent\": false,\n    \"isBuildToRent\": false,\n    \"feesApply\": false,\n    \"onlineViewingsAvailable\": false,\n    \"hasFloorplan\": false,\n    \"hasVirtualTour\": false,\n    \"imageCount\": 16,\n    \"mainImage\": \"https://media.rightmove.co.uk/dir/crop/10:9-16:9/property-photo/f0df498af/94405431/f0df498af54aa93ae9fc46fd0c87a10e_max_476x317.png\",\n    \"images\": [\n      \"https://media.rightmove.co.uk/property-photo/f0df498af/94405431/f0df498af54aa93ae9fc46fd0c87a10e.png\",\n      \"https://media.rightmove.co.uk/property-photo/4922f003f/94405431/4922f003fa049656ae6cc0cc38f60d0a.png\",\n      \"https://media.rightmove.co.uk/property-photo/d7879be5a/94405431/d7879be5a526485bc49c5ea224af621c.png\",\n      \"https://media.rightmove.co.uk/property-photo/b33936232/94405431/b339362325fcac0d9e7f1a141d98801c.png\",\n      \"https://media.rightmove.co.uk/property-photo/f67681b07/94405431/f67681b0738e8aa00e57c80e6f1105c9.png\"\n    ],\n    \"latitude\": 53.47515,\n    \"longitude\": -2.2472,\n    \"distanceMiles\": null,\n    \"agentName\": \"TK Property Group Ltd\",\n    \"agentBranch\": \"TK Property Group Ltd, Covering Manchester\",\n    \"agentBranchId\": \"269975\",\n    \"agentPhone\": \"0161 696 8463\",\n    \"agentUrl\": \"https://www.rightmove.co.uk/estate-agents/agent/TK-Property-Group-Ltd/Covering-Manchester-269975.html\",\n    \"agentLogo\": \"https://media.rightmove.co.uk/partner-logo/31711580-PRODUCTS_LOGO-1766059578.jpeg\",\n    \"agentIsDeveloper\": false,\n    \"detailsIncluded\": false,\n    \"position\": 2,\n    \"sourceType\": \"location\",\n    \"sourceQuery\": \"Manchester\",\n    \"sourceLabel\": \"For sale (residential): Manchester, Greater Manchester (REGION^904)\",\n    \"scrapedAt\": \"2026-10-23T18:06:29.126Z\"\n  },\n  {\n    \"id\": \"174820148\",\n    \"url\": \"https://www.rightmove.co.uk/properties/174820148\",\n    \"listingType\": \"sale\",\n    \"transactionType\": \"buy\",\n    \"address\": \"Viadux, Albion Street, Manchester, Greater Manchester, M1\",\n    \"propertyType\": \"3 bedroom penthouse for sale\",\n    \"propertySubType\": \"Penthouse\",\n    \"bedrooms\": 3,\n    \"bathrooms\": 4,\n    \"price\": 3500000,\n    \"priceText\": \"£3,500,000\",\n    \"priceQualifier\": \"Guide Price\",\n    \"priceFrequency\": null,\n    \"priceSecondaryText\": null,\n    \"currency\": \"GBP\",\n    \"status\": null,\n    \"isSoldSTC\": false,\n    \"isLetAgreed\": false,\n    \"isReduced\": false,\n    \"listingUpdateReason\": \"new\",\n    \"listingUpdateDate\": \"2026-04-23T09:48:08Z\",\n    \"addedOrReduced\": \"Added on 23/04/2026\",\n    \"addedOn\": \"2026-04-23T09:42:42Z\",\n    \"reducedOn\": null,\n    \"updatedOn\": \"2026-10-22T00:46:25Z\",\n    \"letAvailableDate\": null,\n    \"tenure\": \"LEASEHOLD\",\n    \"size\": \"3,237 sq. ft.\",\n    \"summary\": \"Explore this market leading penthouse at Viadux, a coveted development that merges Manchester's rich industrial heritage with modern design.\",\n    \"keyFeatures\": [\n      \"Completing Q2 2024\",\n      \"Outstanding penthouse residences\",\n      \"Sought after city centre location\",\n      \"Luxury residents amenities and services, including swimming pool.\",\n      \"0.2m distance to Deansgate station\"\n    ],\n    \"label\": null,\n    \"lozenges\": [\n      \"NEW_HOME\"\n    ],\n    \"isPremiumListing\": false,\n    \"isFeatured\": false,\n    \"isEnhancedListing\": false,\n    \"isAuction\": false,\n    \"isNewHome\": true,\n    \"isCommercial\": false,\n    \"isResidential\": true,\n    \"isStudent\": false,\n    \"isBuildToRent\": false,\n    \"feesApply\": false,\n    \"onlineViewingsAvailable\": false,\n    \"hasFloorplan\": true,\n    \"hasVirtualTour\": true,\n    \"imageCount\": 28,\n    \"mainImage\": \"https://media.rightmove.co.uk/dir/crop/10:9-16:9/property-photo/0015861e3/174820148/0015861e376a51fe41af8aec64b8032a_max_476x317.jpeg\",\n    \"images\": [\n      \"https://media.rightmove.co.uk/property-photo/0015861e3/174820148/0015861e376a51fe41af8aec64b8032a.jpeg\",\n      \"https://media.rightmove.co.uk/property-photo/15b6f5318/174820148/15b6f53184724a37fda0c09f0eea35be.jpeg\",\n      \"https://media.rightmove.co.uk/property-photo/634ebcb91/174820148/634ebcb915db8641b782a7b9bc630ed7.jpeg\",\n      \"https://media.rightmove.co.uk/property-photo/2d8124f0d/174820148/2d8124f0de2acc7c804024d2471a78d2.jpeg\",\n      \"https://media.rightmove.co.uk/property-photo/3d0cc0b43/174820148/3d0cc0b43b38a8c0930da06c0f974d9e.jpeg\"\n    ],\n    \"latitude\": 53.475501,\n    \"longitude\": -2.249348,\n    \"distanceMiles\": null,\n    \"agentName\": \"Savills New Homes\",\n    \"agentBranch\": \"Savills New Homes, New Homes North West\",\n    \"agentBranchId\": \"17805\",\n    \"agentPhone\": \"0161 524 6449\",\n    \"agentUrl\": \"https://www.rightmove.co.uk/estate-agents/agent/Savills-New-Homes/New-Homes-North-West-17805.html\",\n    \"agentLogo\": \"https://media.rightmove.co.uk/partner-logo/13328-PRODUCTS_LOGO-1766064025.jpeg\",\n    \"agentIsDeveloper\": false,\n    \"detailsIncluded\": false,\n    \"position\": 3,\n    \"sourceType\": \"location\",\n    \"sourceQuery\": \"Manchester\",\n    \"sourceLabel\": \"For sale (residential): Manchester, Greater Manchester (REGION^904)\",\n    \"scrapedAt\": \"2026-10-23T18:06:29.126Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Portal Drazeb Scraper & API - Czech Auctions, Property, Cars",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"listings\": [\n    \"upcoming\"\n  ],\n  \"categories\": [\n    \"flat\",\n    \"house\"\n  ],\n  \"electronicOnly\": false,\n  \"maxResults\": 10,\n  \"maxRequestRetries\": 6\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~portal-drazeb-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~portal-drazeb-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Portál dražeb (portaldrazeb.cz) scraper and Czech auctions API: filter by auction type (flats, houses, land, cars), region, price, date or keyword. One row per auction (dražba): appraisal, minimum bid, % of appraisal, deposit, date, GPS, photos, documents. Lowest on 30 Nov 2026: $1.00 per 1,000.\n\n**Pricing:** pay per result ($1.00 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/portal-drazeb-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~portal-drazeb-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/portal-drazeb-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"listings\": [\n    \"upcoming\"\n  ],\n  \"categories\": [\n    \"flat\",\n    \"house\"\n  ],\n  \"electronicOnly\": false,\n  \"maxResults\": 10,\n  \"maxRequestRetries\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~portal-drazeb-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~portal-drazeb-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Portál dražeb (portaldrazeb.cz) scraper and Czech auctions API: filter by auction type (flats, houses, land, cars), region, price, date or keyword. One row per auction (dražba): appraisal, minimum bid, % of appraisal, deposit, date, GPS, photos, documents. Lowest on 30 Nov 2026: $1.00 per 1,000.\n\n**Pricing:** pay per result ($1.00 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/portal-drazeb-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~portal-drazeb-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/portal-drazeb-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"listing\": \"upcoming\",\n    \"auctionId\": \"AVewN\",\n    \"auctionNumber\": \"093EX706/04\",\n    \"url\": \"https://www.portaldrazeb.cz/drazba/093ex706-04-avewn\",\n    \"title\": \"Dražba id. 1/2 pozemku p.č. 424 - zastavěná plocha a nádvoří, jehož součástí je stavba Chrlice č.p.339  rod. dům, a pozemku p.č. 425 - zahrada\",\n    \"category\": \"Rodinný dům\",\n    \"categoryEn\": \"Family house\",\n    \"categoryPath\": \"/Nemovitosti/Rodinný dům\",\n    \"itemType\": \"real\",\n    \"auctionType\": \"execution\",\n    \"voluntary\": false,\n    \"electronic\": true,\n    \"status\": \"upcoming\",\n    \"startAt\": \"2026-10-26T09:00:00.000+00:00\",\n    \"endAt\": \"2026-10-26T10:00:00.000+00:00\",\n    \"publishedAt\": \"2026-09-21T08:45:32.000+00:00\",\n    \"daysToStart\": 1,\n    \"currency\": \"CZK\",\n    \"estimatedPrice\": 4050000,\n    \"minimumBid\": 2700000,\n    \"minimumBidPctOfEstimate\": 66.7,\n    \"bidIncrement\": null,\n    \"currentPrice\": null,\n    \"cautionDeposit\": 80000,\n    \"repeatedAuction\": false,\n    \"region\": \"Jihomoravský kraj\",\n    \"district\": \"Blansko\",\n    \"city\": \"Blansko\",\n    \"address\": null,\n    \"latitude\": 49.3759845,\n    \"longitude\": 16.7559561,\n    \"description\": \"Dražba id. 1/2 pozemku p.č. 424 - zastavěná plocha a nádvoří, jehož součástí je stavba Chrlice č.p.339 rod. dům, a pozemku p.č. 425 - zahrada to vše zapsané na LV 111 k.ú. Chrlice okres Brno\",\n    \"images\": [\n      \"https://www.portaldrazeb.cz/upload/auction-image/32jwA\",\n      \"https://www.portaldrazeb.cz/upload/auction-image/jW7LX\",\n      \"https://www.portaldrazeb.cz/upload/auction-image/pyZJO\",\n      \"https://www.portaldrazeb.cz/upload/auction-image/7X4bk\"\n    ],\n    \"documents\": [\n      {\n        \"type\": \"auction_decree\",\n        \"typeLabel\": \"Auction decree (dražební vyhláška)\",\n        \"url\": \"https://www.portaldrazeb.cz/upload/auction-document/16b9O\"\n      },\n      {\n        \"type\": \"expert_report\",\n        \"typeLabel\": \"Expert valuation report (znalecký posudek)\",\n        \"url\": \"https://www.portaldrazeb.cz/upload/auction-document/Nxr1w\"\n      }\n    ],\n    \"auctioneerOffice\": {\n      \"name\": \"Tomek Jiří JUDr.\",\n      \"officeNumber\": \"093\",\n      \"district\": \"Třebíč\",\n      \"website\": \"http://www.exekutortrebic.cz\",\n      \"phone\": \"777123040\",\n      \"email\": \"exekutortrebic@seznam.cz\",\n      \"address\": \"Bráfova tř. 471, 674 01, Třebíč\"\n    },\n    \"scrapedAt\": \"2026-10-25T17:20:51.945Z\"\n  },\n  {\n    \"listing\": \"upcoming\",\n    \"auctionId\": \"lDkwe\",\n    \"auctionNumber\": \"094EX2969/20-539\",\n    \"url\": \"https://www.portaldrazeb.cz/drazba/094ex2969-20-539-ldkwe\",\n    \"title\": \"Ideální spoluvlastnický podíl 8/12 pozemku se stavbou v obci Hranice, Cheb\",\n    \"category\": \"Rodinný dům\",\n    \"categoryEn\": \"Family house\",\n    \"categoryPath\": \"/Nemovitosti/Rodinný dům\",\n    \"itemType\": \"real\",\n    \"auctionType\": \"execution\",\n    \"voluntary\": false,\n    \"electronic\": true,\n    \"status\": \"upcoming\",\n    \"startAt\": \"2026-10-26T09:00:00.000+00:00\",\n    \"endAt\": \"2026-10-26T09:45:00.000+00:00\",\n    \"publishedAt\": \"2026-09-25T08:17:13.000+00:00\",\n    \"daysToStart\": 1,\n    \"currency\": \"CZK\",\n    \"estimatedPrice\": 1560000,\n    \"minimumBid\": 624000,\n    \"minimumBidPctOfEstimate\": 40,\n    \"bidIncrement\": 1000,\n    \"currentPrice\": 780000,\n    \"cautionDeposit\": 130000,\n    \"repeatedAuction\": true,\n    \"region\": \"Karlovarský kraj\",\n    \"district\": \"Cheb\",\n    \"city\": \"Hranice\",\n    \"address\": \"191, Pastviny, Hranice\",\n    \"latitude\": 50.2752063,\n    \"longitude\": 12.1514857,\n    \"description\": \"Předmětem dražby jsou tyto nemovité věci:ideální spoluvlastnický podíl ve výši 8/12 k: pozemku St.223, o výměře 81 m2 – zastavěná plocha a nádvoří, jehož součástí je jiná stavba č.p.191, část obce Pastviny, na St.223, vše zapsané na listu vlastnictví č. 183 u Katastrálního úřadu pro Karlovarský kraj...\",\n    \"images\": [\n      \"https://www.portaldrazeb.cz/upload/auction-image/jWx4X\",\n      \"https://www.portaldrazeb.cz/upload/auction-image/pyD3O\",\n      \"https://www.portaldrazeb.cz/upload/auction-image/5QLl9\"\n    ],\n    \"documents\": [\n      {\n        \"type\": \"auction_decree\",\n        \"typeLabel\": \"Auction decree (dražební vyhláška)\",\n        \"url\": \"https://www.portaldrazeb.cz/upload/auction-document/dvONz\"\n      },\n      {\n        \"type\": \"expert_report\",\n        \"typeLabel\": \"Expert valuation report (znalecký posudek)\",\n        \"url\": \"https://www.portaldrazeb.cz/upload/auction-document/vZbze\"\n      }\n    ],\n    \"auctioneerOffice\": {\n      \"name\": \"Tunkl Martin Mgr.\",\n      \"officeNumber\": \"094\",\n      \"district\": \"Plzeň-město\",\n      \"website\": \"http://www.exekutori-online.cz\",\n      \"phone\": \"376901147\",\n      \"email\": \"epodatelnatunkl@exekutori-online.cz\",\n      \"address\": \"Palackého náměstí 28, 301 00, Plzeň\"\n    },\n    \"scrapedAt\": \"2026-10-25T17:20:52.031Z\"\n  },\n  {\n    \"listing\": \"upcoming\",\n    \"auctionId\": \"D5dQm\",\n    \"auctionNumber\": \"094EX20475/08-1518\",\n    \"url\": \"https://www.portaldrazeb.cz/drazba/094ex20475-08-1518-d5dqm\",\n    \"title\": \"Ideální spoluvlastnický podíl 1/8 rodinného domu s pozemky v obci Svitavy, k.ú. Čtyřicet Lánů\",\n    \"category\": \"Rodinný dům\",\n    \"categoryEn\": \"Family house\",\n    \"categoryPath\": \"/Nemovitosti/Rodinný dům\",\n    \"itemType\": \"real\",\n    \"auctionType\": \"execution\",\n    \"voluntary\": false,\n    \"electronic\": true,\n    \"status\": \"upcoming\",\n    \"startAt\": \"2026-10-26T10:00:00.000+00:00\",\n    \"endAt\": \"2026-10-26T10:45:00.000+00:00\",\n    \"publishedAt\": \"2026-09-25T08:53:50.000+00:00\",\n    \"daysToStart\": 1,\n    \"currency\": \"CZK\",\n    \"estimatedPrice\": 243000,\n    \"minimumBid\": 162000,\n    \"minimumBidPctOfEstimate\": 66.7,\n    \"bidIncrement\": 1000,\n    \"currentPrice\": null,\n    \"cautionDeposit\": 40000,\n    \"repeatedAuction\": false,\n    \"region\": \"Pardubický kraj\",\n    \"district\": \"Svitavy\",\n    \"city\": \"Svitavy\",\n    \"address\": \"Kapitána Jaroše 421/77, Lány, Svitavy\",\n    \"latitude\": 49.7428766,\n    \"longitude\": 16.4794159,\n    \"description\": \"Předmětem dražby jsou tyto nemovité věci:ideální spoluvlastnický podíl o velikosti 1/8 k: rod.domu č.p.421, část obce Lány, na St.382, pozemku St.382, o výměře 281 m2 – zastavěná plocha a nádvoří, vše zapsané na listu vlastnictví č. 5203 u Katastrálního úřadu pro Pardubický kraj, katastrální pracovi...\",\n    \"images\": [\n      \"https://www.portaldrazeb.cz/upload/auction-image/GndzL\",\n      \"https://www.portaldrazeb.cz/upload/auction-image/0JbD2\",\n      \"https://www.portaldrazeb.cz/upload/auction-image/eDGje\"\n    ],\n    \"documents\": [\n      {\n        \"type\": \"auction_decree\",\n        \"typeLabel\": \"Auction decree (dražební vyhláška)\",\n        \"url\": \"https://www.portaldrazeb.cz/upload/auction-document/JwBG3\"\n      },\n      {\n        \"type\": \"expert_report\",\n        \"typeLabel\": \"Expert valuation report (znalecký posudek)\",\n        \"url\": \"https://www.portaldrazeb.cz/upload/auction-document/yygn7\"\n      }\n    ],\n    \"auctioneerOffice\": {\n      \"name\": \"Tunkl Martin Mgr.\",\n      \"officeNumber\": \"094\",\n      \"district\": \"Plzeň-město\",\n      \"website\": \"http://www.exekutori-online.cz\",\n      \"phone\": \"376901147\",\n      \"email\": \"epodatelnatunkl@exekutori-online.cz\",\n      \"address\": \"Palackého náměstí 28, 301 00, Plzeň\"\n    },\n    \"scrapedAt\": \"2026-10-25T17:20:52.097Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "OnTheMarket Scraper & API - UK Property for Sale & to Rent",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"locations\": [\n    \"london\"\n  ],\n  \"searchType\": \"for-sale\",\n  \"propertyType\": \"property\",\n  \"maxResultsPerSearch\": 10,\n  \"includeDetails\": false,\n  \"minPrice\": 0,\n  \"maxPrice\": 0,\n  \"excludeSharedOwnership\": false,\n  \"maxConcurrency\": 3,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~onthemarket-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~onthemarket-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "OnTheMarket scraper for UK property: homes for sale, to rent and new homes by town, borough or postcode. One row per listing: price, beds, baths, type, address, lat / lng, features, photos, agent, phone; optional tenure, council tax, EPC. Daily new-listing alerts. $0.40 per 1,000.\n\n**Pricing:** pay per result ($0.40 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/onthemarket-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~onthemarket-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/onthemarket-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"locations\": [\n    \"london\"\n  ],\n  \"searchType\": \"for-sale\",\n  \"propertyType\": \"property\",\n  \"maxResultsPerSearch\": 10,\n  \"includeDetails\": false,\n  \"minPrice\": 0,\n  \"maxPrice\": 0,\n  \"excludeSharedOwnership\": false,\n  \"maxConcurrency\": 3,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~onthemarket-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~onthemarket-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "OnTheMarket scraper for UK property: homes for sale, to rent and new homes by town, borough or postcode. One row per listing: price, beds, baths, type, address, lat / lng, features, photos, agent, phone; optional tenure, council tax, EPC. Daily new-listing alerts. $0.40 per 1,000.\n\n**Pricing:** pay per result ($0.40 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/onthemarket-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~onthemarket-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/onthemarket-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"propertyId\": \"20395536\",\n    \"url\": \"https://www.onthemarket.com/details/20395536/\",\n    \"title\": \"2 bedroom flat for sale\",\n    \"propertyType\": \"Flat\",\n    \"bedrooms\": 2,\n    \"bathrooms\": 2,\n    \"price\": \"£350,000\",\n    \"priceValue\": 350000,\n    \"priceFrequency\": null,\n    \"priceQualifier\": null,\n    \"shortPrice\": \"£350k\",\n    \"address\": \"Balham High Road, London\",\n    \"latitude\": 51.438081,\n    \"longitude\": -0.157081,\n    \"features\": [\n      \"Tenure: Leasehold (77 years remaining)\",\n      \"Two double bedrooms\",\n      \"Two bathrooms\",\n      \"Allocated parking space\"\n    ],\n    \"addedOrReduced\": \"Added > 14 days\",\n    \"isReduced\": false,\n    \"label\": \"Spotlight Property\",\n    \"isSpotlight\": true,\n    \"isPremium\": false,\n    \"hasVirtualTour\": true,\n    \"coverImageUrl\": \"https://media.onthemarket.com/properties/20395536/1650328140/image-0-480x320.jpg\",\n    \"imageUrls\": [\n      \"https://media.onthemarket.com/properties/20395536/1650328140/image-0-480x320.jpg\",\n      \"https://media.onthemarket.com/properties/20395536/1646574922/image-1-480x320.jpg\",\n      \"https://media.onthemarket.com/properties/20395536/1646574922/image-2-480x320.jpg\",\n      \"https://media.onthemarket.com/properties/20395536/1646574922/image-3-480x320.jpg\",\n      \"https://media.onthemarket.com/properties/20395536/1646574922/image-4-480x320.jpg\"\n    ],\n    \"agentName\": \"Barnard Marcus - Tooting\",\n    \"agentPhone\": \"020 4645 1719\",\n    \"agentId\": \"73442\",\n    \"agentUrl\": \"https://www.onthemarket.com/agents/branch/barnard-marcus-tooting/\",\n    \"agentLogoUrl\": \"https://media.onthemarket.com/agents/companies/14706/260218115605848/logo-190x100.png\",\n    \"searchType\": \"for-sale\",\n    \"postcode\": null,\n    \"description\": null,\n    \"tenure\": null,\n    \"councilTaxBand\": null,\n    \"epcRating\": null,\n    \"totalViews\": null,\n    \"nearestStations\": [],\n    \"floorplanUrls\": [],\n    \"brochureUrl\": null,\n    \"agentAddress\": null,\n    \"keyInfo\": {},\n    \"inputSearch\": \"london\",\n    \"searchLocation\": \"London\",\n    \"position\": 1,\n    \"sourceUrl\": \"https://www.onthemarket.com/for-sale/property/london/\",\n    \"scrapedAt\": \"2026-11-21T16:00:27.337Z\"\n  },\n  {\n    \"propertyId\": \"20793397\",\n    \"url\": \"https://www.onthemarket.com/details/20793397/\",\n    \"title\": \"3 bedroom house for sale\",\n    \"propertyType\": \"House\",\n    \"bedrooms\": 3,\n    \"bathrooms\": 3,\n    \"price\": \"£2,100,000\",\n    \"priceValue\": 2100000,\n    \"priceFrequency\": null,\n    \"priceQualifier\": null,\n    \"shortPrice\": \"£2.1m\",\n    \"address\": \"The Vale, Acton, W3\",\n    \"latitude\": 51.5064537,\n    \"longitude\": -0.2518171,\n    \"features\": [\n      \"Tenure: Leasehold\",\n      \"3 Bedrooms\",\n      \"Good Transport Links\",\n      \"Residential Parking\"\n    ],\n    \"addedOrReduced\": \"Added yesterday\",\n    \"isReduced\": false,\n    \"label\": \"Added yesterday\",\n    \"isSpotlight\": false,\n    \"isPremium\": false,\n    \"hasVirtualTour\": false,\n    \"coverImageUrl\": \"https://media.onthemarket.com/properties/20793397/1659781712/image-0-480x320.jpg\",\n    \"imageUrls\": [\n      \"https://media.onthemarket.com/properties/20793397/1659781712/image-0-480x320.jpg\",\n      \"https://media.onthemarket.com/properties/20793397/1659781712/image-1-480x320.jpg\",\n      \"https://media.onthemarket.com/properties/20793397/1659781712/image-2-480x320.jpg\",\n      \"https://media.onthemarket.com/properties/20793397/1659781712/image-3-480x320.jpg\",\n      \"https://media.onthemarket.com/properties/20793397/1659781712/image-4-480x320.jpg\"\n    ],\n    \"agentName\": \"Home FullStop - Marylebone\",\n    \"agentPhone\": \"020 8022 7275\",\n    \"agentId\": \"36672\",\n    \"agentUrl\": \"https://www.onthemarket.com/agents/branch/home-fullstop-marylebone/\",\n    \"agentLogoUrl\": \"https://media.onthemarket.com/agents/companies/1911/150611110709387/logo-190x100.png\",\n    \"searchType\": \"for-sale\",\n    \"postcode\": null,\n    \"description\": null,\n    \"tenure\": null,\n    \"councilTaxBand\": null,\n    \"epcRating\": null,\n    \"totalViews\": null,\n    \"nearestStations\": [],\n    \"floorplanUrls\": [],\n    \"brochureUrl\": null,\n    \"agentAddress\": null,\n    \"keyInfo\": {},\n    \"inputSearch\": \"london\",\n    \"searchLocation\": \"London\",\n    \"position\": 2,\n    \"sourceUrl\": \"https://www.onthemarket.com/for-sale/property/london/\",\n    \"scrapedAt\": \"2026-11-21T16:00:27.342Z\"\n  },\n  {\n    \"propertyId\": \"20786813\",\n    \"url\": \"https://www.onthemarket.com/details/20786813/\",\n    \"title\": \"2 bedroom flat for sale\",\n    \"propertyType\": \"Flat\",\n    \"bedrooms\": 2,\n    \"bathrooms\": 1,\n    \"price\": \"£57,000\",\n    \"priceValue\": 57000,\n    \"priceFrequency\": null,\n    \"priceQualifier\": null,\n    \"shortPrice\": \"£57k\",\n    \"address\": \"Milton House, Hampton\",\n    \"latitude\": 51.417648,\n    \"longitude\": -0.372042,\n    \"features\": [\n      \"Tenure: Leasehold (907 years remaining)\",\n      \"Nearest station 0.1mi.\",\n      \"Nearest school 0.1mi.\"\n    ],\n    \"addedOrReduced\": \"Added < 7 days\",\n    \"isReduced\": false,\n    \"label\": \"Recently added\",\n    \"isSpotlight\": false,\n    \"isPremium\": false,\n    \"hasVirtualTour\": false,\n    \"coverImageUrl\": \"https://media.onthemarket.com/properties/20786813/1659570298/epc-graph-0-480x320.jpg\",\n    \"imageUrls\": [\n      \"https://media.onthemarket.com/properties/20786813/1659570298/epc-graph-0-480x320.jpg\"\n    ],\n    \"agentName\": \"Oasis Sales and Lettings - Tyne & Wear\",\n    \"agentPhone\": \"020 3641 3625\",\n    \"agentId\": \"52282\",\n    \"agentUrl\": \"https://www.onthemarket.com/agents/branch/oasis-sales-and-lettings-tyne-and-wear/\",\n    \"agentLogoUrl\": \"https://media.onthemarket.com/agents/branches/52282/220201131231509/logo-190x100.jpg\",\n    \"searchType\": \"for-sale\",\n    \"postcode\": null,\n    \"description\": null,\n    \"tenure\": null,\n    \"councilTaxBand\": null,\n    \"epcRating\": null,\n    \"totalViews\": null,\n    \"nearestStations\": [],\n    \"floorplanUrls\": [],\n    \"brochureUrl\": null,\n    \"agentAddress\": null,\n    \"keyInfo\": {},\n    \"inputSearch\": \"london\",\n    \"searchLocation\": \"London\",\n    \"position\": 3,\n    \"sourceUrl\": \"https://www.onthemarket.com/for-sale/property/london/\",\n    \"scrapedAt\": \"2026-11-21T16:00:27.343Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Kleinanzeigen Immobilien Scraper - Wohnungen & Häuser API",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"locations\": [\n    \"Berlin\",\n    \"München\"\n  ],\n  \"propertyTypes\": [\n    \"apartment_rent\"\n  ],\n  \"dealType\": \"any\",\n  \"sellerType\": \"any\",\n  \"sort\": \"newest\",\n  \"maxItems\": 10,\n  \"includeDetails\": false,\n  \"deepSearch\": true,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 8,\n  \"residentialFallback\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~kleinanzeigen-immobilien-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~kleinanzeigen-immobilien-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Kleinanzeigen Immobilien scraper and API: German apartments, houses, WG rooms, land and commercial property by city/PLZ + radius, price, m², rooms and features. Rows: rent or price, m², rooms, EUR/m², warm rent, deposit, energy class, agency. $0.30 per 1,000, no start fee.\n\n**Pricing:** pay per result ($0.30 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/kleinanzeigen-immobilien-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~kleinanzeigen-immobilien-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/kleinanzeigen-immobilien-scraper"
+      },
+      "response": []
+    },
+    {
+      "name": "Ohne-Makler Scraper - German FSBO Real Estate, No Agents",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"locations\": [\n    \"berlin\"\n  ],\n  \"categories\": [\n    \"apartment-buy\"\n  ],\n  \"maxResultsPerSearch\": 10,\n  \"includeDetails\": false,\n  \"minPrice\": 0,\n  \"maxPrice\": 0,\n  \"minArea\": 0,\n  \"maxArea\": 0,\n  \"minRooms\": 0,\n  \"maxRooms\": 0,\n  \"withPriceOnly\": false,\n  \"maxConcurrency\": 4,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~ohne-makler-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~ohne-makler-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Ohne-Makler.net scraper for German FSBO real estate from private owners (no agent commission): flats, houses, land, offices for sale or rent in Berlin, Munich, Hamburg and every state. One row per listing: EUR price, €/m², rooms, area, postcode, city; optional costs, energy, GPS. $0.30 / 1,000.\n\n**Pricing:** pay per result ($0.30 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/ohne-makler-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~ohne-makler-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/ohne-makler-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"locations\": [\n    \"berlin\"\n  ],\n  \"categories\": [\n    \"apartment-buy\"\n  ],\n  \"maxResultsPerSearch\": 10,\n  \"includeDetails\": false,\n  \"minPrice\": 0,\n  \"maxPrice\": 0,\n  \"minArea\": 0,\n  \"maxArea\": 0,\n  \"minRooms\": 0,\n  \"maxRooms\": 0,\n  \"withPriceOnly\": false,\n  \"maxConcurrency\": 4,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~ohne-makler-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~ohne-makler-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Ohne-Makler.net scraper for German FSBO real estate from private owners (no agent commission): flats, houses, land, offices for sale or rent in Berlin, Munich, Hamburg and every state. One row per listing: EUR price, €/m², rooms, area, postcode, city; optional costs, energy, GPS. $0.30 / 1,000.\n\n**Pricing:** pay per result ($0.30 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/ohne-makler-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~ohne-makler-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/ohne-makler-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"listingId\": \"496234\",\n    \"internalId\": \"496234\",\n    \"url\": \"https://www.ohne-makler.net/immobilie/496234/\",\n    \"title\": \"3-Zimmer-Wohnung mit Balkon in Berlin-Prenzlauer Berg – renoviert, voll möbliert, provisionsfrei\",\n    \"dealType\": \"sale\",\n    \"propertyType\": \"apartment\",\n    \"category\": \"wohnung-kaufen\",\n    \"price\": 707000,\n    \"priceText\": \"707.000 €\",\n    \"priceOnRequest\": false,\n    \"priceType\": null,\n    \"currency\": \"EUR\",\n    \"pricePerSqm\": 6986.17,\n    \"rooms\": 3,\n    \"livingAreaSqm\": 101.2,\n    \"plotAreaSqm\": null,\n    \"energyClass\": null,\n    \"location\": \"10405 Berlin (Prenzlauer Berg)\",\n    \"street\": null,\n    \"postalCode\": \"10405\",\n    \"city\": \"Berlin\",\n    \"district\": \"Prenzlauer Berg\",\n    \"state\": null,\n    \"coverImageUrl\": \"https://media.ohne-makler.net/rs:fill:488:288/q:90/czM6Ly9vbS1saXN0aW5ncy91cGxvYWQvcGljdHVyZXMvT00vNDk2MjM0Lzh2dmI1NzNu?sig=Hx0vZBStUHrH8eh2kDZstl_2WwqOoD8k92iWA1gEJ2I&exp=1795372729\",\n    \"sellerType\": null,\n    \"propertyKind\": null,\n    \"propertySubtype\": null,\n    \"currentUse\": null,\n    \"availableFrom\": null,\n    \"availableUntil\": null,\n    \"additionalCosts\": null,\n    \"deposit\": null,\n    \"hoaFeeMonthly\": null,\n    \"buyingCosts\": null,\n    \"totalCost\": null,\n    \"condition\": null,\n    \"buildYear\": null,\n    \"floor\": null,\n    \"totalFloors\": null,\n    \"bathrooms\": null,\n    \"bedrooms\": null,\n    \"usableAreaSqm\": null,\n    \"garages\": null,\n    \"heating\": null,\n    \"flooring\": null,\n    \"features\": [],\n    \"infrastructure\": [],\n    \"energyCertificateType\": null,\n    \"energySource\": null,\n    \"energyConsumptionKwh\": null,\n    \"energyDemandKwh\": null,\n    \"monumentProtected\": null,\n    \"rentalIncomeYearly\": null,\n    \"rentMultiplier\": null,\n    \"units\": null,\n    \"minRentMonths\": null,\n    \"maxRentMonths\": null,\n    \"furnishing\": null,\n    \"petsAllowed\": null,\n    \"description\": null,\n    \"equipmentDescription\": null,\n    \"locationDescription\": null,\n    \"latitude\": null,\n    \"longitude\": null,\n    \"imageUrls\": [],\n    \"params\": null,\n    \"inputSearch\": \"berlin\",\n    \"searchPage\": \"Provisionsfreie Wohnungen zu kaufen in Berlin\",\n    \"position\": 1,\n    \"sourceUrl\": \"https://www.ohne-makler.net/immobilien/wohnung-kaufen/berlin/\",\n    \"scrapedAt\": \"2026-11-22T06:38:49.607Z\"\n  },\n  {\n    \"listingId\": \"486067\",\n    \"internalId\": \"486067\",\n    \"url\": \"https://www.ohne-makler.net/immobilie/486067/\",\n    \"title\": \"Kernsanierte Wohnung im 7. OG mit Balkon & Weitblick – bezugsfrei & provisionsfrei\",\n    \"dealType\": \"sale\",\n    \"propertyType\": \"apartment\",\n    \"category\": \"wohnung-kaufen\",\n    \"price\": 375000,\n    \"priceText\": \"375.000 €\",\n    \"priceOnRequest\": false,\n    \"priceType\": null,\n    \"currency\": \"EUR\",\n    \"pricePerSqm\": 6220.97,\n    \"rooms\": 2,\n    \"livingAreaSqm\": 60.28,\n    \"plotAreaSqm\": null,\n    \"energyClass\": \"D\",\n    \"location\": \"10713 Berlin (Wilmersdorf)\",\n    \"street\": null,\n    \"postalCode\": \"10713\",\n    \"city\": \"Berlin\",\n    \"district\": \"Wilmersdorf\",\n    \"state\": null,\n    \"coverImageUrl\": \"https://media.ohne-makler.net/rs:fill:488:288/q:90/czM6Ly9vbS1saXN0aW5ncy91cGxvYWQvcGljdHVyZXMvT00vNDg2MDY3L284NWVmejQ5?sig=Aw1_mxviix-MSM8TNXoDY961XVwISqE_Q-aWmrLjr30&exp=1795372729\",\n    \"sellerType\": null,\n    \"propertyKind\": null,\n    \"propertySubtype\": null,\n    \"currentUse\": null,\n    \"availableFrom\": null,\n    \"availableUntil\": null,\n    \"additionalCosts\": null,\n    \"deposit\": null,\n    \"hoaFeeMonthly\": null,\n    \"buyingCosts\": null,\n    \"totalCost\": null,\n    \"condition\": null,\n    \"buildYear\": null,\n    \"floor\": null,\n    \"totalFloors\": null,\n    \"bathrooms\": null,\n    \"bedrooms\": null,\n    \"usableAreaSqm\": null,\n    \"garages\": null,\n    \"heating\": null,\n    \"flooring\": null,\n    \"features\": [],\n    \"infrastructure\": [],\n    \"energyCertificateType\": null,\n    \"energySource\": null,\n    \"energyConsumptionKwh\": null,\n    \"energyDemandKwh\": null,\n    \"monumentProtected\": null,\n    \"rentalIncomeYearly\": null,\n    \"rentMultiplier\": null,\n    \"units\": null,\n    \"minRentMonths\": null,\n    \"maxRentMonths\": null,\n    \"furnishing\": null,\n    \"petsAllowed\": null,\n    \"description\": null,\n    \"equipmentDescription\": null,\n    \"locationDescription\": null,\n    \"latitude\": null,\n    \"longitude\": null,\n    \"imageUrls\": [],\n    \"params\": null,\n    \"inputSearch\": \"berlin\",\n    \"searchPage\": \"Provisionsfreie Wohnungen zu kaufen in Berlin\",\n    \"position\": 2,\n    \"sourceUrl\": \"https://www.ohne-makler.net/immobilien/wohnung-kaufen/berlin/\",\n    \"scrapedAt\": \"2026-11-22T06:38:49.620Z\"\n  },\n  {\n    \"listingId\": \"966hs4\",\n    \"internalId\": \"516525\",\n    \"url\": \"https://www.ohne-makler.net/immobilie/966hs4/\",\n    \"title\": \"Gartenidylle am Landwehrkanal Graefekiez\",\n    \"dealType\": \"sale\",\n    \"propertyType\": \"apartment\",\n    \"category\": \"wohnung-kaufen\",\n    \"price\": 825000,\n    \"priceText\": \"825.000 €\",\n    \"priceOnRequest\": false,\n    \"priceType\": null,\n    \"currency\": \"EUR\",\n    \"pricePerSqm\": 7568.81,\n    \"rooms\": 4,\n    \"livingAreaSqm\": 109,\n    \"plotAreaSqm\": null,\n    \"energyClass\": \"D\",\n    \"location\": \"10967 Berlin (Kreuzberg)\",\n    \"street\": null,\n    \"postalCode\": \"10967\",\n    \"city\": \"Berlin\",\n    \"district\": \"Kreuzberg\",\n    \"state\": null,\n    \"coverImageUrl\": \"https://media.ohne-makler.net/rs:fill:488:288/q:90/czM6Ly9vbS1saXN0aW5ncy91cGxvYWQvcGljdHVyZXMvbGlzdGluZ19mbG93LzU1ODI0L2U0MTcxYjM4NzdkYTQ1ZjhhOTY5MTk1MjhmNGVmMWNlLmpwZw?sig=ObtA5Pwv75EvilO5klmhv4wDspprfEzlQIg_mT4tADU&exp=1795372729\",\n    \"sellerType\": null,\n    \"propertyKind\": null,\n    \"propertySubtype\": null,\n    \"currentUse\": null,\n    \"availableFrom\": null,\n    \"availableUntil\": null,\n    \"additionalCosts\": null,\n    \"deposit\": null,\n    \"hoaFeeMonthly\": null,\n    \"buyingCosts\": null,\n    \"totalCost\": null,\n    \"condition\": null,\n    \"buildYear\": null,\n    \"floor\": null,\n    \"totalFloors\": null,\n    \"bathrooms\": null,\n    \"bedrooms\": null,\n    \"usableAreaSqm\": null,\n    \"garages\": null,\n    \"heating\": null,\n    \"flooring\": null,\n    \"features\": [],\n    \"infrastructure\": [],\n    \"energyCertificateType\": null,\n    \"energySource\": null,\n    \"energyConsumptionKwh\": null,\n    \"energyDemandKwh\": null,\n    \"monumentProtected\": null,\n    \"rentalIncomeYearly\": null,\n    \"rentMultiplier\": null,\n    \"units\": null,\n    \"minRentMonths\": null,\n    \"maxRentMonths\": null,\n    \"furnishing\": null,\n    \"petsAllowed\": null,\n    \"description\": null,\n    \"equipmentDescription\": null,\n    \"locationDescription\": null,\n    \"latitude\": null,\n    \"longitude\": null,\n    \"imageUrls\": [],\n    \"params\": null,\n    \"inputSearch\": \"berlin\",\n    \"searchPage\": \"Provisionsfreie Wohnungen zu kaufen in Berlin\",\n    \"position\": 3,\n    \"sourceUrl\": \"https://www.ohne-makler.net/immobilien/wohnung-kaufen/berlin/?page=2\",\n    \"scrapedAt\": \"2026-11-22T06:38:49.726Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Imot.bg Scraper - Bulgaria Real Estate Listings & Prices",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"locations\": [\n    \"sofia\"\n  ],\n  \"dealType\": \"sale\",\n  \"propertyTypes\": [\n    \"2-room\"\n  ],\n  \"maxResultsPerSearch\": 10,\n  \"includeDetails\": false,\n  \"minPrice\": 0,\n  \"maxPrice\": 0,\n  \"minArea\": 0,\n  \"maxArea\": 0,\n  \"sellerType\": \"any\",\n  \"maxConcurrency\": 4,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~imot-bg-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~imot-bg-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "imot.bg scraper for Bulgarian real estate: apartments, houses, plots and offices for sale or rent by city, province and type. One row per listing: price in EUR, price per m², area, floor, build year, district, agency; optional description, features, views. No login. $1.00 per 1,000.\n\n**Pricing:** pay per result ($1.00 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/imot-bg-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~imot-bg-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/imot-bg-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"locations\": [\n    \"sofia\"\n  ],\n  \"dealType\": \"sale\",\n  \"propertyTypes\": [\n    \"2-room\"\n  ],\n  \"maxResultsPerSearch\": 10,\n  \"includeDetails\": false,\n  \"minPrice\": 0,\n  \"maxPrice\": 0,\n  \"minArea\": 0,\n  \"maxArea\": 0,\n  \"sellerType\": \"any\",\n  \"maxConcurrency\": 4,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~imot-bg-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~imot-bg-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "imot.bg scraper for Bulgarian real estate: apartments, houses, plots and offices for sale or rent by city, province and type. One row per listing: price in EUR, price per m², area, floor, build year, district, agency; optional description, features, views. No login. $1.00 per 1,000.\n\n**Pricing:** pay per result ($1.00 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/imot-bg-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~imot-bg-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/imot-bg-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"listingId\": \"1b179457790218479\",\n    \"url\": \"https://www.imot.bg/obiava-1b179457790218479-prodava-dvustaen-apartament-grad-sofiya-7-mi-11-ti-kilometar\",\n    \"title\": \"Продава 2-СТАЕН, град София, 7-ми 11-ти километър\",\n    \"dealType\": \"sale\",\n    \"propertyType\": \"2-room apartment (1 bedroom)\",\n    \"propertyTypeBg\": \"2-СТАЕН\",\n    \"price\": \"159 000 €\",\n    \"priceValue\": 159000,\n    \"currency\": \"EUR\",\n    \"priceNote\": null,\n    \"pricePerSqm\": 2606.56,\n    \"areaSqm\": 61,\n    \"floor\": 8,\n    \"totalFloors\": 9,\n    \"buildYear\": 2026,\n    \"city\": \"София\",\n    \"settlementType\": \"град\",\n    \"neighbourhood\": \"7-ми 11-ти километър\",\n    \"location\": \"град София, 7-ми 11-ти километър\",\n    \"snippet\": \"61 кв.м, 8-ми ет. от 9, Въведен в експлоатация 2026 г., Предлагаме двустаен апартамент на 8-ми етаж в нова луксозна сграда с Акт 16 от месец юни Statera / а ...\",\n    \"sellerType\": \"agency\",\n    \"agencyName\": \"ЕЙ ВИ ЕН ИНВЕСТ\",\n    \"agencyUrl\": \"https://avninvest.imot.bg\",\n    \"agencyAddress\": \"София, бул. Цариградско шосе 141, 7-ми км\",\n    \"agencyLogoUrl\": \"https://www.imot.bg/images/logos/med/avninvest.pic\",\n    \"promoted\": \"TOP\",\n    \"photoCount\": 9,\n    \"coverImageUrl\": \"https://imotstatic3.focus.bg/imot/photosimotbg/1/479/1b179457790218479_9Y.jpg\",\n    \"imageUrls\": [\n      \"https://imotstatic3.focus.bg/imot/photosimotbg/1/479/1b179457790218479_9Y.jpg\",\n      \"https://imotstatic3.focus.bg/imot/photosimotbg/1/479/1b179457790218479_DM.jpg\",\n      \"https://imotstatic3.focus.bg/imot/photosimotbg/1/479/1b179457790218479_Zz.jpg\",\n      \"https://imotstatic3.focus.bg/imot/photosimotbg/1/479/1b179457790218479_lJ.jpg\"\n    ],\n    \"description\": null,\n    \"features\": [],\n    \"params\": {},\n    \"construction\": null,\n    \"hasGas\": null,\n    \"hasCentralHeating\": null,\n    \"vatIncluded\": null,\n    \"publishedText\": null,\n    \"views\": null,\n    \"agencyPhone\": null,\n    \"agencyWebsite\": null,\n    \"inputSearch\": \"sofia\",\n    \"searchPage\": \"Продажба на двустайни апартаменти в град София\",\n    \"position\": 1,\n    \"sourceUrl\": \"https://www.imot.bg/obiavi/prodazhbi/grad-sofiya/dvustaen\",\n    \"scrapedAt\": \"2026-11-21T18:45:40.720Z\"\n  },\n  {\n    \"listingId\": \"1b177780001019146\",\n    \"url\": \"https://www.imot.bg/obiava-1b177780001019146-prodava-dvustaen-apartament-grad-sofiya-7-mi-11-ti-kilometar\",\n    \"title\": \"Продава 2-СТАЕН, град София, 7-ми 11-ти километър\",\n    \"dealType\": \"sale\",\n    \"propertyType\": \"2-room apartment (1 bedroom)\",\n    \"propertyTypeBg\": \"2-СТАЕН\",\n    \"price\": \"201 350 €\",\n    \"priceValue\": 201350,\n    \"currency\": \"EUR\",\n    \"priceNote\": null,\n    \"pricePerSqm\": 2796.53,\n    \"areaSqm\": 72,\n    \"floor\": 4,\n    \"totalFloors\": 9,\n    \"buildYear\": 2026,\n    \"city\": \"София\",\n    \"settlementType\": \"град\",\n    \"neighbourhood\": \"7-ми 11-ти километър\",\n    \"location\": \"град София, 7-ми 11-ти километър\",\n    \"snippet\": \"72 кв.м, 4-ти ет. от 9, Въведен в експлоатация 2026 г., КАНТОРА ЛАЗАРОВ има удоволствието да Ви предложи за продажба двустаен апартамент в новопостроена мон ...\",\n    \"sellerType\": \"agency\",\n    \"agencyName\": \"КАНТОРА ЛАЗАРОВ\",\n    \"agencyUrl\": \"https://k_lazarov.imot.bg\",\n    \"agencyAddress\": \"бул Патриарх Евтимий 53 вх. А ап. 6\",\n    \"agencyLogoUrl\": \"https://www.imot.bg/images/logos/med/k_lazarov.pic\",\n    \"promoted\": \"TOP\",\n    \"photoCount\": 17,\n    \"coverImageUrl\": \"https://cdn3.focus.bg/imot/photosimotbg/1/146/1b177780001019146_vr.jpg\",\n    \"imageUrls\": [\n      \"https://cdn3.focus.bg/imot/photosimotbg/1/146/1b177780001019146_vr.jpg\",\n      \"https://cdn3.focus.bg/imot/photosimotbg/1/146/1b177780001019146_DV.jpg\",\n      \"https://cdn3.focus.bg/imot/photosimotbg/1/146/1b177780001019146_PB.jpg\",\n      \"https://cdn3.focus.bg/imot/photosimotbg/1/146/1b177780001019146_tA.jpg\"\n    ],\n    \"description\": null,\n    \"features\": [],\n    \"params\": {},\n    \"construction\": null,\n    \"hasGas\": null,\n    \"hasCentralHeating\": null,\n    \"vatIncluded\": null,\n    \"publishedText\": null,\n    \"views\": null,\n    \"agencyPhone\": null,\n    \"agencyWebsite\": null,\n    \"inputSearch\": \"sofia\",\n    \"searchPage\": \"Продажба на двустайни апартаменти в град София\",\n    \"position\": 2,\n    \"sourceUrl\": \"https://www.imot.bg/obiavi/prodazhbi/grad-sofiya/dvustaen\",\n    \"scrapedAt\": \"2026-11-21T18:45:40.730Z\"\n  },\n  {\n    \"listingId\": \"1b179216934047126\",\n    \"url\": \"https://www.imot.bg/obiava-1b179216934047126-prodava-dvustaen-apartament-grad-sofiya-banishora\",\n    \"title\": \"Продава 2-СТАЕН, град София, Банишора\",\n    \"dealType\": \"sale\",\n    \"propertyType\": \"2-room apartment (1 bedroom)\",\n    \"propertyTypeBg\": \"2-СТАЕН\",\n    \"price\": \"109 980 €\",\n    \"priceValue\": 109980,\n    \"currency\": \"EUR\",\n    \"priceNote\": null,\n    \"pricePerSqm\": 2682.44,\n    \"areaSqm\": 41,\n    \"floor\": 11,\n    \"totalFloors\": 14,\n    \"buildYear\": 1990,\n    \"city\": \"София\",\n    \"settlementType\": \"град\",\n    \"neighbourhood\": \"Банишора\",\n    \"location\": \"град София, Банишора\",\n    \"snippet\": \"41 кв.м, 11-ти ет. от 14, Въведен в експлоатация 1990 г., МЕТРОСТАНЦИЯ НА 1 МИН. ! ! ! С НАЕМАТЕЛ ! ! ! ИНВЕСТИЦИОНЕН ИМОТ ! ! ! Представяме на вашето внимани ...\",\n    \"sellerType\": \"agency\",\n    \"agencyName\": \"ХОУМ ТУ Ю БЪЛГАРИЯ\",\n    \"agencyUrl\": \"https://home2u3.imot.bg\",\n    \"agencyAddress\": \"бул. Черни връх 1, ет. 2\",\n    \"agencyLogoUrl\": \"https://www.imot.bg/images/logos/med/home2u3.pic\",\n    \"promoted\": \"TOP\",\n    \"photoCount\": 6,\n    \"coverImageUrl\": \"https://imotstatic1.focus.bg/imot/photosimotbg/1/126/1b179216934047126_cj.jpg\",\n    \"imageUrls\": [\n      \"https://imotstatic1.focus.bg/imot/photosimotbg/1/126/1b179216934047126_cj.jpg\",\n      \"https://imotstatic1.focus.bg/imot/photosimotbg/1/126/1b179216934047126_3l.jpg\",\n      \"https://imotstatic1.focus.bg/imot/photosimotbg/1/126/1b179216934047126_AO.jpg\",\n      \"https://imotstatic1.focus.bg/imot/photosimotbg/1/126/1b179216934047126_b9.jpg\"\n    ],\n    \"description\": null,\n    \"features\": [],\n    \"params\": {},\n    \"construction\": null,\n    \"hasGas\": null,\n    \"hasCentralHeating\": null,\n    \"vatIncluded\": null,\n    \"publishedText\": null,\n    \"views\": null,\n    \"agencyPhone\": null,\n    \"agencyWebsite\": null,\n    \"inputSearch\": \"sofia\",\n    \"searchPage\": \"Продажба на двустайни апартаменти в град София\",\n    \"position\": 3,\n    \"sourceUrl\": \"https://www.imot.bg/obiavi/prodazhbi/grad-sofiya/dvustaen\",\n    \"scrapedAt\": \"2026-11-21T18:45:40.734Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Bezrealitky Scraper - Czech Real Estate for Sale & Rent",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"locations\": [\n    \"praha\"\n  ],\n  \"offerTypes\": [\n    \"sale\"\n  ],\n  \"propertyTypes\": [\n    \"flat\"\n  ],\n  \"maxResultsPerSearch\": 10,\n  \"includeDetails\": false,\n  \"minPrice\": 0,\n  \"maxPrice\": 0,\n  \"minArea\": 0,\n  \"maxArea\": 0,\n  \"discountedOnly\": false,\n  \"petFriendlyOnly\": false,\n  \"excludeReserved\": false,\n  \"maxConcurrency\": 4,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~bezrealitky-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~bezrealitky-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Bezrealitky.cz scraper for Czech real estate from private owners: flats, houses, land, cottages for sale or rent in Prague, Brno and every region. One row per listing: CZK price, price per m², layout, area, address, GPS; optional deposit, energy class. Daily new-listing feed. $0.25 per 1,000.\n\n**Pricing:** pay per result ($0.25 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/bezrealitky-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~bezrealitky-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/bezrealitky-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"locations\": [\n    \"praha\"\n  ],\n  \"offerTypes\": [\n    \"sale\"\n  ],\n  \"propertyTypes\": [\n    \"flat\"\n  ],\n  \"maxResultsPerSearch\": 10,\n  \"includeDetails\": false,\n  \"minPrice\": 0,\n  \"maxPrice\": 0,\n  \"minArea\": 0,\n  \"maxArea\": 0,\n  \"discountedOnly\": false,\n  \"petFriendlyOnly\": false,\n  \"excludeReserved\": false,\n  \"maxConcurrency\": 4,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~bezrealitky-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~bezrealitky-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Bezrealitky.cz scraper for Czech real estate from private owners: flats, houses, land, cottages for sale or rent in Prague, Brno and every region. One row per listing: CZK price, price per m², layout, area, address, GPS; optional deposit, energy class. Daily new-listing feed. $0.25 per 1,000.\n\n**Pricing:** pay per result ($0.25 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/bezrealitky-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~bezrealitky-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/bezrealitky-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"listingId\": \"1081125\",\n    \"url\": \"https://www.bezrealitky.cz/nemovitosti-byty-domy/1081125-nabidka-prodej-bytu-ceskoslovenskeho-exilu-praha\",\n    \"title\": \"Prodej bytu 1+kk 40 m², Československého exilu, Praha\",\n    \"dealType\": \"sale\",\n    \"propertyType\": \"flat\",\n    \"disposition\": \"1+kk\",\n    \"landType\": null,\n    \"price\": 7490000,\n    \"currency\": \"CZK\",\n    \"monthlyCharges\": null,\n    \"originalPrice\": 7490000,\n    \"isDiscounted\": false,\n    \"pricePerSqm\": 187250,\n    \"areaSqm\": 40,\n    \"landAreaSqm\": null,\n    \"address\": \"Československého exilu, Praha - Modřany\",\n    \"street\": \"Československého exilu\",\n    \"city\": \"Praha\",\n    \"district\": \"Modřany\",\n    \"region\": null,\n    \"latitude\": 50.0046356,\n    \"longitude\": 14.4164992,\n    \"tags\": [\n      \"Vybaveno\",\n      \"Výtah\",\n      \"Garáž\",\n      \"Balkón 5,4 m²\"\n    ],\n    \"petFriendly\": null,\n    \"reserved\": false,\n    \"isNew\": false,\n    \"isProject\": false,\n    \"roommate\": false,\n    \"shortTerm\": false,\n    \"highlighted\": false,\n    \"coverImageUrl\": \"https://api.bezrealitky.cz/media/cache/record_main/data/images/advert/1081k/1081125/1792664420-tqkvbodmog-img-6284-ts1792664441ts.png\",\n    \"description\": null,\n    \"datePosted\": null,\n    \"availableFrom\": null,\n    \"deposit\": null,\n    \"serviceCharges\": null,\n    \"utilityCharges\": null,\n    \"fee\": null,\n    \"condition\": null,\n    \"ownership\": null,\n    \"construction\": null,\n    \"equipped\": null,\n    \"floor\": null,\n    \"totalFloors\": null,\n    \"energyClass\": null,\n    \"heating\": null,\n    \"balconySqm\": null,\n    \"terraceSqm\": null,\n    \"loggiaSqm\": null,\n    \"cellarSqm\": null,\n    \"hasBalcony\": null,\n    \"hasTerrace\": null,\n    \"hasLoggia\": null,\n    \"hasCellar\": null,\n    \"hasLift\": null,\n    \"hasParking\": null,\n    \"hasGarage\": null,\n    \"barrierFree\": null,\n    \"lowEnergy\": null,\n    \"water\": null,\n    \"sewage\": null,\n    \"postalCode\": null,\n    \"cadastreAddressId\": null,\n    \"situation\": null,\n    \"messagesCount\": null,\n    \"imageUrls\": [],\n    \"inputSearch\": \"praha\",\n    \"searchPage\": \"Praha\",\n    \"position\": 1,\n    \"sourceUrl\": \"https://www.bezrealitky.cz/vypis/nabidka-prodej/byt/praha?page=2\",\n    \"scrapedAt\": \"2026-11-22T03:01:41.625Z\"\n  },\n  {\n    \"listingId\": \"1000169\",\n    \"url\": \"https://www.bezrealitky.cz/nemovitosti-byty-domy/1000169-nabidka-prodej-bytu-krasova-praha\",\n    \"title\": \"Prodej bytu 4+kk 109 m², Krásova, Praha\",\n    \"dealType\": \"sale\",\n    \"propertyType\": \"flat\",\n    \"disposition\": \"4+kk\",\n    \"landType\": null,\n    \"price\": 18783100,\n    \"currency\": \"CZK\",\n    \"monthlyCharges\": null,\n    \"originalPrice\": 19985400,\n    \"isDiscounted\": true,\n    \"pricePerSqm\": 172322.02,\n    \"areaSqm\": 109,\n    \"landAreaSqm\": null,\n    \"address\": \"Krásova, Praha - Žižkov\",\n    \"street\": \"Krásova\",\n    \"city\": \"Praha\",\n    \"district\": \"Žižkov\",\n    \"region\": null,\n    \"latitude\": 50.0845857,\n    \"longitude\": 14.4465376,\n    \"tags\": [\n      \"Vybaveno\",\n      \"Výtah\",\n      \"Garáž\",\n      \"Balkón 6 m²\",\n      \"Sklep 8 m²\"\n    ],\n    \"petFriendly\": null,\n    \"reserved\": false,\n    \"isNew\": true,\n    \"isProject\": false,\n    \"roommate\": false,\n    \"shortTerm\": false,\n    \"highlighted\": false,\n    \"coverImageUrl\": \"https://api.bezrealitky.cz/media/cache/record_main/data/images/advert/1000k/1000169/1773234465-ekrzhmbamm-img-5011.jpg\",\n    \"description\": null,\n    \"datePosted\": null,\n    \"availableFrom\": null,\n    \"deposit\": null,\n    \"serviceCharges\": null,\n    \"utilityCharges\": null,\n    \"fee\": null,\n    \"condition\": null,\n    \"ownership\": null,\n    \"construction\": null,\n    \"equipped\": null,\n    \"floor\": null,\n    \"totalFloors\": null,\n    \"energyClass\": null,\n    \"heating\": null,\n    \"balconySqm\": null,\n    \"terraceSqm\": null,\n    \"loggiaSqm\": null,\n    \"cellarSqm\": null,\n    \"hasBalcony\": null,\n    \"hasTerrace\": null,\n    \"hasLoggia\": null,\n    \"hasCellar\": null,\n    \"hasLift\": null,\n    \"hasParking\": null,\n    \"hasGarage\": null,\n    \"barrierFree\": null,\n    \"lowEnergy\": null,\n    \"water\": null,\n    \"sewage\": null,\n    \"postalCode\": null,\n    \"cadastreAddressId\": null,\n    \"situation\": null,\n    \"messagesCount\": null,\n    \"imageUrls\": [],\n    \"inputSearch\": \"praha\",\n    \"searchPage\": \"Praha\",\n    \"position\": 2,\n    \"sourceUrl\": \"https://www.bezrealitky.cz/vypis/nabidka-prodej/byt/praha?page=2\",\n    \"scrapedAt\": \"2026-11-22T03:01:41.636Z\"\n  },\n  {\n    \"listingId\": \"1081123\",\n    \"url\": \"https://www.bezrealitky.cz/nemovitosti-byty-domy/1081123-nabidka-prodej-bytu-uzbecka-praha\",\n    \"title\": \"Prodej bytu 3+kk 89 m², Uzbecká, Praha\",\n    \"dealType\": \"sale\",\n    \"propertyType\": \"flat\",\n    \"disposition\": \"3+kk\",\n    \"landType\": null,\n    \"price\": 11000000,\n    \"currency\": \"CZK\",\n    \"monthlyCharges\": null,\n    \"originalPrice\": 11000000,\n    \"isDiscounted\": false,\n    \"pricePerSqm\": 123595.51,\n    \"areaSqm\": 89,\n    \"landAreaSqm\": null,\n    \"address\": \"Uzbecká, Praha - Vršovice\",\n    \"street\": \"Uzbecká\",\n    \"city\": \"Praha\",\n    \"district\": \"Vršovice\",\n    \"region\": null,\n    \"latitude\": 50.0667458,\n    \"longitude\": 14.4631559,\n    \"tags\": [\n      \"Výtah\",\n      \"Lodžie 14 m²\"\n    ],\n    \"petFriendly\": null,\n    \"reserved\": false,\n    \"isNew\": false,\n    \"isProject\": false,\n    \"roommate\": false,\n    \"shortTerm\": false,\n    \"highlighted\": false,\n    \"coverImageUrl\": \"https://api.bezrealitky.cz/media/cache/record_main/data/images/advert/1081k/1081123/1792667076-yqgdgyrxtn-img-2866.png\",\n    \"description\": null,\n    \"datePosted\": null,\n    \"availableFrom\": null,\n    \"deposit\": null,\n    \"serviceCharges\": null,\n    \"utilityCharges\": null,\n    \"fee\": null,\n    \"condition\": null,\n    \"ownership\": null,\n    \"construction\": null,\n    \"equipped\": null,\n    \"floor\": null,\n    \"totalFloors\": null,\n    \"energyClass\": null,\n    \"heating\": null,\n    \"balconySqm\": null,\n    \"terraceSqm\": null,\n    \"loggiaSqm\": null,\n    \"cellarSqm\": null,\n    \"hasBalcony\": null,\n    \"hasTerrace\": null,\n    \"hasLoggia\": null,\n    \"hasCellar\": null,\n    \"hasLift\": null,\n    \"hasParking\": null,\n    \"hasGarage\": null,\n    \"barrierFree\": null,\n    \"lowEnergy\": null,\n    \"water\": null,\n    \"sewage\": null,\n    \"postalCode\": null,\n    \"cadastreAddressId\": null,\n    \"situation\": null,\n    \"messagesCount\": null,\n    \"imageUrls\": [],\n    \"inputSearch\": \"praha\",\n    \"searchPage\": \"Praha\",\n    \"position\": 3,\n    \"sourceUrl\": \"https://www.bezrealitky.cz/vypis/nabidka-prodej/byt/praha?page=2\",\n    \"scrapedAt\": \"2026-11-22T03:01:41.641Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Rightmove Sold House Prices Scraper - UK Land Registry Data",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"locations\": [\n    \"Bristol\",\n    \"BS8\"\n  ],\n  \"tenure\": \"ANY\",\n  \"soldWithinYears\": \"0\",\n  \"radius\": \"0\",\n  \"sortBy\": \"newest\",\n  \"maxResultsPerSearch\": 10,\n  \"maxResults\": 0,\n  \"newBuildOnly\": false,\n  \"maxConcurrency\": 4,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~rightmove-sold-prices-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~rightmove-sold-prices-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Rightmove sold house prices scraper and API: UK Land Registry sold prices by town, postcode district or postcode. Address, type, beds, last sold price + date, tenure, new build, previous sale, % change, sale history, lat/lng. For comps and monthly monitoring. $0.30 per 1,000, no start fee.\n\n**Pricing:** pay per result ($0.30 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/rightmove-sold-prices-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~rightmove-sold-prices-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/rightmove-sold-prices-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"locations\": [\n    \"Bristol\",\n    \"BS8\"\n  ],\n  \"tenure\": \"ANY\",\n  \"soldWithinYears\": \"0\",\n  \"radius\": \"0\",\n  \"sortBy\": \"newest\",\n  \"maxResultsPerSearch\": 10,\n  \"maxResults\": 0,\n  \"newBuildOnly\": false,\n  \"maxConcurrency\": 4,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~rightmove-sold-prices-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~rightmove-sold-prices-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Rightmove sold house prices scraper and API: UK Land Registry sold prices by town, postcode district or postcode. Address, type, beds, last sold price + date, tenure, new build, previous sale, % change, sale history, lat/lng. For comps and monthly monitoring. $0.30 per 1,000, no start fee.\n\n**Pricing:** pay per result ($0.30 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/rightmove-sold-prices-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~rightmove-sold-prices-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/rightmove-sold-prices-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"propertyId\": \"a3ef1052-5d0a-42b1-83fa-d643983408b8\",\n    \"address\": \"37, Grange Road, Bishopsworth, Bristol BS13 8LE\",\n    \"postcode\": \"BS13 8LE\",\n    \"outcode\": \"BS13\",\n    \"propertyType\": \"SEMI_DETACHED\",\n    \"propertyTypeLabel\": \"Semi-detached\",\n    \"bedrooms\": 5,\n    \"bathrooms\": null,\n    \"lastSoldPrice\": 325000,\n    \"lastSoldPriceText\": \"£325,000\",\n    \"lastSoldDate\": \"2026-08-28\",\n    \"tenure\": \"FREEHOLD\",\n    \"newBuild\": false,\n    \"previousSoldPrice\": 125500,\n    \"previousSoldDate\": \"2000-08-01\",\n    \"priceChange\": 199500,\n    \"priceChangePercent\": 159,\n    \"yearsSincePreviousSale\": 26.1,\n    \"salesCount\": 2,\n    \"transactions\": [\n      {\n        \"price\": 325000,\n        \"priceText\": \"£325,000\",\n        \"date\": \"2026-08-28\",\n        \"dateText\": \"28 Aug 2026\",\n        \"tenure\": \"FREEHOLD\",\n        \"newBuild\": false\n      },\n      {\n        \"price\": 125500,\n        \"priceText\": \"£125,500\",\n        \"date\": \"2000-08-01\",\n        \"dateText\": \"1 Aug 2000\",\n        \"tenure\": \"FREEHOLD\",\n        \"newBuild\": false\n      }\n    ],\n    \"latitude\": 51.41226,\n    \"longitude\": -2.61898,\n    \"imageUrl\": \"https://media.rightmove.co.uk/property-photo/9bd3e695e/89128977/9bd3e695e749d5dfb159c13f1e533126.jpeg\",\n    \"imageCount\": 24,\n    \"hasFloorPlan\": true,\n    \"url\": \"https://www.rightmove.co.uk/house-prices/details/a3ef1052-5d0a-42b1-83fa-d643983408b8\",\n    \"position\": 1,\n    \"searchLocation\": \"Bristol\",\n    \"searchLocationType\": \"REGION\",\n    \"searchPropertyType\": \"ANY\",\n    \"searchQuery\": \"Bristol\",\n    \"searchUrl\": \"https://www.rightmove.co.uk/house-prices/bristol.html\",\n    \"totalSoldInSearch\": 144633,\n    \"landRegistryUpdated\": \"22 October 2026\",\n    \"scrapedAt\": \"2026-11-23T22:31:11.284Z\"\n  },\n  {\n    \"propertyId\": \"facdcc5c-52ac-47dc-a38a-213ee289f5f2\",\n    \"address\": \"50, Bath Buildings, Montpelier, Bristol BS6 5PU\",\n    \"postcode\": \"BS6 5PU\",\n    \"outcode\": \"BS6\",\n    \"propertyType\": \"FLAT\",\n    \"propertyTypeLabel\": \"Flat\",\n    \"bedrooms\": 2,\n    \"bathrooms\": 1,\n    \"lastSoldPrice\": 422975,\n    \"lastSoldPriceText\": \"£422,975\",\n    \"lastSoldDate\": \"2026-08-27\",\n    \"tenure\": \"LEASEHOLD\",\n    \"newBuild\": false,\n    \"previousSoldPrice\": 325000,\n    \"previousSoldDate\": \"2008-05-09\",\n    \"priceChange\": 97975,\n    \"priceChangePercent\": 30.1,\n    \"yearsSincePreviousSale\": 18.3,\n    \"salesCount\": 2,\n    \"transactions\": [\n      {\n        \"price\": 422975,\n        \"priceText\": \"£422,975\",\n        \"date\": \"2026-08-27\",\n        \"dateText\": \"27 Aug 2026\",\n        \"tenure\": \"LEASEHOLD\",\n        \"newBuild\": false\n      },\n      {\n        \"price\": 325000,\n        \"priceText\": \"£325,000\",\n        \"date\": \"2008-05-09\",\n        \"dateText\": \"9 May 2008\",\n        \"tenure\": \"FREEHOLD\",\n        \"newBuild\": false\n      }\n    ],\n    \"latitude\": 51.46646,\n    \"longitude\": -2.58866,\n    \"imageUrl\": \"https://media.rightmove.co.uk/property-photo/d3b3c5e47/87670980/d3b3c5e4761695b34f76f98f868cd4ad.jpeg\",\n    \"imageCount\": 8,\n    \"hasFloorPlan\": false,\n    \"url\": \"https://www.rightmove.co.uk/house-prices/details/facdcc5c-52ac-47dc-a38a-213ee289f5f2\",\n    \"position\": 2,\n    \"searchLocation\": \"Bristol\",\n    \"searchLocationType\": \"REGION\",\n    \"searchPropertyType\": \"ANY\",\n    \"searchQuery\": \"Bristol\",\n    \"searchUrl\": \"https://www.rightmove.co.uk/house-prices/bristol.html\",\n    \"totalSoldInSearch\": 144633,\n    \"landRegistryUpdated\": \"22 October 2026\",\n    \"scrapedAt\": \"2026-11-23T22:31:11.284Z\"\n  },\n  {\n    \"propertyId\": \"92fcecb1-26ae-4bea-9079-e77e626a0873\",\n    \"address\": \"48, Totshill Drive, Hartcliffe, Bristol BS13 0QX\",\n    \"postcode\": \"BS13 0QX\",\n    \"outcode\": \"BS13\",\n    \"propertyType\": \"TERRACED\",\n    \"propertyTypeLabel\": \"Terraced\",\n    \"bedrooms\": 2,\n    \"bathrooms\": null,\n    \"lastSoldPrice\": 247000,\n    \"lastSoldPriceText\": \"£247,000\",\n    \"lastSoldDate\": \"2026-08-26\",\n    \"tenure\": \"FREEHOLD\",\n    \"newBuild\": false,\n    \"previousSoldPrice\": 205000,\n    \"previousSoldDate\": \"2021-04-09\",\n    \"priceChange\": 42000,\n    \"priceChangePercent\": 20.5,\n    \"yearsSincePreviousSale\": 5.4,\n    \"salesCount\": 4,\n    \"transactions\": [\n      {\n        \"price\": 247000,\n        \"priceText\": \"£247,000\",\n        \"date\": \"2026-08-26\",\n        \"dateText\": \"26 Aug 2026\",\n        \"tenure\": \"FREEHOLD\",\n        \"newBuild\": false\n      },\n      {\n        \"price\": 205000,\n        \"priceText\": \"£205,000\",\n        \"date\": \"2021-04-09\",\n        \"dateText\": \"9 Apr 2021\",\n        \"tenure\": \"FREEHOLD\",\n        \"newBuild\": false\n      },\n      {\n        \"price\": 160000,\n        \"priceText\": \"£160,000\",\n        \"date\": \"2016-08-26\",\n        \"dateText\": \"26 Aug 2016\",\n        \"tenure\": \"FREEHOLD\",\n        \"newBuild\": false\n      },\n      {\n        \"price\": 75000,\n        \"priceText\": \"£75,000\",\n        \"date\": \"2003-01-24\",\n        \"dateText\": \"24 Jan 2003\",\n        \"tenure\": \"FREEHOLD\",\n        \"newBuild\": false\n      }\n    ],\n    \"latitude\": 51.40548,\n    \"longitude\": -2.58753,\n    \"imageUrl\": \"https://media.rightmove.co.uk/property-photo/47a30740b/169406255/47a30740b3a523714530a2a53c70d30a.jpeg\",\n    \"imageCount\": 11,\n    \"hasFloorPlan\": true,\n    \"url\": \"https://www.rightmove.co.uk/house-prices/details/92fcecb1-26ae-4bea-9079-e77e626a0873\",\n    \"position\": 3,\n    \"searchLocation\": \"Bristol\",\n    \"searchLocationType\": \"REGION\",\n    \"searchPropertyType\": \"ANY\",\n    \"searchQuery\": \"Bristol\",\n    \"searchUrl\": \"https://www.rightmove.co.uk/house-prices/bristol.html\",\n    \"totalSoldInSearch\": 144633,\n    \"landRegistryUpdated\": \"22 October 2026\",\n    \"scrapedAt\": \"2026-11-23T22:31:11.284Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Austria Real Estate Scraper - wohnnet.at Rent & Buy Listings",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"regions\": [\n    \"wien\"\n  ],\n  \"categories\": [\n    \"mietwohnungen\"\n  ],\n  \"maxResultsPerSearch\": 10,\n  \"includeDetails\": false,\n  \"dealType\": \"any\",\n  \"minPrice\": 0,\n  \"maxPrice\": 0,\n  \"minArea\": 0,\n  \"maxArea\": 0,\n  \"minRooms\": 0,\n  \"maxRooms\": 0,\n  \"excludeNewBuild\": false,\n  \"maxConcurrency\": 4,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~wohnnet-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~wohnnet-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Austria real estate scraper for wohnnet.at: flats and houses to rent or buy, plots and commercial property in Vienna and every state. EUR price, price per m², area, rooms, postcode, agency; optional energy class, operating costs, deposit. Schedule it for new listings. $0.75 per 1,000, no start fee.\n\n**Pricing:** pay per result ($0.75 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/wohnnet-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~wohnnet-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/wohnnet-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"regions\": [\n    \"wien\"\n  ],\n  \"categories\": [\n    \"mietwohnungen\"\n  ],\n  \"maxResultsPerSearch\": 10,\n  \"includeDetails\": false,\n  \"dealType\": \"any\",\n  \"minPrice\": 0,\n  \"maxPrice\": 0,\n  \"minArea\": 0,\n  \"maxArea\": 0,\n  \"minRooms\": 0,\n  \"maxRooms\": 0,\n  \"excludeNewBuild\": false,\n  \"maxConcurrency\": 4,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~wohnnet-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~wohnnet-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Austria real estate scraper for wohnnet.at: flats and houses to rent or buy, plots and commercial property in Vienna and every state. EUR price, price per m², area, rooms, postcode, agency; optional energy class, operating costs, deposit. Schedule it for new listings. $0.75 per 1,000, no start fee.\n\n**Pricing:** pay per result ($0.75 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/wohnnet-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~wohnnet-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/wohnnet-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"listingId\": \"297434377\",\n    \"url\": \"https://www.wohnnet.at/immobilien/mietwohnung-1030-wien-landstrasse-miete-2-zimmer-297434377\",\n    \"title\": \"Helle 2-Zimmer-Wohnung, Balkon & Grünblick im Palais Rosé\",\n    \"dealType\": \"rent\",\n    \"propertyType\": \"Mietwohnung\",\n    \"propertyTypes\": [\n      \"Mietwohnung\"\n    ],\n    \"isNewBuild\": false,\n    \"price\": \"1.329 €\",\n    \"priceValue\": 1329,\n    \"currency\": \"EUR\",\n    \"priceOnRequest\": false,\n    \"pricePerSqm\": 21.79,\n    \"areaSqm\": 61,\n    \"rooms\": 2,\n    \"postalCode\": \"1030\",\n    \"locality\": \"Wien\",\n    \"features\": [\n      \"Virtueller Rundgang\",\n      \"Balkon\",\n      \"Terrasse\"\n    ],\n    \"photoCount\": 23,\n    \"coverImageUrl\": \"https://api.wohnnet.at/v1/images?path=%2Fbilder%2Fbug%2F_thumb_4e8cbeeb285daac678f45b61748ea9bb_Fc_Ltl_M4kwbrkuAoF86FK8iyqsaKt.png_fc_h600_w800_BYUqgPF8REwotNdySm1fn9.jpg.jpg&width=600&height=450&method=crop\",\n    \"agencyName\": \"teamneunzehn-Gruppe\",\n    \"agencyLogoUrl\": \"https://api.wohnnet.at/v1/images?path=%2Fpictures%2F210815157%2F1563441281_teamneunzehn-logo.jpg&width=80&height=40&method=crop\",\n    \"description\": null,\n    \"datePosted\": null,\n    \"livingAreaSqm\": null,\n    \"usableAreaSqm\": null,\n    \"plotAreaSqm\": null,\n    \"bathrooms\": null,\n    \"toilets\": null,\n    \"heating\": null,\n    \"heatingDemandKwh\": null,\n    \"energyClass\": null,\n    \"fGEE\": null,\n    \"fGEEClass\": null,\n    \"operatingCosts\": null,\n    \"deposit\": null,\n    \"commission\": null,\n    \"buildYear\": null,\n    \"availableFrom\": null,\n    \"params\": {},\n    \"imageUrls\": [],\n    \"vendorName\": \"teamneunzehn-Gruppe\",\n    \"vendorId\": null,\n    \"vendorUrl\": null,\n    \"inputSearch\": \"wien\",\n    \"searchPage\": \"Mietwohnungen in Wien\",\n    \"position\": 1,\n    \"sourceUrl\": \"https://www.wohnnet.at/immobilien/mietwohnungen/wien/\",\n    \"scrapedAt\": \"2026-11-21T18:57:18.423Z\"\n  },\n  {\n    \"listingId\": \"297433166\",\n    \"url\": \"https://www.wohnnet.at/immobilien/mietwohnung-1030-wien-landstrasse-miete-3-zimmer-297433166\",\n    \"title\": \"Jetzt noch Ihre Wunschwohnung im Village im Dritten sichern – Erstbezug ab sofort !\",\n    \"dealType\": \"rent\",\n    \"propertyType\": \"Mietwohnung\",\n    \"propertyTypes\": [\n      \"Mietwohnung\"\n    ],\n    \"isNewBuild\": false,\n    \"price\": \"1.929 €\",\n    \"priceValue\": 1929,\n    \"currency\": \"EUR\",\n    \"priceOnRequest\": false,\n    \"pricePerSqm\": 23.52,\n    \"areaSqm\": 82,\n    \"rooms\": 3,\n    \"postalCode\": \"1030\",\n    \"locality\": \"Wien\",\n    \"features\": [\n      \"Virtueller Rundgang\",\n      \"Balkon\",\n      \"Terrasse\"\n    ],\n    \"photoCount\": 25,\n    \"coverImageUrl\": \"https://api.wohnnet.at/v1/images?path=%2Fbilder%2Fbug%2F_thumb_d3b0eb00e5a8d2cdc100b01f2266743c_Fc_Ltl_M4kwbrkuAoF86FK8iyqsaKt.png_fc_h600_w800_cuHMTydn9kwZFCKQNbhXRR.jpg.jpg&width=600&height=450&method=crop\",\n    \"agencyName\": \"teamneunzehn-Gruppe\",\n    \"agencyLogoUrl\": \"https://api.wohnnet.at/v1/images?path=%2Fpictures%2F210815157%2F1563441281_teamneunzehn-logo.jpg&width=80&height=40&method=crop\",\n    \"description\": null,\n    \"datePosted\": null,\n    \"livingAreaSqm\": null,\n    \"usableAreaSqm\": null,\n    \"plotAreaSqm\": null,\n    \"bathrooms\": null,\n    \"toilets\": null,\n    \"heating\": null,\n    \"heatingDemandKwh\": null,\n    \"energyClass\": null,\n    \"fGEE\": null,\n    \"fGEEClass\": null,\n    \"operatingCosts\": null,\n    \"deposit\": null,\n    \"commission\": null,\n    \"buildYear\": null,\n    \"availableFrom\": null,\n    \"params\": {},\n    \"imageUrls\": [],\n    \"vendorName\": \"teamneunzehn-Gruppe\",\n    \"vendorId\": null,\n    \"vendorUrl\": null,\n    \"inputSearch\": \"wien\",\n    \"searchPage\": \"Mietwohnungen in Wien\",\n    \"position\": 2,\n    \"sourceUrl\": \"https://www.wohnnet.at/immobilien/mietwohnungen/wien/\",\n    \"scrapedAt\": \"2026-11-21T18:57:18.434Z\"\n  },\n  {\n    \"listingId\": \"297461818\",\n    \"url\": \"https://www.wohnnet.at/immobilien/mietwohnung-1030-wien-landstrasse-miete-4-zimmer-297461818\",\n    \"title\": \"| PALAIS ROSE | BAUFELD 1 | MIETE | BEZUGSBEREIT AB 1.NOVEMBER 2026 | VILLAGE IM DRITTEN\",\n    \"dealType\": \"rent\",\n    \"propertyType\": \"Mietwohnung\",\n    \"propertyTypes\": [\n      \"Mietwohnung\"\n    ],\n    \"isNewBuild\": false,\n    \"price\": \"2.649 €\",\n    \"priceValue\": 2649,\n    \"currency\": \"EUR\",\n    \"priceOnRequest\": false,\n    \"pricePerSqm\": 25.23,\n    \"areaSqm\": 105,\n    \"rooms\": 4,\n    \"postalCode\": \"1030\",\n    \"locality\": \"Wien\",\n    \"features\": [\n      \"Balkon\",\n      \"Terrasse\"\n    ],\n    \"photoCount\": 16,\n    \"coverImageUrl\": \"https://api.wohnnet.at/v1/images?path=%2Fbilder%2Fbug%2F_thumb_3c8b49666da879a1ba4760f9cb0c965b_Fc_Ltr_MASe-I5_eG1.png_fc_h600_w800_MGqYRfe8PW38RukBF67TE4.jpg.jpg&width=600&height=450&method=crop\",\n    \"agencyName\": \"DECUS Immobilien GmbH\",\n    \"agencyLogoUrl\": \"https://api.wohnnet.at/v1/images?path=%2Fpictures%2F210815157%2F1557217183_decus_immobilien.jpg&width=80&height=40&method=crop\",\n    \"description\": null,\n    \"datePosted\": null,\n    \"livingAreaSqm\": null,\n    \"usableAreaSqm\": null,\n    \"plotAreaSqm\": null,\n    \"bathrooms\": null,\n    \"toilets\": null,\n    \"heating\": null,\n    \"heatingDemandKwh\": null,\n    \"energyClass\": null,\n    \"fGEE\": null,\n    \"fGEEClass\": null,\n    \"operatingCosts\": null,\n    \"deposit\": null,\n    \"commission\": null,\n    \"buildYear\": null,\n    \"availableFrom\": null,\n    \"params\": {},\n    \"imageUrls\": [],\n    \"vendorName\": \"DECUS Immobilien GmbH\",\n    \"vendorId\": null,\n    \"vendorUrl\": null,\n    \"inputSearch\": \"wien\",\n    \"searchPage\": \"Mietwohnungen in Wien\",\n    \"position\": 3,\n    \"sourceUrl\": \"https://www.wohnnet.at/immobilien/mietwohnungen/wien/\",\n    \"scrapedAt\": \"2026-11-21T18:57:18.440Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "France Sold Property Prices Scraper - DVF House Prices",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cities\": [\n    \"Bordeaux\"\n  ],\n  \"propertyTypes\": [\n    \"house\",\n    \"apartment\"\n  ],\n  \"saleTypes\": [\n    \"sale\",\n    \"off-plan\"\n  ],\n  \"minPrice\": 0,\n  \"maxPrice\": 0,\n  \"minLivingArea\": 0,\n  \"maxLivingArea\": 0,\n  \"minRooms\": 0,\n  \"minPricePerM2\": 0,\n  \"maxPricePerM2\": 0,\n  \"includeLines\": false,\n  \"maxSalesPerLocation\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~france-property-sold-prices-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~france-property-sold-prices-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "France sold property prices from DVF, the official register of every property sale: date, price, EUR per m2, house / flat / land, living area, rooms, land area, address, coordinates. Bulk cities, postcodes, departments; 2021 to 2026. $0.30 per 1,000.\n\n**Pricing:** pay per result ($0.30 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/france-property-sold-prices-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~france-property-sold-prices-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/france-property-sold-prices-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cities\": [\n    \"Bordeaux\"\n  ],\n  \"propertyTypes\": [\n    \"house\",\n    \"apartment\"\n  ],\n  \"saleTypes\": [\n    \"sale\",\n    \"off-plan\"\n  ],\n  \"minPrice\": 0,\n  \"maxPrice\": 0,\n  \"minLivingArea\": 0,\n  \"maxLivingArea\": 0,\n  \"minRooms\": 0,\n  \"minPricePerM2\": 0,\n  \"maxPricePerM2\": 0,\n  \"includeLines\": false,\n  \"maxSalesPerLocation\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~france-property-sold-prices-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~france-property-sold-prices-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "France sold property prices from DVF, the official register of every property sale: date, price, EUR per m2, house / flat / land, living area, rooms, land area, address, coordinates. Bulk cities, postcodes, departments; 2021 to 2026. $0.30 per 1,000.\n\n**Pricing:** pay per result ($0.30 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/france-property-sold-prices-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~france-property-sold-prices-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/france-property-sold-prices-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"saleId\": \"2026-186336\",\n    \"saleDate\": \"2026-06-30\",\n    \"saleType\": \"sale\",\n    \"natureMutation\": \"Vente\",\n    \"price\": 236000,\n    \"pricePerM2\": 3806,\n    \"propertyType\": \"apartment\",\n    \"typesInSale\": [\n      \"Appartement\"\n    ],\n    \"dwellings\": 1,\n    \"livingArea\": 62,\n    \"carrezArea\": 62.59,\n    \"builtArea\": 62,\n    \"rooms\": 3,\n    \"landArea\": null,\n    \"landUse\": [],\n    \"outbuildings\": 0,\n    \"commercialUnits\": 0,\n    \"lots\": [\n      \"556\"\n    ],\n    \"lotCount\": 1,\n    \"address\": \"108 B CRS SAINT LOUIS\",\n    \"postcode\": \"33300\",\n    \"city\": \"Bordeaux\",\n    \"communeCode\": \"33063\",\n    \"department\": \"33\",\n    \"parcelIds\": [\n      \"33063000RO0055\"\n    ],\n    \"latitude\": 44.86077210325275,\n    \"longitude\": -0.5660806999999991,\n    \"googleMapsUrl\": \"https://www.google.com/maps?q=44.86077210325275,-0.5660806999999991\",\n    \"dataYear\": \"2026\",\n    \"searchInput\": \"Bordeaux (default)\",\n    \"attribution\": \"Source: DGFiP, Demandes de valeurs foncières géolocalisées (Etalab, data.gouv.fr), Licence Ouverte 2.0.\",\n    \"scrapedAt\": \"2026-11-24T18:35:06.420Z\"\n  },\n  {\n    \"saleId\": \"2026-186165\",\n    \"saleDate\": \"2026-06-30\",\n    \"saleType\": \"sale\",\n    \"natureMutation\": \"Vente\",\n    \"price\": 315000,\n    \"pricePerM2\": null,\n    \"propertyType\": \"apartment\",\n    \"typesInSale\": [\n      \"Appartement\"\n    ],\n    \"dwellings\": 2,\n    \"livingArea\": 48,\n    \"carrezArea\": null,\n    \"builtArea\": 48,\n    \"rooms\": 2,\n    \"landArea\": 60,\n    \"landUse\": [\n      \"sols\"\n    ],\n    \"outbuildings\": 0,\n    \"commercialUnits\": 0,\n    \"lots\": [],\n    \"lotCount\": 0,\n    \"address\": \"23 RUE LAFONTAINE\",\n    \"postcode\": \"33800\",\n    \"city\": \"Bordeaux\",\n    \"communeCode\": \"33063\",\n    \"department\": \"33\",\n    \"parcelIds\": [\n      \"33063000CT0486\"\n    ],\n    \"latitude\": 44.82694098935424,\n    \"longitude\": -0.5712681999999989,\n    \"googleMapsUrl\": \"https://www.google.com/maps?q=44.82694098935424,-0.5712681999999989\",\n    \"dataYear\": \"2026\",\n    \"searchInput\": \"Bordeaux (default)\",\n    \"attribution\": \"Source: DGFiP, Demandes de valeurs foncières géolocalisées (Etalab, data.gouv.fr), Licence Ouverte 2.0.\",\n    \"scrapedAt\": \"2026-11-24T18:35:06.420Z\"\n  },\n  {\n    \"saleId\": \"2026-186234\",\n    \"saleDate\": \"2026-06-30\",\n    \"saleType\": \"sale\",\n    \"natureMutation\": \"Vente\",\n    \"price\": 346260,\n    \"pricePerM2\": 3329,\n    \"propertyType\": \"apartment\",\n    \"typesInSale\": [\n      \"Appartement\"\n    ],\n    \"dwellings\": 1,\n    \"livingArea\": 104,\n    \"carrezArea\": null,\n    \"builtArea\": 104,\n    \"rooms\": 4,\n    \"landArea\": null,\n    \"landUse\": [],\n    \"outbuildings\": 0,\n    \"commercialUnits\": 0,\n    \"lots\": [\n      \"50\"\n    ],\n    \"lotCount\": 1,\n    \"address\": \"25 ALL HAUSSMANN\",\n    \"postcode\": \"33300\",\n    \"city\": \"Bordeaux\",\n    \"communeCode\": \"33063\",\n    \"department\": \"33\",\n    \"parcelIds\": [\n      \"33063000RM0145\"\n    ],\n    \"latitude\": 44.864460991614365,\n    \"longitude\": -0.5706353499999988,\n    \"googleMapsUrl\": \"https://www.google.com/maps?q=44.864460991614365,-0.5706353499999988\",\n    \"dataYear\": \"2026\",\n    \"searchInput\": \"Bordeaux (default)\",\n    \"attribution\": \"Source: DGFiP, Demandes de valeurs foncières géolocalisées (Etalab, data.gouv.fr), Licence Ouverte 2.0.\",\n    \"scrapedAt\": \"2026-11-24T18:35:06.420Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Rightmove Overseas Property Scraper - Spain, France, Portugal",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"locations\": [\n    \"Costa del Sol\",\n    \"Algarve\"\n  ],\n  \"currency\": \"GBP\",\n  \"sortBy\": \"newest\",\n  \"includeUnderOffer\": false,\n  \"includeDetails\": false,\n  \"deepSearch\": false,\n  \"maxResultsPerSearch\": 10,\n  \"maxResults\": 0,\n  \"maxConcurrency\": 4,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~rightmove-overseas-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~rightmove-overseas-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Rightmove Overseas scraper: property for sale abroad (Spain, France, Portugal, Cyprus, Dubai, Florida, 100+ places). One row per property: price in listing currency + GBP / EUR / USD, beds, type, size, address, lat/lng, agent phone. $0.50 per 1,000 properties, no start fee.\n\n**Pricing:** pay per result ($0.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/rightmove-overseas-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~rightmove-overseas-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/rightmove-overseas-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"locations\": [\n    \"Costa del Sol\",\n    \"Algarve\"\n  ],\n  \"currency\": \"GBP\",\n  \"sortBy\": \"newest\",\n  \"includeUnderOffer\": false,\n  \"includeDetails\": false,\n  \"deepSearch\": false,\n  \"maxResultsPerSearch\": 10,\n  \"maxResults\": 0,\n  \"maxConcurrency\": 4,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~rightmove-overseas-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~rightmove-overseas-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Rightmove Overseas scraper: property for sale abroad (Spain, France, Portugal, Cyprus, Dubai, Florida, 100+ places). One row per property: price in listing currency + GBP / EUR / USD, beds, type, size, address, lat/lng, agent phone. $0.50 per 1,000 properties, no start fee.\n\n**Pricing:** pay per result ($0.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/rightmove-overseas-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~rightmove-overseas-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/rightmove-overseas-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": \"95768010\",\n    \"url\": \"https://www.rightmove.co.uk/properties/95768010\",\n    \"address\": \"Nerja, Málaga, Andalusia\",\n    \"countryCode\": \"ES\",\n    \"country\": \"Spain\",\n    \"addressParts\": [\n      \"Nerja\",\n      \"Málaga\",\n      \"Andalusia\"\n    ],\n    \"propertyType\": \"3 bedroom semi-detached house\",\n    \"propertySubType\": \"Semi-Detached\",\n    \"bedrooms\": 3,\n    \"bathrooms\": 3,\n    \"price\": 595000,\n    \"currency\": \"EUR\",\n    \"priceText\": \"€595,000\",\n    \"priceQualifier\": null,\n    \"convertedPrice\": null,\n    \"convertedCurrency\": null,\n    \"convertedPriceText\": null,\n    \"status\": null,\n    \"isUnderOffer\": false,\n    \"isReduced\": false,\n    \"listingUpdateReason\": \"new\",\n    \"listingUpdateDate\": \"2026-11-24T09:40:13Z\",\n    \"addedOrReduced\": \"Added today\",\n    \"addedOn\": \"2026-11-24T09:34:40Z\",\n    \"updatedOn\": \"2026-11-24T09:40:13Z\",\n    \"size\": \"1,905 sq. ft.\",\n    \"sizeSqFt\": 1905,\n    \"summary\": \"This exquisite 3-bedroom, 3-bathroom villa is located within the exclusive El Mirador Spa & Wellness Resort on the picturesque Costa del Sol.\",\n    \"keyFeatures\": [],\n    \"isFeatured\": false,\n    \"isPremiumListing\": false,\n    \"isNewDevelopment\": false,\n    \"isCommercial\": false,\n    \"isAuction\": false,\n    \"hasFloorplan\": false,\n    \"hasVirtualTour\": false,\n    \"imageCount\": 35,\n    \"mainImage\": \"https://media.rightmove.co.uk/dir/crop/10:9-16:9/property-photo/a99f6482b/95768010/a99f6482b21687b32a6130bc690fd320_max_476x317.jpeg\",\n    \"images\": [\n      \"https://media.rightmove.co.uk/property-photo/a99f6482b/95768010/a99f6482b21687b32a6130bc690fd320.jpeg\",\n      \"https://media.rightmove.co.uk/property-photo/5caa6056d/95768010/5caa6056dab77bf78233399e83ba4cfc.jpeg\",\n      \"https://media.rightmove.co.uk/property-photo/97198cb12/95768010/97198cb12ede2b5bf50f76fbacd6df9a.jpeg\"\n    ],\n    \"latitude\": 36.74909,\n    \"longitude\": -3.8887,\n    \"agentName\": \"Competa Properties S.L.\",\n    \"agentBranch\": \"Competa Properties S.L., Malaga\",\n    \"agentBranchId\": \"186224\",\n    \"agentPhone\": \"020 3889 1406\",\n    \"agentUrl\": \"https://www.rightmove.co.uk/estate-agents/agent/Competa-Properties-SL/Malaga-186224.html\",\n    \"agentLogo\": \"https://media.rightmove.co.uk/partner-logo/19421090-LOGO-1765966307.png\",\n    \"agentIsDeveloper\": false,\n    \"detailsIncluded\": true,\n    \"pricePerSqFtText\": \"£312.34 per sq ft\",\n    \"title\": \"3 bedroom semi-detached house for sale in Nerja, Málaga, Andalusia, Spain\",\n    \"description\": \"This exquisite 3-bedroom, 3-bathroom villa is located within the exclusive El Mirador Spa & Wellness Resort on the picturesque Costa del Sol. Designed with a perfect balance of contemporary Scandinavian style and Mediterranean charm, the home offers a bright and spacious layout, where every detail h...\",\n    \"sizeSqFtMax\": 1905,\n    \"sizeSqM\": 177,\n    \"sizeSqMMax\": 177,\n    \"nearestAirports\": [\n      {\n        \"name\": \"Málaga\",\n        \"type\": \"INTERNATIONAL\",\n        \"distanceMiles\": 34.2\n      },\n      {\n        \"name\": \"Almería\",\n        \"type\": \"INTERNATIONAL\",\n        \"distanceMiles\": 85.3\n      },\n      {\n        \"name\": \"Gibraltar (North Front)\",\n        \"type\": \"INTERNATIONAL\",\n        \"distanceMiles\": 91.4\n      }\n    ],\n    \"floorplans\": [],\n    \"brochures\": [],\n    \"virtualTours\": [],\n    \"locationPrecision\": \"APPROXIMATE_RADIUS\",\n    \"hasParking\": true,\n    \"hasGarden\": true,\n    \"agentCompany\": \"Competa Properties S.L.\",\n    \"agentAddress\": \"Competa Properties S.L Avendia De Sayalonga 24 Competa/Malaga 29754\",\n    \"agentPhoneInternational\": \"0034952516107\",\n    \"agentDescription\": \"Cómpeta Properties S.L. – Country properties in peaceful rural countryside & houses or apartments in bustling towns.- Your first stop in the village. .\\nWe are a well established and professional estat\",\n    \"position\": 10,\n    \"searchLocation\": \"Costa del Sol\",\n    \"searchLocationId\": \"WORLD_REGION^221231\",\n    \"sourceType\": \"location\",\n    \"sourceQuery\": \"Costa del Sol\",\n    \"totalInSearch\": 27563,\n    \"displayCurrency\": \"EUR\",\n    \"scrapedAt\": \"2026-11-24T10:31:46.348Z\"\n  },\n  {\n    \"id\": \"95785407\",\n    \"url\": \"https://www.rightmove.co.uk/properties/95785407\",\n    \"address\": \"Andalucia, Malaga, Marbella\",\n    \"countryCode\": \"ES\",\n    \"country\": \"Spain\",\n    \"addressParts\": [\n      \"Andalucia\",\n      \"Malaga\",\n      \"Marbella\"\n    ],\n    \"propertyType\": \"2 bedroom apartment\",\n    \"propertySubType\": \"Apartment\",\n    \"bedrooms\": 2,\n    \"bathrooms\": 2,\n    \"price\": 795000,\n    \"currency\": \"EUR\",\n    \"priceText\": \"€795,000\",\n    \"priceQualifier\": null,\n    \"convertedPrice\": null,\n    \"convertedCurrency\": null,\n    \"convertedPriceText\": null,\n    \"status\": null,\n    \"isUnderOffer\": false,\n    \"isReduced\": false,\n    \"listingUpdateReason\": \"new\",\n    \"listingUpdateDate\": \"2026-11-24T09:41:06Z\",\n    \"addedOrReduced\": \"Added today\",\n    \"addedOn\": \"2026-11-24T09:35:52Z\",\n    \"updatedOn\": \"2026-11-24T09:41:06Z\",\n    \"size\": \"2,228 sq. ft.\",\n    \"sizeSqFt\": 2228,\n    \"summary\": \"2 BED 2 BATH APARTMENT. Close to Golf with 24hr security\",\n    \"keyFeatures\": [\n      \"2 bedrooms\",\n      \"House area: 207 sqm\",\n      \"Swimming Pool\",\n      \"Air conditioning\",\n      \"2 bathrooms\"\n    ],\n    \"isFeatured\": false,\n    \"isPremiumListing\": false,\n    \"isNewDevelopment\": false,\n    \"isCommercial\": false,\n    \"isAuction\": false,\n    \"hasFloorplan\": false,\n    \"hasVirtualTour\": false,\n    \"imageCount\": 42,\n    \"mainImage\": \"https://media.rightmove.co.uk/dir/crop/10:9-16:9/property-photo/36b5cd18e/95785407/36b5cd18e02f66218e2ed8caab049b33_max_476x317.jpeg\",\n    \"images\": [\n      \"https://media.rightmove.co.uk/property-photo/36b5cd18e/95785407/36b5cd18e02f66218e2ed8caab049b33.jpeg\",\n      \"https://media.rightmove.co.uk/property-photo/b18ad9c93/95785407/b18ad9c93f059d16c43242ca3ccddfbe.jpeg\",\n      \"https://media.rightmove.co.uk/property-photo/6c6992cb1/95785407/6c6992cb12a474761e95f6473c3ccd80.jpeg\"\n    ],\n    \"latitude\": 36.51468,\n    \"longitude\": -4.87064,\n    \"agentName\": \"Hilton Marblla SL\",\n    \"agentBranch\": \"Hilton Real Estate, Hilton Marbella\",\n    \"agentBranchId\": \"99853\",\n    \"agentPhone\": \"020 3893 3376\",\n    \"agentUrl\": \"https://www.rightmove.co.uk/estate-agents/agent/Hilton-Real-Estate/Hilton-Marbella-99853.html\",\n    \"agentLogo\": \"https://media.rightmove.co.uk/partner-logo/13472923-LOGO-1772466041634.jpg\",\n    \"agentIsDeveloper\": false,\n    \"detailsIncluded\": true,\n    \"pricePerSqFtText\": \"£356.82 per sq ft\",\n    \"title\": \"2 bedroom apartment for sale in Andalucia, Malaga, Marbella, Spain\",\n    \"description\": \"Spacious Two-Bedroom Apartment with 59 m² Terrace in Los Granados Golf, Nueva Andalucía\\r\\n\\r\\nLocated within the prestigious Los Granados Golf development in Las Brisas, Nueva Andalucía, this elegant two-bedroom apartment offers spacious interiors, a generous south-east-facing terrace and excellent res...\",\n    \"sizeSqFtMax\": 2228,\n    \"sizeSqM\": 207,\n    \"sizeSqMMax\": 207,\n    \"nearestAirports\": [\n      {\n        \"name\": \"Málaga\",\n        \"type\": \"INTERNATIONAL\",\n        \"distanceMiles\": 23.6\n      },\n      {\n        \"name\": \"Gibraltar (North Front)\",\n        \"type\": \"INTERNATIONAL\",\n        \"distanceMiles\": 36.8\n      },\n      {\n        \"name\": \"Jerez\",\n        \"type\": \"INTERNATIONAL\",\n        \"distanceMiles\": 68\n      },\n      {\n        \"name\": \"Sevilla (San Pablo)\",\n        \"type\": \"INTERNATIONAL\",\n        \"distanceMiles\": 83.9\n      }\n    ],\n    \"floorplans\": [],\n    \"brochures\": [],\n    \"virtualTours\": [],\n    \"locationPrecision\": \"APPROXIMATE_RADIUS\",\n    \"hasParking\": true,\n    \"hasGarden\": true,\n    \"agentCompany\": \"Hilton Marbella\",\n    \"agentAddress\": \"Andasol Business Centre, Office 4 and 5, Marbella 29604\",\n    \"agentPhoneInternational\": \"0034711001077\",\n    \"agentDescription\": \"At Hilton Real Estate, we specialise in connecting people with exceptional properties along the Costa del Sol, Costa Blanca and Costa Cálida. From stunning coastal villas to modern apartments and inve\",\n    \"position\": 9,\n    \"searchLocation\": \"Costa del Sol\",\n    \"searchLocationId\": \"WORLD_REGION^221231\",\n    \"sourceType\": \"location\",\n    \"sourceQuery\": \"Costa del Sol\",\n    \"totalInSearch\": 27563,\n    \"displayCurrency\": \"EUR\",\n    \"scrapedAt\": \"2026-11-24T10:31:46.530Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Spotahome Scraper - Monthly Rentals in Europe, Rooms & Flats",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cities\": [\n    \"madrid\",\n    \"barcelona\"\n  ],\n  \"propertyTypes\": [\n    \"all\"\n  ],\n  \"maxResultsPerSearch\": 10,\n  \"maxResults\": 0,\n  \"includeDetails\": false,\n  \"minPrice\": 0,\n  \"maxPrice\": 0,\n  \"minBedrooms\": 0,\n  \"billsIncludedOnly\": false,\n  \"verifiedOnly\": false,\n  \"instantBookingOnly\": false,\n  \"noDepositOnly\": false,\n  \"maxConcurrency\": 3,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~spotahome-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~spotahome-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Spotahome scraper for furnished mid-term rentals in 230+ European cities (Madrid, Barcelona, London, Paris, Rome, Milan, Lisbon, Dublin...): flats, rooms, studios, residences. One row per listing: monthly rent, bills, move-in date, address, GPS; optional deposit, stay rules. $0.40 per 1,000.\n\n**Pricing:** pay per result ($0.40 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/spotahome-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~spotahome-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/spotahome-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cities\": [\n    \"madrid\",\n    \"barcelona\"\n  ],\n  \"propertyTypes\": [\n    \"all\"\n  ],\n  \"maxResultsPerSearch\": 10,\n  \"maxResults\": 0,\n  \"includeDetails\": false,\n  \"minPrice\": 0,\n  \"maxPrice\": 0,\n  \"minBedrooms\": 0,\n  \"billsIncludedOnly\": false,\n  \"verifiedOnly\": false,\n  \"instantBookingOnly\": false,\n  \"noDepositOnly\": false,\n  \"maxConcurrency\": 3,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~spotahome-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~spotahome-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Spotahome scraper for furnished mid-term rentals in 230+ European cities (Madrid, Barcelona, London, Paris, Rome, Milan, Lisbon, Dublin...): flats, rooms, studios, residences. One row per listing: monthly rent, bills, move-in date, address, GPS; optional deposit, stay rules. $0.40 per 1,000.\n\n**Pricing:** pay per result ($0.40 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/spotahome-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~spotahome-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/spotahome-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"listingId\": \"432720\",\n    \"adId\": \"432719\",\n    \"url\": \"https://www.spotahome.com/madrid/for-rent:rooms/432720\",\n    \"title\": \"Room in shared 6-bedroom flat for rent in Palacio, Madrid\",\n    \"listingType\": \"room\",\n    \"siteType\": \"room_shared\",\n    \"price\": 700,\n    \"priceMax\": 700,\n    \"priceText\": \"700\",\n    \"currency\": \"EUR\",\n    \"pricePeriod\": \"month\",\n    \"billsIncluded\": \"none\",\n    \"availableFrom\": \"2026-12-31\",\n    \"city\": \"Madrid\",\n    \"citySlug\": \"madrid\",\n    \"countryCode\": \"ES\",\n    \"street\": \"Calle de Isabel la Católica\",\n    \"postalCode\": \"28013\",\n    \"latitude\": 40.42106,\n    \"longitude\": -3.70965,\n    \"areaSqm\": 140,\n    \"roomAreaSqm\": null,\n    \"bedrooms\": 6,\n    \"bathrooms\": 2,\n    \"verified\": true,\n    \"instantBooking\": false,\n    \"noSecurityDeposit\": false,\n    \"depositProtection\": false,\n    \"bestChoice\": false,\n    \"allowsPermanentContract\": false,\n    \"discounts\": [],\n    \"landlordScore\": 380,\n    \"landlordBookings\": 927,\n    \"unitsInListing\": null,\n    \"photoCount\": 56,\n    \"coverImageUrl\": \"https://photos.spotahome.com/pt_640_480/b0cfbf32c6ba47483555d19eec8599cac5c1345e94bb0643299480a4.webp\",\n    \"imageUrls\": [\n      \"https://photos.spotahome.com/pt_640_480/b0cfbf32c6ba47483555d19eec8599cac5c1345e94bb0643299480a4.webp\",\n      \"https://photos.spotahome.com/pt_640_480/90d7e830c818f762cbf88674ff790666a72b8d934f5adda40d27fbb4.webp\",\n      \"https://photos.spotahome.com/pt_640_480/6c61edbd2f21c817543b84cdf919b812e3c98c10b151f5ea812081dd.webp\"\n    ],\n    \"description\": \"This is a fantastic opportunity to rent a furnished room in a shared 6-bedroom apartment located in the iconic Palacio neighborhood of Madrid. The apartment is professionally maintained and features modern furnishings, an equipped kitchen, and convenient access via an elevator. Note that the landlor...\",\n    \"inputSearch\": \"madrid\",\n    \"searchPage\": \"Furnished Rentals in Madrid: Apartments/Flats & Rooms for Monthly Renting\",\n    \"minStayDays\": null,\n    \"maxStayDays\": null,\n    \"contractType\": null,\n    \"contractDurationTypes\": [],\n    \"cancellationPolicy\": null,\n    \"depositType\": null,\n    \"depositMonths\": null,\n    \"depositAmount\": null,\n    \"adminFeeType\": null,\n    \"adminFee\": null,\n    \"billsIncludedList\": [],\n    \"billsNotIncludedList\": [],\n    \"floor\": null,\n    \"petsAllowed\": null,\n    \"smokingAllowed\": null,\n    \"couplesAllowed\": null,\n    \"minAge\": null,\n    \"maxAge\": null,\n    \"suitableFor\": [],\n    \"requiredDocuments\": [],\n    \"amenities\": [],\n    \"moveInDateRanges\": [],\n    \"availabilityRefreshedAt\": null,\n    \"bookingResponseDays\": null,\n    \"landlordName\": null,\n    \"landlordType\": null,\n    \"landlordListings\": null,\n    \"landlordSince\": null,\n    \"landlordResponseTime\": null,\n    \"landlordResponseRate\": null,\n    \"landlordLanguages\": [],\n    \"views\": null,\n    \"favorites\": null,\n    \"reviewCount\": null,\n    \"reviewRating\": null,\n    \"videoUrl\": null,\n    \"whatWeLiked\": null,\n    \"thingsToKeepInMind\": null,\n    \"transportation\": null,\n    \"floorplanUrls\": [],\n    \"roomsInApartment\": [],\n    \"position\": 1,\n    \"sourceUrl\": \"https://www.spotahome.com/s/madrid\",\n    \"scrapedAt\": \"2026-11-22T15:52:04.131Z\"\n  },\n  {\n    \"listingId\": \"1527975\",\n    \"adId\": \"1527974\",\n    \"url\": \"https://www.spotahome.com/madrid/for-rent:rooms/1527975\",\n    \"title\": \"Room in shared 5-bedroom flat in Ríos Rosas, Madrid\",\n    \"listingType\": \"room\",\n    \"siteType\": \"room_shared\",\n    \"price\": 500,\n    \"priceMax\": 500,\n    \"priceText\": \"500\",\n    \"currency\": \"EUR\",\n    \"pricePeriod\": \"month\",\n    \"billsIncluded\": \"all\",\n    \"availableFrom\": \"2027-01-01\",\n    \"city\": \"Madrid\",\n    \"citySlug\": \"madrid\",\n    \"countryCode\": \"ES\",\n    \"street\": \"C. del Robledillo\",\n    \"postalCode\": \"28003\",\n    \"latitude\": 40.4428,\n    \"longitude\": -3.69869,\n    \"areaSqm\": 100,\n    \"roomAreaSqm\": 7,\n    \"bedrooms\": 5,\n    \"bathrooms\": 2,\n    \"verified\": true,\n    \"instantBooking\": false,\n    \"noSecurityDeposit\": false,\n    \"depositProtection\": false,\n    \"bestChoice\": false,\n    \"allowsPermanentContract\": false,\n    \"discounts\": [],\n    \"landlordScore\": 380,\n    \"landlordBookings\": 97,\n    \"unitsInListing\": null,\n    \"photoCount\": 24,\n    \"coverImageUrl\": \"https://photos.spotahome.com/pt_640_480/4bc85259d8f3891958c6870f996b57c809f01b380692284922b4a716.webp\",\n    \"imageUrls\": [\n      \"https://photos.spotahome.com/pt_640_480/4bc85259d8f3891958c6870f996b57c809f01b380692284922b4a716.webp\",\n      \"https://photos.spotahome.com/pt_640_480/95771fb7e9e5195471c388d761cb8c3d545fd14f1221199d9a8c096d.webp\",\n      \"https://photos.spotahome.com/pt_640_480/61e17994a4780345d86325424cbe50a122535138b961cb291283feb1.webp\"\n    ],\n    \"description\": \"This is a fantastic opportunity to rent a room in a shared 5-bedroom apartment located in the Ríos Rosas neighborhood of Madrid. The property is fully furnished and features individual air conditioning units, a common washing machine, and an equipped kitchen including an oven. Electricity, water, ga...\",\n    \"inputSearch\": \"madrid\",\n    \"searchPage\": \"Furnished Rentals in Madrid: Apartments/Flats & Rooms for Monthly Renting\",\n    \"minStayDays\": null,\n    \"maxStayDays\": null,\n    \"contractType\": null,\n    \"contractDurationTypes\": [],\n    \"cancellationPolicy\": null,\n    \"depositType\": null,\n    \"depositMonths\": null,\n    \"depositAmount\": null,\n    \"adminFeeType\": null,\n    \"adminFee\": null,\n    \"billsIncludedList\": [],\n    \"billsNotIncludedList\": [],\n    \"floor\": null,\n    \"petsAllowed\": null,\n    \"smokingAllowed\": null,\n    \"couplesAllowed\": null,\n    \"minAge\": null,\n    \"maxAge\": null,\n    \"suitableFor\": [],\n    \"requiredDocuments\": [],\n    \"amenities\": [],\n    \"moveInDateRanges\": [],\n    \"availabilityRefreshedAt\": null,\n    \"bookingResponseDays\": null,\n    \"landlordName\": null,\n    \"landlordType\": null,\n    \"landlordListings\": null,\n    \"landlordSince\": null,\n    \"landlordResponseTime\": null,\n    \"landlordResponseRate\": null,\n    \"landlordLanguages\": [],\n    \"views\": null,\n    \"favorites\": null,\n    \"reviewCount\": null,\n    \"reviewRating\": null,\n    \"videoUrl\": null,\n    \"whatWeLiked\": null,\n    \"thingsToKeepInMind\": null,\n    \"transportation\": null,\n    \"floorplanUrls\": [],\n    \"roomsInApartment\": [],\n    \"position\": 2,\n    \"sourceUrl\": \"https://www.spotahome.com/s/madrid\",\n    \"scrapedAt\": \"2026-11-22T15:52:04.135Z\"\n  },\n  {\n    \"listingId\": \"431648\",\n    \"adId\": \"431647\",\n    \"url\": \"https://www.spotahome.com/madrid/for-rent:rooms/431648\",\n    \"title\": \"Room in shared 10-bedroom flat, Trafalgar, Madrid\",\n    \"listingType\": \"room\",\n    \"siteType\": \"room_shared\",\n    \"price\": 630,\n    \"priceMax\": 630,\n    \"priceText\": \"630\",\n    \"currency\": \"EUR\",\n    \"pricePeriod\": \"month\",\n    \"billsIncluded\": \"none\",\n    \"availableFrom\": \"2027-01-31\",\n    \"city\": \"Madrid\",\n    \"citySlug\": \"madrid\",\n    \"countryCode\": \"ES\",\n    \"street\": \"Calle de Sta Engracia\",\n    \"postalCode\": \"28010\",\n    \"latitude\": 40.43035,\n    \"longitude\": -3.69665,\n    \"areaSqm\": 220,\n    \"roomAreaSqm\": null,\n    \"bedrooms\": 10,\n    \"bathrooms\": 3,\n    \"verified\": true,\n    \"instantBooking\": false,\n    \"noSecurityDeposit\": false,\n    \"depositProtection\": false,\n    \"bestChoice\": false,\n    \"allowsPermanentContract\": false,\n    \"discounts\": [],\n    \"landlordScore\": 380,\n    \"landlordBookings\": 927,\n    \"unitsInListing\": null,\n    \"photoCount\": 47,\n    \"coverImageUrl\": \"https://photos.spotahome.com/pt_640_480/66697c14a96047540b4e0af86230bbe1e883a5dec58e41453e256046.webp\",\n    \"imageUrls\": [\n      \"https://photos.spotahome.com/pt_640_480/66697c14a96047540b4e0af86230bbe1e883a5dec58e41453e256046.webp\",\n      \"https://photos.spotahome.com/pt_640_480/f8ec0f317b6152dea2f0dd072fb34a7b16bf7c6042ce9e42cd2489b1.webp\",\n      \"https://photos.spotahome.com/pt_640_480/25523bb0232c1455c0437aa73d9347445903c4b4e73e95084726c799.webp\"\n    ],\n    \"description\": \"Welcome to this shared 10-bedroom apartment located in Trafalgar, Madrid. This property is fully furnished and offers a well-equipped kitchen with essential amenities such as an oven and a washing machine. The apartment has been checked by Spotahome, ensuring high standards. It is ideal for professi...\",\n    \"inputSearch\": \"madrid\",\n    \"searchPage\": \"Furnished Rentals in Madrid: Apartments/Flats & Rooms for Monthly Renting\",\n    \"minStayDays\": null,\n    \"maxStayDays\": null,\n    \"contractType\": null,\n    \"contractDurationTypes\": [],\n    \"cancellationPolicy\": null,\n    \"depositType\": null,\n    \"depositMonths\": null,\n    \"depositAmount\": null,\n    \"adminFeeType\": null,\n    \"adminFee\": null,\n    \"billsIncludedList\": [],\n    \"billsNotIncludedList\": [],\n    \"floor\": null,\n    \"petsAllowed\": null,\n    \"smokingAllowed\": null,\n    \"couplesAllowed\": null,\n    \"minAge\": null,\n    \"maxAge\": null,\n    \"suitableFor\": [],\n    \"requiredDocuments\": [],\n    \"amenities\": [],\n    \"moveInDateRanges\": [],\n    \"availabilityRefreshedAt\": null,\n    \"bookingResponseDays\": null,\n    \"landlordName\": null,\n    \"landlordType\": null,\n    \"landlordListings\": null,\n    \"landlordSince\": null,\n    \"landlordResponseTime\": null,\n    \"landlordResponseRate\": null,\n    \"landlordLanguages\": [],\n    \"views\": null,\n    \"favorites\": null,\n    \"reviewCount\": null,\n    \"reviewRating\": null,\n    \"videoUrl\": null,\n    \"whatWeLiked\": null,\n    \"thingsToKeepInMind\": null,\n    \"transportation\": null,\n    \"floorplanUrls\": [],\n    \"roomsInApartment\": [],\n    \"position\": 3,\n    \"sourceUrl\": \"https://www.spotahome.com/s/madrid\",\n    \"scrapedAt\": \"2026-11-22T15:52:04.136Z\"\n  }\n]"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "APIFY_TOKEN",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

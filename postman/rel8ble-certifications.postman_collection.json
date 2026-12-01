@@ -1,0 +1,1916 @@
+{
+  "info": {
+    "name": "Rel8ble Scrapers - Certification & Licence Registries",
+    "description": "Ready-to-run requests for 19 rel8ble scrapers on Apify (Certification & Licence Registries).\n\n**Setup:** set the collection variable `APIFY_TOKEN` to your Apify API token (free account at https://apify.com, $5/month free credit). Every request runs an Actor and returns the scraped rows as JSON. You pay only per result, from your own Apify account.\n\nAll 153 rel8ble actors: https://apify.com/rel8ble  -  GitHub catalog: https://github.com/Rel8ble/rel8ble-scrapers-mcp",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Malaysia Halal Directory Scraper - JAKIM Companies, Products",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchTerms\": [\n    \"sauce\"\n  ],\n  \"mode\": \"companies\",\n  \"includeDetails\": true,\n  \"onlyValid\": true,\n  \"maxResults\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~malaysia-halal-directory-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~malaysia-halal-directory-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Malaysia halal directory scraper and API (JAKIM / MYeHALAL): search halal certified companies or products by keyword, category and state. One row per company or product: certificate expiry, address, phone, e-mail, website, products, brands. Only JAKIM actor on the Store. No login. $1.50 per 1,000.\n\n**Pricing:** pay per result ($1.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/malaysia-halal-directory-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~malaysia-halal-directory-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/malaysia-halal-directory-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"searchTerms\": [\n    \"sauce\"\n  ],\n  \"mode\": \"companies\",\n  \"includeDetails\": true,\n  \"onlyValid\": true,\n  \"maxResults\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~malaysia-halal-directory-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~malaysia-halal-directory-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Malaysia halal directory scraper and API (JAKIM / MYeHALAL): search halal certified companies or products by keyword, category and state. One row per company or product: certificate expiry, address, phone, e-mail, website, products, brands. Only JAKIM actor on the Store. No login. $1.50 per 1,000.\n\n**Pricing:** pay per result ($1.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/malaysia-halal-directory-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~malaysia-halal-directory-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/malaysia-halal-directory-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"compCode\": \"COMP-20131107-142316\",\n    \"companyName\": \"SUN WENG CHUN SAUCE FACTORY\",\n    \"addressLines\": [\n      \"27, MANDAI ESTATE, #01-04\",\n      \"INNOVATION PLACE\",\n      \"SINGAPORE\"\n    ],\n    \"postcode\": \"72993\",\n    \"town\": null,\n    \"state\": \"Luar Negeri / International\",\n    \"fullAddress\": \"27, MANDAI ESTATE, #01-04, INNOVATION PLACE, SINGAPORE, 72993, Luar Negeri / International\",\n    \"certificateExpiryDates\": [\n      \"2028-01-15\"\n    ],\n    \"certificateCount\": 1,\n    \"latestExpiry\": \"2028-01-15\",\n    \"earliestExpiry\": \"2028-01-15\",\n    \"phone\": \"0263655033\",\n    \"fax\": \"0263654033\",\n    \"email\": null,\n    \"emails\": [],\n    \"website\": null,\n    \"referenceNumbers\": [\n      \"JAKIM.700-2/3/1 147-01/2014\"\n    ],\n    \"products\": [\n      {\n        \"product\": \"DARK SOYA SAUCE\",\n        \"brand\": \"CHYE LEE\",\n        \"expiry\": \"2028-01-15\"\n      },\n      {\n        \"product\": \"LIGHT SAUCE\",\n        \"brand\": \"CHYE LEE\",\n        \"expiry\": \"2028-01-15\"\n      },\n      {\n        \"product\": \"LIGHT SOYA SAUCE\",\n        \"brand\": \"CHYE LEE\",\n        \"expiry\": \"2028-01-15\"\n      },\n      {\n        \"product\": \"OYSTER SAUCE\",\n        \"brand\": \"CHYE LEE\",\n        \"expiry\": \"2028-01-15\"\n      },\n      {\n        \"product\": \"PLUM PASTE\",\n        \"brand\": \"CHYE LEE\",\n        \"expiry\": \"2028-01-15\"\n      }\n    ],\n    \"productCount\": 7,\n    \"detailUrl\": \"https://www.halal.gov.my/directory/slm_viewdetail.php?comp_code=COMP-20131107-142316&type=C&ty=CO\",\n    \"searchTerm\": \"sauce\",\n    \"category\": null,\n    \"categoryLabel\": null,\n    \"scrapedAt\": \"2026-11-10T18:34:58.090Z\"\n  },\n  {\n    \"compCode\": \"COMP-20140218-213806\",\n    \"companyName\": \"SUN WAH CHIN SAUCE MANUFACTURER SDN BHD\",\n    \"addressLines\": [\n      \"NO. 74, LENGKOK RISHAH 2\",\n      \"KAWASAN PERINDUSTRIAN SILIBIN\"\n    ],\n    \"postcode\": \"30100\",\n    \"town\": \"Ipoh\",\n    \"state\": \"Perak\",\n    \"fullAddress\": \"NO. 74, LENGKOK RISHAH 2, KAWASAN PERINDUSTRIAN SILIBIN, 30100 Ipoh, Perak\",\n    \"certificateExpiryDates\": [\n      \"2028-07-15\",\n      \"2027-05-31\"\n    ],\n    \"certificateCount\": 2,\n    \"latestExpiry\": \"2028-07-15\",\n    \"earliestExpiry\": \"2027-05-31\",\n    \"phone\": \"055277863\",\n    \"fax\": \"055283710\",\n    \"email\": null,\n    \"emails\": [],\n    \"website\": null,\n    \"referenceNumbers\": [\n      \"JAKIM.700-2/3/1 007-04/2014\",\n      \"JAKIM.700-2/3/8 007-04/2014\"\n    ],\n    \"products\": [\n      {\n        \"product\": \"CUKA BUATAN / ARTIFICIAL VINEGAR (CAP BURUNG DAN BUNGA)\",\n        \"brand\": \"CAP BURUNG DAN BUNGA\",\n        \"expiry\": \"2028-07-15\"\n      },\n      {\n        \"product\": \"KG KOH SOS CILI (CAP BURUNG DAN BUNGA)\",\n        \"brand\": \"CAP BURUNG DAN BUNGA\",\n        \"expiry\": \"2028-07-15\"\n      },\n      {\n        \"product\": \"KICAP PEKAT / THICK SOYA SAUCE (CAP BURUNG DAN BUNGA)\",\n        \"brand\": \"CAP BURUNG DAN BUNGA\",\n        \"expiry\": \"2028-07-15\"\n      },\n      {\n        \"product\": \"KICAP SOYA CAIR (CAP BURUNG DAN BUNGA)\",\n        \"brand\": \"CAP BURUNG DAN BUNGA\",\n        \"expiry\": \"2028-07-15\"\n      },\n      {\n        \"product\": \"KICAP SOYA CAIR (CAP NELAYAN TUA)\",\n        \"brand\": \"CAP NELAYAN TUA\",\n        \"expiry\": \"2028-07-15\"\n      }\n    ],\n    \"productCount\": 16,\n    \"detailUrl\": \"https://www.halal.gov.my/directory/slm_viewdetail.php?comp_code=COMP-20140218-213806&type=C&ty=CO\",\n    \"searchTerm\": \"sauce\",\n    \"category\": null,\n    \"categoryLabel\": null,\n    \"scrapedAt\": \"2026-11-10T18:34:58.090Z\"\n  },\n  {\n    \"compCode\": \"COMP-20130611-185418\",\n    \"companyName\": \"SUN THEW CHUN HUP KEE SAUCE MANUFACTURERS SDN BHD\",\n    \"addressLines\": [\n      \"NO. 9, PERSIARAN KLEDANG UTARA 1/5\",\n      \"TAMAN PERINDUSTRIAN CHANDAN RAYA\",\n      \"MENGLEMBU\"\n    ],\n    \"postcode\": \"31450\",\n    \"town\": \"Ipoh\",\n    \"state\": \"Perak\",\n    \"fullAddress\": \"NO. 9, PERSIARAN KLEDANG UTARA 1/5, TAMAN PERINDUSTRIAN CHANDAN RAYA, MENGLEMBU, 31450 Ipoh, Perak\",\n    \"certificateExpiryDates\": [\n      \"2027-05-31\",\n      \"2027-04-30\"\n    ],\n    \"certificateCount\": 2,\n    \"latestExpiry\": \"2027-05-31\",\n    \"earliestExpiry\": \"2027-04-30\",\n    \"phone\": \"052824073\",\n    \"fax\": \"052821936\",\n    \"email\": \"info@sunthewchun.com\",\n    \"emails\": [\n      \"info@sunthewchun.com\"\n    ],\n    \"website\": null,\n    \"referenceNumbers\": [\n      \"JAKIM.700-2/3/8 142-10/2013\",\n      \"JAKIM.700-2/3/1 142-10/2013\"\n    ],\n    \"products\": [\n      {\n        \"product\": \"AIR ABU (ASH WATER)\",\n        \"brand\": \"CAP BUDAK TERBANG( FLYING BABY)/CAP HARIMAU (TIGER)\",\n        \"expiry\": \"2027-04-30\"\n      },\n      {\n        \"product\": \"CUKA BERAS (NATURAL RICE VINEGAR)\",\n        \"brand\": \"CAP ORKID (ORCHID BRAND)/CAP BUDAK TERBANG (FLYING BABY)/CAP HARIMAU (TIGER)\",\n        \"expiry\": \"2027-04-30\"\n      },\n      {\n        \"product\": \"CUKA BERAS HITAM\",\n        \"brand\": \"CAP HARIMAU (TIGER)\",\n        \"expiry\": \"2027-04-30\"\n      },\n      {\n        \"product\": \"CUKA BUATAN (WHITE VINEGAR)\",\n        \"brand\": \"CAP HARIMAU (TIGER)/CAP KAPAL (SHIP BRAND)\",\n        \"expiry\": \"2027-04-30\"\n      },\n      {\n        \"product\": \"CUKA BUATAN HITAM\",\n        \"brand\": \"CAP HARIMAU (TIGER)\",\n        \"expiry\": \"2027-04-30\"\n      }\n    ],\n    \"productCount\": 34,\n    \"detailUrl\": \"https://www.halal.gov.my/directory/slm_viewdetail.php?comp_code=COMP-20130611-185418&type=C&ty=CO\",\n    \"searchTerm\": \"sauce\",\n    \"category\": null,\n    \"categoryLabel\": null,\n    \"scrapedAt\": \"2026-11-10T18:34:58.090Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "EU Organic Certified Suppliers & Importers Scraper - TRACES",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productName\": \"coffee\",\n  \"activities\": [\n    \"import\"\n  ],\n  \"statuses\": [\n    \"ISSUED\"\n  ],\n  \"sort\": \"newest_issued\",\n  \"maxResults\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~eu-organic-operators-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~eu-organic-operators-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "EU organic operators scraper and API (TRACES NT): one row per organic certificate of a supplier, importer, exporter or processor in the EU, Norway and Iceland: status, address, activities, products, expiry, control body, PDF link. Only TRACES actor in Store search. No login. $1.00 per 1,000.\n\n**Pricing:** pay per result ($1.00 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/eu-organic-operators-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~eu-organic-operators-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/eu-organic-operators-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productName\": \"coffee\",\n  \"activities\": [\n    \"import\"\n  ],\n  \"statuses\": [\n    \"ISSUED\"\n  ],\n  \"sort\": \"newest_issued\",\n  \"maxResults\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~eu-organic-operators-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~eu-organic-operators-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "EU organic operators scraper and API (TRACES NT): one row per organic certificate of a supplier, importer, exporter or processor in the EU, Norway and Iceland: status, address, activities, products, expiry, control body, PDF link. Only TRACES actor in Store search. No login. $1.00 per 1,000.\n\n**Pricing:** pay per result ($1.00 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/eu-organic-operators-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~eu-organic-operators-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/eu-organic-operators-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"certificateReference\": \"DE-ÖKO-007.276-0045007.2026.001\",\n    \"certificateId\": 3008334,\n    \"status\": \"Issued\",\n    \"statusId\": \"ISSUED\",\n    \"operatorName\": \"Naturata AG\",\n    \"legalForm\": \"AG\",\n    \"operatorIdentifier\": \"276-0045007\",\n    \"groupOfOperators\": false,\n    \"street\": \"Am alten Kraftwerk 6\",\n    \"postcode\": \"71672\",\n    \"city\": \"Marbach am Neckar\",\n    \"region\": \"Baden-Württemberg\",\n    \"regionCode\": \"DE-BW\",\n    \"countryCode\": \"DE\",\n    \"country\": \"Germany\",\n    \"addressConfidential\": false,\n    \"activities\": [\n      \"Distribution/Placing on the market\",\n      \"Export\",\n      \"Import\",\n      \"Preparation\"\n    ],\n    \"productCategories\": [\n      {\n        \"code\": \"(a)\",\n        \"label\": \"Unprocessed plants and plant products, including seeds and other plant reproductive material\"\n      },\n      {\n        \"code\": \"(d)\",\n        \"label\": \"Processed agricultural products, including aquaculture products, for use as food\"\n      }\n    ],\n    \"products\": [],\n    \"issuedOn\": \"2026-11-10\",\n    \"expiresOn\": \"2028-01-31\",\n    \"lastUpdatedOn\": \"2026-11-10\",\n    \"controlBodyCode\": \"DE-ÖKO-007\",\n    \"controlBodyName\": \"Prüfgesellschaft ökologischer Landbau mbH\",\n    \"controlBodyCountry\": \"DE\",\n    \"certificatePdfUrl\": \"https://webgate.ec.europa.eu/tracesnt/directory/publication/organic-operator/DE-%C3%96KO-007.276-0045007.2026.001.pdf\",\n    \"signedPdfUrl\": \"https://webgate.ec.europa.eu/tracesnt/directory/publication/organic-operator/digitally-signed/DE-%C3%96KO-007.276-0045007.2026.001.pdf\",\n    \"searchTerm\": \"coffee\",\n    \"scrapedAt\": \"2026-11-10T18:41:18.451Z\"\n  },\n  {\n    \"certificateReference\": \"FR-BIO-01.250-0001957.2026.027\",\n    \"certificateId\": 3007918,\n    \"status\": \"Issued\",\n    \"statusId\": \"ISSUED\",\n    \"operatorName\": \"SA ROBERTET\",\n    \"legalForm\": \"SA\",\n    \"operatorIdentifier\": \"250-0001957\",\n    \"groupOfOperators\": false,\n    \"street\": \"37 AVENUE SIDI BRAHIM\",\n    \"postcode\": \"06130\",\n    \"city\": \"Grasse\",\n    \"region\": \"Metropolitan France\",\n    \"regionCode\": null,\n    \"countryCode\": \"FR\",\n    \"country\": \"France\",\n    \"addressConfidential\": false,\n    \"activities\": [\n      \"Distribution/Placing on the market\",\n      \"Import\",\n      \"Preparation\"\n    ],\n    \"productCategories\": [\n      {\n        \"code\": \"(a)\",\n        \"label\": \"Unprocessed plants and plant products, including seeds and other plant reproductive material\"\n      },\n      {\n        \"code\": \"(d)\",\n        \"label\": \"Processed agricultural products, including aquaculture products, for use as food\"\n      },\n      {\n        \"code\": \"(g)\",\n        \"label\": \"Other products listed in Annex I to Regulation (EU) 2018/848 or not covered by the previous categories\"\n      }\n    ],\n    \"products\": [],\n    \"issuedOn\": \"2026-11-10\",\n    \"expiresOn\": \"2027-03-31\",\n    \"lastUpdatedOn\": \"2026-11-10\",\n    \"controlBodyCode\": \"FR-BIO-01\",\n    \"controlBodyName\": \"ECOCERT FRANCE\",\n    \"controlBodyCountry\": \"FR\",\n    \"certificatePdfUrl\": \"https://webgate.ec.europa.eu/tracesnt/directory/publication/organic-operator/FR-BIO-01.250-0001957.2026.027.pdf\",\n    \"signedPdfUrl\": \"https://webgate.ec.europa.eu/tracesnt/directory/publication/organic-operator/digitally-signed/FR-BIO-01.250-0001957.2026.027.pdf\",\n    \"searchTerm\": \"coffee\",\n    \"scrapedAt\": \"2026-11-10T18:41:18.457Z\"\n  },\n  {\n    \"certificateReference\": \"FR-BIO-01.250-0006710.2026.010\",\n    \"certificateId\": 3006859,\n    \"status\": \"Issued\",\n    \"statusId\": \"ISSUED\",\n    \"operatorName\": \"SAS HUILERIE EMILE NOEL\",\n    \"legalForm\": \"SAS\",\n    \"operatorIdentifier\": \"250-0006710\",\n    \"groupOfOperators\": false,\n    \"street\": \"Chemin des Oliviers BP 31099\",\n    \"postcode\": \"30130\",\n    \"city\": \"Pont-Saint-Esprit\",\n    \"region\": \"Metropolitan France\",\n    \"regionCode\": null,\n    \"countryCode\": \"FR\",\n    \"country\": \"France\",\n    \"addressConfidential\": false,\n    \"activities\": [\n      \"Distribution/Placing on the market\",\n      \"Export\",\n      \"Import\",\n      \"Preparation\"\n    ],\n    \"productCategories\": [\n      {\n        \"code\": \"(a)\",\n        \"label\": \"Unprocessed plants and plant products, including seeds and other plant reproductive material\"\n      },\n      {\n        \"code\": \"(d)\",\n        \"label\": \"Processed agricultural products, including aquaculture products, for use as food\"\n      },\n      {\n        \"code\": \"(e)\",\n        \"label\": \"Feed\"\n      }\n    ],\n    \"products\": [],\n    \"issuedOn\": \"2026-11-10\",\n    \"expiresOn\": \"2028-03-31\",\n    \"lastUpdatedOn\": \"2026-11-10\",\n    \"controlBodyCode\": \"FR-BIO-01\",\n    \"controlBodyName\": \"ECOCERT FRANCE\",\n    \"controlBodyCountry\": \"FR\",\n    \"certificatePdfUrl\": \"https://webgate.ec.europa.eu/tracesnt/directory/publication/organic-operator/FR-BIO-01.250-0006710.2026.010.pdf\",\n    \"signedPdfUrl\": \"https://webgate.ec.europa.eu/tracesnt/directory/publication/organic-operator/digitally-signed/FR-BIO-01.250-0006710.2026.010.pdf\",\n    \"searchTerm\": \"coffee\",\n    \"scrapedAt\": \"2026-11-10T18:41:18.459Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "EU Ecolabel Scraper - Certified Products & Licence Holders",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"products\",\n  \"productGroups\": [\n    \"43\"\n  ],\n  \"validOnly\": true,\n  \"newestFirst\": true,\n  \"maxResults\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~eu-ecolabel-products-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~eu-ecolabel-products-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "EU Ecolabel scraper and API: filter the European Commission catalogue by product group, country, company or text. One row per certified product or licence holder: licence number, holder, VAT, criteria, expiry, countries sold, EAN, image, link. No login. Lowest on 27 Nov 2026: $1.00 per 1,000.\n\n**Pricing:** pay per result ($1.00 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/eu-ecolabel-products-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~eu-ecolabel-products-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/eu-ecolabel-products-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mode\": \"products\",\n  \"productGroups\": [\n    \"43\"\n  ],\n  \"validOnly\": true,\n  \"newestFirst\": true,\n  \"maxResults\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~eu-ecolabel-products-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~eu-ecolabel-products-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "EU Ecolabel scraper and API: filter the European Commission catalogue by product group, country, company or text. One row per certified product or licence holder: licence number, holder, VAT, criteria, expiry, countries sold, EAN, image, link. No login. Lowest on 27 Nov 2026: $1.00 per 1,000.\n\n**Pricing:** pay per result ($1.00 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/eu-ecolabel-products-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~eu-ecolabel-products-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/eu-ecolabel-products-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"rowType\": \"product\",\n    \"itemId\": 162875,\n    \"productName\": \"FAYMAN ECOLOGIC BAÑOS\",\n    \"productSubcategory\": \"Sanitary cleaner\",\n    \"description\": null,\n    \"licenceNumber\": \"ES08/020/00005\",\n    \"licenceHolder\": \"INOCENTE GARCÍA MORENO, SL\",\n    \"licenceHolderVat\": null,\n    \"licenceHolderCountry\": \"Spain\",\n    \"productGroup\": \"Hard Surface Cleaning Products\",\n    \"productGroupId\": 43,\n    \"groupCategory\": \"Cleaning\",\n    \"groupCategoryId\": 2,\n    \"criteriaDecision\": \"2017/1217/EU\",\n    \"expiresOn\": \"2026-12-31\",\n    \"availableIn\": [\n      \"ES\"\n    ],\n    \"availableInCount\": 1,\n    \"ean13\": [\n      \"8436017250138\"\n    ],\n    \"additionalCodes\": null,\n    \"imageUrl\": null,\n    \"productUrl\": \"https://environmental-data.ec.europa.eu/ecolabel/products/product_162875.html\",\n    \"groupUrl\": \"https://environmental-data.ec.europa.eu/ecolabel/groups/group_43.html\",\n    \"productCount\": null,\n    \"productsWithEan\": null,\n    \"productsWithImage\": null,\n    \"sampleProducts\": null,\n    \"productSubcategories\": null,\n    \"scrapedAt\": \"2026-11-10T18:41:53.340Z\"\n  },\n  {\n    \"rowType\": \"product\",\n    \"itemId\": 162874,\n    \"productName\": \"FAYMAN ECOLOGIC DESENGRASANTE\",\n    \"productSubcategory\": \"Kitchen cleaner\",\n    \"description\": null,\n    \"licenceNumber\": \"ES08/020/00004\",\n    \"licenceHolder\": \"INOCENTE GARCÍA MORENO, SL\",\n    \"licenceHolderVat\": null,\n    \"licenceHolderCountry\": \"Spain\",\n    \"productGroup\": \"Hard Surface Cleaning Products\",\n    \"productGroupId\": 43,\n    \"groupCategory\": \"Cleaning\",\n    \"groupCategoryId\": 2,\n    \"criteriaDecision\": \"2017/1217/EU\",\n    \"expiresOn\": \"2026-12-31\",\n    \"availableIn\": [\n      \"ES\"\n    ],\n    \"availableInCount\": 1,\n    \"ean13\": [\n      \"8436017250053\"\n    ],\n    \"additionalCodes\": null,\n    \"imageUrl\": null,\n    \"productUrl\": \"https://environmental-data.ec.europa.eu/ecolabel/products/product_162874.html\",\n    \"groupUrl\": \"https://environmental-data.ec.europa.eu/ecolabel/groups/group_43.html\",\n    \"productCount\": null,\n    \"productsWithEan\": null,\n    \"productsWithImage\": null,\n    \"sampleProducts\": null,\n    \"productSubcategories\": null,\n    \"scrapedAt\": \"2026-11-10T18:41:53.340Z\"\n  },\n  {\n    \"rowType\": \"product\",\n    \"itemId\": 162873,\n    \"productName\": \"FAYMAN ECOLOGIC FREGASUELOS\",\n    \"productSubcategory\": null,\n    \"description\": null,\n    \"licenceNumber\": \"ES08/020/00003\",\n    \"licenceHolder\": \"INOCENTE GARCÍA MORENO, SL\",\n    \"licenceHolderVat\": null,\n    \"licenceHolderCountry\": \"Spain\",\n    \"productGroup\": \"Hard Surface Cleaning Products\",\n    \"productGroupId\": 43,\n    \"groupCategory\": \"Cleaning\",\n    \"groupCategoryId\": 2,\n    \"criteriaDecision\": \"2017/1217/EU\",\n    \"expiresOn\": \"2026-12-31\",\n    \"availableIn\": [\n      \"ES\"\n    ],\n    \"availableInCount\": 1,\n    \"ean13\": [\n      \"8436017250152\"\n    ],\n    \"additionalCodes\": null,\n    \"imageUrl\": null,\n    \"productUrl\": \"https://environmental-data.ec.europa.eu/ecolabel/products/product_162873.html\",\n    \"groupUrl\": \"https://environmental-data.ec.europa.eu/ecolabel/groups/group_43.html\",\n    \"productCount\": null,\n    \"productsWithEan\": null,\n    \"productsWithImage\": null,\n    \"sampleProducts\": null,\n    \"productSubcategories\": null,\n    \"scrapedAt\": \"2026-11-10T18:41:53.340Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Blue Angel Ecolabel Scraper - Blauer Engel Firms & Products",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"companies\",\n  \"maxResults\": 10,\n  \"maxProductsPerCompany\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~blue-angel-ecolabel-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~blue-angel-ecolabel-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Blue Angel (Blauer Engel) ecolabel scraper and API: filter by product group, DE-UZ number, country, company or product words. One row per licence holder or certified product: address, e-mail, phone, website, product groups, DE-UZ, links. Only Blue Angel actor on the Store. No login. $1.50 per 1,000.\n\n**Pricing:** pay per result ($1.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/blue-angel-ecolabel-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~blue-angel-ecolabel-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/blue-angel-ecolabel-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mode\": \"companies\",\n  \"maxResults\": 10,\n  \"maxProductsPerCompany\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~blue-angel-ecolabel-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~blue-angel-ecolabel-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Blue Angel (Blauer Engel) ecolabel scraper and API: filter by product group, DE-UZ number, country, company or product words. One row per licence holder or certified product: address, e-mail, phone, website, product groups, DE-UZ, links. Only Blue Angel actor on the Store. No login. $1.50 per 1,000.\n\n**Pricing:** pay per result ($1.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/blue-angel-ecolabel-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~blue-angel-ecolabel-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/blue-angel-ecolabel-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"companyName\": \"A. & J. Stöckli AG\",\n    \"companyId\": 3349,\n    \"street\": \"Ennetbachstrasse 40\",\n    \"postcode\": \"8754\",\n    \"city\": \"Netstal\",\n    \"country\": \"Switzerland\",\n    \"countryCode\": \"CH\",\n    \"fullAddress\": \"Ennetbachstrasse 40, 8754 Netstal, Switzerland\",\n    \"email\": null,\n    \"emails\": [],\n    \"phone\": \"0556455555\",\n    \"website\": \"https://www.stockli.ch\",\n    \"productCount\": 1,\n    \"matchedProductCount\": 1,\n    \"productGroups\": [\n      \"Products made from Recycled Plastics\"\n    ],\n    \"deUzNumbers\": [\n      \"DE-UZ 30a\"\n    ],\n    \"productNames\": [\n      \"Watering cans\"\n    ],\n    \"products\": [\n      {\n        \"productName\": \"Watering cans\",\n        \"productGroup\": \"Products made from Recycled Plastics\",\n        \"deUzNumber\": \"DE-UZ 30a\",\n        \"productUrl\": \"https://www.blauer-engel.de/en/products/giesskannen\"\n      }\n    ],\n    \"companyUrl\": \"https://www.blauer-engel.de/en/companies/a-j-stoeckli-ag-1\",\n    \"scrapedAt\": \"2026-11-11T18:55:34.291Z\"\n  },\n  {\n    \"companyName\": \"A.S. Création Tapeten AG\",\n    \"companyId\": 1404,\n    \"street\": \"Südstraße 47\",\n    \"postcode\": \"51645\",\n    \"city\": \"Gummersbach\",\n    \"country\": \"Germany\",\n    \"countryCode\": \"DE\",\n    \"fullAddress\": \"Südstraße 47, 51645 Gummersbach, Germany\",\n    \"email\": null,\n    \"emails\": [],\n    \"phone\": \"022615420\",\n    \"website\": \"https://www.as-creation.de\",\n    \"productCount\": 1,\n    \"matchedProductCount\": 1,\n    \"productGroups\": [\n      \"Varnishes and Woodstains\"\n    ],\n    \"deUzNumbers\": [\n      \"DE-UZ 12a\"\n    ],\n    \"productNames\": [\n      \"The Color Kitchen Finest Silk Gloss Wood Stain\"\n    ],\n    \"products\": [\n      {\n        \"productName\": \"The Color Kitchen Finest Silk Gloss Wood Stain\",\n        \"productGroup\": \"Varnishes and Woodstains\",\n        \"deUzNumber\": \"DE-UZ 12a\",\n        \"productUrl\": \"https://www.blauer-engel.de/en/products/the-color-kitchen-finest-silk-gloss-wood-stain\"\n      }\n    ],\n    \"companyUrl\": \"https://www.blauer-engel.de/en/companies/a-s-creation-tapeten-ag\",\n    \"scrapedAt\": \"2026-11-11T18:55:34.291Z\"\n  },\n  {\n    \"companyName\": \"AB Plasta\",\n    \"companyId\": 1891,\n    \"street\": \"Savanoriu ave. 180\",\n    \"postcode\": \"03154\",\n    \"city\": \"Vilnus\",\n    \"country\": \"Lithunia\",\n    \"countryCode\": \"LT\",\n    \"fullAddress\": \"Savanoriu ave. 180, 03154 Vilnus, Lithunia\",\n    \"email\": null,\n    \"emails\": [],\n    \"phone\": null,\n    \"website\": null,\n    \"productCount\": 1,\n    \"matchedProductCount\": 1,\n    \"productGroups\": [\n      \"Products made from Recycled Plastics\"\n    ],\n    \"deUzNumbers\": [\n      \"DE-UZ 30a\"\n    ],\n    \"productNames\": [\n      \"AB PLASTA Garbage bags and trash bags in various colors and sizes made from post consumer waste\"\n    ],\n    \"products\": [\n      {\n        \"productName\": \"AB PLASTA Garbage bags and trash bags in various colors and sizes made from post consumer waste\",\n        \"productGroup\": \"Products made from Recycled Plastics\",\n        \"deUzNumber\": \"DE-UZ 30a\",\n        \"productUrl\": \"https://www.blauer-engel.de/en/products/ab-plasta-muellsaecke-und-muelltueten-in-verschiedenen-farben-und-groessen-hergestellt-aus-post-consumer-abfaellen\"\n      }\n    ],\n    \"companyUrl\": \"https://www.blauer-engel.de/en/companies/ab-plasta\",\n    \"scrapedAt\": \"2026-11-11T18:55:34.291Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Nordic Swan Ecolabel Scraper - Products, GTIN & Licences",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"products\",\n  \"productGroups\": [\n    \"Batteries\"\n  ],\n  \"includeProductUrls\": true,\n  \"includeWebsite\": true,\n  \"maxResults\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~nordic-swan-ecolabel-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~nordic-swan-ecolabel-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Nordic Swan Ecolabel (Svanen) scraper and API: filter svanen.se by product group, company, brand or licence number. One row per product or licence holder: GTIN, licence number, company, brand, type, group, link, holder website. Only Nordic Swan actor on the Store. No login. $1.00 per 1,000.\n\n**Pricing:** pay per result ($1.00 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/nordic-swan-ecolabel-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~nordic-swan-ecolabel-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/nordic-swan-ecolabel-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mode\": \"products\",\n  \"productGroups\": [\n    \"Batteries\"\n  ],\n  \"includeProductUrls\": true,\n  \"includeWebsite\": true,\n  \"maxResults\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~nordic-swan-ecolabel-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~nordic-swan-ecolabel-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Nordic Swan Ecolabel (Svanen) scraper and API: filter svanen.se by product group, company, brand or licence number. One row per product or licence holder: GTIN, licence number, company, brand, type, group, link, holder website. Only Nordic Swan actor on the Store. No login. $1.00 per 1,000.\n\n**Pricing:** pay per result ($1.00 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/nordic-swan-ecolabel-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~nordic-swan-ecolabel-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/nordic-swan-ecolabel-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"rowType\": \"product\",\n    \"productId\": 155694,\n    \"productName\": \"Aerocell 6LR61\",\n    \"gtins\": [],\n    \"licenceNumber\": \"3001 0037\",\n    \"label\": \"Nordic Swan Ecolabel\",\n    \"companyName\": \"Zhongyin (Ningbo) Battery CO., LTD\",\n    \"companyUrl\": \"https://www.svanen.se/en/company/zhongyin-ningbo-battery-co-ltd/\",\n    \"brandName\": \"AEROCELL\",\n    \"brandUrl\": \"https://www.svanen.se/en/brand/aerocell/\",\n    \"productType\": \"Engångsbatteri\",\n    \"productGroup\": \"Primary batteries\",\n    \"productGroupUrl\": \"https://www.svanen.se/en/products-and-services/electronics/batteries/primary-batteries/\",\n    \"productUrl\": \"https://www.svanen.se/en/produkter-och-tjanster/aerocell-6lr61-100680-sv/\",\n    \"searchedGroup\": \"Electronics > Batteries\",\n    \"licenceNumbers\": null,\n    \"licenceCount\": null,\n    \"brands\": null,\n    \"productCount\": null,\n    \"productsWithGtin\": null,\n    \"productTypes\": null,\n    \"searchedGroups\": null,\n    \"sampleProducts\": null,\n    \"website\": null,\n    \"scrapedAt\": \"2026-11-11T18:59:43.440Z\"\n  },\n  {\n    \"rowType\": \"product\",\n    \"productId\": 155691,\n    \"productName\": \"Aerocell LR03\",\n    \"gtins\": [],\n    \"licenceNumber\": \"3001 0037\",\n    \"label\": \"Nordic Swan Ecolabel\",\n    \"companyName\": \"Zhongyin (Ningbo) Battery CO., LTD\",\n    \"companyUrl\": \"https://www.svanen.se/en/company/zhongyin-ningbo-battery-co-ltd/\",\n    \"brandName\": \"AEROCELL\",\n    \"brandUrl\": \"https://www.svanen.se/en/brand/aerocell/\",\n    \"productType\": \"Engångsbatteri\",\n    \"productGroup\": \"Primary batteries\",\n    \"productGroupUrl\": \"https://www.svanen.se/en/products-and-services/electronics/batteries/primary-batteries/\",\n    \"productUrl\": \"https://www.svanen.se/en/produkter-och-tjanster/aerocell-lr03-100677-sv/\",\n    \"searchedGroup\": \"Electronics > Batteries\",\n    \"licenceNumbers\": null,\n    \"licenceCount\": null,\n    \"brands\": null,\n    \"productCount\": null,\n    \"productsWithGtin\": null,\n    \"productTypes\": null,\n    \"searchedGroups\": null,\n    \"sampleProducts\": null,\n    \"website\": null,\n    \"scrapedAt\": \"2026-11-11T18:59:43.440Z\"\n  },\n  {\n    \"rowType\": \"product\",\n    \"productId\": 155692,\n    \"productName\": \"Aerocell LR14\",\n    \"gtins\": [],\n    \"licenceNumber\": \"3001 0037\",\n    \"label\": \"Nordic Swan Ecolabel\",\n    \"companyName\": \"Zhongyin (Ningbo) Battery CO., LTD\",\n    \"companyUrl\": \"https://www.svanen.se/en/company/zhongyin-ningbo-battery-co-ltd/\",\n    \"brandName\": \"AEROCELL\",\n    \"brandUrl\": \"https://www.svanen.se/en/brand/aerocell/\",\n    \"productType\": \"Engångsbatteri\",\n    \"productGroup\": \"Primary batteries\",\n    \"productGroupUrl\": \"https://www.svanen.se/en/products-and-services/electronics/batteries/primary-batteries/\",\n    \"productUrl\": \"https://www.svanen.se/en/produkter-och-tjanster/aerocell-lr14-100678-sv/\",\n    \"searchedGroup\": \"Electronics > Batteries\",\n    \"licenceNumbers\": null,\n    \"licenceCount\": null,\n    \"brands\": null,\n    \"productCount\": null,\n    \"productsWithGtin\": null,\n    \"productTypes\": null,\n    \"searchedGroups\": null,\n    \"sampleProducts\": null,\n    \"website\": null,\n    \"scrapedAt\": \"2026-11-11T18:59:43.440Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "FDA Medical Device Registration Scraper - openFDA Suppliers",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchTerms\": [\n    \"catheter\"\n  ],\n  \"countries\": [\n    \"DE\"\n  ],\n  \"establishmentTypes\": [\n    \"Manufacture Medical Device\"\n  ],\n  \"uniqueSuppliers\": false,\n  \"maxResultsPerSearch\": 10,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~fda-device-suppliers-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~fda-device-suppliers-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "FDA medical device registration scraper and openFDA API: filter by device words, country, US state, role, product code or class. One row per registered listing or supplier: firm, address, owner, brand names, product codes, class, 510(k). No login. $0.09 per 1,000. Monthly new-site checks.\n\n**Pricing:** pay per result ($0.09 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/fda-device-suppliers-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~fda-device-suppliers-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/fda-device-suppliers-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"searchTerms\": [\n    \"catheter\"\n  ],\n  \"countries\": [\n    \"DE\"\n  ],\n  \"establishmentTypes\": [\n    \"Manufacture Medical Device\"\n  ],\n  \"uniqueSuppliers\": false,\n  \"maxResultsPerSearch\": 10,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~fda-device-suppliers-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~fda-device-suppliers-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "FDA medical device registration scraper and openFDA API: filter by device words, country, US state, role, product code or class. One row per registered listing or supplier: firm, address, owner, brand names, product codes, class, 510(k). No login. $0.09 per 1,000. Monthly new-site checks.\n\n**Pricing:** pay per result ($0.09 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/fda-device-suppliers-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~fda-device-suppliers-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/fda-device-suppliers-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"firmName\": \"Boston Scientific Limited\",\n    \"registrationNumber\": \"9681260\",\n    \"feiNumber\": \"3002806565\",\n    \"establishmentTypes\": [\n      \"Manufacture Medical Device\"\n    ],\n    \"street\": \"BALLYBRIT BUSINESS PARK\",\n    \"city\": \"GALWAY Galway(County)\",\n    \"state\": null,\n    \"postalCode\": \"--\",\n    \"countryCode\": \"IE\",\n    \"ownerOperatorName\": \"Boston Scientific Corporation\",\n    \"ownerOperatorNumber\": \"9912058\",\n    \"ownerCity\": \"Marlborough\",\n    \"ownerCountryCode\": \"US\",\n    \"usAgentCompany\": \"BOSTON SCIENTIFIC CORPORATION\",\n    \"initialImporter\": false,\n    \"registrationExpiryYear\": 2027,\n    \"deviceBrandNames\": [],\n    \"productCodes\": [\n      \"KRA\",\n      \"QEY\"\n    ],\n    \"deviceNames\": [\n      \"Catheter, Continuous Flush\",\n      \"Mechanical Thrombolysis Catheter\"\n    ],\n    \"deviceClasses\": [\n      \"2\"\n    ],\n    \"medicalSpecialties\": [\n      \"Cardiovascular\"\n    ],\n    \"premarketNumber510k\": \"K111705\",\n    \"premarketApprovalNumber\": null,\n    \"products\": [\n      {\n        \"productCode\": \"KRA\",\n        \"deviceName\": \"Catheter, Continuous Flush\",\n        \"deviceClass\": \"2\",\n        \"medicalSpecialty\": \"Cardiovascular\",\n        \"regulationNumber\": \"870.1210\",\n        \"listedDate\": \"2019-10-11\",\n        \"exempt\": null\n      },\n      {\n        \"productCode\": \"QEY\",\n        \"deviceName\": \"Mechanical Thrombolysis Catheter\",\n        \"deviceClass\": \"2\",\n        \"medicalSpecialty\": \"Cardiovascular\",\n        \"regulationNumber\": \"870.5150\",\n        \"listedDate\": \"2019-10-11\",\n        \"exempt\": null\n      }\n    ],\n    \"searchTerm\": \"catheter\",\n    \"position\": 1,\n    \"scrapedAt\": \"2026-11-05T18:33:47.341Z\"\n  },\n  {\n    \"firmName\": \"Stryker Sustainability Solutions Phoenix\",\n    \"registrationNumber\": \"2090040\",\n    \"feiNumber\": \"3002615969\",\n    \"establishmentTypes\": [\n      \"Reprocess Single-Use Device\"\n    ],\n    \"street\": \"10232 S. 51st St.\",\n    \"city\": \"Phoenix\",\n    \"state\": \"AZ\",\n    \"postalCode\": \"85044\",\n    \"countryCode\": \"US\",\n    \"ownerOperatorName\": \"STRYKER CORP.\",\n    \"ownerOperatorNumber\": \"1811755\",\n    \"ownerCity\": \"Kalamazoo\",\n    \"ownerCountryCode\": \"US\",\n    \"usAgentCompany\": null,\n    \"initialImporter\": false,\n    \"registrationExpiryYear\": 2027,\n    \"deviceBrandNames\": [\n      \"Reprocessed EP Catheter and Cable\"\n    ],\n    \"productCodes\": [\n      \"NLH\",\n      \"DSA\"\n    ],\n    \"deviceNames\": [\n      \"Catheter, Recording, Electrode, Reprocessed\",\n      \"Cable, Transducer And Electrode, Patient, (Including Connector)\"\n    ],\n    \"deviceClasses\": [\n      \"2\"\n    ],\n    \"medicalSpecialties\": [\n      \"Cardiovascular\"\n    ],\n    \"premarketNumber510k\": \"K030026\",\n    \"premarketApprovalNumber\": null,\n    \"products\": [\n      {\n        \"productCode\": \"NLH\",\n        \"deviceName\": \"Catheter, Recording, Electrode, Reprocessed\",\n        \"deviceClass\": \"2\",\n        \"medicalSpecialty\": \"Cardiovascular\",\n        \"regulationNumber\": \"870.1220\",\n        \"listedDate\": \"2010-02-05\",\n        \"exempt\": null\n      },\n      {\n        \"productCode\": \"DSA\",\n        \"deviceName\": \"Cable, Transducer And Electrode, Patient, (Including Connector)\",\n        \"deviceClass\": \"2\",\n        \"medicalSpecialty\": \"Cardiovascular\",\n        \"regulationNumber\": \"870.2900\",\n        \"listedDate\": \"2010-02-05\",\n        \"exempt\": null\n      }\n    ],\n    \"searchTerm\": \"catheter\",\n    \"position\": 2,\n    \"scrapedAt\": \"2026-11-05T18:33:47.345Z\"\n  },\n  {\n    \"firmName\": \"C.R. BARD, INC.\",\n    \"registrationNumber\": \"1313046\",\n    \"feiNumber\": \"1313046\",\n    \"establishmentTypes\": [\n      \"Manufacture Medical Device for Another Party (Contract Manufacturer)\"\n    ],\n    \"street\": \"289 Bay Rd\",\n    \"city\": \"Queensbury\",\n    \"state\": \"NY\",\n    \"postalCode\": \"12804\",\n    \"countryCode\": \"US\",\n    \"ownerOperatorName\": \"C. R. Bard, Inc.\",\n    \"ownerOperatorNumber\": \"2212754\",\n    \"ownerCity\": \"Franklin Lakes\",\n    \"ownerCountryCode\": \"US\",\n    \"usAgentCompany\": null,\n    \"initialImporter\": false,\n    \"registrationExpiryYear\": 2027,\n    \"deviceBrandNames\": [\n      \"Atlas Gold PTA Dilatation Catheter\",\n      \"Vida BAV Balloon Valvuloplasty Catheter\",\n      \"Conquest 40 PTA Dilatation Catheter\",\n      \"Vida PTV Dilatation Catheter\"\n    ],\n    \"productCodes\": [\n      \"LIT\",\n      \"DQY\",\n      \"OZT\",\n      \"OMZ\"\n    ],\n    \"deviceNames\": [\n      \"Catheter, Angioplasty, Peripheral, Transluminal\",\n      \"Catheter, Percutaneous\",\n      \"Balloon Aortic Valvuloplasty\",\n      \"Pulmonary (Pulmonic) Valvuloplasty Catheters/Percutaneous Valvuloplasty Catheter\"\n    ],\n    \"deviceClasses\": [\n      \"2\"\n    ],\n    \"medicalSpecialties\": [\n      \"Cardiovascular\"\n    ],\n    \"premarketNumber510k\": null,\n    \"premarketApprovalNumber\": null,\n    \"products\": [\n      {\n        \"productCode\": \"LIT\",\n        \"deviceName\": \"Catheter, Angioplasty, Peripheral, Transluminal\",\n        \"deviceClass\": \"2\",\n        \"medicalSpecialty\": \"Cardiovascular\",\n        \"regulationNumber\": \"870.1250\",\n        \"listedDate\": \"2022-05-20\",\n        \"exempt\": null\n      },\n      {\n        \"productCode\": \"DQY\",\n        \"deviceName\": \"Catheter, Percutaneous\",\n        \"deviceClass\": \"2\",\n        \"medicalSpecialty\": \"Cardiovascular\",\n        \"regulationNumber\": \"870.1250\",\n        \"listedDate\": \"2022-05-20\",\n        \"exempt\": null\n      },\n      {\n        \"productCode\": \"OZT\",\n        \"deviceName\": \"Balloon Aortic Valvuloplasty\",\n        \"deviceClass\": \"2\",\n        \"medicalSpecialty\": \"Cardiovascular\",\n        \"regulationNumber\": \"870.1255\",\n        \"listedDate\": \"2022-05-20\",\n        \"exempt\": null\n      },\n      {\n        \"productCode\": \"OMZ\",\n        \"deviceName\": \"Pulmonary (Pulmonic) Valvuloplasty Catheters/Percutaneous Valvuloplasty Catheter\",\n        \"deviceClass\": \"2\",\n        \"medicalSpecialty\": \"Cardiovascular\",\n        \"regulationNumber\": \"870.1250\",\n        \"listedDate\": \"2022-05-20\",\n        \"exempt\": null\n      }\n    ],\n    \"searchTerm\": \"catheter\",\n    \"position\": 3,\n    \"scrapedAt\": \"2026-11-05T18:33:47.347Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "G-Cloud Scraper - UK Digital Marketplace Suppliers, Services",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchTerms\": [\n    \"crm\"\n  ],\n  \"lots\": [\n    \"saas\"\n  ],\n  \"uniqueSuppliers\": false,\n  \"maxResultsPerSearch\": 10,\n  \"maxPagesPerSearch\": 10,\n  \"includeDetails\": true,\n  \"includeAllAttributes\": false,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~g-cloud-suppliers-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~g-cloud-suppliers-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "G-Cloud scraper and API for the UK Digital Marketplace: search by words, lot (IaaS, PaaS, SaaS, support) or supplier. One row per cloud service or supplier: features, rate card, volume discounts, certifications, pricing PDF, phone. No login. $1.50 per 1,000. No other G-Cloud actor in Store search.\n\n**Pricing:** pay per result ($1.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/g-cloud-suppliers-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~g-cloud-suppliers-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/g-cloud-suppliers-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"searchTerms\": [\n    \"crm\"\n  ],\n  \"lots\": [\n    \"saas\"\n  ],\n  \"uniqueSuppliers\": false,\n  \"maxResultsPerSearch\": 10,\n  \"maxPagesPerSearch\": 10,\n  \"includeDetails\": true,\n  \"includeAllAttributes\": false,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~g-cloud-suppliers-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~g-cloud-suppliers-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "G-Cloud scraper and API for the UK Digital Marketplace: search by words, lot (IaaS, PaaS, SaaS, support) or supplier. One row per cloud service or supplier: features, rate card, volume discounts, certifications, pricing PDF, phone. No login. $1.50 per 1,000. No other G-Cloud actor in Store search.\n\n**Pricing:** pay per result ($1.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/g-cloud-suppliers-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~g-cloud-suppliers-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/g-cloud-suppliers-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"serviceId\": \"336741354448496\",\n    \"serviceName\": \"Penetration Testing\",\n    \"supplierName\": \"MONDAS CONSULTING LTD\",\n    \"lot\": \"Cloud Support Service\",\n    \"framework\": \"G-Cloud 15\",\n    \"summary\": \"Our CREST and Check certified penetration testing service provides a range of penetration testing activities designed to test your security defences. Our skilled team of penetration testers will agree a service scope then perform the required penetration tests and write up a concise report.\",\n    \"features\": [\n      \"Infrastructure Penetration Test\",\n      \"Web Application Penetration Test\",\n      \"Endpoint Penetration Test\",\n      \"Stolen Laptop Penetration Test\",\n      \"External Penetration Test\"\n    ],\n    \"benefits\": [\n      \"Penetration Test will assure stakeholders their data is protected\",\n      \"Align to compliance standards GDPR, PCIDSS, ISO27001\",\n      \"Penetration Test will identify weaknesses in your systems\",\n      \"Address weaknesses exposed by penetration test\"\n    ],\n    \"serviceCategories\": [\n      \"Cloud Support Services\",\n      \"Security Services\",\n      \"Security strategy\",\n      \"Security risk management\",\n      \"Security incident management\"\n    ],\n    \"supplierType\": \"Not a reseller\",\n    \"resoldOrganisations\": null,\n    \"freeTrial\": null,\n    \"freeTrialUrl\": null,\n    \"educationDiscount\": true,\n    \"discountTiers\": [],\n    \"rateCard\": [\n      {\n        \"roleGroup\": \"Cyber security roles\",\n        \"role\": \"Cyber security audit and assurance\",\n        \"level\": \"Lead cyber security audit and assurance\",\n        \"ukRate\": 750,\n        \"offshoreRate\": 650\n      },\n      {\n        \"roleGroup\": \"Cyber security roles\",\n        \"role\": \"Cyber security audit and assurance\",\n        \"level\": \"Principal cyber security audit and assurance\",\n        \"ukRate\": 850,\n        \"offshoreRate\": 750\n      },\n      {\n        \"roleGroup\": \"Cyber security roles\",\n        \"role\": \"Cyber security governance and risk management\",\n        \"level\": \"Lead cyber security governance and risk manager\",\n        \"ukRate\": 750,\n        \"offshoreRate\": 650\n      },\n      {\n        \"roleGroup\": \"Cyber security roles\",\n        \"role\": \"Cyber security governance and risk management\",\n        \"level\": \"Principal cyber security governance and risk manager\",\n        \"ukRate\": 850,\n        \"offshoreRate\": 750\n      },\n      {\n        \"roleGroup\": \"Cyber security roles\",\n        \"role\": \"Cyber security monitoring\",\n        \"level\": \"Associate cyber security monitoring\",\n        \"ukRate\": 650,\n        \"offshoreRate\": 550\n      }\n    ],\n    \"lowestUkRate\": 650,\n    \"highestUkRate\": 850,\n    \"certifications\": [\n      \"ISO/IEC 27001\",\n      \"Quality management systems (QMS)\",\n      \"Cyber essentials\",\n      \"Cyber essentials plus\"\n    ],\n    \"staffSecurityClearance\": \"Conforms to BS7858:2019\",\n    \"governmentSecurityClearance\": \"Developed Vetting (DV)\",\n    \"dataLocation\": null,\n    \"contactPhone\": null,\n    \"contactEmail\": null,\n    \"pricingDocumentUrl\": \"https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/718117/336741354448496-pricing-document-2026-01-26-1645.pdf\",\n    \"serviceDefinitionUrl\": \"https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/718117/336741354448496-service-definition-document-2026-01-26-1620.pdf\",\n    \"termsUrl\": \"https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/718117/336741354448496-terms-and-conditions-2026-01-26-1620.pdf\",\n    \"otherDocuments\": [],\n    \"currency\": \"GBP\",\n    \"url\": \"https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud/services/336741354448496\",\n    \"searchTerm\": \"penetration testing\",\n    \"position\": 1,\n    \"detailsScraped\": true,\n    \"attributes\": null,\n    \"scrapedAt\": \"2026-11-05T18:42:59.754Z\"\n  },\n  {\n    \"serviceId\": \"192827682371232\",\n    \"serviceName\": \"Penetration Testing\",\n    \"supplierName\": \"PGI - PROTECTION GROUP INTERNATIONAL LTD.\",\n    \"lot\": \"Cloud Support Service\",\n    \"framework\": \"G-Cloud 15\",\n    \"summary\": \"PGI offer full, CREST and CHECK approved, penetration testing (as well as IT Health Check, ITHC) services for internal and external networks. We cover all areas of penetration testing such as web/mobile applications, infrastructure, build reviews, cloud environment, wireless, database reviews and vu...\",\n    \"features\": [\n      \"CREST and CHECK approved penetration testing\",\n      \"Red Teaming and Phishing services\",\n      \"Mobile application testing\",\n      \"PCI DSS penetration testing services\",\n      \"ASV Scanning\"\n    ],\n    \"benefits\": [\n      \"CREST and CHECK approved penetration testing services\",\n      \"Security cleared testers to SC\",\n      \"Free report walk through\",\n      \"CREST CCT Infrastructure and Application testers\",\n      \"Clear and detailed reports with recommendations\"\n    ],\n    \"serviceCategories\": [\n      \"Cloud Support Services\",\n      \"Quality Assurance and Performance Testing\",\n      \"Test automation\",\n      \"Development\",\n      \"Implementation\"\n    ],\n    \"supplierType\": \"Not a reseller\",\n    \"resoldOrganisations\": null,\n    \"freeTrial\": null,\n    \"freeTrialUrl\": null,\n    \"educationDiscount\": true,\n    \"discountTiers\": [],\n    \"rateCard\": [\n      {\n        \"roleGroup\": \"Chief digital and data roles\",\n        \"role\": \"Chief information security officer\",\n        \"level\": \"Chief information security officer\",\n        \"ukRate\": 1850,\n        \"offshoreRate\": 1850\n      },\n      {\n        \"roleGroup\": \"Chief digital and data roles\",\n        \"role\": \"Chief technology officer\",\n        \"level\": \"Chief technology officer\",\n        \"ukRate\": 1850,\n        \"offshoreRate\": 1850\n      },\n      {\n        \"roleGroup\": \"Cyber security roles\",\n        \"role\": \"Cyber security audit and assurance\",\n        \"level\": \"Lead cyber security audit and assurance\",\n        \"ukRate\": 1200,\n        \"offshoreRate\": 1200\n      },\n      {\n        \"roleGroup\": \"Cyber security roles\",\n        \"role\": \"Cyber security audit and assurance\",\n        \"level\": \"Principal cyber security audit and assurance\",\n        \"ukRate\": 1850,\n        \"offshoreRate\": 1850\n      },\n      {\n        \"roleGroup\": \"Cyber security roles\",\n        \"role\": \"Cyber security governance and risk management\",\n        \"level\": \"Associate cyber security governance and risk manager\",\n        \"ukRate\": 600,\n        \"offshoreRate\": 600\n      }\n    ],\n    \"lowestUkRate\": 600,\n    \"highestUkRate\": 1850,\n    \"certifications\": [\n      \"ISO/IEC 27001\",\n      \"ISO 9001\",\n      \"Quality management systems (QMS)\",\n      \"Cyber essentials\",\n      \"Cyber essentials plus\"\n    ],\n    \"staffSecurityClearance\": \"Conforms to BS7858:2019\",\n    \"governmentSecurityClearance\": \"Security Clearance (SC)\",\n    \"dataLocation\": null,\n    \"contactPhone\": \"020 4566 6600\",\n    \"contactEmail\": \"bidteam@pgitl.com\",\n    \"pricingDocumentUrl\": \"https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/702438/192827682371232-pricing-document-2026-01-14-1157.pdf\",\n    \"serviceDefinitionUrl\": \"https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/702438/192827682371232-service-definition-document-2025-12-04-1622.pdf\",\n    \"termsUrl\": \"https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/702438/192827682371232-terms-and-conditions-2025-12-04-1622.pdf\",\n    \"otherDocuments\": [],\n    \"currency\": \"GBP\",\n    \"url\": \"https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud/services/192827682371232\",\n    \"searchTerm\": \"penetration testing\",\n    \"position\": 3,\n    \"detailsScraped\": true,\n    \"attributes\": null,\n    \"scrapedAt\": \"2026-11-05T18:42:59.769Z\"\n  },\n  {\n    \"serviceId\": \"714310547786784\",\n    \"serviceName\": \"API Penetration Testing\",\n    \"supplierName\": \"DIGITALXRAID LTD\",\n    \"lot\": \"Cloud Support Service\",\n    \"framework\": \"G-Cloud 15\",\n    \"summary\": \"DigitalXRAID provides CREST approved API Penetration Testing to identify and validate security vulnerabilities in application programming interfaces. Our penetration testing services are delivered by highly accredited testers and aligned to OWASP and NCSC guidance. We help organisations understand c...\",\n    \"features\": [\n      \"CREST Member for Penetration Testing\",\n      \"Tailored service to meet your testing requirements\",\n      \"Reporting Portal\",\n      \"CREST OVS\",\n      \"Manual and thorough testing\"\n    ],\n    \"benefits\": [\n      \"Security Assurance\",\n      \"Clear & concise Penetration Test reports\",\n      \"CHECK, CRT, OSCP qualified testers\",\n      \"Increased Quality Assurance through regular penetration testing\",\n      \"Detailed and simple reporting with full walk through\"\n    ],\n    \"serviceCategories\": [\n      \"Cloud Support Services\",\n      \"Security Services\",\n      \"Security risk management\",\n      \"Security audit services\",\n      \"Security quality assurance (QA) and testing\"\n    ],\n    \"supplierType\": \"Not a reseller\",\n    \"resoldOrganisations\": null,\n    \"freeTrial\": null,\n    \"freeTrialUrl\": null,\n    \"educationDiscount\": true,\n    \"discountTiers\": [],\n    \"rateCard\": [\n      {\n        \"roleGroup\": \"Cyber security roles\",\n        \"role\": \"Cyber security audit and assurance\",\n        \"level\": \"Lead cyber security audit and assurance\",\n        \"ukRate\": 950,\n        \"offshoreRate\": 1350\n      },\n      {\n        \"roleGroup\": \"Cyber security roles\",\n        \"role\": \"Cyber security audit and assurance\",\n        \"level\": \"Principal cyber security audit and assurance\",\n        \"ukRate\": 1500,\n        \"offshoreRate\": null\n      },\n      {\n        \"roleGroup\": \"Cyber security roles\",\n        \"role\": \"Cyber security incident response\",\n        \"level\": \"Lead cyber security incident response\",\n        \"ukRate\": 2000,\n        \"offshoreRate\": null\n      },\n      {\n        \"roleGroup\": \"Cyber security roles\",\n        \"role\": \"Cyber security testing\",\n        \"level\": \"Associate cyber security testing\",\n        \"ukRate\": 900,\n        \"offshoreRate\": null\n      },\n      {\n        \"roleGroup\": \"Cyber security roles\",\n        \"role\": \"Cyber security testing\",\n        \"level\": \"Lead cyber security penetration testing\",\n        \"ukRate\": 1200,\n        \"offshoreRate\": null\n      }\n    ],\n    \"lowestUkRate\": 900,\n    \"highestUkRate\": 2000,\n    \"certifications\": [\n      \"ISO/IEC 27001\",\n      \"ISO 9001\",\n      \"Quality management systems (QMS)\",\n      \"Cyber essentials\",\n      \"Cyber essentials plus\"\n    ],\n    \"staffSecurityClearance\": \"Conforms to BS7858:2019\",\n    \"governmentSecurityClearance\": \"Security Clearance (SC)\",\n    \"dataLocation\": null,\n    \"contactPhone\": \"01302 639470\",\n    \"contactEmail\": null,\n    \"pricingDocumentUrl\": \"https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/703949/714310547786784-pricing-document-2026-01-26-2008.pdf\",\n    \"serviceDefinitionUrl\": \"https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/703949/714310547786784-service-definition-document-2026-01-26-2011.pdf\",\n    \"termsUrl\": \"https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/703949/714310547786784-terms-and-conditions-2026-01-26-2011.pdf\",\n    \"otherDocuments\": [],\n    \"currency\": \"GBP\",\n    \"url\": \"https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud/services/714310547786784\",\n    \"searchTerm\": \"penetration testing\",\n    \"position\": 7,\n    \"detailsScraped\": true,\n    \"attributes\": null,\n    \"scrapedAt\": \"2026-11-05T18:43:00.174Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "DOE Certified Appliances & Equipment Scraper - CCMS",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productGroups\": [\n    \"Compressors\"\n  ],\n  \"uniqueBrands\": false,\n  \"maxResultsPerSearch\": 10,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~doe-certified-equipment-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~doe-certified-equipment-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "DOE Compliance Certification Database (CCMS) scraper and API: US certified models of compressors, pumps, transformers, HVAC, water heaters and 70+ more groups. One row per model: brand, model numbers, every certified rating. New-model checks. Only CCMS actor on the Store. $0.50 per 1,000.\n\n**Pricing:** pay per result ($0.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/doe-certified-equipment-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~doe-certified-equipment-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/doe-certified-equipment-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productGroups\": [\n    \"Compressors\"\n  ],\n  \"uniqueBrands\": false,\n  \"maxResultsPerSearch\": 10,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~doe-certified-equipment-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~doe-certified-equipment-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "DOE Compliance Certification Database (CCMS) scraper and API: US certified models of compressors, pumps, transformers, HVAC, water heaters and 70+ more groups. One row per model: brand, model numbers, every certified rating. New-model checks. Only CCMS actor on the Store. $0.50 per 1,000.\n\n**Pricing:** pay per result ($0.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/doe-certified-equipment-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~doe-certified-equipment-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/doe-certified-equipment-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"productGroup\": \"Compressors\",\n    \"productType\": \"Compressors\",\n    \"productClass\": \"Rotary, Lubricated, Air-Cooled, Fixed-Speed Compressor\",\n    \"brand\": \"Atlas Copco\",\n    \"basicModelNumber\": \"GA132A3 AIR ENREC 60HZ HDFIL 2025 460V-3PH APF 5.2BAR\",\n    \"individualModelNumbers\": [],\n    \"specs\": {\n      \"Full Load Package Isentropic Efficiency If Applicable\": 0.823,\n      \"Full Load Actual Volume Flow Rate (CFM)\": 1041.7,\n      \"Compressor Motor Nominal Horsepower (hp)\": 177,\n      \"Full Load Operating Pressure (psig)\": 75,\n      \"Maximum Full Flow Operating Pressure (psig)\": 80,\n      \"Pressure Ratio at Full Load Operating Pressure\": 6.2\n    },\n    \"testProcedureWaiver\": false,\n    \"exceptionRelief\": false,\n    \"energyGuideLabelUrl\": null,\n    \"templateVersion\": \"5.1\",\n    \"recordId\": \"834045402369\",\n    \"productGroupUrl\": \"https://www.regulations.doe.gov/certification-data/CCMS-4-Compressors.html\",\n    \"brandModelCount\": null,\n    \"searchTerm\": null,\n    \"position\": 1,\n    \"scrapedAt\": \"2026-11-08T18:49:53.928Z\"\n  },\n  {\n    \"productGroup\": \"Compressors\",\n    \"productType\": \"Compressors\",\n    \"productClass\": \"Rotary, Lubricated, Air-Cooled, Fixed-Speed Compressor\",\n    \"brand\": \"Atlas Copco\",\n    \"basicModelNumber\": \"GA110A3 AIR ENREC 60HZ HDFIL 2025 460V-3PH APF 5.2BAR\",\n    \"individualModelNumbers\": [],\n    \"specs\": {\n      \"Full Load Package Isentropic Efficiency If Applicable\": 0.839,\n      \"Full Load Actual Volume Flow Rate (CFM)\": 879.6,\n      \"Compressor Motor Nominal Horsepower (hp)\": 148,\n      \"Full Load Operating Pressure (psig)\": 75,\n      \"Maximum Full Flow Operating Pressure (psig)\": 80,\n      \"Pressure Ratio at Full Load Operating Pressure\": 6.2\n    },\n    \"testProcedureWaiver\": false,\n    \"exceptionRelief\": false,\n    \"energyGuideLabelUrl\": null,\n    \"templateVersion\": \"5.1\",\n    \"recordId\": \"834045402625\",\n    \"productGroupUrl\": \"https://www.regulations.doe.gov/certification-data/CCMS-4-Compressors.html\",\n    \"brandModelCount\": null,\n    \"searchTerm\": null,\n    \"position\": 2,\n    \"scrapedAt\": \"2026-11-08T18:49:53.932Z\"\n  },\n  {\n    \"productGroup\": \"Compressors\",\n    \"productType\": \"Compressors\",\n    \"productClass\": \"Rotary, Lubricated, Liquid-Cooled, Fixed-Speed Compressor\",\n    \"brand\": \"Atlas Copco\",\n    \"basicModelNumber\": \"GA90PA3 WATER FFDRY 60HZ HDFIL 2025 460V-3PH APF 5.2BAR\",\n    \"individualModelNumbers\": [],\n    \"specs\": {\n      \"Full Load Package Isentropic Efficiency If Applicable\": 0.816,\n      \"Full Load Actual Volume Flow Rate (CFM)\": 653.6,\n      \"Compressor Motor Nominal Horsepower (hp)\": 121,\n      \"Full Load Operating Pressure (psig)\": 75,\n      \"Maximum Full Flow Operating Pressure (psig)\": 77,\n      \"Pressure Ratio at Full Load Operating Pressure\": 6.2\n    },\n    \"testProcedureWaiver\": false,\n    \"exceptionRelief\": false,\n    \"energyGuideLabelUrl\": null,\n    \"templateVersion\": \"5.1\",\n    \"recordId\": \"834045402881\",\n    \"productGroupUrl\": \"https://www.regulations.doe.gov/certification-data/CCMS-4-Compressors.html\",\n    \"brandModelCount\": null,\n    \"searchTerm\": null,\n    \"position\": 3,\n    \"scrapedAt\": \"2026-11-08T18:49:53.934Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "EPA SmartWay Carriers & Shippers Scraper - DOT, MC, SCAC",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"partners\",\n  \"partnerTypes\": [\n    \"Truck Carrier\"\n  ],\n  \"states\": [\n    \"Texas\"\n  ],\n  \"maxCo2Rank\": 0,\n  \"requireDotNumber\": false,\n  \"maxResults\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~smartway-partners-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~smartway-partners-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "EPA SmartWay scraper: trucking companies, freight carriers, 3PLs and shippers in the US and Canada by type, state and category. One row per company or fleet: location, US DOT, MC, SCAC (to enrich in FMCSA), CO2 / NOx / PM ranks. Cheapest of 2 SmartWay actors on 1 Dec. $1 per 1,000, no start fee.\n\n**Pricing:** pay per result ($1.00 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/smartway-partners-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~smartway-partners-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/smartway-partners-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mode\": \"partners\",\n  \"partnerTypes\": [\n    \"Truck Carrier\"\n  ],\n  \"states\": [\n    \"Texas\"\n  ],\n  \"maxCo2Rank\": 0,\n  \"requireDotNumber\": false,\n  \"maxResults\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~smartway-partners-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~smartway-partners-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "EPA SmartWay scraper: trucking companies, freight carriers, 3PLs and shippers in the US and Canada by type, state and category. One row per company or fleet: location, US DOT, MC, SCAC (to enrich in FMCSA), CO2 / NOx / PM ranks. Cheapest of 2 SmartWay actors on 1 Dec. $1 per 1,000, no start fee.\n\n**Pricing:** pay per result ($1.00 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/smartway-partners-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~smartway-partners-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/smartway-partners-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"recordType\": \"partner\",\n    \"name\": \"1-Bridge Logistics Corp\",\n    \"partnerType\": \"Logistics/Multimodal\",\n    \"mode\": null,\n    \"rankingCategory\": null,\n    \"fleetType\": null,\n    \"country\": \"United States\",\n    \"stateProvince\": \"Washington\",\n    \"city\": \"Blaine\",\n    \"epaRegion\": \"10\",\n    \"scacCodes\": [\n      \"OBBL\"\n    ],\n    \"mcNumbers\": [\n      \"890026\"\n    ],\n    \"usDotNumbers\": [\n      \"2557559\"\n    ],\n    \"canadianNscNumbers\": [],\n    \"bestCo2GramsPerMileRank\": 2,\n    \"emissions\": null,\n    \"fleets\": [\n      {\n        \"fleetName\": \"1-Bridge Logistics Corp\",\n        \"mode\": \"Logistics\",\n        \"rankingCategory\": \"Truck\",\n        \"fleetType\": \"For-Hire\",\n        \"scac\": \"OBBL\",\n        \"mcNumber\": \"890026\",\n        \"usDotNumber\": \"2557559\",\n        \"co2GramsPerMileRank\": 2\n      }\n    ],\n    \"dataYear\": 2025,\n    \"scrapedAt\": \"2026-11-08T18:59:06.714Z\"\n  },\n  {\n    \"recordType\": \"partner\",\n    \"name\": \"1000927605 Ontario Inc. dba Pride Group Logistics\",\n    \"partnerType\": \"Truck Carrier\",\n    \"mode\": null,\n    \"rankingCategory\": null,\n    \"fleetType\": null,\n    \"country\": \"Canada\",\n    \"stateProvince\": \"Ontario\",\n    \"city\": \"Mississauga\",\n    \"epaRegion\": \"Canada\",\n    \"scacCodes\": [\n      \"ONQY\"\n    ],\n    \"mcNumbers\": [\n      \"1690211\"\n    ],\n    \"usDotNumbers\": [\n      \"4329466\"\n    ],\n    \"canadianNscNumbers\": [\n      \"221384127\"\n    ],\n    \"bestCo2GramsPerMileRank\": 4,\n    \"emissions\": null,\n    \"fleets\": [\n      {\n        \"fleetName\": \"1000927605 ONTARIO INC.: Pride Group Logistics\",\n        \"mode\": \"Truck\",\n        \"rankingCategory\": \"Mixed\",\n        \"fleetType\": \"For-Hire\",\n        \"scac\": \"ONQY\",\n        \"mcNumber\": \"1690211\",\n        \"usDotNumber\": \"4329466\",\n        \"co2GramsPerMileRank\": 4\n      }\n    ],\n    \"dataYear\": 2025,\n    \"scrapedAt\": \"2026-11-08T18:59:06.714Z\"\n  },\n  {\n    \"recordType\": \"partner\",\n    \"name\": \"1137254 Ontario Ltd DBA Virdi Trucking Company\",\n    \"partnerType\": \"Truck Carrier\",\n    \"mode\": null,\n    \"rankingCategory\": null,\n    \"fleetType\": null,\n    \"country\": \"Canada\",\n    \"stateProvince\": \"Ontario\",\n    \"city\": \"Mississauga\",\n    \"epaRegion\": \"Canada\",\n    \"scacCodes\": [],\n    \"mcNumbers\": [],\n    \"usDotNumbers\": [],\n    \"canadianNscNumbers\": [],\n    \"bestCo2GramsPerMileRank\": null,\n    \"emissions\": null,\n    \"fleets\": [],\n    \"dataYear\": 2025,\n    \"scrapedAt\": \"2026-11-08T18:59:06.714Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "ASC Certified Seafood Farms Scraper - Aquaculture Suppliers",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"species\": [\n    \"shrimp\"\n  ],\n  \"statuses\": [\n    \"Certified\"\n  ],\n  \"includeDetails\": true,\n  \"maxResults\": 10,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~asc-seafood-farms-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~asc-seafood-farms-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "ASC certified seafood farms scraper and API: aquaculture suppliers from the public ASC register by species (shrimp, salmon, tilapia, pangasius, seaweed), country, standard and status. One row per certificate: company, validity, certifier, sites, PDF link. $1.50 per 1,000, lowest on 1 Dec 2026.\n\n**Pricing:** pay per result ($1.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/asc-seafood-farms-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~asc-seafood-farms-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/asc-seafood-farms-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"species\": [\n    \"shrimp\"\n  ],\n  \"statuses\": [\n    \"Certified\"\n  ],\n  \"includeDetails\": true,\n  \"maxResults\": 10,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~asc-seafood-farms-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~asc-seafood-farms-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "ASC certified seafood farms scraper and API: aquaculture suppliers from the public ASC register by species (shrimp, salmon, tilapia, pangasius, seaweed), country, standard and status. One row per certificate: company, validity, certifier, sites, PDF link. $1.50 per 1,000, lowest on 1 Dec 2026.\n\n**Pricing:** pay per result ($1.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/asc-seafood-farms-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~asc-seafood-farms-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/asc-seafood-farms-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"certificateNumber\": \"ASC00880\",\n    \"company\": \"Thai Union Group PCL.\",\n    \"certificateHolder\": \"Thai Union Group PCL.\",\n    \"unitOfCertification\": \"TMK Farm Co., Ltd\",\n    \"unitOfCertificationId\": \"UOC01283\",\n    \"standard\": \"Shrimp\",\n    \"status\": \"Certified\",\n    \"certificateType\": \"Single Site\",\n    \"groupCertificate\": false,\n    \"validFrom\": \"2027-01-22\",\n    \"validUntil\": \"2029-10-21\",\n    \"countries\": [\n      \"Thailand\"\n    ],\n    \"countryCode\": \"TH\",\n    \"species\": [\n      \"Penaeus vannamei (Whiteleg shrimp)\"\n    ],\n    \"speciesFaoCodes\": [\n      \"PNV\"\n    ],\n    \"productionSystem\": null,\n    \"recirculatingSystemModule\": false,\n    \"certificationBody\": \"Control Union Services SAC\",\n    \"siteCount\": 1,\n    \"certifiedSiteCount\": 1,\n    \"siteStatusCounts\": {\n      \"Certified\": 1\n    },\n    \"sites\": [\n      {\n        \"siteId\": \"S0001195\",\n        \"siteName\": \"TMK Farm Co.,Ltd\",\n        \"status\": \"Certified\",\n        \"latitude\": 7.368,\n        \"longitude\": 99.397167,\n        \"statusChanged\": null,\n        \"species\": [\n          \"Whiteleg shrimp (Penaeus vannamei)\"\n        ]\n      }\n    ],\n    \"latestAudit\": {\n      \"auditId\": \"A0012386\",\n      \"type\": \"Re-certification\",\n      \"status\": \"Final audit report published\",\n      \"year\": 2026,\n      \"startDate\": \"2026-07-23\",\n      \"endDate\": \"2026-07-24\"\n    },\n    \"auditCount\": 8,\n    \"certificateUrl\": \"https://myasc.asc-aqua.org/netapp/FileHandler.ashx?id=983DD103-277B-4D73-99CC-A20D42708A96\",\n    \"publicConsultationUntil\": null,\n    \"detailsLoaded\": true,\n    \"registerUrl\": \"https://asc-aqua.org/find-a-farm/\",\n    \"position\": 1,\n    \"scrapedAt\": \"2026-11-07T18:35:28.924Z\"\n  },\n  {\n    \"certificateNumber\": \"ASC01366\",\n    \"company\": \"Kay Kay Exports\",\n    \"certificateHolder\": \"Kay Kay Exports\",\n    \"unitOfCertification\": \"HANUMAN AQUA FEEDS AND NEEDS FARM DIVISION\",\n    \"unitOfCertificationId\": \"UOC00649\",\n    \"standard\": \"Shrimp\",\n    \"status\": \"Certified\",\n    \"certificateType\": \"Single Site\",\n    \"groupCertificate\": false,\n    \"validFrom\": \"2026-12-01\",\n    \"validUntil\": \"2029-08-30\",\n    \"countries\": [\n      \"India\"\n    ],\n    \"countryCode\": \"IN\",\n    \"species\": [\n      \"Penaeus vannamei (Whiteleg shrimp)\"\n    ],\n    \"speciesFaoCodes\": [\n      \"PNV\"\n    ],\n    \"productionSystem\": null,\n    \"recirculatingSystemModule\": false,\n    \"certificationBody\": \"SGS UK\",\n    \"siteCount\": 1,\n    \"certifiedSiteCount\": 1,\n    \"siteStatusCounts\": {\n      \"Certified\": 1\n    },\n    \"sites\": [\n      {\n        \"siteId\": \"S0000917\",\n        \"siteName\": \"Hanuman Aqua Feeds and Needs Farm Division\",\n        \"status\": \"Certified\",\n        \"latitude\": 16.976917,\n        \"longitude\": 82.157417,\n        \"statusChanged\": \"2026-09-18\",\n        \"species\": [\n          \"Whiteleg shrimp (Penaeus vannamei)\"\n        ]\n      }\n    ],\n    \"latestAudit\": {\n      \"auditId\": \"A0012037\",\n      \"type\": \"Re-certification\",\n      \"status\": \"Final audit report published\",\n      \"year\": 2026,\n      \"startDate\": \"2026-05-05\",\n      \"endDate\": \"2026-05-06\"\n    },\n    \"auditCount\": 6,\n    \"certificateUrl\": \"https://myasc.asc-aqua.org/netapp/FileHandler.ashx?id=963F4D86-CBF6-4E58-8D95-51F21D28D1F2\",\n    \"publicConsultationUntil\": null,\n    \"detailsLoaded\": true,\n    \"registerUrl\": \"https://asc-aqua.org/find-a-farm/\",\n    \"position\": 2,\n    \"scrapedAt\": \"2026-11-07T18:35:29.103Z\"\n  },\n  {\n    \"certificateNumber\": \"ASC02204\",\n    \"company\": \"CYBERNIUS S.A\",\n    \"certificateHolder\": \"CYBERNIUS S.A\",\n    \"unitOfCertification\": \"CYBERNIUS S.A.\",\n    \"unitOfCertificationId\": \"UOC02177\",\n    \"standard\": \"Shrimp\",\n    \"status\": \"Certified\",\n    \"certificateType\": \"Single Site\",\n    \"groupCertificate\": false,\n    \"validFrom\": \"2026-11-18\",\n    \"validUntil\": \"2029-08-17\",\n    \"countries\": [\n      \"Ecuador\"\n    ],\n    \"countryCode\": \"EC\",\n    \"species\": [\n      \"Penaeus vannamei (Whiteleg shrimp)\"\n    ],\n    \"speciesFaoCodes\": [\n      \"PNV\"\n    ],\n    \"productionSystem\": null,\n    \"recirculatingSystemModule\": false,\n    \"certificationBody\": \"Control Union Services SAC\",\n    \"siteCount\": 1,\n    \"certifiedSiteCount\": 1,\n    \"siteStatusCounts\": {\n      \"Certified\": 1\n    },\n    \"sites\": [\n      {\n        \"siteId\": \"S0005335\",\n        \"siteName\": \"CYBERNIUS S.A.\",\n        \"status\": \"Certified\",\n        \"latitude\": -2.568287,\n        \"longitude\": -79.84397,\n        \"statusChanged\": \"2023-08-24\",\n        \"species\": [\n          \"Whiteleg shrimp (Penaeus vannamei)\"\n        ]\n      }\n    ],\n    \"latestAudit\": {\n      \"auditId\": \"A0012291\",\n      \"type\": \"Re-certification\",\n      \"status\": \"Final audit report published\",\n      \"year\": 2026,\n      \"startDate\": \"2026-07-08\",\n      \"endDate\": \"2026-07-16\"\n    },\n    \"auditCount\": 4,\n    \"certificateUrl\": \"https://myasc.asc-aqua.org/netapp/FileHandler.ashx?id=67BDDD51-AF16-49A3-9D5C-0DB8BF5D7663\",\n    \"publicConsultationUntil\": null,\n    \"detailsLoaded\": true,\n    \"registerUrl\": \"https://asc-aqua.org/find-a-farm/\",\n    \"position\": 3,\n    \"scrapedAt\": \"2026-11-07T18:35:29.568Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "OEKO-TEX Scraper - Certified Textile Suppliers, Buying Guide",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"standard\": \"100\",\n  \"countries\": [\n    \"China\"\n  ],\n  \"productLevel\": \"Fabrics\",\n  \"includeProfiles\": true,\n  \"requireWebsiteOrEmail\": false,\n  \"maxResultsPerSearch\": 10,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~oeko-tex-suppliers-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~oeko-tex-suppliers-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "OEKO-TEX certified textile suppliers scraper and API (public Buying Guide). Filter by standard, country, product level and type, material or words. One row per mill or factory: address, website, role e-mail, phone, labels, certified products. Only Oeko Tex actor on the Store. No login. $2 per 1,000.\n\n**Pricing:** pay per result ($2.00 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/oeko-tex-suppliers-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~oeko-tex-suppliers-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/oeko-tex-suppliers-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"standard\": \"100\",\n  \"countries\": [\n    \"China\"\n  ],\n  \"productLevel\": \"Fabrics\",\n  \"includeProfiles\": true,\n  \"requireWebsiteOrEmail\": false,\n  \"maxResultsPerSearch\": 10,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~oeko-tex-suppliers-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~oeko-tex-suppliers-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "OEKO-TEX certified textile suppliers scraper and API (public Buying Guide). Filter by standard, country, product level and type, material or words. One row per mill or factory: address, website, role e-mail, phone, labels, certified products. Only Oeko Tex actor on the Store. No login. $2 per 1,000.\n\n**Pricing:** pay per result ($2.00 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/oeko-tex-suppliers-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~oeko-tex-suppliers-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/oeko-tex-suppliers-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"customerId\": \"23849\",\n    \"company\": \"Acetech Textiles Limited\",\n    \"country\": \"China\",\n    \"city\": \"Huizhou\",\n    \"postalCode\": \"516129\",\n    \"street\": \"Huayang No.2 Road, Xinxing Estate, Jiutan, Yuanzhou Town, Boluo, Guangdong\",\n    \"location\": \"516129 Huizhou\",\n    \"website\": \"https://www.acetech-textile.com\",\n    \"email\": null,\n    \"phone\": null,\n    \"fax\": null,\n    \"searchedStandard\": \"STANDARD 100\",\n    \"labels\": [\n      \"STANDARD 100\"\n    ],\n    \"productLevels\": [\n      \"Fabrics\"\n    ],\n    \"productTypes\": [\n      \"Knitted fabric\"\n    ],\n    \"usage\": [],\n    \"materials\": [\n      \"Mixtures of synthetic fibres\"\n    ],\n    \"productClasses\": [\n      \"II\"\n    ],\n    \"annexFlags\": {\n      \"Appendix 4\": false,\n      \"Appendix 6\": true,\n      \"Recycling\": true\n    },\n    \"profileLoaded\": true,\n    \"profileUrl\": \"https://services.oeko-tex.com/newoekotex/portal/for-new-website/customer_profile/23849~1xPlLn~Sg3EFbqW7NntMGgN5QrP4bGWIis/\",\n    \"guideUrl\": \"https://services.oeko-tex.com/buying-guide/\",\n    \"searchLabel\": \"country=China & standard=STANDARD 100 & level=Fabrics\",\n    \"position\": 1,\n    \"scrapedAt\": \"2026-11-07T18:41:16.349Z\"\n  },\n  {\n    \"customerId\": \"18012\",\n    \"company\": \"Advance Denim Co., Ltd.\",\n    \"country\": \"China\",\n    \"city\": \"Foshan\",\n    \"postalCode\": \"528306\",\n    \"street\": \"No. 3, East Xinyou Road Ronggui HT Industrial Develpment Zone Shunde District, Guangdong\",\n    \"location\": \"528306 Foshan\",\n    \"website\": null,\n    \"email\": null,\n    \"phone\": null,\n    \"fax\": null,\n    \"searchedStandard\": \"STANDARD 100\",\n    \"labels\": [\n      \"STANDARD 100\",\n      \"STeP\",\n      \"MADE IN GREEN\"\n    ],\n    \"productLevels\": [\n      \"Fabrics\"\n    ],\n    \"productTypes\": [\n      \"Woven fabric\"\n    ],\n    \"usage\": [],\n    \"materials\": [\n      \"Cotton\",\n      \"Elastanes and other elastic fibres\",\n      \"Mixtures of synthetic fibres\",\n      \"Natural and Synthetic Fibre Mixtures\",\n      \"Other synthetic fibres\"\n    ],\n    \"productClasses\": [\n      \"I\"\n    ],\n    \"annexFlags\": {\n      \"Appendix 4\": false,\n      \"Appendix 6\": true,\n      \"Recycling\": true\n    },\n    \"profileLoaded\": true,\n    \"profileUrl\": \"https://services.oeko-tex.com/newoekotex/portal/for-new-website/customer_profile/18012~1xPlLn~gDBenczq6U1Vnv8ofqjBukuNZTw/\",\n    \"guideUrl\": \"https://services.oeko-tex.com/buying-guide/\",\n    \"searchLabel\": \"country=China & standard=STANDARD 100 & level=Fabrics\",\n    \"position\": 2,\n    \"scrapedAt\": \"2026-11-07T18:41:16.536Z\"\n  },\n  {\n    \"customerId\": \"14071\",\n    \"company\": \"Baodingshi Tianma Interlining Co., Ltd.\",\n    \"country\": \"China\",\n    \"city\": \"Baoding, Hebei\",\n    \"postalCode\": null,\n    \"street\": \"Liuhetun Industrial Zone, Gaoyang County\",\n    \"location\": \"Baoding, Hebei\",\n    \"website\": null,\n    \"email\": null,\n    \"phone\": null,\n    \"fax\": null,\n    \"searchedStandard\": \"STANDARD 100\",\n    \"labels\": [\n      \"STANDARD 100\"\n    ],\n    \"productLevels\": [\n      \"Fabrics\"\n    ],\n    \"productTypes\": [\n      \"Interlinings\",\n      \"Linings\",\n      \"Non-woven\"\n    ],\n    \"usage\": [],\n    \"materials\": [\n      \"Mixtures with Viscose\",\n      \"Polyester\"\n    ],\n    \"productClasses\": [\n      \"I\",\n      \"II\"\n    ],\n    \"annexFlags\": {\n      \"Appendix 4\": true,\n      \"Appendix 6\": true,\n      \"Recycling\": true\n    },\n    \"profileLoaded\": true,\n    \"profileUrl\": \"https://services.oeko-tex.com/newoekotex/portal/for-new-website/customer_profile/14071~1xPlLn~mn5I1WafnoMLfbu8TkvrA664nGo/\",\n    \"guideUrl\": \"https://services.oeko-tex.com/buying-guide/\",\n    \"searchLabel\": \"country=China & standard=STANDARD 100 & level=Fabrics\",\n    \"position\": 3,\n    \"scrapedAt\": \"2026-11-07T18:41:17.751Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Kosher Certified Products & Suppliers Scraper - OU Kosher",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchTerms\": [\n    \"cocoa powder\"\n  ],\n  \"mode\": \"products\",\n  \"passoverOnly\": false,\n  \"newlyCertifiedOnly\": false,\n  \"maxResults\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~kosher-certified-products-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~kosher-certified-products-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Kosher certified products and suppliers scraper and API for the OU Kosher directory: product words (gelatin, cocoa), country, designation and Passover filters. One row per product (brand, designation, Passover, company, country) or supplier. $1.00 per 1,000. No other kosher actor in Store search.\n\n**Pricing:** pay per result ($1.00 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/kosher-certified-products-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~kosher-certified-products-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/kosher-certified-products-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"searchTerms\": [\n    \"cocoa powder\"\n  ],\n  \"mode\": \"products\",\n  \"passoverOnly\": false,\n  \"newlyCertifiedOnly\": false,\n  \"maxResults\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~kosher-certified-products-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~kosher-certified-products-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Kosher certified products and suppliers scraper and API for the OU Kosher directory: product words (gelatin, cocoa), country, designation and Passover filters. One row per product (brand, designation, Passover, company, country) or supplier. $1.00 per 1,000. No other kosher actor in Store search.\n\n**Pricing:** pay per result ($1.00 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/kosher-certified-products-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~kosher-certified-products-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/kosher-certified-products-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"recordType\": \"product\",\n    \"productId\": \"OUV3-C3136B9\",\n    \"productName\": \"Cocoa Powder - Poudre de Cacao\",\n    \"brand\": \"Michel Cluizel\",\n    \"category\": \"Chocolate, Cocoa & Chocolate Compounds\",\n    \"designations\": [\n      \"Pareve\"\n    ],\n    \"kosherSymbols\": [\n      \"OU\"\n    ],\n    \"passoverCode\": \"N\",\n    \"passoverStatus\": \"Not kosher for Passover\",\n    \"kitniyot\": false,\n    \"dairyEquipment\": false,\n    \"conditions\": \"Symbol required. Not Kosher for Passover.\",\n    \"certifiedSince\": \"2012-08-30\",\n    \"newlyCertified\": false,\n    \"ciCode\": \"C\",\n    \"company\": \"Manufacture Cluizel\",\n    \"companyId\": \"1307860\",\n    \"companySlug\": \"Manufacture-Cluizel\",\n    \"location\": \"Damville, FRANCE\",\n    \"city\": \"Damville\",\n    \"region\": null,\n    \"country\": \"France\",\n    \"productCount\": null,\n    \"brands\": null,\n    \"categories\": null,\n    \"passoverProductCount\": null,\n    \"firstCertifiedSince\": null,\n    \"latestCertifiedSince\": null,\n    \"sampleProducts\": null,\n    \"searchTerms\": [\n      \"cocoa powder\"\n    ],\n    \"relevanceScore\": 0.5749,\n    \"sourceUrl\": \"https://oukosher.org/product-search/?s=cocoa%20powder\",\n    \"scrapedAt\": \"2026-11-09T18:42:58.694Z\"\n  },\n  {\n    \"recordType\": \"product\",\n    \"productId\": \"OUV7-QHBCBJW\",\n    \"productName\": \"Simple Truth Organic Cocoa Powder\",\n    \"brand\": \"Simple Truth Organic\",\n    \"category\": \"Chocolate, Cocoa & Chocolate Compounds\",\n    \"designations\": [\n      \"Pareve\"\n    ],\n    \"kosherSymbols\": [\n      \"OU\"\n    ],\n    \"passoverCode\": \"N\",\n    \"passoverStatus\": \"Not kosher for Passover\",\n    \"kitniyot\": false,\n    \"dairyEquipment\": false,\n    \"conditions\": \"Symbol required. Not Kosher for Passover.\",\n    \"certifiedSince\": \"2020-01-06\",\n    \"newlyCertified\": false,\n    \"ciCode\": \"C\",\n    \"company\": \"The Kroger Co./Bakery Division\",\n    \"companyId\": \"1289750\",\n    \"companySlug\": \"The-Kroger-Co.Bakery-Division\",\n    \"location\": \"Cincinnati, OH\",\n    \"city\": \"Cincinnati\",\n    \"region\": \"OH\",\n    \"country\": \"United States\",\n    \"productCount\": null,\n    \"brands\": null,\n    \"categories\": null,\n    \"passoverProductCount\": null,\n    \"firstCertifiedSince\": null,\n    \"latestCertifiedSince\": null,\n    \"sampleProducts\": null,\n    \"searchTerms\": [\n      \"cocoa powder\"\n    ],\n    \"relevanceScore\": 0.5343,\n    \"sourceUrl\": \"https://oukosher.org/product-search/?s=cocoa%20powder\",\n    \"scrapedAt\": \"2026-11-09T18:42:58.694Z\"\n  },\n  {\n    \"recordType\": \"product\",\n    \"productId\": \"OUV3-Q1N57TO\",\n    \"productName\": \"Cocoa Rouge Unsweetened Cocoa Powder\",\n    \"brand\": \"Guittard\",\n    \"category\": \"Chocolate, Cocoa & Chocolate Compounds\",\n    \"designations\": [\n      \"Pareve\"\n    ],\n    \"kosherSymbols\": [\n      \"OU\"\n    ],\n    \"passoverCode\": \"N\",\n    \"passoverStatus\": \"Not kosher for Passover\",\n    \"kitniyot\": false,\n    \"dairyEquipment\": false,\n    \"conditions\": \"Symbol required. Not Kosher for Passover.\",\n    \"certifiedSince\": \"2017-02-07\",\n    \"newlyCertified\": false,\n    \"ciCode\": \"C\",\n    \"company\": \"Guittard Chocolate Company\",\n    \"companyId\": \"3874\",\n    \"companySlug\": \"Guittard-Chocolate-Company\",\n    \"location\": \"Burlingame, CA\",\n    \"city\": \"Burlingame\",\n    \"region\": \"CA\",\n    \"country\": \"United States\",\n    \"productCount\": null,\n    \"brands\": null,\n    \"categories\": null,\n    \"passoverProductCount\": null,\n    \"firstCertifiedSince\": null,\n    \"latestCertifiedSince\": null,\n    \"sampleProducts\": null,\n    \"searchTerms\": [\n      \"cocoa powder\"\n    ],\n    \"relevanceScore\": 0.5245,\n    \"sourceUrl\": \"https://oukosher.org/product-search/?s=cocoa%20powder\",\n    \"scrapedAt\": \"2026-11-09T18:42:58.694Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "SBA Small Business Search Scraper - DSBS Federal Contractors",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchTerm\": \"cnc machining\",\n  \"states\": [\n    \"Ohio\"\n  ],\n  \"primaryNaicsOnly\": false,\n  \"sbaCertificationsMatch\": \"any\",\n  \"selfCertificationsMatch\": \"any\",\n  \"keywordsMatch\": \"any\",\n  \"updatedWithin\": \"anytime\",\n  \"activeSamOnly\": false,\n  \"onlyWithEmail\": false,\n  \"onlyWithWebsite\": false,\n  \"onlyWithPhone\": false,\n  \"minYearEstablished\": 0,\n  \"maxResults\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~sba-small-business-search-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~sba-small-business-search-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "SBA Small Business Search (DSBS) scraper and API for federal contractors in SAM.gov: keywords, states, NAICS codes or SBA certifications (8(a), HUBZone, WOSB, SDVOSB). One row per profile: UEI, CAGE, NAICS, capabilities, website, e-mail, phone. $0.80 per 1,000, lowest DSBS price on 1 Dec 2026.\n\n**Pricing:** pay per result ($0.80 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/sba-small-business-search-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~sba-small-business-search-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/sba-small-business-search-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"searchTerm\": \"cnc machining\",\n  \"states\": [\n    \"Ohio\"\n  ],\n  \"primaryNaicsOnly\": false,\n  \"sbaCertificationsMatch\": \"any\",\n  \"selfCertificationsMatch\": \"any\",\n  \"keywordsMatch\": \"any\",\n  \"updatedWithin\": \"anytime\",\n  \"activeSamOnly\": false,\n  \"onlyWithEmail\": false,\n  \"onlyWithWebsite\": false,\n  \"onlyWithPhone\": false,\n  \"minYearEstablished\": 0,\n  \"maxResults\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~sba-small-business-search-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~sba-small-business-search-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "SBA Small Business Search (DSBS) scraper and API for federal contractors in SAM.gov: keywords, states, NAICS codes or SBA certifications (8(a), HUBZone, WOSB, SDVOSB). One row per profile: UEI, CAGE, NAICS, capabilities, website, e-mail, phone. $0.80 per 1,000, lowest DSBS price on 1 Dec 2026.\n\n**Pricing:** pay per result ($0.80 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/sba-small-business-search-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~sba-small-business-search-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/sba-small-business-search-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"name\": \"UNITED TOOL & MACHINE INC\",\n    \"dba\": null,\n    \"uei\": \"MAF7H3TMBLJ3\",\n    \"cageCode\": \"1P117\",\n    \"profileUrl\": \"https://search.certifications.sba.gov/profile/MAF7H3TMBLJ3/1P117\",\n    \"primaryNaics\": \"336390\",\n    \"naicsCodes\": [\n      \"332710\",\n      \"336390\",\n      \"336992\"\n    ],\n    \"smallBusinessNaics\": [\n      \"332710\",\n      \"336390\",\n      \"336992\"\n    ],\n    \"sbaCertifications\": [],\n    \"otherSbaCertifications\": [],\n    \"selfCertifications\": [\n      \"For Profit Organization\",\n      \"Women-Owned Small Business\",\n      \"Woman-Owned Business\",\n      \"Manufacturer of Goods\",\n      \"Subchapter S Corporation\"\n    ],\n    \"qualityStandards\": [\n      \"ISO-9000 Series\",\n      \"MIL-Q-9858\",\n      \"MIL-STD-45662A\"\n    ],\n    \"capabilities\": \"COMPLETE JOB SHOP, FABRICATION, PRODUCTION CNC MACHINING & TURNING, MILLING, GRINDING, STAMPING, WELDING, AND DRILLING. MANUFACTURE OF MILITARY REPAIR PARTS FOR THE US GOVERNMENT.\",\n    \"capabilitiesStatementUrl\": null,\n    \"keywords\": [\n      \"Stampings\"\n    ],\n    \"specialEquipment\": \"CNC Machining - - production stampings\",\n    \"otherCertifications\": null,\n    \"website\": \"http://www.unitedtoolandmachine.com\",\n    \"additionalWebsite\": \"http://claude@united-tm.com\",\n    \"email\": \"gary@united-tm.com\",\n    \"phone\": \"(937) 843-5603\",\n    \"fax\": \"(937) 843-6896\",\n    \"address1\": \"490 N MAIN ST\",\n    \"address2\": null,\n    \"city\": \"LAKEVIEW\",\n    \"state\": \"Ohio\",\n    \"zip\": \"43331\",\n    \"county\": \"Logan County\",\n    \"congressionalDistrict\": \"Ohio-04\",\n    \"msaCode\": null,\n    \"yearEstablished\": 1973,\n    \"legalStructure\": \"Other\",\n    \"bonding\": null,\n    \"exporter\": \"yes\",\n    \"exportActivities\": [\n      \"Manufacturer\"\n    ],\n    \"exportMarkets\": [\n      \"CA\",\n      \"IS\",\n      \"LU\",\n      \"TU\"\n    ],\n    \"samRegistration\": \"active\",\n    \"lastUpdated\": \"2026-07-22T00:00:00.000Z\",\n    \"scrapedAt\": \"2026-11-09T18:43:20.603Z\"\n  },\n  {\n    \"name\": \"STEELMASTERS OF COLUMBUS INC\",\n    \"dba\": null,\n    \"uei\": \"VXBVL3FAEPP5\",\n    \"cageCode\": \"56064\",\n    \"profileUrl\": \"https://search.certifications.sba.gov/profile/VXBVL3FAEPP5/56064\",\n    \"primaryNaics\": \"332312\",\n    \"naicsCodes\": [\n      \"332312\",\n      \"332313\",\n      \"332322\",\n      \"332323\",\n      \"332420\"\n    ],\n    \"smallBusinessNaics\": [\n      \"332312\",\n      \"332313\",\n      \"332322\",\n      \"332323\",\n      \"332420\"\n    ],\n    \"sbaCertifications\": [],\n    \"otherSbaCertifications\": [],\n    \"selfCertifications\": [\n      \"For Profit Organization\",\n      \"Woman-Owned Business\",\n      \"Manufacturer of Goods\"\n    ],\n    \"qualityStandards\": [],\n    \"capabilities\": \"ALL TYPES OF MACHINED AND/OR FABRICATED PARTS, SUCH AS WELDMENTS, ASSEMBLIES, STAMPINGS, DIES, PATTERNS, FIXTURES, SMALL QUANTITIES OR PRODUCTION; CNC LATHES AND MILLING MACHINES; SHEARING, BENDING, WELDING OF ALL TYPES; WE WORK WITH ALL METALS. ALSO CNC\",\n    \"capabilitiesStatementUrl\": null,\n    \"keywords\": [\n      \"Manufacturing\"\n    ],\n    \"specialEquipment\": null,\n    \"otherCertifications\": null,\n    \"website\": null,\n    \"additionalWebsite\": null,\n    \"email\": \"sneale@steelmasters.us\",\n    \"phone\": \"(614) 231-2141\",\n    \"fax\": \"(614) 231-2444\",\n    \"address1\": \"660 CONCREA RD\",\n    \"address2\": null,\n    \"city\": \"COLUMBUS\",\n    \"state\": \"Ohio\",\n    \"zip\": \"43219\",\n    \"county\": \"Franklin County\",\n    \"congressionalDistrict\": \"Ohio-03\",\n    \"msaCode\": \"18140\",\n    \"yearEstablished\": 1973,\n    \"legalStructure\": \"Corporate Entity (Not Tax Exempt)\",\n    \"bonding\": null,\n    \"exporter\": \"no\",\n    \"exportActivities\": [],\n    \"exportMarkets\": [],\n    \"samRegistration\": \"active\",\n    \"lastUpdated\": \"2025-12-25T00:00:00.000Z\",\n    \"scrapedAt\": \"2026-11-09T18:43:20.603Z\"\n  },\n  {\n    \"name\": \"AJ ENTERPRISE LLC\",\n    \"dba\": null,\n    \"uei\": \"G9TEVMYUJK32\",\n    \"cageCode\": \"8ZAT6\",\n    \"profileUrl\": \"https://search.certifications.sba.gov/profile/G9TEVMYUJK32/8ZAT6\",\n    \"primaryNaics\": \"332999\",\n    \"naicsCodes\": [\n      \"332710\",\n      \"332721\",\n      \"332996\",\n      \"332999\"\n    ],\n    \"smallBusinessNaics\": [\n      \"332710\",\n      \"332721\",\n      \"332996\",\n      \"332999\"\n    ],\n    \"sbaCertifications\": [],\n    \"otherSbaCertifications\": [],\n    \"selfCertifications\": [\n      \"Self-Certified Small Disadvantaged Business\",\n      \"For Profit Organization\",\n      \"Veteran-Owned Business\",\n      \"Limited Liability Company\",\n      \"Service-Disabled Veteran-Owned Business\"\n    ],\n    \"qualityStandards\": [],\n    \"capabilities\": \"Established in 2019 located in Zanesville, Ohio; AJE is a departmentalized company offering specialty metal fabrication, machining, and mobile capabilities. Built on the ethos of the industries best due diligence with the belief in never overpromising and underperforming. AJE can carry your project ...\",\n    \"capabilitiesStatementUrl\": null,\n    \"keywords\": [\n      \"Reverse Engineering\",\n      \"Custom Metal\",\n      \"Alloy Fabrication\",\n      \"Field Fabrication\",\n      \"Field Installation\"\n    ],\n    \"specialEquipment\": null,\n    \"otherCertifications\": null,\n    \"website\": null,\n    \"additionalWebsite\": null,\n    \"email\": \"pennington.cole@ajenterprise.net\",\n    \"phone\": \"(740) 995-0977\",\n    \"fax\": null,\n    \"address1\": \"2300 NATIONAL RD\",\n    \"address2\": null,\n    \"city\": \"ZANESVILLE\",\n    \"state\": \"Ohio\",\n    \"zip\": \"43701\",\n    \"county\": \"Muskingum County\",\n    \"congressionalDistrict\": \"Ohio-12\",\n    \"msaCode\": null,\n    \"yearEstablished\": 2019,\n    \"legalStructure\": \"Sole Proprietorship\",\n    \"bonding\": null,\n    \"exporter\": \"no\",\n    \"exportActivities\": [],\n    \"exportMarkets\": [],\n    \"samRegistration\": \"active\",\n    \"lastUpdated\": \"2023-09-01T00:00:00.000Z\",\n    \"scrapedAt\": \"2026-11-09T18:43:20.603Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "UK Food Hygiene Ratings Scraper & API - FSA FHRS Leads",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"businessTypes\": [\n    \"Manufacturers/packers\"\n  ],\n  \"localAuthorities\": [\n    \"Birmingham\"\n  ],\n  \"radiusMiles\": 1,\n  \"maxResults\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~uk-food-hygiene-ratings-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~uk-food-hygiene-ratings-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "UK food hygiene ratings scraper and API (FSA FHRS) for food business leads. Filter by business type, council, rating, inspection date or postcode radius. One row per business: address, postcode, rating, sub-scores, coordinates, rating link. No phones or emails. $0.25 per 1,000. Weekly new ratings.\n\n**Pricing:** pay per result ($0.25 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/uk-food-hygiene-ratings-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~uk-food-hygiene-ratings-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/uk-food-hygiene-ratings-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"businessTypes\": [\n    \"Manufacturers/packers\"\n  ],\n  \"localAuthorities\": [\n    \"Birmingham\"\n  ],\n  \"radiusMiles\": 1,\n  \"maxResults\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~uk-food-hygiene-ratings-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~uk-food-hygiene-ratings-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "UK food hygiene ratings scraper and API (FSA FHRS) for food business leads. Filter by business type, council, rating, inspection date or postcode radius. One row per business: address, postcode, rating, sub-scores, coordinates, rating link. No phones or emails. $0.25 per 1,000. Weekly new ratings.\n\n**Pricing:** pay per result ($0.25 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/uk-food-hygiene-ratings-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~uk-food-hygiene-ratings-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/uk-food-hygiene-ratings-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"fhrsId\": 1875517,\n    \"businessName\": \"AL-NOOR HALAL MEAT B'HAM LTD\",\n    \"businessType\": \"Manufacturers/packers\",\n    \"businessTypeId\": 7839,\n    \"addressLine1\": \"177 Bordesley Green East\",\n    \"addressLine2\": \"Bordesley Green\",\n    \"addressLine3\": \"Birmingham\",\n    \"addressLine4\": null,\n    \"fullAddress\": \"177 Bordesley Green East, Bordesley Green, Birmingham, B9 5SR\",\n    \"town\": \"Birmingham\",\n    \"postcode\": \"B9 5SR\",\n    \"localAuthorityName\": \"Birmingham\",\n    \"localAuthorityCode\": \"402\",\n    \"localAuthorityWebsite\": \"http://www.birmingham.gov.uk/environmental-health\",\n    \"localAuthorityEmail\": \"Admin.EH@birmingham.gov.uk\",\n    \"localAuthorityBusinessId\": \"PI/000704549\",\n    \"scheme\": \"FHRS\",\n    \"ratingValue\": \"5\",\n    \"ratingNumeric\": 5,\n    \"ratingKey\": \"fhrs_5_en-gb\",\n    \"ratingDate\": \"2025-09-10\",\n    \"hygieneScore\": 5,\n    \"structuralScore\": 5,\n    \"confidenceInManagementScore\": 5,\n    \"newRatingPending\": false,\n    \"rightToReply\": false,\n    \"rightToReplyText\": null,\n    \"latitude\": 52.479987,\n    \"longitude\": -1.825872,\n    \"distanceMiles\": null,\n    \"distanceKm\": null,\n    \"ratingUrl\": \"https://ratings.food.gov.uk/business/1875517\",\n    \"scrapedAt\": \"2026-11-09T18:44:59.675Z\"\n  },\n  {\n    \"fhrsId\": 1823785,\n    \"businessName\": \"Apollo Fitness\",\n    \"businessType\": \"Manufacturers/packers\",\n    \"businessTypeId\": 7839,\n    \"addressLine1\": null,\n    \"addressLine2\": null,\n    \"addressLine3\": null,\n    \"addressLine4\": null,\n    \"fullAddress\": \"B9 5\",\n    \"town\": null,\n    \"postcode\": \"B9 5\",\n    \"localAuthorityName\": \"Birmingham\",\n    \"localAuthorityCode\": \"402\",\n    \"localAuthorityWebsite\": \"http://www.birmingham.gov.uk/environmental-health\",\n    \"localAuthorityEmail\": \"Admin.EH@birmingham.gov.uk\",\n    \"localAuthorityBusinessId\": \"PI/000288011\",\n    \"scheme\": \"FHRS\",\n    \"ratingValue\": \"5\",\n    \"ratingNumeric\": 5,\n    \"ratingKey\": \"fhrs_5_en-gb\",\n    \"ratingDate\": \"2025-05-29\",\n    \"hygieneScore\": 0,\n    \"structuralScore\": 0,\n    \"confidenceInManagementScore\": 0,\n    \"newRatingPending\": false,\n    \"rightToReply\": false,\n    \"rightToReplyText\": null,\n    \"latitude\": null,\n    \"longitude\": null,\n    \"distanceMiles\": null,\n    \"distanceKm\": null,\n    \"ratingUrl\": \"https://ratings.food.gov.uk/business/1823785\",\n    \"scrapedAt\": \"2026-11-09T18:44:59.770Z\"\n  },\n  {\n    \"fhrsId\": 603786,\n    \"businessName\": \"Aroma Quarters\",\n    \"businessType\": \"Manufacturers/packers\",\n    \"businessTypeId\": 7839,\n    \"addressLine1\": \"4 St Stephens Road\",\n    \"addressLine2\": \"Birmingham\",\n    \"addressLine3\": null,\n    \"addressLine4\": null,\n    \"fullAddress\": \"4 St Stephens Road, Birmingham, B29 7RP\",\n    \"town\": \"Birmingham\",\n    \"postcode\": \"B29 7RP\",\n    \"localAuthorityName\": \"Birmingham\",\n    \"localAuthorityCode\": \"402\",\n    \"localAuthorityWebsite\": \"http://www.birmingham.gov.uk/environmental-health\",\n    \"localAuthorityEmail\": \"Admin.EH@birmingham.gov.uk\",\n    \"localAuthorityBusinessId\": \"PI/000502205\",\n    \"scheme\": \"FHRS\",\n    \"ratingValue\": \"5\",\n    \"ratingNumeric\": 5,\n    \"ratingKey\": \"fhrs_5_en-gb\",\n    \"ratingDate\": \"2014-01-16\",\n    \"hygieneScore\": 0,\n    \"structuralScore\": 0,\n    \"confidenceInManagementScore\": 0,\n    \"newRatingPending\": false,\n    \"rightToReply\": false,\n    \"rightToReplyText\": null,\n    \"latitude\": 52.435218,\n    \"longitude\": -1.919128,\n    \"distanceMiles\": null,\n    \"distanceKm\": null,\n    \"ratingUrl\": \"https://ratings.food.gov.uk/business/603786\",\n    \"scrapedAt\": \"2026-11-09T18:44:59.826Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Health Canada MDALL Scraper: Medical Device Licences, Makers",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchTerms\": [\n    \"catheter\"\n  ],\n  \"uniqueCompanies\": false,\n  \"includeDeviceNames\": false,\n  \"maxResultsPerSearch\": 10,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~health-canada-device-suppliers-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~health-canada-device-suppliers-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Health Canada MDALL scraper and API: search by device words, maker country or name, risk class, licence type or first licensed date. One row per licensed device or manufacturer: device name, class, licence type and date, company address. No login. Lowest MDALL price on 27 Nov 2026: $0.75 per 1,000.\n\n**Pricing:** pay per result ($0.75 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/health-canada-device-suppliers-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~health-canada-device-suppliers-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/health-canada-device-suppliers-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"searchTerms\": [\n    \"catheter\"\n  ],\n  \"uniqueCompanies\": false,\n  \"includeDeviceNames\": false,\n  \"maxResultsPerSearch\": 10,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~health-canada-device-suppliers-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~health-canada-device-suppliers-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Health Canada MDALL scraper and API: search by device words, maker country or name, risk class, licence type or first licensed date. One row per licensed device or manufacturer: device name, class, licence type and date, company address. No login. Lowest MDALL price on 27 Nov 2026: $0.75 per 1,000.\n\n**Pricing:** pay per result ($0.75 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/health-canada-device-suppliers-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~health-canada-device-suppliers-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/health-canada-device-suppliers-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"rowType\": \"licence\",\n    \"licenceNumber\": 116525,\n    \"licenceName\": \"IVASCULAR NAVISCORE, SCORING PTCA BALLOON CATHETER\",\n    \"riskClass\": 4,\n    \"licenceType\": \"Device Family\",\n    \"licenceStatus\": \"Issued\",\n    \"firstLicensedDate\": \"2026-11-04\",\n    \"deviceTradeNames\": null,\n    \"deviceCount\": null,\n    \"companyName\": \"LIFE VASCULAR DEVICES BIOTECH S.L.\",\n    \"companyId\": 140101,\n    \"addressLine1\": \"Cami De Can Ubach,\",\n    \"addressLine2\": \"11 (Pol. Ind. Les Fallulles)\",\n    \"city\": \"Sant Vicenc Dels Horts\",\n    \"region\": \"08\",\n    \"postalCode\": \"08620\",\n    \"countryCode\": \"ES\",\n    \"companyStatus\": \"Active\",\n    \"licenceCount\": null,\n    \"sampleLicenceNames\": null,\n    \"riskClasses\": null,\n    \"latestLicensedDate\": null,\n    \"searchTerm\": \"catheter\",\n    \"dataUpdated\": \"2026-11-05\",\n    \"scrapedAt\": \"2026-11-06T18:26:13.767Z\"\n  },\n  {\n    \"rowType\": \"licence\",\n    \"licenceNumber\": 116502,\n    \"licenceName\": \"BROADWAY 8 ASPIRATION CATHETER\",\n    \"riskClass\": 4,\n    \"licenceType\": \"Single Device\",\n    \"licenceStatus\": \"Issued\",\n    \"firstLicensedDate\": \"2026-11-02\",\n    \"deviceTradeNames\": null,\n    \"deviceCount\": null,\n    \"companyName\": \"STRYKER NEUROVASCULAR\",\n    \"companyId\": 133661,\n    \"addressLine1\": \"47900 Bayside Parkway\",\n    \"addressLine2\": null,\n    \"city\": \"Fremont\",\n    \"region\": \"CA\",\n    \"postalCode\": \"94538\",\n    \"countryCode\": \"US\",\n    \"companyStatus\": \"Active\",\n    \"licenceCount\": null,\n    \"sampleLicenceNames\": null,\n    \"riskClasses\": null,\n    \"latestLicensedDate\": null,\n    \"searchTerm\": \"catheter\",\n    \"dataUpdated\": \"2026-11-05\",\n    \"scrapedAt\": \"2026-11-06T18:26:13.771Z\"\n  },\n  {\n    \"rowType\": \"licence\",\n    \"licenceNumber\": 116445,\n    \"licenceName\": \"ADVANCE SALIVARY BALLOON CATHETER\",\n    \"riskClass\": 2,\n    \"licenceType\": \"Device Family\",\n    \"licenceStatus\": \"Issued\",\n    \"firstLicensedDate\": \"2026-10-26\",\n    \"deviceTradeNames\": null,\n    \"deviceCount\": null,\n    \"companyName\": \"C2DX INC. (DBA EVERIS)\",\n    \"companyId\": 148875,\n    \"addressLine1\": \"555 East Eliza St.\",\n    \"addressLine2\": \"Suite A\",\n    \"city\": \"Schoolcraft\",\n    \"region\": \"MI\",\n    \"postalCode\": \"49087\",\n    \"countryCode\": \"US\",\n    \"companyStatus\": \"Active\",\n    \"licenceCount\": null,\n    \"sampleLicenceNames\": null,\n    \"riskClasses\": null,\n    \"latestLicensedDate\": null,\n    \"searchTerm\": \"catheter\",\n    \"dataUpdated\": \"2026-11-05\",\n    \"scrapedAt\": \"2026-11-06T18:26:13.772Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "ENERGY STAR Certified Products & Manufacturers Scraper",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"categories\": [\n    \"Commercial Ice Machines\"\n  ],\n  \"mostEfficientOnly\": false,\n  \"uniqueSuppliers\": false,\n  \"maxResultsPerSearch\": 10,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~energy-star-products-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~energy-star-products-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "ENERGY STAR certified products scraper and API (EPA Model Index). Filter by category, words, brand, manufacturer, market or certified date. One row per model or supplier: manufacturer, brand, model name and number, type, certified date, markets, UPC. No login. $0.25 per 1,000, lowest on 30 Nov 2026.\n\n**Pricing:** pay per result ($0.25 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/energy-star-products-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~energy-star-products-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/energy-star-products-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categories\": [\n    \"Commercial Ice Machines\"\n  ],\n  \"mostEfficientOnly\": false,\n  \"uniqueSuppliers\": false,\n  \"maxResultsPerSearch\": 10,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~energy-star-products-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~energy-star-products-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "ENERGY STAR certified products scraper and API (EPA Model Index). Filter by category, words, brand, manufacturer, market or certified date. One row per model or supplier: manufacturer, brand, model name and number, type, certified date, markets, UPC. No login. $0.25 per 1,000, lowest on 30 Nov 2026.\n\n**Pricing:** pay per result ($0.25 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/energy-star-products-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~energy-star-products-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/energy-star-products-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"rowType\": \"model\",\n    \"manufacturer\": \"Hoshizaki America, Inc.\",\n    \"brand\": \"Hoshizaki\",\n    \"category\": \"Commercial Ice Machines\",\n    \"energyStarId\": \"4515288\",\n    \"modelName\": \"KM-522MAK\",\n    \"modelNumber\": \"KM-522MAK\",\n    \"productType\": \"Commercial Ice Machines\",\n    \"additionalModelInfo\": null,\n    \"upc\": null,\n    \"dateAvailableOnMarket\": \"2025-11-01\",\n    \"dateCertified\": \"2025-11-20\",\n    \"markets\": [\n      \"United States\",\n      \"Canada\"\n    ],\n    \"mostEfficient\": false,\n    \"energyStarModelIdentifier\": \"ES_1003024_KM-522MAK_11122025003156_08217992327\",\n    \"modelCount\": null,\n    \"mostEfficientCount\": null,\n    \"firstCertified\": null,\n    \"latestCertified\": null,\n    \"searchTerm\": null,\n    \"position\": 1,\n    \"scrapedAt\": \"2026-11-06T18:31:32.954Z\"\n  },\n  {\n    \"rowType\": \"model\",\n    \"manufacturer\": \"Hoshizaki America, Inc.\",\n    \"brand\": \"Hoshizaki\",\n    \"category\": \"Commercial Ice Machines\",\n    \"energyStarId\": \"4515287\",\n    \"modelName\": \"F-822MAK\",\n    \"modelNumber\": \"F-822MAK\",\n    \"productType\": \"Commercial Ice Machines\",\n    \"additionalModelInfo\": null,\n    \"upc\": null,\n    \"dateAvailableOnMarket\": \"2025-10-01\",\n    \"dateCertified\": \"2025-11-20\",\n    \"markets\": [\n      \"United States\",\n      \"Canada\"\n    ],\n    \"mostEfficient\": false,\n    \"energyStarModelIdentifier\": \"ES_1003024_F-822MAK_10112025003116_08217890574\",\n    \"modelCount\": null,\n    \"mostEfficientCount\": null,\n    \"firstCertified\": null,\n    \"latestCertified\": null,\n    \"searchTerm\": null,\n    \"position\": 2,\n    \"scrapedAt\": \"2026-11-06T18:31:32.958Z\"\n  },\n  {\n    \"rowType\": \"model\",\n    \"manufacturer\": \"Hoshizaki America, Inc.\",\n    \"brand\": \"Hoshizaki\",\n    \"category\": \"Commercial Ice Machines\",\n    \"energyStarId\": \"4515286\",\n    \"modelName\": \"F-822MAK-C\",\n    \"modelNumber\": \"F-822MAK-C\",\n    \"productType\": \"Commercial Ice Machines\",\n    \"additionalModelInfo\": null,\n    \"upc\": null,\n    \"dateAvailableOnMarket\": \"2025-10-01\",\n    \"dateCertified\": \"2025-11-20\",\n    \"markets\": [\n      \"United States\",\n      \"Canada\"\n    ],\n    \"mostEfficient\": false,\n    \"energyStarModelIdentifier\": \"ES_1003024_F-822MAK-C_10112025003114_08217890573\",\n    \"modelCount\": null,\n    \"mostEfficientCount\": null,\n    \"firstCertified\": null,\n    \"latestCertified\": null,\n    \"searchTerm\": null,\n    \"position\": 3,\n    \"scrapedAt\": \"2026-11-06T18:31:32.959Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "UK Waste Sites & Carriers Scraper - EA Permits & Recyclers",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"registers\": [\n    \"waste-operations\"\n  ],\n  \"facilityTypes\": [\n    \"metal-recycling\",\n    \"materials-recycling\",\n    \"transfer-station\"\n  ],\n  \"carrierTiers\": [\n    \"upper\"\n  ],\n  \"activeOnly\": true,\n  \"withCompanyNumberOnly\": false,\n  \"includeIndividuals\": false,\n  \"geocode\": true,\n  \"maxResults\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~uk-waste-sites-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~uk-waste-sites-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "UK waste sites and waste carriers scraper: every Environment Agency permitted waste site in England (transfer stations, MRFs, metal recycling, landfill, composting) plus registered waste carriers and brokers. Business, permit no., site type, status, address, lat / lng, company no. No browser.\n\n**Pricing:** pay per result ($0.02 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/uk-waste-sites-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~uk-waste-sites-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/uk-waste-sites-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"registers\": [\n    \"waste-operations\"\n  ],\n  \"facilityTypes\": [\n    \"metal-recycling\",\n    \"materials-recycling\",\n    \"transfer-station\"\n  ],\n  \"carrierTiers\": [\n    \"upper\"\n  ],\n  \"activeOnly\": true,\n  \"withCompanyNumberOnly\": false,\n  \"includeIndividuals\": false,\n  \"geocode\": true,\n  \"maxResults\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~uk-waste-sites-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~uk-waste-sites-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "UK waste sites and waste carriers scraper: every Environment Agency permitted waste site in England (transfer stations, MRFs, metal recycling, landfill, composting) plus registered waste carriers and brokers. Business, permit no., site type, status, address, lat / lng, company no. No browser.\n\n**Pricing:** pay per result ($0.02 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/uk-waste-sites-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~uk-waste-sites-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/uk-waste-sites-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"registerType\": \"waste-operation\",\n    \"businessName\": \"Donald Ward Limited\",\n    \"premisesName\": \"Ward Huddersfield\",\n    \"holderNames\": [\n      \"Donald Ward Limited\"\n    ],\n    \"applicantType\": null,\n    \"companyNumber\": null,\n    \"companiesHouseUrl\": null,\n    \"registrationNumber\": \"FP3427MJ\",\n    \"wasteLicenceNumber\": \"601363\",\n    \"status\": \"Effective\",\n    \"isActive\": true,\n    \"issuedDate\": \"2026-11-27\",\n    \"effectiveDate\": \"2026-11-26\",\n    \"lastModifiedDate\": null,\n    \"expiryDate\": null,\n    \"daysToExpiry\": null,\n    \"facilityCategories\": [\n      \"metal-recycling\",\n      \"end-of-life-vehicles\"\n    ],\n    \"siteTypeCode\": \"SR2015 No 18\",\n    \"siteType\": \"Metal Recycling Site (vehicle dismantler)\",\n    \"carrierTier\": null,\n    \"carrierRoles\": null,\n    \"localAuthority\": \"Kirklees\",\n    \"localAuthorityCode\": \"E08000034\",\n    \"fullAddress\": \"Back Chapel Lane, Moldgreen, Huddersfield, West Yorkshire, HD5 9BG\",\n    \"streetAddress\": \"Back Chapel Lane, Moldgreen\",\n    \"town\": \"Huddersfield\",\n    \"postcode\": \"HD5 9BG\",\n    \"postcodeDistrict\": \"HD5\",\n    \"siteCount\": 1,\n    \"otherSites\": [],\n    \"latitude\": 53.643125,\n    \"longitude\": -1.766674,\n    \"region\": \"Yorkshire and The Humber\",\n    \"adminDistrict\": \"Kirklees\",\n    \"adminWard\": \"Dalton\",\n    \"easting\": 415460,\n    \"northing\": 416359,\n    \"gridReference\": \"SE1546016359\",\n    \"googleMapsUrl\": \"https://maps.google.com/?q=53.643125,-1.766674\",\n    \"registerUrl\": \"https://environment.data.gov.uk/public-register/waste-operations/registration/FP3427MJ\",\n    \"matchedBy\": [\n      \"all\"\n    ],\n    \"attribution\": \"Contains Environment Agency information © Environment Agency and/or database right\",\n    \"scrapedAt\": \"2026-11-30T05:57:49.115Z\"\n  },\n  {\n    \"registerType\": \"waste-operation\",\n    \"businessName\": \"JOINTLINE LIMITED\",\n    \"premisesName\": \"Jointline Ltd Hobleys Yard\",\n    \"holderNames\": [\n      \"JOINTLINE LIMITED\"\n    ],\n    \"applicantType\": null,\n    \"companyNumber\": null,\n    \"companiesHouseUrl\": null,\n    \"registrationNumber\": \"AP3423UW\",\n    \"wasteLicenceNumber\": \"601457\",\n    \"status\": \"Effective\",\n    \"isActive\": true,\n    \"issuedDate\": \"2026-11-27\",\n    \"effectiveDate\": \"2026-11-26\",\n    \"lastModifiedDate\": null,\n    \"expiryDate\": null,\n    \"daysToExpiry\": null,\n    \"facilityCategories\": [\n      \"physical-chemical-treatment\"\n    ],\n    \"siteTypeCode\": \"SR2022 No 1\",\n    \"siteType\": \"Non-hazardous waste physical treatment facility\",\n    \"carrierTier\": null,\n    \"carrierRoles\": null,\n    \"localAuthority\": \"North Kesteven\",\n    \"localAuthorityCode\": \"E07000139\",\n    \"fullAddress\": \"CAMP ROAD, LINCOLN, WITHAM ST. HUGHS, NORTH KESTEVEN DISTRICT, LN6 9TW\",\n    \"streetAddress\": \"CAMP ROAD, LINCOLN\",\n    \"town\": \"WITHAM ST. HUGHS\",\n    \"postcode\": \"LN6 9TW\",\n    \"postcodeDistrict\": \"LN6\",\n    \"siteCount\": 1,\n    \"otherSites\": [],\n    \"latitude\": 53.153807,\n    \"longitude\": -0.663567,\n    \"region\": \"East Midlands\",\n    \"adminDistrict\": \"North Kesteven\",\n    \"adminWard\": \"Witham St Hughs & Swinderby\",\n    \"easting\": 489397,\n    \"northing\": 362721,\n    \"gridReference\": \"SK8939762721\",\n    \"googleMapsUrl\": \"https://maps.google.com/?q=53.153807,-0.663567\",\n    \"registerUrl\": \"https://environment.data.gov.uk/public-register/waste-operations/registration/AP3423UW\",\n    \"matchedBy\": [\n      \"all\"\n    ],\n    \"attribution\": \"Contains Environment Agency information © Environment Agency and/or database right\",\n    \"scrapedAt\": \"2026-11-30T05:57:50.461Z\"\n  },\n  {\n    \"registerType\": \"waste-operation\",\n    \"businessName\": \"SOUTH KESTEVEN DISTRICT COUNCIL\",\n    \"premisesName\": \"SKDC Operations Depot\",\n    \"holderNames\": [\n      \"SOUTH KESTEVEN DISTRICT COUNCIL\"\n    ],\n    \"applicantType\": null,\n    \"companyNumber\": null,\n    \"companiesHouseUrl\": null,\n    \"registrationNumber\": \"ZP3028LF\",\n    \"wasteLicenceNumber\": \"600870\",\n    \"status\": \"Effective\",\n    \"isActive\": true,\n    \"issuedDate\": \"2026-11-27\",\n    \"effectiveDate\": \"2026-11-20\",\n    \"lastModifiedDate\": null,\n    \"expiryDate\": null,\n    \"daysToExpiry\": null,\n    \"facilityCategories\": [\n      \"transfer-station\",\n      \"clinical-waste\"\n    ],\n    \"siteTypeCode\": \"A12\",\n    \"siteType\": \"Clinical Waste Transfer Station\",\n    \"carrierTier\": null,\n    \"carrierRoles\": null,\n    \"localAuthority\": \"South Kesteven\",\n    \"localAuthorityCode\": \"E07000141\",\n    \"fullAddress\": \"TURNPIKE CLOSE, SWINGBRIDGE ROAD, EARLESFIELD INDUSTRIAL ESTATE, GRANTHAM, NG31 7XU\",\n    \"streetAddress\": \"TURNPIKE CLOSE, SWINGBRIDGE ROAD, EARLESFIELD INDUSTRIAL ESTATE\",\n    \"town\": \"GRANTHAM\",\n    \"postcode\": \"NG31 7XU\",\n    \"postcodeDistrict\": \"NG31\",\n    \"siteCount\": 1,\n    \"otherSites\": [],\n    \"latitude\": 52.899659,\n    \"longitude\": -0.666134,\n    \"region\": \"East Midlands\",\n    \"adminDistrict\": \"South Kesteven\",\n    \"adminWard\": \"Grantham Earlesfield\",\n    \"easting\": 489662,\n    \"northing\": 334423,\n    \"gridReference\": \"SK8966234423\",\n    \"googleMapsUrl\": \"https://maps.google.com/?q=52.899659,-0.666134\",\n    \"registerUrl\": \"https://environment.data.gov.uk/public-register/waste-operations/registration/ZP3028LF\",\n    \"matchedBy\": [\n      \"all\"\n    ],\n    \"attribution\": \"Contains Environment Agency information © Environment Agency and/or database right\",\n    \"scrapedAt\": \"2026-11-30T05:57:47.787Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "UK Scrap Metal Dealer Scraper: Licensed Yards & Car Breakers",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"localAuthorities\": [\n    \"Birmingham\",\n    \"Leeds\",\n    \"Manchester\"\n  ],\n  \"registers\": [\n    \"scrap-metal-dealers\",\n    \"end-of-life-vehicles\"\n  ],\n  \"licenceTypes\": [\n    \"site\",\n    \"atf\"\n  ],\n  \"activeOnly\": true,\n  \"withAddressOnly\": false,\n  \"expiringWithinDays\": 0,\n  \"geocode\": true,\n  \"includeHolderNames\": false,\n  \"maxResults\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~uk-scrap-metal-dealers-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~uk-scrap-metal-dealers-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "UK scrap metal dealer scraper: every licensed scrap metal yard, mobile collector and car breaker (ATF) in England from the official public registers. Business, licence number, status, expiry, council, address, postcode, lat / lng. Bulk councils, postcodes, licence checks. No browser.\n\n**Pricing:** pay per result ($0.02 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/uk-scrap-metal-dealers-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~uk-scrap-metal-dealers-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/uk-scrap-metal-dealers-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"localAuthorities\": [\n    \"Birmingham\",\n    \"Leeds\",\n    \"Manchester\"\n  ],\n  \"registers\": [\n    \"scrap-metal-dealers\",\n    \"end-of-life-vehicles\"\n  ],\n  \"licenceTypes\": [\n    \"site\",\n    \"atf\"\n  ],\n  \"activeOnly\": true,\n  \"withAddressOnly\": false,\n  \"expiringWithinDays\": 0,\n  \"geocode\": true,\n  \"includeHolderNames\": false,\n  \"maxResults\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~uk-scrap-metal-dealers-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~uk-scrap-metal-dealers-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "UK scrap metal dealer scraper: every licensed scrap metal yard, mobile collector and car breaker (ATF) in England from the official public registers. Business, licence number, status, expiry, council, address, postcode, lat / lng. Bulk councils, postcodes, licence checks. No browser.\n\n**Pricing:** pay per result ($0.02 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/uk-scrap-metal-dealers-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~uk-scrap-metal-dealers-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/uk-scrap-metal-dealers-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"registerType\": \"end-of-life-vehicle\",\n    \"licenceType\": \"ATF\",\n    \"businessName\": \"Churchill Car Breakers Ltd\",\n    \"premisesName\": \"Churchill Car Breakers\",\n    \"licenceHolders\": [],\n    \"registrationNumber\": \"HB3906TT\",\n    \"wasteLicenceNumber\": \"10136\",\n    \"status\": \"Effective\",\n    \"isActive\": true,\n    \"issuedDate\": \"2004-06-05\",\n    \"expiryDate\": null,\n    \"daysToExpiry\": null,\n    \"localAuthority\": \"Adur\",\n    \"localAuthorityCode\": \"E07000223\",\n    \"eaArea\": \"Solent and South Downs\",\n    \"fullAddress\": \"Chartwell Road, Lancing Business Park, Lancing, West Sussex, BN15 8TU\",\n    \"streetAddress\": \"Chartwell Road, Lancing Business Park, Lancing, West Sussex\",\n    \"town\": null,\n    \"postcode\": \"BN15 8TU\",\n    \"postcodeDistrict\": \"BN15\",\n    \"siteCount\": 1,\n    \"otherSites\": [],\n    \"latitude\": 50.823233,\n    \"longitude\": -0.333685,\n    \"region\": \"South East\",\n    \"adminDistrict\": \"Adur\",\n    \"adminWard\": \"Churchill\",\n    \"easting\": 517526,\n    \"northing\": 104048,\n    \"gridReference\": \"TQ1752604048\",\n    \"siteTypeCode\": \"A19a\",\n    \"googleMapsUrl\": \"https://maps.google.com/?q=50.823233,-0.333685\",\n    \"registerUrl\": \"https://environment.data.gov.uk/public-register/end-of-life-vehicles/registration/HB3906TT\",\n    \"matchedBy\": [\n      \"all\"\n    ],\n    \"attribution\": \"Contains Environment Agency information © Environment Agency and/or database right\",\n    \"scrapedAt\": \"2026-11-21T22:22:06.999Z\"\n  },\n  {\n    \"registerType\": \"scrap-metal-dealer\",\n    \"licenceType\": \"Site\",\n    \"businessName\": \"Coastline Metal Recycling Ltd\",\n    \"premisesName\": null,\n    \"licenceHolders\": [],\n    \"registrationNumber\": \"153505\",\n    \"wasteLicenceNumber\": null,\n    \"status\": \"Active\",\n    \"isActive\": true,\n    \"issuedDate\": null,\n    \"expiryDate\": \"2029-05-11\",\n    \"daysToExpiry\": 902,\n    \"localAuthority\": \"Adur\",\n    \"localAuthorityCode\": \"E07000223\",\n    \"eaArea\": null,\n    \"fullAddress\": \"45, Chartwell Road, Lancing, West Sussex, BN15 8TU\",\n    \"streetAddress\": \"45, Chartwell Road\",\n    \"town\": \"Lancing\",\n    \"postcode\": \"BN15 8TU\",\n    \"postcodeDistrict\": \"BN15\",\n    \"siteCount\": 1,\n    \"otherSites\": [],\n    \"latitude\": 50.823233,\n    \"longitude\": -0.333685,\n    \"region\": \"South East\",\n    \"adminDistrict\": \"Adur\",\n    \"adminWard\": \"Churchill\",\n    \"easting\": null,\n    \"northing\": null,\n    \"gridReference\": null,\n    \"siteTypeCode\": null,\n    \"googleMapsUrl\": \"https://maps.google.com/?q=50.823233,-0.333685\",\n    \"registerUrl\": \"https://environment.data.gov.uk/public-register/scrap-metal-dealers/registration/E07000223-153505-S\",\n    \"matchedBy\": [\n      \"all\"\n    ],\n    \"attribution\": \"Contains Environment Agency information © Environment Agency and/or database right\",\n    \"scrapedAt\": \"2026-11-21T22:22:05.881Z\"\n  },\n  {\n    \"registerType\": \"scrap-metal-dealer\",\n    \"licenceType\": \"Site\",\n    \"businessName\": \"EMR Group Limited\",\n    \"premisesName\": null,\n    \"licenceHolders\": [],\n    \"registrationNumber\": \"144249\",\n    \"wasteLicenceNumber\": null,\n    \"status\": \"Active\",\n    \"isActive\": true,\n    \"issuedDate\": null,\n    \"expiryDate\": \"2028-11-30\",\n    \"daysToExpiry\": 740,\n    \"localAuthority\": \"Adur\",\n    \"localAuthorityCode\": \"E07000223\",\n    \"eaArea\": null,\n    \"fullAddress\": \"Kingston Wharf, Brighton Road, Shoreham-by-Sea, West Sussex, BN43 6RN\",\n    \"streetAddress\": \"Kingston Wharf, Brighton Road\",\n    \"town\": \"Shoreham-by-Sea\",\n    \"postcode\": \"BN43 6RN\",\n    \"postcodeDistrict\": \"BN43\",\n    \"siteCount\": 1,\n    \"otherSites\": [],\n    \"latitude\": 50.831861,\n    \"longitude\": -0.256919,\n    \"region\": \"South East\",\n    \"adminDistrict\": \"Adur\",\n    \"adminWard\": \"St Mary's\",\n    \"easting\": null,\n    \"northing\": null,\n    \"gridReference\": null,\n    \"siteTypeCode\": null,\n    \"googleMapsUrl\": \"https://maps.google.com/?q=50.831861,-0.256919\",\n    \"registerUrl\": \"https://environment.data.gov.uk/public-register/scrap-metal-dealers/registration/E07000223-144249-S\",\n    \"matchedBy\": [\n      \"all\"\n    ],\n    \"attribution\": \"Contains Environment Agency information © Environment Agency and/or database right\",\n    \"scrapedAt\": \"2026-11-21T22:22:05.897Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "France Recycling & Scrap Facilities Scraper - ICPE Sites",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"departments\": [\n    \"69\",\n    \"13\"\n  ],\n  \"cityRadiusKm\": 0,\n  \"radiusKm\": 10,\n  \"allFrance\": false,\n  \"activities\": [\n    \"scrap-metal\",\n    \"end-of-life-vehicles\",\n    \"weee\"\n  ],\n  \"operatingOnly\": true,\n  \"withSiretOnly\": false,\n  \"maxResults\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~france-recycling-facilities-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~france-recycling-facilities-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "French recycling and scrap facility scraper: scrap metal yards, car breakers (VHU), e-waste, paper / plastic recyclers and waste centres from the official ICPE register. Company, SIRET, address, lat / lng, permits, inspections. $0.50 per 1,000.\n\n**Pricing:** pay per result ($0.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/france-recycling-facilities-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~france-recycling-facilities-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/france-recycling-facilities-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"departments\": [\n    \"69\",\n    \"13\"\n  ],\n  \"cityRadiusKm\": 0,\n  \"radiusKm\": 10,\n  \"allFrance\": false,\n  \"activities\": [\n    \"scrap-metal\",\n    \"end-of-life-vehicles\",\n    \"weee\"\n  ],\n  \"operatingOnly\": true,\n  \"withSiretOnly\": false,\n  \"maxResults\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~france-recycling-facilities-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~france-recycling-facilities-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "French recycling and scrap facility scraper: scrap metal yards, car breakers (VHU), e-waste, paper / plastic recyclers and waste centres from the official ICPE register. Company, SIRET, address, lat / lng, permits, inspections. $0.50 per 1,000.\n\n**Pricing:** pay per result ($0.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/france-recycling-facilities-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~france-recycling-facilities-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/france-recycling-facilities-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"companyName\": \"ORAMET RECYCLAGE\",\n    \"siret\": \"81868235300011\",\n    \"siren\": \"818682353\",\n    \"nafCode\": \"46\",\n    \"activities\": [\n      \"weee\",\n      \"waste-collection-centres\",\n      \"hazardous-waste\"\n    ],\n    \"wasteRubriques\": [\n      {\n        \"code\": \"2710\",\n        \"alinea\": \"1.b\",\n        \"activity\": \"collecte de déchets dangereux-DC\",\n        \"regime\": \"Déclaration avec contrôle\",\n        \"quantity\": 5,\n        \"unit\": \"t\",\n        \"since\": \"2018-08-28\"\n      },\n      {\n        \"code\": \"2711\",\n        \"alinea\": \"2\",\n        \"activity\": \"Transit, regroupement, tri, ...équipements électriques mis au rebut\",\n        \"regime\": \"Déclaration avec contrôle\",\n        \"quantity\": 100,\n        \"unit\": \"m3\",\n        \"since\": \"2023-11-09\"\n      },\n      {\n        \"code\": \"2790\",\n        \"alinea\": null,\n        \"activity\": \"Traitement de déchets dangereux\",\n        \"regime\": \"Autorisation\",\n        \"quantity\": null,\n        \"unit\": null,\n        \"since\": \"2018-08-28\"\n      }\n    ],\n    \"otherRubriques\": [],\n    \"regime\": \"Autorisation\",\n    \"status\": \"En exploitation avec titre\",\n    \"isOperating\": true,\n    \"seveso\": \"Non Seveso\",\n    \"ied\": false,\n    \"nationalPriority\": false,\n    \"address\": \"1, Impasse Louis Saillant\",\n    \"postcode\": \"69120\",\n    \"city\": \"Vaulx-en-Velin\",\n    \"inseeCode\": \"69256\",\n    \"department\": \"69\",\n    \"latitude\": 45.773152,\n    \"longitude\": 4.936253,\n    \"googleMapsUrl\": \"https://www.google.com/maps?q=45.773152,4.936253\",\n    \"inspectionAuthority\": \"DREAL AURA\",\n    \"facilityId\": \"0003200529\",\n    \"inspectionsCount\": 2,\n    \"lastInspectionDate\": \"2026-09-10\",\n    \"lastInspectionReportUrl\": \"https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/zwPHBrfXFbxp0oZMSMFBsqUWggqZDiny\",\n    \"documentsCount\": 3,\n    \"georisquesUrl\": \"https://www.georisques.gouv.fr/risques/installations/donnees/details/0003200529\",\n    \"updatedAt\": \"2026-10-17\",\n    \"searchInput\": \"69 (default)\",\n    \"matchedBy\": [\n      \"department:69 (default)\"\n    ],\n    \"attribution\": \"Source: Géorisques (Ministère de la Transition écologique / BRGM), installations classées (ICPE), Licence Ouverte 2.0.\",\n    \"scrapedAt\": \"2026-11-24T18:41:44.411Z\"\n  },\n  {\n    \"companyName\": \"G2D2\",\n    \"siret\": \"52309048800025\",\n    \"siren\": \"523090488\",\n    \"nafCode\": \"38\",\n    \"activities\": [\n      \"weee\"\n    ],\n    \"wasteRubriques\": [\n      {\n        \"code\": \"2711\",\n        \"alinea\": \"2\",\n        \"activity\": \"Transit, regroupement, tri, ...équipements électriques mis au rebut\",\n        \"regime\": \"Déclaration avec contrôle\",\n        \"quantity\": 100,\n        \"unit\": \"m3\",\n        \"since\": \"2018-04-01\"\n      }\n    ],\n    \"otherRubriques\": [],\n    \"regime\": \"Autorisation\",\n    \"status\": \"En exploitation avec titre\",\n    \"isOperating\": true,\n    \"seveso\": \"Non Seveso\",\n    \"ied\": false,\n    \"nationalPriority\": false,\n    \"address\": \"69 avenue des Frères Lumière\",\n    \"postcode\": \"69730\",\n    \"city\": \"Genay\",\n    \"inseeCode\": \"69278\",\n    \"department\": \"69\",\n    \"latitude\": 45.889971,\n    \"longitude\": 4.824137,\n    \"googleMapsUrl\": \"https://www.google.com/maps?q=45.889971,4.824137\",\n    \"inspectionAuthority\": \"DREAL AURA\",\n    \"facilityId\": \"0003201232\",\n    \"inspectionsCount\": 3,\n    \"lastInspectionDate\": \"2026-09-24\",\n    \"lastInspectionReportUrl\": \"https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/XPcdmFno30txpeILF0Iu97OiPD5llRBm\",\n    \"documentsCount\": 1,\n    \"georisquesUrl\": \"https://www.georisques.gouv.fr/risques/installations/donnees/details/0003201232\",\n    \"updatedAt\": \"2026-10-27\",\n    \"searchInput\": \"69 (default)\",\n    \"matchedBy\": [\n      \"department:69 (default)\"\n    ],\n    \"attribution\": \"Source: Géorisques (Ministère de la Transition écologique / BRGM), installations classées (ICPE), Licence Ouverte 2.0.\",\n    \"scrapedAt\": \"2026-11-24T18:41:44.411Z\"\n  },\n  {\n    \"companyName\": \"AUTO CRAC\",\n    \"siret\": \"40836569000010\",\n    \"siren\": \"408365690\",\n    \"nafCode\": \"45\",\n    \"activities\": [\n      \"end-of-life-vehicles\"\n    ],\n    \"wasteRubriques\": [\n      {\n        \"code\": \"2712\",\n        \"alinea\": \"1\",\n        \"activity\": \"Stockage, dépollution, démontage,… de VHU\",\n        \"regime\": \"Enregistrement\",\n        \"quantity\": 8660,\n        \"unit\": \"m2\",\n        \"since\": \"1999-03-08\"\n      }\n    ],\n    \"otherRubriques\": [],\n    \"regime\": \"Enregistrement\",\n    \"status\": \"En exploitation avec titre\",\n    \"isOperating\": true,\n    \"seveso\": \"Non Seveso\",\n    \"ied\": false,\n    \"nationalPriority\": false,\n    \"address\": \"5  Avenue de Rome, ZI des ESTROUBLANS\",\n    \"postcode\": \"13127\",\n    \"city\": \"Vitrolles\",\n    \"inseeCode\": \"13117\",\n    \"department\": \"13\",\n    \"latitude\": 43.429523,\n    \"longitude\": 5.255832,\n    \"googleMapsUrl\": \"https://www.google.com/maps?q=43.429523,5.255832\",\n    \"inspectionAuthority\": \"DREAL PACA\",\n    \"facilityId\": \"0006400034\",\n    \"inspectionsCount\": 1,\n    \"lastInspectionDate\": \"2025-03-13\",\n    \"lastInspectionReportUrl\": \"https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/1VIciJrF6oXySOVgU2iBYWTHZOVueR2Y\",\n    \"documentsCount\": 2,\n    \"georisquesUrl\": \"https://www.georisques.gouv.fr/risques/installations/donnees/details/0006400034\",\n    \"updatedAt\": \"2026-04-28\",\n    \"searchInput\": \"13 (default)\",\n    \"matchedBy\": [\n      \"department:13 (default)\"\n    ],\n    \"attribution\": \"Source: Géorisques (Ministère de la Transition écologique / BRGM), installations classées (ICPE), Licence Ouverte 2.0.\",\n    \"scrapedAt\": \"2026-11-24T18:41:44.411Z\"\n  }\n]"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "APIFY_TOKEN",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

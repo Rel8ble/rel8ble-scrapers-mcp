@@ -1,0 +1,1416 @@
+{
+  "info": {
+    "name": "Rel8ble Scrapers - Lead Generation & Business Directories",
+    "description": "Ready-to-run requests for 14 rel8ble scrapers on Apify (Lead Generation & Business Directories).\n\n**Setup:** set the collection variable `APIFY_TOKEN` to your Apify API token (free account at https://apify.com, $5/month free credit). Every request runs an Actor and returns the scraped rows as JSON. You pay only per result, from your own Apify account.\n\nAll 153 rel8ble actors: https://apify.com/rel8ble  -  GitHub catalog: https://github.com/Rel8ble/rel8ble-scrapers-mcp",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Houzz Scraper & API - Contractor & Designer Leads, Phones",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"categories\": [\n    \"general contractors\"\n  ],\n  \"locations\": [\n    \"Charlotte, NC\"\n  ],\n  \"minRating\": \"0\",\n  \"spanishSpeaking\": false,\n  \"includeSponsored\": true,\n  \"includeDetails\": false,\n  \"maxResults\": 10,\n  \"deepSearch\": true,\n  \"maxConcurrency\": 4,\n  \"maxRequestRetries\": 8\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~houzz-professionals-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~houzz-professionals-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Houzz scraper and API for contractor and designer leads: Houzz pros by category (contractors, designers, remodelers) and US or Canada city or ZIP. One row per business: name, rating, reviews, phone, address, price level, license; website with details. Weekly refresh. $0.60 per 1,000, no start fee.\n\n**Pricing:** pay per result ($0.60 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/houzz-professionals-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~houzz-professionals-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/houzz-professionals-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categories\": [\n    \"general contractors\"\n  ],\n  \"locations\": [\n    \"Charlotte, NC\"\n  ],\n  \"minRating\": \"0\",\n  \"spanishSpeaking\": false,\n  \"includeSponsored\": true,\n  \"includeDetails\": false,\n  \"maxResults\": 10,\n  \"deepSearch\": true,\n  \"maxConcurrency\": 4,\n  \"maxRequestRetries\": 8\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~houzz-professionals-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~houzz-professionals-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Houzz scraper and API for contractor and designer leads: Houzz pros by category (contractors, designers, remodelers) and US or Canada city or ZIP. One row per business: name, rating, reviews, phone, address, price level, license; website with details. Weekly refresh. $0.60 per 1,000, no start fee.\n\n**Pricing:** pay per result ($0.60 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/houzz-professionals-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~houzz-professionals-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/houzz-professionals-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": \"88837514\",\n    \"professionalId\": \"8563748\",\n    \"name\": \"Viro Builders LLC\",\n    \"category\": \"General Contractors\",\n    \"categories\": [\n      \"General Contractors\",\n      \"Home Remodeling\"\n    ],\n    \"rating\": 5,\n    \"reviewCount\": 2,\n    \"priceLevels\": [\n      \"$\",\n      \"$$\",\n      \"$$$\",\n      \"$$$$\"\n    ],\n    \"costEstimate\": \"$10,000 - 250,000\",\n    \"phone\": \"(980) 552-5981\",\n    \"address\": \"9402 huey blvd\",\n    \"addressFull\": \"waxhaw, NC 28173\",\n    \"city\": \"waxhaw\",\n    \"state\": \"NC\",\n    \"postalCode\": \"28173\",\n    \"country\": \"US\",\n    \"latitude\": null,\n    \"longitude\": null,\n    \"locationServed\": null,\n    \"distanceMiles\": null,\n    \"description\": \"Viro Builders is a family-owned general contracting company serving the Charlotte, North Carolina area, specializing in high-quality residential remodeling and outdoor living spaces.\\n\\nBuilt on hands-o...\",\n    \"highlights\": [\n      \"Hired on Houzz\",\n      \"Badge 4001\"\n    ],\n    \"verifiedLicense\": false,\n    \"verifiedBusiness\": false,\n    \"sponsored\": true,\n    \"paidListing\": true,\n    \"projectCount\": 6,\n    \"photoCount\": 0,\n    \"videoConsultation\": false,\n    \"profileUrl\": \"https://www.houzz.com/professionals/general-contractors/viro-builders-llc-pfvwus-pf~727042406\",\n    \"imageUrl\": null,\n    \"sourceCategory\": \"general contractors\",\n    \"sourceLocation\": \"Charlotte, NC\",\n    \"sourceKeyword\": null,\n    \"position\": null,\n    \"searchUrl\": \"https://www.houzz.com/professionals/probr0-bo~t_11786~r_4460243\",\n    \"scrapedAt\": \"2026-10-20T17:47:48.231Z\"\n  },\n  {\n    \"id\": \"2673447\",\n    \"professionalId\": \"100343\",\n    \"name\": \"Weiss Construction, LLC\",\n    \"category\": \"General Contractors\",\n    \"categories\": [\n      \"General Contractors\",\n      \"Home Remodeling\"\n    ],\n    \"rating\": 5,\n    \"reviewCount\": 21,\n    \"priceLevels\": [],\n    \"costEstimate\": \"$50,000 - 2 million\",\n    \"phone\": \"(704) 622-4061\",\n    \"address\": \"10612 Providence Road, Suite D203\",\n    \"addressFull\": \"10612 Providence Road, Suite D203, Charlotte, NC 28277\",\n    \"city\": \"Charlotte\",\n    \"state\": \"NC\",\n    \"postalCode\": \"28277\",\n    \"country\": \"US\",\n    \"latitude\": 35.0552,\n    \"longitude\": -80.8195,\n    \"locationServed\": \"Serves Charlotte\",\n    \"distanceMiles\": 8.2,\n    \"description\": \"Weiss Construction was founded by General Contractor, Evan Weiss, and built on a foundation of service and quality. Evan graduated University of Florida with a concentration in Building Construction a...\",\n    \"highlights\": [\n      \"Hired on Houzz\",\n      \"Badge 4001\"\n    ],\n    \"verifiedLicense\": false,\n    \"verifiedBusiness\": false,\n    \"sponsored\": false,\n    \"paidListing\": true,\n    \"projectCount\": 0,\n    \"photoCount\": 630,\n    \"videoConsultation\": false,\n    \"profileUrl\": \"https://www.houzz.com/professionals/general-contractors/weiss-construction-llc-pfvwus-pf~1887698191\",\n    \"imageUrl\": null,\n    \"sourceCategory\": \"general contractors\",\n    \"sourceLocation\": \"Charlotte, NC\",\n    \"sourceKeyword\": null,\n    \"position\": 1,\n    \"searchUrl\": \"https://www.houzz.com/professionals/probr0-bo~t_11786~r_4460243\",\n    \"scrapedAt\": \"2026-10-20T17:47:48.231Z\"\n  },\n  {\n    \"id\": \"85673237\",\n    \"professionalId\": \"7546063\",\n    \"name\": \"Queen Boss Construction, LLC\",\n    \"category\": \"General Contractors\",\n    \"categories\": [\n      \"General Contractors\",\n      \"Home Remodeling\"\n    ],\n    \"rating\": 5,\n    \"reviewCount\": 1,\n    \"priceLevels\": [\n      \"$\",\n      \"$$\",\n      \"$$$\",\n      \"$$$$\"\n    ],\n    \"costEstimate\": \"$50,000 - 600,000\",\n    \"phone\": \"(704) 286-0970\",\n    \"address\": \"400 Gilead Rd Suite 2038\",\n    \"addressFull\": \"400 Gilead Rd Suite 2038, Huntersville, NC 28070\",\n    \"city\": \"Huntersville\",\n    \"state\": \"NC\",\n    \"postalCode\": \"28070\",\n    \"country\": \"US\",\n    \"latitude\": 35.4622,\n    \"longitude\": -80.8987,\n    \"locationServed\": null,\n    \"distanceMiles\": null,\n    \"description\": \"Queen Boss Construction, LLC is a licensed general contractor specializing in renovations, additions, and new construction projects throughout Mecklenburg County and the surrounding areas. We prioriti...\",\n    \"highlights\": [\n      \"Hired on Houzz\",\n      \"Badge 4001\"\n    ],\n    \"verifiedLicense\": false,\n    \"verifiedBusiness\": false,\n    \"sponsored\": true,\n    \"paidListing\": true,\n    \"projectCount\": 7,\n    \"photoCount\": 0,\n    \"videoConsultation\": false,\n    \"profileUrl\": \"https://www.houzz.com/professionals/general-contractors/queen-boss-construction-llc-pfvwus-pf~349226477\",\n    \"imageUrl\": null,\n    \"sourceCategory\": \"general contractors\",\n    \"sourceLocation\": \"Charlotte, NC\",\n    \"sourceKeyword\": null,\n    \"position\": null,\n    \"searchUrl\": \"https://www.houzz.com/professionals/probr0-bo~t_11786~r_4460243\",\n    \"scrapedAt\": \"2026-10-20T17:47:48.231Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Gelbe Seiten Scraper & API - German Business Leads & Emails",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"categories\": [\n    \"Elektriker\"\n  ],\n  \"locations\": [\n    \"Berlin\"\n  ],\n  \"maxResultsPerSearch\": 10,\n  \"scrapeDetails\": true,\n  \"requireEmail\": false,\n  \"requireWebsite\": false,\n  \"requirePhone\": false,\n  \"maxConcurrency\": 8,\n  \"maxRequestRetries\": 6\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~gelbe-seiten-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~gelbe-seiten-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Gelbe Seiten scraper and API: German B2B leads and emails from gelbeseiten.de by Branche and city. One row per business: name, phone, email, website, address, rating, reviews, opening hours, services, fax, social links. Emails included, no start fee. Weekly lead lists. $0.35 per 1,000.\n\n**Pricing:** pay per result ($0.35 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/gelbe-seiten-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~gelbe-seiten-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/gelbe-seiten-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categories\": [\n    \"Elektriker\"\n  ],\n  \"locations\": [\n    \"Berlin\"\n  ],\n  \"maxResultsPerSearch\": 10,\n  \"scrapeDetails\": true,\n  \"requireEmail\": false,\n  \"requireWebsite\": false,\n  \"requirePhone\": false,\n  \"maxConcurrency\": 8,\n  \"maxRequestRetries\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~gelbe-seiten-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~gelbe-seiten-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Gelbe Seiten scraper and API: German B2B leads and emails from gelbeseiten.de by Branche and city. One row per business: name, phone, email, website, address, rating, reviews, opening hours, services, fax, social links. Emails included, no start fee. Weekly lead lists. $0.35 per 1,000.\n\n**Pricing:** pay per result ($0.35 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/gelbe-seiten-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~gelbe-seiten-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/gelbe-seiten-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": \"ed64d730-96cb-43ae-997e-b728e47421bb\",\n    \"name\": \"Bahrke Elektroinstallation u. -geräte GmbH\",\n    \"category\": \"Elektroinstallationen\",\n    \"categories\": [\n      \"IT-Verkabelung\"\n    ],\n    \"phone\": \"030 82 70 30 30\",\n    \"phoneE164\": \"+493082703030\",\n    \"fax\": null,\n    \"email\": \"bahrke-berlin@t-online.de\",\n    \"website\": \"http://www.bahrke-elektro.de\",\n    \"socialLinks\": [],\n    \"street\": \"Blissestr. 60\",\n    \"postalCode\": \"10713\",\n    \"city\": \"Berlin\",\n    \"district\": \"Wilmersdorf\",\n    \"country\": \"DE\",\n    \"address\": \"Blissestr. 60, 10713 Berlin\",\n    \"latitude\": 52.479816,\n    \"longitude\": 13.319864,\n    \"distanceKm\": 5.7,\n    \"rating\": 5,\n    \"reviewCount\": 2,\n    \"openingHours\": [\n      \"Monday 08:00-18:00\",\n      \"Tuesday 08:00-18:00\",\n      \"Wednesday 08:00-18:00\",\n      \"Thursday 08:00-18:00\",\n      \"Friday 08:00-18:00\"\n    ],\n    \"openNowText\": \"Geschlossen – Öffnet Dienstag um 08:00\",\n    \"description\": null,\n    \"services\": [\n      \"Ladenbau\"\n    ],\n    \"paymentMethods\": [],\n    \"businessTypes\": [],\n    \"logo\": \"https://ies.v4all.de/200/GS/0001/6/0896/70090896_310x190.png\",\n    \"premiumListing\": false,\n    \"lastUpdated\": \"2026-06-01\",\n    \"listingId\": \"1096211385\",\n    \"url\": \"https://www.gelbeseiten.de/gsbiz/ed64d730-96cb-43ae-997e-b728e47421bb\",\n    \"searchCategory\": \"Elektriker\",\n    \"searchLocation\": \"Berlin\",\n    \"position\": 7,\n    \"totalInSearch\": 517,\n    \"detailsScraped\": true,\n    \"scrapedAt\": \"2026-10-26T17:36:59.515Z\"\n  },\n  {\n    \"id\": \"cd80c095-e3a7-4a3c-92c1-d17c65787015\",\n    \"name\": \"W. Wiehn Elektrobau GmbH\",\n    \"category\": \"Elektroinstallationen\",\n    \"categories\": [\n      \"Elektroinstallationen\"\n    ],\n    \"phone\": \"03329 6 34 00 40\",\n    \"phoneE164\": \"+4933296340040\",\n    \"fax\": null,\n    \"email\": \"info@wwiehn.de\",\n    \"website\": \"http://www.wwiehn.de\",\n    \"socialLinks\": [],\n    \"street\": \"Bergstr. 40\",\n    \"postalCode\": \"14532\",\n    \"city\": \"Stahnsdorf\",\n    \"district\": null,\n    \"country\": \"DE\",\n    \"address\": \"Bergstr. 40, 14532 Stahnsdorf\",\n    \"latitude\": 52.38231,\n    \"longitude\": 13.20278,\n    \"distanceKm\": 19.1,\n    \"rating\": null,\n    \"reviewCount\": 0,\n    \"openingHours\": [\n      \"Monday 10:00-18:00\",\n      \"Tuesday 10:00-18:00\",\n      \"Wednesday 10:00-18:00\",\n      \"Thursday 10:00-18:00\",\n      \"Friday 10:00-18:00\"\n    ],\n    \"openNowText\": \"Geschlossen – Öffnet Dienstag um 10:00\",\n    \"description\": \"bfb300:0000236160\",\n    \"services\": [],\n    \"paymentMethods\": [],\n    \"businessTypes\": [\n      \"HomeAndConstructionBusiness\",\n      \"Electrician\"\n    ],\n    \"logo\": \"https://ies.v4all.de/200/GS/0001/2/7712/70117712_310x190.png\",\n    \"premiumListing\": false,\n    \"lastUpdated\": \"2026-08-05\",\n    \"listingId\": \"1100020469\",\n    \"url\": \"https://www.gelbeseiten.de/gsbiz/cd80c095-e3a7-4a3c-92c1-d17c65787015\",\n    \"searchCategory\": \"Elektriker\",\n    \"searchLocation\": \"Berlin\",\n    \"position\": 6,\n    \"totalInSearch\": 517,\n    \"detailsScraped\": true,\n    \"scrapedAt\": \"2026-10-26T17:36:59.593Z\"\n  },\n  {\n    \"id\": \"743752e0-4ef4-41db-b293-33bebf8dbb2f\",\n    \"name\": \"Herzog Elektro-Anlagen GmbH\",\n    \"category\": \"Elektroinstallationen\",\n    \"categories\": [\n      \"Elektroinstallationen\"\n    ],\n    \"phone\": \"030 7 65 92 90\",\n    \"phoneE164\": \"+49307659290\",\n    \"fax\": \"030 76 59 29 99\",\n    \"email\": \"info@herzog-elektro.de\",\n    \"website\": \"https://www.herzog-elektro.de/\",\n    \"socialLinks\": [],\n    \"street\": \"Groß-Ziethener Str. 68\",\n    \"postalCode\": \"12309\",\n    \"city\": \"Berlin\",\n    \"district\": \"Lichtenrade\",\n    \"country\": \"DE\",\n    \"address\": \"Groß-Ziethener Str. 68, 12309 Berlin\",\n    \"latitude\": 52.394096,\n    \"longitude\": 13.416187,\n    \"distanceKm\": 13.8,\n    \"rating\": 4.8,\n    \"reviewCount\": 2,\n    \"openingHours\": [\n      \"Monday 08:00-15:30\",\n      \"Tuesday 08:00-15:30\",\n      \"Wednesday 08:00-15:30\",\n      \"Thursday 08:00-15:30\",\n      \"Friday 08:00-14:30\"\n    ],\n    \"openNowText\": \"Geschlossen – Öffnet Dienstag um 08:00\",\n    \"description\": \"Wir sind ein Meisterbetrieb der Elektrobranche seit 1968 mit langer Tradition.Gegründet wurde das Familienunternehmen am 01.08.1968 durch Hr. Hans Herzog. Seit 1995 wird das Unternehmen in zweiter Generation von Dirk Herzog, seines Zeichens Meister im Elektroinstallateur-Handwerk, geführt.Eine fachl...\",\n    \"services\": [\n      \"Elektriker\",\n      \"Techniker\",\n      \"Elektrobetriebe\",\n      \"Elektrohandwerksbetriebe\",\n      \"Elektro Notdienst\"\n    ],\n    \"paymentMethods\": [\n      \"Bar\",\n      \"Rechnung\"\n    ],\n    \"businessTypes\": [\n      \"HomeAndConstructionBusiness\",\n      \"Electrician\"\n    ],\n    \"logo\": \"https://ies.v4all.de/200/GS/0001/2/9662/70019662_310x190.png\",\n    \"premiumListing\": false,\n    \"lastUpdated\": \"2026-07-24\",\n    \"listingId\": \"1100017856\",\n    \"url\": \"https://www.gelbeseiten.de/gsbiz/743752e0-4ef4-41db-b293-33bebf8dbb2f\",\n    \"searchCategory\": \"Elektriker\",\n    \"searchLocation\": \"Berlin\",\n    \"position\": 5,\n    \"totalInSearch\": 517,\n    \"detailsScraped\": true,\n    \"scrapedAt\": \"2026-10-26T17:36:59.704Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Product Hunt Scraper - Daily Launches, Leaderboard & Leads",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"period\": \"daily\",\n  \"maxItemsPerLeaderboard\": 10,\n  \"includeDetails\": true,\n  \"featuredOnly\": false,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~product-hunt-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~product-hunt-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Product Hunt scraper and API for daily launches and weekly, monthly or yearly leaderboards. One row per launch: rank, name, tagline, votes, comments, topics, real website URL, plus description, X/LinkedIn/GitHub links, reviews, followers. Startup leads, no login, no start fee. $0.40 per 1,000.\n\n**Pricing:** pay per result ($0.40 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/product-hunt-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~product-hunt-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/product-hunt-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"period\": \"daily\",\n  \"maxItemsPerLeaderboard\": 10,\n  \"includeDetails\": true,\n  \"featuredOnly\": false,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~product-hunt-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~product-hunt-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Product Hunt scraper and API for daily launches and weekly, monthly or yearly leaderboards. One row per launch: rank, name, tagline, votes, comments, topics, real website URL, plus description, X/LinkedIn/GitHub links, reviews, followers. Startup leads, no login, no start fee. $0.40 per 1,000.\n\n**Pricing:** pay per result ($0.40 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/product-hunt-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~product-hunt-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/product-hunt-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"rank\": 1,\n    \"name\": \"Onepin\",\n    \"tagline\": \"AI voiceover with every name, price and date said right\",\n    \"websiteUrl\": \"https://onepin.ai/\",\n    \"websiteDomain\": \"onepin.ai\",\n    \"score\": 442,\n    \"launchDayScore\": 430,\n    \"commentsCount\": 76,\n    \"topics\": [\n      \"Developer Tools\",\n      \"Artificial Intelligence\",\n      \"Audio\"\n    ],\n    \"launchedAt\": \"2026-10-10T07:01:00.000Z\",\n    \"dailyRank\": 1,\n    \"weeklyRank\": 7,\n    \"monthlyRank\": 9,\n    \"launchId\": \"1257662\",\n    \"slug\": \"onepin\",\n    \"productSlug\": \"onepin\",\n    \"launchUrl\": \"https://www.producthunt.com/posts/onepin\",\n    \"productHuntUrl\": \"https://www.producthunt.com/products/onepin\",\n    \"thumbnailUrl\": \"https://ph-files.imgix.net/25268265-e582-4351-8a6e-1f94e6959d71.png\",\n    \"description\": \"AI voices sound human now. But they still guess names from the spelling, and nobody has time to listen to every line. Onepin runs on the voices you already use (ElevenLabs, OpenAI, Google, 30+ more), spells out prices and dates, checks names against a 4M-word pronunciation dictionary, scores every l...\",\n    \"companyWebsiteUrl\": \"https://onepin.ai/\",\n    \"companyDomain\": \"onepin.ai\",\n    \"twitterUrl\": \"https://x.com/onepinai\",\n    \"linkedinUrl\": null,\n    \"facebookUrl\": null,\n    \"instagramUrl\": null,\n    \"githubUrl\": null,\n    \"iosUrl\": null,\n    \"androidUrl\": null,\n    \"reviewsRating\": null,\n    \"reviewsCount\": 0,\n    \"followersCount\": 1495,\n    \"categories\": [\n      \"Voice AI Tools\"\n    ],\n    \"launchesCount\": 1,\n    \"firstLaunchAt\": \"2026-10-10T07:01:00.000Z\",\n    \"wasInYCombinator\": false,\n    \"isNoLongerOnline\": false,\n    \"makersCount\": 1,\n    \"logoUrl\": \"https://ph-files.imgix.net/25268265-e582-4351-8a6e-1f94e6959d71.png\",\n    \"leaderboardPeriod\": \"daily\",\n    \"leaderboardDate\": \"2026-10-10\",\n    \"leaderboardUrl\": \"https://www.producthunt.com/leaderboard/daily/2026/10/10\",\n    \"scrapedAt\": \"2026-10-11T17:41:46.088Z\"\n  },\n  {\n    \"rank\": 2,\n    \"name\": \"ReSO AI\",\n    \"tagline\": \"Get discovered & recommended when customers ask AI\",\n    \"websiteUrl\": \"https://www.resollm.ai/\",\n    \"websiteDomain\": \"resollm.ai\",\n    \"score\": 462,\n    \"launchDayScore\": 423,\n    \"commentsCount\": 37,\n    \"topics\": [\n      \"SEO\",\n      \"Artificial Intelligence\",\n      \"Marketing automation\"\n    ],\n    \"launchedAt\": \"2026-10-10T07:01:00.000Z\",\n    \"dailyRank\": 2,\n    \"weeklyRank\": 6,\n    \"monthlyRank\": 8,\n    \"launchId\": \"1245921\",\n    \"slug\": \"reso-ai-2\",\n    \"productSlug\": \"reso\",\n    \"launchUrl\": \"https://www.producthunt.com/posts/reso-ai-2\",\n    \"productHuntUrl\": \"https://www.producthunt.com/products/reso\",\n    \"thumbnailUrl\": \"https://ph-files.imgix.net/33f42573-56e1-48c0-af57-9a5f9a969a06.png\",\n    \"description\": \"ReSO is a generative engine optimization platform that helps brands show up in AI search results. It’s built for founders, CMOs, and growth teams who want to turn buyer intent in ChatGPT, Perplexity, and Google AIO into visibility, citations, and traffic. What makes it different is that it doesn’t j...\",\n    \"companyWebsiteUrl\": \"https://www.resollm.ai/\",\n    \"companyDomain\": \"resollm.ai\",\n    \"twitterUrl\": null,\n    \"linkedinUrl\": \"https://www.linkedin.com/company/resollm-ai/\",\n    \"facebookUrl\": null,\n    \"instagramUrl\": null,\n    \"githubUrl\": null,\n    \"iosUrl\": null,\n    \"androidUrl\": null,\n    \"reviewsRating\": null,\n    \"reviewsCount\": 0,\n    \"followersCount\": 1081,\n    \"categories\": [\n      \"Marketing automation platforms\",\n      \"SEO tools\",\n      \"GEO Tools\"\n    ],\n    \"launchesCount\": 1,\n    \"firstLaunchAt\": \"2026-10-10T07:01:00.000Z\",\n    \"wasInYCombinator\": false,\n    \"isNoLongerOnline\": false,\n    \"makersCount\": 3,\n    \"logoUrl\": \"https://ph-files.imgix.net/33f42573-56e1-48c0-af57-9a5f9a969a06.png\",\n    \"leaderboardPeriod\": \"daily\",\n    \"leaderboardDate\": \"2026-10-10\",\n    \"leaderboardUrl\": \"https://www.producthunt.com/leaderboard/daily/2026/10/10\",\n    \"scrapedAt\": \"2026-10-11T17:41:31.842Z\"\n  },\n  {\n    \"rank\": 3,\n    \"name\": \"Claude Dashboards & Motion\",\n    \"tagline\": \"Ask Claude for live dashboards and animated explainers\",\n    \"websiteUrl\": \"https://claude.com/resources/articles/dashboards-and-motion\",\n    \"websiteDomain\": \"claude.com\",\n    \"score\": 246,\n    \"launchDayScore\": 237,\n    \"commentsCount\": 5,\n    \"topics\": [\n      \"Analytics\",\n      \"Artificial Intelligence\",\n      \"Animation\"\n    ],\n    \"launchedAt\": \"2026-10-10T07:01:00.000Z\",\n    \"dailyRank\": 3,\n    \"weeklyRank\": 22,\n    \"monthlyRank\": 35,\n    \"launchId\": \"1275017\",\n    \"slug\": \"claude-dashboards-motion\",\n    \"productSlug\": \"claude-dashboards-motion\",\n    \"launchUrl\": \"https://www.producthunt.com/posts/claude-dashboards-motion\",\n    \"productHuntUrl\": \"https://www.producthunt.com/products/claude-dashboards-motion\",\n    \"thumbnailUrl\": \"https://ph-files.imgix.net/a2c58e1b-b795-4efd-9d7e-f35bdacd2a8a.png\",\n    \"description\": \"Claude Dashboards and Claude Motion are beta artifacts in Claude. Dashboards connects to BigQuery, Databricks, Snowflake, Redshift, ClickHouse or Salesforce and turns a plain language question into a live dashboard that refreshes as your data changes, with the query behind every number. Motion turns...\",\n    \"companyWebsiteUrl\": \"https://claude.com/resources/articles/dashboards-and-motion\",\n    \"companyDomain\": \"claude.com\",\n    \"twitterUrl\": \"https://x.com/claudeai\",\n    \"linkedinUrl\": null,\n    \"facebookUrl\": null,\n    \"instagramUrl\": null,\n    \"githubUrl\": null,\n    \"iosUrl\": null,\n    \"androidUrl\": null,\n    \"reviewsRating\": null,\n    \"reviewsCount\": 0,\n    \"followersCount\": 280,\n    \"categories\": [\n      \"Video editing\",\n      \"Business intelligence software\"\n    ],\n    \"launchesCount\": 1,\n    \"firstLaunchAt\": \"2026-10-10T07:01:00.000Z\",\n    \"wasInYCombinator\": false,\n    \"isNoLongerOnline\": false,\n    \"makersCount\": 3,\n    \"logoUrl\": \"https://ph-files.imgix.net/a2c58e1b-b795-4efd-9d7e-f35bdacd2a8a.png\",\n    \"leaderboardPeriod\": \"daily\",\n    \"leaderboardDate\": \"2026-10-10\",\n    \"leaderboardUrl\": \"https://www.producthunt.com/leaderboard/daily/2026/10/10\",\n    \"scrapedAt\": \"2026-10-11T17:41:36.641Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Website Contact Details Scraper & Email Extractor - Phones",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"websites\": [\n    \"apify.com\",\n    \"hetzner.com\"\n  ],\n  \"maxPagesPerWebsite\": 6,\n  \"scanTextForPhones\": true,\n  \"onlySameDomainEmails\": false,\n  \"maxConcurrency\": 10,\n  \"maxRequestRetries\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~website-contact-extractor/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~website-contact-extractor",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Website contact details scraper and email extractor: company websites or domains in, one row per website out with emails, phones, LinkedIn, Facebook, Instagram, X and TikTok links, address, company name and contact page, from the homepage, contact and imprint pages. $0.55 per 1,000 websites.\n\n**Pricing:** pay per result ($0.55 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/website-contact-extractor\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~website-contact-extractor/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/website-contact-extractor"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"websites\": [\n    \"apify.com\",\n    \"hetzner.com\"\n  ],\n  \"maxPagesPerWebsite\": 6,\n  \"scanTextForPhones\": true,\n  \"onlySameDomainEmails\": false,\n  \"maxConcurrency\": 10,\n  \"maxRequestRetries\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~website-contact-extractor/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~website-contact-extractor",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Website contact details scraper and email extractor: company websites or domains in, one row per website out with emails, phones, LinkedIn, Facebook, Instagram, X and TikTok links, address, company name and contact page, from the homepage, contact and imprint pages. $0.55 per 1,000 websites.\n\n**Pricing:** pay per result ($0.55 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/website-contact-extractor\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~website-contact-extractor/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/website-contact-extractor"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"website\": \"hetzner.com\",\n    \"domain\": \"hetzner.com\",\n    \"url\": \"https://hetzner.com/\",\n    \"finalUrl\": \"https://www.hetzner.com/\",\n    \"status\": \"ok\",\n    \"companyName\": \"Hetzner\",\n    \"title\": \"Dedicated Servers, Cloud & Hosting from Germany | Hetzner\",\n    \"description\": \"Dedicated servers, cloud servers, web hosting and storage at fair prices, run in our own data centers in Germany and Finland. Find the right product.\",\n    \"language\": \"en-US\",\n    \"country\": null,\n    \"email\": \"info@hetzner.com\",\n    \"emails\": [\n      \"info@hetzner.com\",\n      \"dsa-authorities@hetzner.com\",\n      \"tco@hetzner.com\"\n    ],\n    \"emailSources\": {\n      \"info@hetzner.com\": \"mailto @ /legal/legal-notice/\",\n      \"dsa-authorities@hetzner.com\": \"mailto @ /legal/legal-notice/\",\n      \"tco@hetzner.com\": \"mailto @ /legal/legal-notice/\"\n    },\n    \"phone\": \"+49 9831 5050\",\n    \"phones\": [\n      \"+49 9831 5050\",\n      \"+49 9831 5053\"\n    ],\n    \"phonesE164\": [\n      \"+4998315050\",\n      \"+4998315053\"\n    ],\n    \"linkedin\": \"https://www.linkedin.com/company/hetzner-online\",\n    \"facebook\": \"https://www.facebook.com/hetzner.de\",\n    \"instagram\": \"https://www.instagram.com/hetzner.online\",\n    \"twitter\": \"https://x.com/Hetzner_Online\",\n    \"youtube\": \"https://www.youtube.com/user/HetznerOnline\",\n    \"tiktok\": null,\n    \"pinterest\": null,\n    \"github\": null,\n    \"threads\": null,\n    \"whatsapp\": null,\n    \"telegram\": null,\n    \"discord\": null,\n    \"yelp\": null,\n    \"trustpilot\": null,\n    \"socialProfiles\": {\n      \"facebook\": [\n        \"https://www.facebook.com/hetzner.de\"\n      ],\n      \"instagram\": [\n        \"https://www.instagram.com/hetzner.online\"\n      ],\n      \"youtube\": [\n        \"https://www.youtube.com/user/HetznerOnline\"\n      ],\n      \"twitter\": [\n        \"https://x.com/Hetzner_Online\"\n      ],\n      \"linkedin\": [\n        \"https://www.linkedin.com/company/hetzner-online\"\n      ]\n    },\n    \"address\": null,\n    \"logo\": null,\n    \"contactPageUrl\": \"https://www.hetzner.com/legal/legal-notice/\",\n    \"pagesCrawled\": 6,\n    \"pageUrls\": [\n      \"https://www.hetzner.com/\",\n      \"https://www.hetzner.com/legal/legal-notice/\",\n      \"https://www.hetzner.com/unternehmen/downloads/\",\n      \"https://www.hetzner.com/unternehmen/nachhaltigkeit/\",\n      \"https://docs.hetzner.com/\"\n    ],\n    \"scrapedAt\": \"2026-10-24T05:25:14.046Z\"\n  },\n  {\n    \"website\": \"apify.com\",\n    \"domain\": \"apify.com\",\n    \"url\": \"https://apify.com/\",\n    \"finalUrl\": \"https://apify.com/\",\n    \"status\": \"ok\",\n    \"companyName\": \"Apify Technologies s.r.o.\",\n    \"title\": \"Apify: Marketplace of ready-to-run tools for AI\",\n    \"description\": \"Thousands of tools to automate your business. Get real-time web data, track competitors, generate leads, and integrate your apps and AI agents.\",\n    \"language\": \"en\",\n    \"country\": null,\n    \"email\": \"hello@apify.com\",\n    \"emails\": [\n      \"hello@apify.com\",\n      \"support@apify.com\",\n      \"legal@apify.com\",\n      \"privacy@apify.com\"\n    ],\n    \"emailSources\": {\n      \"hello@apify.com\": \"mailto @ /legal\",\n      \"support@apify.com\": \"json-ld @ /\",\n      \"legal@apify.com\": \"mailto @ /legal\",\n      \"privacy@apify.com\": \"mailto @ /legal\"\n    },\n    \"phone\": null,\n    \"phones\": [],\n    \"phonesE164\": [],\n    \"linkedin\": \"https://linkedin.com/company/apify\",\n    \"facebook\": null,\n    \"instagram\": null,\n    \"twitter\": \"https://x.com/apify\",\n    \"youtube\": \"https://www.youtube.com/c/Apify\",\n    \"tiktok\": \"https://www.tiktok.com/@apifytech\",\n    \"pinterest\": null,\n    \"github\": \"https://github.com/apify\",\n    \"threads\": null,\n    \"whatsapp\": null,\n    \"telegram\": null,\n    \"discord\": \"https://discord.com/invite/jyEM2PRvMU\",\n    \"yelp\": null,\n    \"trustpilot\": null,\n    \"socialProfiles\": {\n      \"discord\": [\n        \"https://discord.com/invite/jyEM2PRvMU\",\n        \"https://discord.gg/w3e2v7rWDw\"\n      ],\n      \"linkedin\": [\n        \"https://linkedin.com/company/apify\",\n        \"https://www.linkedin.com/company/apify\"\n      ],\n      \"twitter\": [\n        \"https://x.com/apify\"\n      ],\n      \"github\": [\n        \"https://github.com/apify\"\n      ],\n      \"tiktok\": [\n        \"https://www.tiktok.com/@apifytech\",\n        \"https://www.tiktok.com/@apifyoffice\"\n      ],\n      \"youtube\": [\n        \"https://www.youtube.com/c/Apify\"\n      ]\n    },\n    \"address\": \"Na Příkopě 959/27, 11000 Prague, CZ\",\n    \"logo\": \"https://apify.com/img/apify-logo/apify-symbol-200x200.svg\",\n    \"contactPageUrl\": \"https://apify.com/contact-sales\",\n    \"pagesCrawled\": 6,\n    \"pageUrls\": [\n      \"https://apify.com/\",\n      \"https://apify.com/contact-sales\",\n      \"https://docs.apify.com/legal\",\n      \"https://apify.com/contact\",\n      \"https://apify.com/about\"\n    ],\n    \"scrapedAt\": \"2026-10-24T05:25:15.043Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Herold.at Scraper & API - Austria Yellow Pages, Emails",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"categories\": [\n    \"Installateur\"\n  ],\n  \"locations\": [\n    \"Wien\"\n  ],\n  \"maxResultsPerSearch\": 10,\n  \"scrapeDetails\": true,\n  \"requireEmail\": false,\n  \"requireWebsite\": false,\n  \"requirePhone\": false,\n  \"verifiedOnly\": false,\n  \"maxConcurrency\": 8,\n  \"maxRequestRetries\": 6\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~herold-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~herold-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Herold.at scraper and API for Austrian B2B leads: search Herold (Gelbe Seiten Austria) by category and city or Bundesland. One row per business: name, phone, email, website, address, Bezirk, rating, Firmenbuchnummer, founding year, hours. Weekly lead refreshes, no login. $0.70 per 1,000.\n\n**Pricing:** pay per result ($0.70 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/herold-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~herold-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/herold-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categories\": [\n    \"Installateur\"\n  ],\n  \"locations\": [\n    \"Wien\"\n  ],\n  \"maxResultsPerSearch\": 10,\n  \"scrapeDetails\": true,\n  \"requireEmail\": false,\n  \"requireWebsite\": false,\n  \"requirePhone\": false,\n  \"verifiedOnly\": false,\n  \"maxConcurrency\": 8,\n  \"maxRequestRetries\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~herold-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~herold-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Herold.at scraper and API for Austrian B2B leads: search Herold (Gelbe Seiten Austria) by category and city or Bundesland. One row per business: name, phone, email, website, address, Bezirk, rating, Firmenbuchnummer, founding year, hours. Weekly lead refreshes, no login. $0.70 per 1,000.\n\n**Pricing:** pay per result ($0.70 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/herold-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~herold-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/herold-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": \"N1JdH\",\n    \"name\": \"Lugar Installateur GmbH\",\n    \"phone\": \"+43 1 8862759\",\n    \"phones\": [\n      \"+43 1 8862759\"\n    ],\n    \"fax\": null,\n    \"email\": \"office@lugar.at\",\n    \"emails\": [\n      \"office@lugar.at\"\n    ],\n    \"website\": \"https://www.lugar.at/wien23/\",\n    \"socialLinks\": [\n      \"https://www.facebook.com/Lugar-Installateur-GmbH-1050924018362456/\"\n    ],\n    \"street\": \"Triester Straße 346\",\n    \"postalCode\": \"1230\",\n    \"city\": \"Wien\",\n    \"district\": \"Wien 23 (Liesing)\",\n    \"state\": \"Wien\",\n    \"country\": \"AT\",\n    \"address\": \"Triester Straße 346 1230 Wien Wien 23 (Liesing) Wien\",\n    \"latitude\": 48.12698,\n    \"longitude\": 16.31962,\n    \"rating\": 4.5,\n    \"reviewCount\": 28,\n    \"categories\": [\n      \"Installateur\",\n      \"Photovoltaik\",\n      \"Klimaanlagen u -technik\",\n      \"Badezimmer u Badezimmereinrichtungen\",\n      \"Gasgerät\"\n    ],\n    \"services\": [\n      \"Bad- und Sanitärinstallationen\",\n      \"Beratung und Planung\",\n      \"Energieberatung\",\n      \"Ersatzteileverkauf\",\n      \"Gasgeräteservice\"\n    ],\n    \"products\": [\n      \"Abflussrohre\",\n      \"Bäder\",\n      \"Gasgeräte\",\n      \"Heizungen\",\n      \"Klimaanlagen\"\n    ],\n    \"description\": \"Die Firma Lugar wurde am 03.06.1996 von Herrn Christian Lugar MBA gegründet. \\\"Lugar-Installationen\\\" bietet Ihnen gleichbleibend hohe Qualität und Arbeitsleistung von den besten Installateuren Österreichs. Durch hervorragende Karrieremöglichkeiten und ein motivierendes Betriebsklima gelingt es uns, d...\",\n    \"openingHours\": [\n      \"Monday 06:00-22:00\",\n      \"Tuesday 06:00-22:00\",\n      \"Wednesday 06:00-22:00\",\n      \"Thursday 06:00-22:00\",\n      \"Friday 06:00-22:00\"\n    ],\n    \"openNowText\": \"Jetzt geöffnet\",\n    \"paymentMethods\": [\n      \"Rechnung\"\n    ],\n    \"foundingYear\": 1996,\n    \"companyRegisterNumber\": \"FN 282492 f\",\n    \"employees\": null,\n    \"parking\": \"Kundenparkplatz\",\n    \"verified\": true,\n    \"recommended\": true,\n    \"logo\": \"https://a.mktgcdn.com/p/i_UOqBZkaBvjB8aTLU5k4P5VLF4T-wb6z1nnbbO2N2w/600x600.jpg\",\n    \"dataDate\": \"2026-10-27\",\n    \"url\": \"https://www.herold.at/gelbe-seiten/wien/N1JdH/lugar-installateur-gmbh/\",\n    \"searchCategory\": \"Installateur\",\n    \"searchLocation\": \"Wien\",\n    \"position\": 1,\n    \"totalInSearch\": 839,\n    \"detailsScraped\": true,\n    \"scrapedAt\": \"2026-10-29T09:34:35.178Z\"\n  },\n  {\n    \"id\": \"3wZgF\",\n    \"name\": \"Allgas - Volkmann GmbH - Gasgerätekundendienst\",\n    \"phone\": \"+43 1 48890880\",\n    \"phones\": [\n      \"+43 1 48890880\"\n    ],\n    \"fax\": \"+43 1 48890260\",\n    \"email\": \"gasgeraete@allgas.at\",\n    \"emails\": [\n      \"gasgeraete@allgas.at\"\n    ],\n    \"website\": \"https://www.allgas.at\",\n    \"socialLinks\": [\n      \"https://www.facebook.com/AllgasVolkmann/\",\n      \"http://www.youtube.com/watch?v=ZOA0hWoYDVQ\"\n    ],\n    \"street\": \"Sautergasse 45\",\n    \"postalCode\": \"1160\",\n    \"city\": \"Wien\",\n    \"district\": \"Wien 16 (Ottakring)\",\n    \"state\": \"Wien\",\n    \"country\": \"AT\",\n    \"address\": \"Sautergasse 45 1160 Wien Wien 16 (Ottakring) Wien\",\n    \"latitude\": 48.22208,\n    \"longitude\": 16.31607,\n    \"rating\": 4.8,\n    \"reviewCount\": 257,\n    \"categories\": [\n      \"Gasgerät\",\n      \"Wärmepumpen\",\n      \"Klimaanlagen u -technik\",\n      \"Klimaanlagen u -technik / Service / Reinigung\",\n      \"Heizung\"\n    ],\n    \"services\": [],\n    \"products\": [],\n    \"description\": \"Firmengeschichte von Allgas-Volkmann: Wir sind seit mehr als 40 Jahren Ihr kompetenter Partner bei Gasgeräten Neben dem Hauptstandort in Wien kommt 1972 eine Niederlassung in Linz dazu. 1980 entsteht in Wien die neue Firmenzentrale an dem jetzigen Standort, Sautergasse 45, 1160 Wien, die neben Verka...\",\n    \"openingHours\": [\n      \"Monday 07:00-17:00\",\n      \"Tuesday 07:00-17:00\",\n      \"Wednesday 07:00-17:00\",\n      \"Thursday 07:00-17:00\",\n      \"Friday 07:00-15:00\"\n    ],\n    \"openNowText\": \"Jetzt geöffnet\",\n    \"paymentMethods\": [\n      \"VISA\",\n      \"Mastercard\",\n      \"MAESTRO\",\n      \"Lastschrift\",\n      \"Barzahlung\"\n    ],\n    \"foundingYear\": 1986,\n    \"companyRegisterNumber\": \"FN 382162 d\",\n    \"employees\": null,\n    \"parking\": null,\n    \"verified\": true,\n    \"recommended\": false,\n    \"logo\": \"https://a.mktgcdn.com/p/b3Xv17XHkDwWwVvCAed9DIVdLAv06200-kOkqjA5aOA/250x250.png\",\n    \"dataDate\": \"2026-10-22\",\n    \"url\": \"https://www.herold.at/gelbe-seiten/wien/3wZgF/allgas-volkmann-gmbh-gasgeraetekundendienst/\",\n    \"searchCategory\": \"Installateur\",\n    \"searchLocation\": \"Wien\",\n    \"position\": 2,\n    \"totalInSearch\": 839,\n    \"detailsScraped\": true,\n    \"scrapedAt\": \"2026-10-29T09:34:35.137Z\"\n  },\n  {\n    \"id\": \"v7Xfm\",\n    \"name\": \"Pölzl Christoph GmbH\",\n    \"phone\": \"+43 1 5874358\",\n    \"phones\": [\n      \"+43 1 5874358\"\n    ],\n    \"fax\": null,\n    \"email\": \"office@poelzl-installationen.at\",\n    \"emails\": [\n      \"office@poelzl-installationen.at\"\n    ],\n    \"website\": \"https://www.poelzl-installationen.at\",\n    \"socialLinks\": [\n      \"https://www.facebook.com/Installateur.Wien.Poelzl/\"\n    ],\n    \"street\": \"Girardigasse 5\",\n    \"postalCode\": \"1060\",\n    \"city\": \"Wien\",\n    \"district\": \"Wien 6 (Mariahilf)\",\n    \"state\": \"Wien\",\n    \"country\": \"AT\",\n    \"address\": \"Girardigasse 5 1060 Wien Wien 6 (Mariahilf) Wien\",\n    \"latitude\": 48.19903,\n    \"longitude\": 16.36185,\n    \"rating\": 4.6,\n    \"reviewCount\": 5,\n    \"categories\": [\n      \"Gasheizung\",\n      \"Installateur\",\n      \"Heizung\",\n      \"Installateur - Gasgerät - Notdienst\",\n      \"Solaranlagen\"\n    ],\n    \"services\": [\n      \"Bad- und Sanitärinstallationen\",\n      \"Gasgeräteservice\",\n      \"Geräteaustausch\",\n      \"Heizungsservice\",\n      \"Reparaturservice\"\n    ],\n    \"products\": [\n      \"Abflussrohre\",\n      \"Armaturen\",\n      \"Bäder\",\n      \"Gasgeräte\",\n      \"Heizungen\"\n    ],\n    \"description\": \"26 Jahre ist es nun her, dass ich den Betrieb im 6. Wiener Gemeindebezirk von meinem Vorgänger Erich Lacher übernommen habe. Ich setzte mir zum Ziel, unsere Kunden durch ehrliche und kompetente Fachberatung, erstklassige Qualität und gelebte Kundennähe an uns zu binden. Seitdem wurde viel modernisie...\",\n    \"openingHours\": [\n      \"Monday 07:00-12:00\",\n      \"Monday 12:30-16:30\",\n      \"Tuesday 07:00-12:00\",\n      \"Tuesday 12:30-16:00\",\n      \"Wednesday 07:00-12:00\"\n    ],\n    \"openNowText\": \"Jetzt geöffnet\",\n    \"paymentMethods\": [\n      \"Rechnung\"\n    ],\n    \"foundingYear\": 1994,\n    \"companyRegisterNumber\": \"FN 104488 i\",\n    \"employees\": \"11-20\",\n    \"parking\": \"Kundenparkplatz\",\n    \"verified\": true,\n    \"recommended\": false,\n    \"logo\": \"https://a.mktgcdn.com/p/aRzwNtG8QjNAO0xDGypnFJE9QL06AkktrdaBbpstgTA/300x300.png\",\n    \"dataDate\": \"2026-10-26\",\n    \"url\": \"https://www.herold.at/gelbe-seiten/wien/v7Xfm/poelzl-christoph-gmbh/\",\n    \"searchCategory\": \"Installateur\",\n    \"searchLocation\": \"Wien\",\n    \"position\": 3,\n    \"totalInSearch\": 839,\n    \"detailsScraped\": true,\n    \"scrapedAt\": \"2026-10-29T09:34:35.315Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Sortlist Scraper & API - Marketing, Design & IT Agency Leads",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"startUrls\": [\n    \"https://www.sortlist.com/advertising/united-states-us\"\n  ],\n  \"maxResultsPerDirectory\": 10,\n  \"scrapeDetails\": true,\n  \"maxReviewsPerAgency\": 10,\n  \"requireWebsite\": false,\n  \"minReviews\": 0,\n  \"minTeamSize\": 0,\n  \"maxTeamSize\": 0,\n  \"minBudget\": 0,\n  \"maxConcurrency\": 6,\n  \"maxRequestRetries\": 6\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~sortlist-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~sortlist-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Sortlist scraper and API for B2B agency leads by service and country or city. One row per marketing, design or IT agency: website, team size, budget, founded, revenue, offices, social links, rating, reviews. Details included, no login, no start fee. $0.60 per 1,000, lowest on 1 Dec 2026.\n\n**Pricing:** pay per result ($0.60 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/sortlist-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~sortlist-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/sortlist-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startUrls\": [\n    \"https://www.sortlist.com/advertising/united-states-us\"\n  ],\n  \"maxResultsPerDirectory\": 10,\n  \"scrapeDetails\": true,\n  \"maxReviewsPerAgency\": 10,\n  \"requireWebsite\": false,\n  \"minReviews\": 0,\n  \"minTeamSize\": 0,\n  \"maxTeamSize\": 0,\n  \"minBudget\": 0,\n  \"maxConcurrency\": 6,\n  \"maxRequestRetries\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~sortlist-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~sortlist-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Sortlist scraper and API for B2B agency leads by service and country or city. One row per marketing, design or IT agency: website, team size, budget, founded, revenue, offices, social links, rating, reviews. Details included, no login, no start fee. $0.60 per 1,000, lowest on 1 Dec 2026.\n\n**Pricing:** pay per result ($0.60 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/sortlist-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~sortlist-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/sortlist-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"sortlistId\": \"71ecb165-01d3-4203-b0db-365ad36f73d3\",\n    \"slug\": \"goliaence\",\n    \"name\": \"Goliaence\",\n    \"website\": \"https://goliaence.com\",\n    \"tagline\": \"Make them notice. Digital marketing, creative and applied AI.\",\n    \"description\": \"Goliaence is a full-service digital marketing agency and MarTech consultancy based in Round Rock, Texas, serving businesses across the US and internationally.\\nWe help businesses build their brands, reach new customers and grow their digital presence. Our team brings strategy, design, technology and ...\",\n    \"location\": \"Round Rock, United States\",\n    \"address\": \"1 Chisholm Trail Road, Round Rock, TX, USA\",\n    \"city\": \"Round Rock\",\n    \"country\": \"United States\",\n    \"countryCode\": \"US\",\n    \"latitude\": 30.5140931,\n    \"longitude\": -97.6890449,\n    \"teamSize\": 5,\n    \"founded\": 2025,\n    \"revenue\": null,\n    \"budgetMin\": 1000,\n    \"budgetMax\": 1000000,\n    \"rating\": null,\n    \"reviewCount\": 0,\n    \"services\": [\n      \"Advertising\",\n      \"Online Advertising\",\n      \"Digital Strategy\",\n      \"Growth Marketing\",\n      \"Marketing\"\n    ],\n    \"serviceDetails\": [\n      {\n        \"name\": \"Advertising\",\n        \"budgetMin\": 1000,\n        \"budgetMax\": 1000000,\n        \"reviews\": 0,\n        \"projects\": 0,\n        \"description\": \"Campaign strategy and creative that connect your offer with the audience most likely to care. We develop positioning, concepts, ad copy and visual assets, then adapt the work to the channels in scope. Creative and media planning stay connected, with testing and reporting used to refine the message. ...\"\n      },\n      {\n        \"name\": \"Online Advertising\",\n        \"budgetMin\": 1000,\n        \"budgetMax\": 1000000,\n        \"reviews\": 0,\n        \"projects\": 3,\n        \"description\": \"Paid-media strategy and management across Google Ads, Meta, LinkedIn and TikTok. We connect audience research, campaign structure, ad copy, creative testing and conversion tracking so decisions follow business goals. Engagements can include account audits, campaign launches, landing-page recommendat...\"\n      },\n      {\n        \"name\": \"Digital Strategy\",\n        \"budgetMin\": 1000,\n        \"budgetMax\": 1000000,\n        \"reviews\": 0,\n        \"projects\": 2,\n        \"description\": \"One coordinated plan across paid media, SEO, content, websites, email and measurement. We begin with your offer, audience and current digital presence, identify gaps, then prioritise the work around business goals. Deliverables can include a digital presence audit, channel strategy, messaging direct...\"\n      },\n      {\n        \"name\": \"Growth Marketing\",\n        \"budgetMin\": 1000,\n        \"budgetMax\": 1000000,\n        \"reviews\": 0,\n        \"projects\": 1,\n        \"description\": \"An integrated approach to acquisition, conversion and retention. We review the offer, audience, website and measurement, then prioritise experiments across paid media, landing pages, SEO, content and lifecycle email. Each test has a clear hypothesis and a business-relevant measure of success. Weekly...\"\n      },\n      {\n        \"name\": \"Marketing\",\n        \"budgetMin\": 1000,\n        \"budgetMax\": 1000000,\n        \"reviews\": 0,\n        \"projects\": 1,\n        \"description\": \"A full-service digital marketing partnership built around one plan and direct access to the people doing the work. We coordinate strategy, paid media, websites, SEO, content, social media, email and the systems behind them. Start with a focused diagnosis or a defined project, then expand the scope a...\"\n      }\n    ],\n    \"industries\": [\n      \"Industrial Goods & Services\",\n      \"Construction\",\n      \"Beauty\",\n      \"Home Services\"\n    ],\n    \"languages\": [\n      \"en\"\n    ],\n    \"offices\": [\n      {\n        \"address\": \"1 Chisholm Trail Road, Round Rock, TX, USA\",\n        \"city\": \"Round Rock\",\n        \"country\": \"United States\",\n        \"countryCode\": \"US\",\n        \"latitude\": 30.5140931,\n        \"longitude\": -97.6890449\n      }\n    ],\n    \"socialLinks\": [\n      \"https://www.linkedin.com/company/goliaence/\",\n      \"https://www.facebook.com/profile.php?id=61582331322535\",\n      \"https://www.instagram.com/goliaence/\"\n    ],\n    \"awards\": [],\n    \"projectsCount\": 7,\n    \"reviewSummary\": null,\n    \"reviewKeyPoints\": [],\n    \"reviews\": [],\n    \"story\": \"Founded in Round Rock, Texas in 2025, Goliaence brings strategy, creative, campaigns and applied AI together. We built the agency around direct access to senior specialists, one coordinated plan and clear reporting. High standards, practical execution, and ownership of your accounts and assets.\",\n    \"registrationNumber\": null,\n    \"verified\": true,\n    \"claimed\": true,\n    \"paidMember\": true,\n    \"sponsored\": true,\n    \"worksRemotely\": true,\n    \"memberSince\": \"2026-06-09\",\n    \"logo\": \"https://sortlist-core-api.s3.eu-west-1.amazonaws.com/efgzvxljnvfvsy3zw05o78mzlkqt\",\n    \"url\": \"https://www.sortlist.com/agency/goliaence\",\n    \"directory\": \"Top Advertising Agencies in the United States\",\n    \"directoryUrl\": \"https://www.sortlist.com/advertising/united-states-us\",\n    \"position\": 2,\n    \"detailsScraped\": true,\n    \"scrapedAt\": \"2026-10-28T00:18:11.661Z\"\n  },\n  {\n    \"sortlistId\": \"06701381-a901-4bdb-94bc-06a2e951d75d\",\n    \"slug\": \"dash-two-2\",\n    \"name\": \"DASH TWO\",\n    \"website\": \"https://dashtwo.com\",\n    \"tagline\": \"Expertise in the Science of Digital. And the Art of Outdoor.\",\n    \"description\": \"Digital and outdoor advertising media buying agency based in Los Angeles. Top ranked digital advertising and one of the largest outdoor advertising companies.\",\n    \"location\": \"Inglewood, United States\",\n    \"address\": \"DASH TWO, South Locust Street, Inglewood, CA, USA\",\n    \"city\": \"Inglewood\",\n    \"country\": \"United States\",\n    \"countryCode\": \"US\",\n    \"latitude\": 33.9611901,\n    \"longitude\": -118.3500065,\n    \"teamSize\": 11,\n    \"founded\": 2009,\n    \"revenue\": 10000000,\n    \"budgetMin\": 3000,\n    \"budgetMax\": 1000000,\n    \"rating\": 5,\n    \"reviewCount\": 25,\n    \"services\": [\n      \"Outdoor Advertising\",\n      \"Online Advertising\",\n      \"Media Planning\",\n      \"Advertising\",\n      \"Event\"\n    ],\n    \"serviceDetails\": [\n      {\n        \"name\": \"Outdoor Advertising\",\n        \"budgetMin\": 5000,\n        \"budgetMax\": 1000000,\n        \"reviews\": 8,\n        \"projects\": 6,\n        \"description\": \"DASH TWO is an out-of-home advertising agency specializing in Wild Posting®, billboards, murals, transit, and street-level OOH for music, entertainment, and lifestyle brands. Since 2009, we've executed over 20,000 campaigns across Los Angeles, New York, Nashville, and every major U.S. market.\\n\\nOur o...\"\n      },\n      {\n        \"name\": \"Online Advertising\",\n        \"budgetMin\": 3000,\n        \"budgetMax\": 1000000,\n        \"reviews\": 1,\n        \"projects\": 5,\n        \"description\": \"DASH TWO runs online advertising campaigns for music, entertainment, and lifestyle brands, with a focus on YouTube and video advertising, paid social, and digital display. Our online work frequently amplifies physical out-of-home campaigns so that street-level activations are reinforced online in th...\"\n      },\n      {\n        \"name\": \"Media Planning\",\n        \"budgetMin\": 3000,\n        \"budgetMax\": 1000000,\n        \"reviews\": 4,\n        \"projects\": 3,\n        \"description\": \"DASH TWO plans and buys media across out-of-home and digital channels for music, entertainment, and lifestyle brands. This service covers Wild Posting®, billboards, transit, and street-level OOH alongside programmatic display, paid social, and digital campaigns. Since 2009 we've executed 20,000+ cam...\"\n      },\n      {\n        \"name\": \"Advertising\",\n        \"budgetMin\": 3000,\n        \"budgetMax\": 1000000,\n        \"reviews\": 7,\n        \"projects\": 9,\n        \"description\": \"DASH TWO is a full-service advertising agency specializing in out-of-home and digital media buying for music, entertainment, and lifestyle brands. Our advertising services span Wild Posting®, billboards, transit, and street-level OOH alongside programmatic display, paid social, and digital campaigns...\"\n      },\n      {\n        \"name\": \"Event\",\n        \"budgetMin\": 10000,\n        \"budgetMax\": 1000000,\n        \"reviews\": 0,\n        \"projects\": 5,\n        \"description\": \"DASH TWO produces experiential marketing activations and brand events for music, entertainment, and lifestyle brands. Our work spans hand-painted murals and street-level installations, pop-up experiences, and multi-sensory activations — including custom fabrication, scent installations, mobile activ...\"\n      }\n    ],\n    \"industries\": [\n      \"Music\",\n      \"Banking & Financials\",\n      \"Food\",\n      \"Marketing & Advertising\",\n      \"Media\"\n    ],\n    \"languages\": [\n      \"en\",\n      \"es\",\n      \"it\",\n      \"vi\",\n      \"pt\"\n    ],\n    \"offices\": [\n      {\n        \"address\": \"DASH TWO, South Locust Street, Inglewood, CA, USA\",\n        \"city\": \"Inglewood\",\n        \"country\": \"United States\",\n        \"countryCode\": \"US\",\n        \"latitude\": 33.9611901,\n        \"longitude\": -118.3500065\n      }\n    ],\n    \"socialLinks\": [\n      \"https://www.linkedin.com/company/dash-two\",\n      \"https://facebook.com/dashtwoinc\",\n      \"https://x.com/dashtwo\",\n      \"https://instagram.com/dashtwo/\",\n      \"https://www.youtube.com/@DASHTWO\"\n    ],\n    \"awards\": [\n      {\n        \"name\": \"Gold OBIE Award\",\n        \"category\": \"Out of Home Advertising Association of America (OAAA) — Klarna \\\"Who's A Good Shopper?\\\"\",\n        \"year\": 2020\n      },\n      {\n        \"name\": \"OBIE Award\",\n        \"category\": \"Out of Home Advertising Association of America (OAAA) — The Beatles billboard campaign\",\n        \"year\": 2021\n      },\n      {\n        \"name\": \"Bronze OBIE Award\",\n        \"category\": \"Contextual OOH — Out of Home Advertising Association of America (OAAA)\",\n        \"year\": 2021\n      }\n    ],\n    \"projectsCount\": 13,\n    \"reviewSummary\": null,\n    \"reviewKeyPoints\": [],\n    \"reviews\": [\n      {\n        \"reviewId\": \"45bf9f7e-45ac-4a5a-8558-a7e259f3c4fd\",\n        \"rating\": 5,\n        \"reviewer\": \"Elizabeth Lynch\",\n        \"reviewerTitle\": \"Marketing Manager\",\n        \"reviewerCompany\": \"ABC Marketing Solutions\",\n        \"companySize\": \"11-50\",\n        \"industry\": \"Marketing & Advertising\",\n        \"service\": \"Media Planning\",\n        \"summary\": \"Our objective was to use our advertising budget more efficiently by choosing suitable media placements, reaching the right audience, and setting clear campaign priorities before launching activities.\",\n        \"pros\": \"I enjoyed the team's thoughtful approach to media buying and their willingness to discuss targeting, placement options, and budget priorities before making decisions.\",\n        \"cons\": \"More regular campaign performance updates and clearer reporting on budget allocation could make the collaboration even more valuable.\",\n        \"date\": \"2026-10-22\",\n        \"verified\": false\n      },\n      {\n        \"reviewId\": \"cbde2026-8fcf-47c1-88d1-ae0cbbaf36d5\",\n        \"rating\": 5,\n        \"reviewer\": \"Alex Morgan\",\n        \"reviewerTitle\": \"Marketing Manager\",\n        \"reviewerCompany\": \"BrightPath Marketing Solutions\",\n        \"companySize\": \"11-50\",\n        \"industry\": \"Marketing & Advertising\",\n        \"service\": \"Advertising\",\n        \"summary\": \"Our objective was to improve campaign execution through professional media buying, clear communication, and consistent updates on campaign performance.\",\n        \"pros\": \"We appreciated the team's quick responses, regular campaign updates, and willingness to explain their recommendations. Their communication made the collaboration easier and more reassuring.\",\n        \"cons\": \"Providing more detailed performance summaries and additional insights into campaign results could make the overall experience even better.\",\n        \"date\": \"2026-10-17\",\n        \"verified\": false\n      },\n      {\n        \"reviewId\": \"af3fd632-7f37-40e3-b0b0-db36b70abf0c\",\n        \"rating\": 5,\n        \"reviewer\": \"Eguane Daniels\",\n        \"reviewerTitle\": \"Marketing Manager\",\n        \"reviewerCompany\": \"BrightPath Digital Solutions\",\n        \"companySize\": \"11-50\",\n        \"industry\": \"Marketing & Advertising\",\n        \"service\": \"Outdoor Advertising\",\n        \"summary\": \"Our objective was to improve advertising campaign performance through strategic media buying, better audience targeting, and data-driven optimization.\",\n        \"pros\": \"We appreciated DASH TWO’s professional approach, clear communication, and focus on campaign strategy and performance tracking.\",\n        \"cons\": \"More frequent performance updates and clearer summaries of optimization results could make the collaboration even better.\",\n        \"date\": \"2026-10-11\",\n        \"verified\": false\n      },\n      {\n        \"reviewId\": \"75cacbd3-a08c-4efe-8daf-9732dccb053c\",\n        \"rating\": 5,\n        \"reviewer\": \"Emily Gardner\",\n        \"reviewerTitle\": \"Marketing Manager\",\n        \"reviewerCompany\": \"Brightline Media\",\n        \"companySize\": \"11-50\",\n        \"industry\": \"Marketing & Advertising\",\n        \"service\": \"Media Planning\",\n        \"summary\": \"The objective was to actively monitor campaign performance, use data to identify opportunities, and make timely adjustments to improve overall media campaign effectiveness.\",\n        \"pros\": \"I enjoyed the active campaign monitoring and the focus on using performance data to guide adjustments instead of simply launching the campaign and leaving it unattended.\",\n        \"cons\": \"No major improvements come to mind. The campaign monitoring and data-focused approach worked well for my needs.\",\n        \"date\": \"2026-10-04\",\n        \"verified\": false\n      },\n      {\n        \"reviewId\": \"1021600b-6b65-4700-ac88-111d1850d6db\",\n        \"rating\": 5,\n        \"reviewer\": \"Bryce White\",\n        \"reviewerTitle\": \"Marketing Manager\",\n        \"reviewerCompany\": \"Modern Media Group\",\n        \"companySize\": \"11-50\",\n        \"industry\": \"Marketing & Advertising\",\n        \"service\": \"Advertising\",\n        \"summary\": \"Our objective was to plan and manage our media buying strategy while making sure the advertising budget was used thoughtfully and aligned with our campaign goals.\",\n        \"pros\": \"I enjoyed the team's willingness to explain different media options and discuss the tradeoffs, which made the planning and decision-making process much clearer.\",\n        \"cons\": \"Providing more regular campaign updates could make it easier to track progress and understand ongoing optimization.\",\n        \"date\": \"2026-09-26\",\n        \"verified\": false\n      }\n    ],\n    \"story\": \"DASH TWO is an LA & Nashville advertising agency specializing in out-of-home and digital media buying for music, entertainment, and lifestyle brands. Founded in 2009 by Gino Sesto, we're known for Wild Posting®, billboards, and transit — with 20,000+ campaigns for record labels, artists, and cultura...\",\n    \"registrationNumber\": \"3557013\",\n    \"verified\": true,\n    \"claimed\": true,\n    \"paidMember\": true,\n    \"sponsored\": true,\n    \"worksRemotely\": false,\n    \"memberSince\": \"2022-08-13\",\n    \"logo\": \"https://sortlist-core-api.s3.eu-west-1.amazonaws.com/0m5khoaavotkhjtga8knb8tuwbq6\",\n    \"url\": \"https://www.sortlist.com/agency/dash-two-2\",\n    \"directory\": \"Top Advertising Agencies in the United States\",\n    \"directoryUrl\": \"https://www.sortlist.com/advertising/united-states-us\",\n    \"position\": 4,\n    \"detailsScraped\": true,\n    \"scrapedAt\": \"2026-10-28T00:18:11.651Z\"\n  },\n  {\n    \"sortlistId\": \"a712dcec-69ad-43fe-9b4a-cff7e9fb7007\",\n    \"slug\": \"boundify\",\n    \"name\": \"Boundify\",\n    \"website\": \"https://www.boundify.io\",\n    \"tagline\": \"We help B2B brands grow better with paid media-focused demand generation.\",\n    \"description\": \"Boundify is a demand generation agency specializing in paid media with a strong focus on predictable data-driven growth.\\nWe help demand gen professionals at B2B brands who need to hit their revenue and ROI goals but are frustrated by unprofitable digital marketing efforts that no longer work.\\nAs a H...\",\n    \"location\": \"Greenville, United States\",\n    \"address\": \"Boundify, Traction Street, Greenville, SC, USA\",\n    \"city\": \"Greenville\",\n    \"country\": \"United States\",\n    \"countryCode\": \"US\",\n    \"latitude\": 34.8432345,\n    \"longitude\": -82.4231339,\n    \"teamSize\": 5,\n    \"founded\": 2011,\n    \"revenue\": 300000,\n    \"budgetMin\": 1000,\n    \"budgetMax\": 1000000,\n    \"rating\": 5,\n    \"reviewCount\": 2,\n    \"services\": [\n      \"Digital Strategy\",\n      \"Online Advertising\",\n      \"Growth Marketing\",\n      \"Advertising\",\n      \"Marketing\"\n    ],\n    \"serviceDetails\": [\n      {\n        \"name\": \"Digital Strategy\",\n        \"budgetMin\": 1000,\n        \"budgetMax\": 1000000,\n        \"reviews\": 1,\n        \"projects\": 16,\n        \"description\": \"Boundify helps B2B companies build effective digital strategies that align marketing and sales objectives. We combine market insights, buyer journey mapping, demand generation planning, and performance analytics to create scalable strategies that accelerate pipeline growth and deliver measurable bus...\"\n      },\n      {\n        \"name\": \"Online Advertising\",\n        \"budgetMin\": 1000,\n        \"budgetMax\": 1000000,\n        \"reviews\": 0,\n        \"projects\": 19,\n        \"description\": \"Boundify helps B2B companies accelerate growth through performance-driven online advertising. We create and optimize paid media campaigns across Google, LinkedIn, Meta, and other digital platforms, combining conversion tracking, landing page optimization, audience targeting, and continuous performan...\"\n      },\n      {\n        \"name\": \"Growth Marketing\",\n        \"budgetMin\": 1000,\n        \"budgetMax\": 1000000,\n        \"reviews\": 0,\n        \"projects\": 8,\n        \"description\": \"Boundify helps B2B companies achieve sustainable growth through data-driven marketing strategies. We combine demand generation, experimentation, automation, paid media, SEO, and analytics to continuously optimize performance and generate predictable pipeline growth.\"\n      },\n      {\n        \"name\": \"Advertising\",\n        \"budgetMin\": 1000,\n        \"budgetMax\": 1000000,\n        \"reviews\": 0,\n        \"projects\": 3,\n        \"description\": \"Boundify develops advertising strategies designed to increase visibility, attract qualified prospects, and generate measurable business outcomes. We combine audience targeting, creative execution, campaign optimization, and performance tracking to maximize return on advertising investment.\"\n      },\n      {\n        \"name\": \"Marketing\",\n        \"budgetMin\": 1000,\n        \"budgetMax\": 1000000,\n        \"reviews\": 0,\n        \"projects\": 5,\n        \"description\": \"Boundify partners with B2B companies to build integrated marketing programs that drive awareness, demand, and revenue growth. We combine strategic planning, digital marketing, content creation, automation, and analytics to deliver measurable business impact.\"\n      }\n    ],\n    \"industries\": [\n      \"Technology Hardware & Equipment\",\n      \"Others\",\n      \"Real Estate\",\n      \"Telecommunications\",\n      \"Entertainment & Events\"\n    ],\n    \"languages\": [\n      \"es\",\n      \"en\"\n    ],\n    \"offices\": [\n      {\n        \"address\": \"Boundify, Traction Street, Greenville, SC, USA\",\n        \"city\": \"Greenville\",\n        \"country\": \"United States\",\n        \"countryCode\": \"US\",\n        \"latitude\": 34.8432345,\n        \"longitude\": -82.4231339\n      }\n    ],\n    \"socialLinks\": [\n      \"https://www.linkedin.com/company/boundify\",\n      \"https://www.facebook.com/boundify\",\n      \"https://www.twitter.com/boundify\",\n      \"https://www.instagram.com/boundifyio\",\n      \"https://www.youtube.com/@boundify\"\n    ],\n    \"awards\": [\n      {\n        \"name\": \"HubSpot Gold Solutions Partner\",\n        \"category\": null,\n        \"year\": 2018\n      },\n      {\n        \"name\": \"Top Demand Generation Marketing Company\",\n        \"category\": \"Demand Generation\",\n        \"year\": 2026\n      },\n      {\n        \"name\": \"Top Inbound Marketing Company\",\n        \"category\": \"Inbound Marketing\",\n        \"year\": 2026\n      },\n      {\n        \"name\": \"Top IT Services Company\",\n        \"category\": \"IT Services\",\n        \"year\": 2026\n      },\n      {\n        \"name\": \"Top Digital Marketing Company\",\n        \"category\": \"Digital Marketing\",\n        \"year\": 2026\n      }\n    ],\n    \"projectsCount\": 27,\n    \"reviewSummary\": null,\n    \"reviewKeyPoints\": [],\n    \"reviews\": [\n      {\n        \"reviewId\": \"23daa421-6779-4b12-a169-40d92ca59731\",\n        \"rating\": 5,\n        \"reviewer\": \"Keith Shields\",\n        \"reviewerTitle\": \"CEO\",\n        \"reviewerCompany\": \"Designli\",\n        \"companySize\": \"51-200\",\n        \"industry\": \"Others\",\n        \"service\": \"Digital Strategy\",\n        \"summary\": \"Boundify's work improved the client's lead tracking process, enhanced retargeting efficiency, and optimized campaign performance. The team demonstrated highly organized and responsive project management by meeting deadlines, maintaining seamless communication, and being flexible and accommodating.\",\n        \"pros\": null,\n        \"cons\": null,\n        \"date\": \"2026-07-27\",\n        \"verified\": false\n      },\n      {\n        \"reviewId\": \"d444f8c0-11cd-49e6-b21c-2efdb807548f\",\n        \"rating\": 5,\n        \"reviewer\": \"Chris Meis\",\n        \"reviewerTitle\": \"VP Sales\",\n        \"reviewerCompany\": \"KenBay\",\n        \"companySize\": \"1-10\",\n        \"industry\": \"Others\",\n        \"service\": \"Website Creation\",\n        \"summary\": \"Boundify's efforts resulted in the timely completion of the requested tasks, meeting the client's expectations. The team delivered ahead of the project's deadline and maintained effective communication via in-person meetings throughout the engagement. Boundify's staff was impressive.\",\n        \"pros\": null,\n        \"cons\": null,\n        \"date\": \"2026-07-21\",\n        \"verified\": false\n      }\n    ],\n    \"story\": \"Boundify was founded with one goal: help B2B companies grow through smarter marketing. Since 2013, we've combined strategy, technology, and creativity to build demand, generate qualified pipeline, and create long-term partnerships focused on measurable business results.\",\n    \"registrationNumber\": \"472140693\",\n    \"verified\": true,\n    \"claimed\": true,\n    \"paidMember\": true,\n    \"sponsored\": true,\n    \"worksRemotely\": true,\n    \"memberSince\": \"2014-08-27\",\n    \"logo\": \"https://s3-eu-west-1.amazonaws.com/sortlist-core-api/4QkQZ5S2tWe4xYwha3UXcRnM\",\n    \"url\": \"https://www.sortlist.com/agency/boundify\",\n    \"directory\": \"Top Advertising Agencies in the United States\",\n    \"directoryUrl\": \"https://www.sortlist.com/advertising/united-states-us\",\n    \"position\": 1,\n    \"detailsScraped\": true,\n    \"scrapedAt\": \"2026-10-28T00:18:11.676Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Sección Amarilla Scraper & API - Mexican Business Leads",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"categories\": [\n    \"abogados\"\n  ],\n  \"locations\": [\n    \"Jalisco\"\n  ],\n  \"maxResultsPerSearch\": 10,\n  \"scrapeDetails\": true,\n  \"requireEmail\": false,\n  \"requireWebsite\": false,\n  \"requirePhone\": false,\n  \"maxConcurrency\": 6,\n  \"maxRequestRetries\": 6\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~seccionamarilla-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~seccionamarilla-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Sección Amarilla scraper and API for Mexico B2B leads: search by category or keyword, state or city, or Sección Amarilla URLs. One row per business: name, phone, WhatsApp, email, website, address, coordinates, hours, services. No login. Lowest on 27 Nov 2026: $1.50 per 1,000.\n\n**Pricing:** pay per result ($1.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/seccionamarilla-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~seccionamarilla-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/seccionamarilla-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categories\": [\n    \"abogados\"\n  ],\n  \"locations\": [\n    \"Jalisco\"\n  ],\n  \"maxResultsPerSearch\": 10,\n  \"scrapeDetails\": true,\n  \"requireEmail\": false,\n  \"requireWebsite\": false,\n  \"requirePhone\": false,\n  \"maxConcurrency\": 6,\n  \"maxRequestRetries\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~seccionamarilla-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~seccionamarilla-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Sección Amarilla scraper and API for Mexico B2B leads: search by category or keyword, state or city, or Sección Amarilla URLs. One row per business: name, phone, WhatsApp, email, website, address, coordinates, hours, services. No login. Lowest on 27 Nov 2026: $1.50 per 1,000.\n\n**Pricing:** pay per result ($1.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/seccionamarilla-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~seccionamarilla-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/seccionamarilla-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": \"413170161\",\n    \"name\": \"VALERIANO Y ASOCIADOS ABOGADOS ESPECIALISTAS\",\n    \"category\": \"Abogados\",\n    \"phone\": \"(33)2200-2289\",\n    \"phoneE164\": \"+523322002289\",\n    \"phones\": [\n      \"(33)2200-2289\"\n    ],\n    \"whatsapp\": \"+523322002289\",\n    \"email\": \"abogadosvaleriano@outlook.com\",\n    \"website\": \"http://valerianoasociados.com.mx\",\n    \"street\": \"AV CRUZ DEL SUR 3178 INT 02\",\n    \"neighborhood\": \"SANTA EDUWIGES\",\n    \"city\": \"GUADALAJARA\",\n    \"state\": \"Jalisco\",\n    \"stateCode\": \"JAL\",\n    \"postalCode\": \"44580\",\n    \"country\": \"MX\",\n    \"address\": \"AV CRUZ DEL SUR 3178 INT 02, SANTA EDUWIGES, GUADALAJARA, JAL, CP 44580\",\n    \"latitude\": null,\n    \"longitude\": null,\n    \"description\": \"VALERIANO Y ASOCIADOS ABOGADOS ESPECIALISTAS NOSOTROS RESOLVEMOS TODOS SUS PROBLEMAS LEGALES Y ADEMÁS LE PROTEGEMOS SU PATRIMONIO FAMILIAR\",\n    \"services\": [\n      \"Derecho Penal (COMÚN-FEDERAL)\",\n      \"Amparos (EN CUALQUIER MATERIA)\",\n      \"Derecho Familiar (DIVORCIOS, ALIMENTOS, INTESTADOS)\",\n      \"Derecho Mercantil (COBRANZA DIFÍCIL EN 30 DÍAS)\",\n      \"Derecho Civil (HIPOTECARIO, ARRENDAMIENTO, ETC.)\"\n    ],\n    \"openingHours\": [\n      \"Monday 09:00-19:00\",\n      \"Tuesday 09:00-19:00\",\n      \"Wednesday 09:00-19:00\",\n      \"Thursday 09:00-19:00\",\n      \"Friday 09:00-19:00\"\n    ],\n    \"openNowText\": \"Abierto 09:00 - 19:00\",\n    \"paymentMethods\": [\n      \"Cheques\",\n      \"Efectivo\",\n      \"Transferencia Bancaria\"\n    ],\n    \"socialLinks\": [\n      \"https://www.facebook.com/61587099654607\",\n      \"https://www.instagram.com/asesoriavaleriano.com.mx\"\n    ],\n    \"branches\": [],\n    \"url\": \"https://www.seccionamarilla.com.mx/informacion/valeriano-y-asociados-abogados-especialistas/abogados/jalisco/guadalajara/santa-eduwiges/413170161\",\n    \"searchQuery\": \"abogados\",\n    \"searchLocation\": \"Jalisco\",\n    \"position\": 1,\n    \"detailsScraped\": true,\n    \"scrapedAt\": \"2026-11-03T19:19:21.718Z\"\n  },\n  {\n    \"id\": \"413206549\",\n    \"name\": \"CENTRO PRIVADO DE MEDIACIÓN REGIÓN VALLES\",\n    \"category\": \"Abogados\",\n    \"phone\": \"(38)4688-1655\",\n    \"phoneE164\": \"+523846881655\",\n    \"phones\": [\n      \"(38)4688-1655\",\n      \"(373)688-1450\",\n      \"(395)142-2775\"\n    ],\n    \"whatsapp\": \"+523951422775\",\n    \"email\": \"director@ceprime.com.mx\",\n    \"website\": \"http://ceprime.com.mx\",\n    \"street\": \"C. DEL OBRERO 4\",\n    \"neighborhood\": \"LA HIGUERITA\",\n    \"city\": \"TALA\",\n    \"state\": \"Jalisco\",\n    \"stateCode\": \"JAL\",\n    \"postalCode\": \"45303\",\n    \"country\": \"MX\",\n    \"address\": \"C. DEL OBRERO 4, LA HIGUERITA, TALA, JAL, CP 45303\",\n    \"latitude\": 20.661783,\n    \"longitude\": -103.696559,\n    \"description\": \"Centro Privado de Mediación Región Valles ofrece asesoría jurídica y representación legal en derecho civil, familiar, mercantil y laboral.\",\n    \"services\": [\n      \"Asesoría jurídica\",\n      \"Procesos de asuntos jurídicos\",\n      \"Derecho civil y familiar\",\n      \"Derecho mercantil y corporativo\",\n      \"Derecho laboral\"\n    ],\n    \"openingHours\": [\n      \"Monday 08:00-16:00\",\n      \"Tuesday 08:00-16:00\",\n      \"Wednesday 08:00-16:00\",\n      \"Thursday 08:00-16:00\",\n      \"Friday 08:00-16:00\"\n    ],\n    \"openNowText\": \"Abierto 08:00 - 16:00\",\n    \"paymentMethods\": [\n      \"Master\",\n      \"Visa\",\n      \"Cheques\",\n      \"Efectivo\",\n      \"Deposito\"\n    ],\n    \"socialLinks\": [],\n    \"branches\": [],\n    \"url\": \"https://www.seccionamarilla.com.mx/informacion/centro-privado-de-mediacion-region-valles/abogados/jalisco/tala/la-higuerita/413206549\",\n    \"searchQuery\": \"abogados\",\n    \"searchLocation\": \"Jalisco\",\n    \"position\": 6,\n    \"detailsScraped\": true,\n    \"scrapedAt\": \"2026-11-03T19:19:21.742Z\"\n  },\n  {\n    \"id\": \"413183442\",\n    \"name\": \"ENRIQUEZ Y RODRIGUEZ FIRMA DE ABOGADOS LABORALES\",\n    \"category\": \"Abogados\",\n    \"phone\": \"(38)6111-3913\",\n    \"phoneE164\": \"+523861113913\",\n    \"phones\": [\n      \"(38)6111-3913\"\n    ],\n    \"whatsapp\": null,\n    \"email\": null,\n    \"website\": null,\n    \"street\": \"AV UNIÓN 275\",\n    \"neighborhood\": \"CENTRO\",\n    \"city\": \"GUADALAJARA\",\n    \"state\": \"Jalisco\",\n    \"stateCode\": \"JAL\",\n    \"postalCode\": \"44100\",\n    \"country\": \"MX\",\n    \"address\": \"AV UNIÓN 275, CENTRO, GUADALAJARA, JAL, CP 44100\",\n    \"latitude\": 20.67088,\n    \"longitude\": -103.373542,\n    \"description\": null,\n    \"services\": [\n      \"abogado laboral Guadalajara\",\n      \"asesoría laboral empresas\",\n      \"defensa patronal\",\n      \"auditoría laboral\",\n      \"NOM 035\"\n    ],\n    \"openingHours\": [\n      \"Monday 09:00-18:00\",\n      \"Tuesday 09:00-18:00\",\n      \"Wednesday 09:00-18:00\",\n      \"Thursday 09:00-18:00\",\n      \"Friday 09:00-18:00\"\n    ],\n    \"openNowText\": \"Abierto 09:00 - 18:00\",\n    \"paymentMethods\": [],\n    \"socialLinks\": [],\n    \"branches\": [],\n    \"url\": \"https://www.seccionamarilla.com.mx/informacion/enriquez-y-rodriguez-firma-de-abogados-laborales/abogados/jalisco/guadalajara/centro/413183442\",\n    \"searchQuery\": \"abogados\",\n    \"searchLocation\": \"Jalisco\",\n    \"position\": 10,\n    \"detailsScraped\": true,\n    \"scrapedAt\": \"2026-11-03T19:19:22.522Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "YellowPages.ca Scraper & API - Canada Business Leads, Phones",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchTerms\": [\n    \"electrician\"\n  ],\n  \"locations\": [\n    \"Toronto ON\"\n  ],\n  \"maxResultsPerSearch\": 10,\n  \"scrapeDetails\": true,\n  \"includeSponsored\": true,\n  \"requireWebsite\": false,\n  \"requirePhone\": false,\n  \"maxConcurrency\": 8,\n  \"maxRequestRetries\": 6\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~yellowpages-ca-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~yellowpages-ca-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "YellowPages.ca scraper and API for Canadian business leads: search by term and city (plumber, Toronto ON) or paste yellowpages.ca URLs. One row per business: name, phones, website, address, rating, hours, services, social links. No login. $0.50 per 1,000. Weekly lead refreshes.\n\n**Pricing:** pay per result ($0.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/yellowpages-ca-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~yellowpages-ca-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/yellowpages-ca-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"searchTerms\": [\n    \"electrician\"\n  ],\n  \"locations\": [\n    \"Toronto ON\"\n  ],\n  \"maxResultsPerSearch\": 10,\n  \"scrapeDetails\": true,\n  \"includeSponsored\": true,\n  \"requireWebsite\": false,\n  \"requirePhone\": false,\n  \"maxConcurrency\": 8,\n  \"maxRequestRetries\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~yellowpages-ca-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~yellowpages-ca-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "YellowPages.ca scraper and API for Canadian business leads: search by term and city (plumber, Toronto ON) or paste yellowpages.ca URLs. One row per business: name, phones, website, address, rating, hours, services, social links. No login. $0.50 per 1,000. Weekly lead refreshes.\n\n**Pricing:** pay per result ($0.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/yellowpages-ca-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~yellowpages-ca-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/yellowpages-ca-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": \"104864760\",\n    \"name\": \"Polarity Group Inc\",\n    \"category\": \"Electricians & Electrical Contractors\",\n    \"categories\": [\n      \"Electricians & Electrical Contractors\"\n    ],\n    \"phone\": \"437-529-1968\",\n    \"phones\": [\n      \"437-529-1968\"\n    ],\n    \"phoneE164\": \"+14375291968\",\n    \"website\": \"https://www.polaritygroupinc.com/\",\n    \"socialLinks\": [\n      \"https://www.facebook.com/permalink.php/?story_fbid=122118023708236181&id=61557085450154\"\n    ],\n    \"street\": \"7 Byron Ave\",\n    \"city\": \"Toronto\",\n    \"province\": \"ON\",\n    \"postalCode\": \"M4J 3T7\",\n    \"country\": \"CA\",\n    \"address\": \"7 Byron Ave, Toronto, ON M4J 3T7\",\n    \"latitude\": 43.6801651,\n    \"longitude\": -79.3348439,\n    \"rating\": null,\n    \"reviewCount\": 0,\n    \"openingHours\": [\n      \"Monday 09:00-17:00\",\n      \"Tuesday 09:00-17:00\",\n      \"Wednesday 09:00-17:00\",\n      \"Thursday 09:00-17:00\",\n      \"Friday 09:00-17:00\"\n    ],\n    \"openNowText\": \"Open until 5:00 pm\",\n    \"description\": \"Polarity Group Inc. is a fully licensed electrical contracting company serving the Greater Toronto Area (GTA). We specialize in both commercial and residential electrical work, delivering reliable, code-compliant solutions for projects of all sizes. Whether it’s new construction, renovations, or\",\n    \"services\": [\n      \"Electrical contractor GTA\",\n      \"Licensed electrician Toronto\",\n      \"Commercial electrical services\",\n      \"Residential electrical services\",\n      \"Electrical wiring\"\n    ],\n    \"specialties\": [],\n    \"features\": [\n      \"Electrical contractor GTA\",\n      \"Licensed electrician Toronto\",\n      \"Commercial electrical services\",\n      \"Residential electrical services\",\n      \"Electrical wiring\"\n    ],\n    \"serviceAreas\": [],\n    \"languages\": [\n      \"English\"\n    ],\n    \"professionalOrganizations\": [],\n    \"rates\": [],\n    \"brands\": [],\n    \"paymentMethods\": [\n      \"Cash\",\n      \"Cheque\",\n      \"Mastercard\",\n      \"Visa\",\n      \"Certified Cheque\"\n    ],\n    \"logo\": \"https://ssmscdn.yp.ca/image/resize/43869dde-5ca0-4821-abb3-f4cdcda5e04b/yp-serp-video-thumbnail/1.png\",\n    \"sponsored\": true,\n    \"listingTier\": \"GSP\",\n    \"url\": \"https://www.yellowpages.ca/bus/Ontario/Toronto/Polarity-Group-Inc/104864760.html\",\n    \"searchKeyword\": \"electrician\",\n    \"searchLocation\": \"Toronto ON\",\n    \"position\": 1,\n    \"totalInSearch\": 1634,\n    \"detailsScraped\": true,\n    \"scrapedAt\": \"2026-10-27T17:28:52.261Z\"\n  },\n  {\n    \"id\": \"104448546\",\n    \"name\": \"Aa Electrical Services Inc\",\n    \"category\": \"Electricians & Electrical Contractors\",\n    \"categories\": [\n      \"Electricians & Electrical Contractors\"\n    ],\n    \"phone\": \"647-556-2973\",\n    \"phones\": [\n      \"647-556-2973\"\n    ],\n    \"phoneE164\": \"+16475562973\",\n    \"website\": null,\n    \"socialLinks\": [],\n    \"street\": \"6 McColl Dr\",\n    \"city\": \"Inglewood\",\n    \"province\": \"ON\",\n    \"postalCode\": \"L7C 1J4\",\n    \"country\": \"CA\",\n    \"address\": \"6 McColl Dr, Inglewood, ON L7C 1J4\",\n    \"latitude\": 43.8053738,\n    \"longitude\": -79.9453288,\n    \"rating\": null,\n    \"reviewCount\": 0,\n    \"openingHours\": [],\n    \"openNowText\": null,\n    \"description\": \"AA Electrical Services ? Reliable, safe, and affordable solutions for all your electrical needs. Powering homes & businesses with expert care!\",\n    \"services\": [],\n    \"specialties\": [],\n    \"features\": [],\n    \"serviceAreas\": [],\n    \"languages\": [],\n    \"professionalOrganizations\": [],\n    \"rates\": [],\n    \"brands\": [],\n    \"paymentMethods\": [],\n    \"logo\": \"https://static.yellowpages.ca/ypca/ypui-7.3.11-20260930.1535/resources/images/merchant-no-logo.svg\",\n    \"sponsored\": true,\n    \"listingTier\": \"SP\",\n    \"url\": \"https://www.yellowpages.ca/bus/Ontario/Inglewood/Aa-Electrical-Services-Inc/104448546.html\",\n    \"searchKeyword\": \"electrician\",\n    \"searchLocation\": \"Toronto ON\",\n    \"position\": 4,\n    \"totalInSearch\": 1634,\n    \"detailsScraped\": true,\n    \"scrapedAt\": \"2026-10-27T17:28:52.190Z\"\n  },\n  {\n    \"id\": \"102764074\",\n    \"name\": \"Expert GTA Electric\",\n    \"category\": \"Electricians & Electrical Contractors\",\n    \"categories\": [\n      \"Electricians & Electrical Contractors\"\n    ],\n    \"phone\": \"647-846-8903\",\n    \"phones\": [\n      \"647-846-8903\"\n    ],\n    \"phoneE164\": \"+16478468903\",\n    \"website\": \"https://expertgta.com/\",\n    \"socialLinks\": [\n      \"https://www.facebook.com/ExpertGTAElectric/services/\",\n      \"https://twitter.com/ExpGTAElectric\",\n      \"https://www.instagram.com/expertgtaelectric/\"\n    ],\n    \"street\": \"236 Holborne Av\",\n    \"city\": \"East York\",\n    \"province\": \"ON\",\n    \"postalCode\": \"M4C 2R9\",\n    \"country\": \"CA\",\n    \"address\": \"236 Holborne Av, East York, ON M4C 2R9\",\n    \"latitude\": 43.6960021,\n    \"longitude\": -79.3133111,\n    \"rating\": 5,\n    \"reviewCount\": 11,\n    \"openingHours\": [\n      \"Monday 00:00-23:59\",\n      \"Tuesday 00:00-23:59\",\n      \"Wednesday 00:00-23:59\",\n      \"Thursday 00:00-23:59\",\n      \"Friday 00:00-23:59\"\n    ],\n    \"openNowText\": \"Open 24 hours\",\n    \"description\": \"Expert GTA Electric’s services are trustable and reliable. We are Technicians who serve customers throughout Ontario. We have extensive experience with domestic and commercial HVAC and Electrical installations. Our customers value our professionalism, work ethic and our competitive prices. No job is\",\n    \"services\": [\n      \"Furnace Installation\",\n      \"24/7 Emergency Furnace Repair Services\",\n      \"Trusted Furnace Replacement\",\n      \"Furnace Tune-Up\",\n      \"AC Installation\"\n    ],\n    \"specialties\": [\n      \"Special Deal For Electric Vehicle Charger Station\"\n    ],\n    \"features\": [\n      \"Free Electrical Wiring Estimate\",\n      \"Contactless Payments\",\n      \"Emergency 24/7\"\n    ],\n    \"serviceAreas\": [],\n    \"languages\": [\n      \"English\",\n      \"Hindi\"\n    ],\n    \"professionalOrganizations\": [],\n    \"rates\": [\n      \"Potlight Installation Starting At For 55 Dollar\"\n    ],\n    \"brands\": [],\n    \"paymentMethods\": [\n      \"Cash\",\n      \"Email transfer\"\n    ],\n    \"logo\": \"https://ssmscdn.yp.ca/image/resize/678d0cda-fd97-4ea0-920b-cadb180857de/yp-serp-video-thumbnail/1.png\",\n    \"sponsored\": true,\n    \"listingTier\": \"GSP\",\n    \"url\": \"https://www.yellowpages.ca/bus/Ontario/East-York/Expert-GTA-Electric/102764074.html\",\n    \"searchKeyword\": \"electrician\",\n    \"searchLocation\": \"Toronto ON\",\n    \"position\": 2,\n    \"totalInSearch\": 1634,\n    \"detailsScraped\": true,\n    \"scrapedAt\": \"2026-10-27T17:28:52.297Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Firmy.cz Scraper & API - Czech Business Leads with E-mail",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"startUrls\": [\n    \"https://www.firmy.cz/Remesla-a-sluzby/Remesla/Instalaterstvi-a-topenarstvi/Instalaterstvi\"\n  ],\n  \"regions\": [\n    \"praha\"\n  ],\n  \"maxResultsPerSearch\": 10,\n  \"scrapeDetails\": true,\n  \"requireEmail\": false,\n  \"requireWebsite\": false,\n  \"requirePhone\": false,\n  \"maxConcurrency\": 8,\n  \"maxRequestRetries\": 6\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~firmy-cz-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~firmy-cz-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Firmy.cz scraper and API for Czech B2B leads: scrape firmy.cz (Seznam) by category, kraj or keyword. One result = one business: name, phones, e-mail, website, IČO, address, GPS, rating, categories, opening hours. No login, no start fee. $0.20 per 1,000, details included.\n\n**Pricing:** pay per result ($0.20 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/firmy-cz-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~firmy-cz-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/firmy-cz-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startUrls\": [\n    \"https://www.firmy.cz/Remesla-a-sluzby/Remesla/Instalaterstvi-a-topenarstvi/Instalaterstvi\"\n  ],\n  \"regions\": [\n    \"praha\"\n  ],\n  \"maxResultsPerSearch\": 10,\n  \"scrapeDetails\": true,\n  \"requireEmail\": false,\n  \"requireWebsite\": false,\n  \"requirePhone\": false,\n  \"maxConcurrency\": 8,\n  \"maxRequestRetries\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~firmy-cz-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~firmy-cz-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Firmy.cz scraper and API for Czech B2B leads: scrape firmy.cz (Seznam) by category, kraj or keyword. One result = one business: name, phones, e-mail, website, IČO, address, GPS, rating, categories, opening hours. No login, no start fee. $0.20 per 1,000, details included.\n\n**Pricing:** pay per result ($0.20 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/firmy-cz-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~firmy-cz-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/firmy-cz-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": \"447676\",\n    \"name\": \"MATÝSEK - instalatérské a topenářské práce\",\n    \"phone\": \"+420 777 338 570\",\n    \"phoneE164\": \"+420777338570\",\n    \"phones\": [\n      \"+420 777 338 570\"\n    ],\n    \"email\": null,\n    \"emails\": [],\n    \"website\": \"http://instalaterpolaksweb.webmium.com/kontakt\",\n    \"ico\": \"14997215\",\n    \"dataBoxId\": null,\n    \"categories\": [\n      \"Instalatérství a topenářství\",\n      \"Instalatérství\",\n      \"Topenářství\"\n    ],\n    \"tags\": [],\n    \"features\": [],\n    \"street\": \"Bajkonurská 736/4\",\n    \"city\": \"Praha, Háje\",\n    \"postalCode\": \"14900\",\n    \"country\": \"CZ\",\n    \"address\": \"Bajkonurská 736/4, 149 00 Praha, Háje\",\n    \"latitude\": 50.030148,\n    \"longitude\": 14.528934,\n    \"rating\": 5,\n    \"ratingPercent\": 100,\n    \"reviewCount\": 3,\n    \"openingHours\": [\n      \"Středa Nonstop\",\n      \"Čtvrtek Nonstop\",\n      \"Pátek Nonstop\",\n      \"Sobota Nonstop\",\n      \"Neděle Nonstop\"\n    ],\n    \"openNowText\": \"Otevřeno · Nonstop\",\n    \"description\": \"Veškeré instalatérské práce, opravy, rekonstrukce a údržba vodovodu, topení a plynových rozvodů. Tlakové zkoušky revize. Strojní čištění kanalizace. Možnost dodání zařizovacích předmětů a veškerého sanitárního vybavení.\",\n    \"socialLinks\": [],\n    \"recommended\": false,\n    \"logo\": \"https://d48-a.sdn.cz/d_48/c_img_G_B/fSxQnm.png?fl=res,48,48,1\",\n    \"image\": \"https://d48-a.sdn.cz/d_48/c_img_H_D/TerBxDg.jpeg?fl=res,600,400,3,ffffff\",\n    \"url\": \"https://www.firmy.cz/detail/447676-matysek-instalaterske-a-topenarske-prace-praha-haje.html\",\n    \"searchInput\": \"Instalatérství Praha\",\n    \"searchUrl\": \"https://www.firmy.cz/Remesla-a-sluzby/Remesla/Instalaterstvi-a-topenarstvi/Instalaterstvi/kraj-praha\",\n    \"position\": 5,\n    \"detailsScraped\": true,\n    \"scrapedAt\": \"2026-10-27T23:41:50.853Z\"\n  },\n  {\n    \"id\": \"12866319\",\n    \"name\": \"Hodinový manžel - Ing. Jiří Mareš\",\n    \"phone\": \"+420 774 908 240\",\n    \"phoneE164\": \"+420774908240\",\n    \"phones\": [\n      \"+420 774 908 240\"\n    ],\n    \"email\": \"maresovi@volny.cz\",\n    \"emails\": [\n      \"maresovi@volny.cz\"\n    ],\n    \"website\": \"https://www.manzelhodinovy.cz\",\n    \"ico\": \"42926700\",\n    \"dataBoxId\": null,\n    \"categories\": [\n      \"Hodinový manžel\",\n      \"Instalatérství\",\n      \"Montáže nábytku\",\n      \"Zednické práce\",\n      \"Malířství a tapetářství\"\n    ],\n    \"tags\": [\n      \"Pokládka plovoucí podlahy\",\n      \"Montáže skříní\",\n      \"Drobné opravy\",\n      \"Instalace spotřebičů\",\n      \"Malířské práce\"\n    ],\n    \"features\": [],\n    \"street\": \"Kpt. Stránského 986/29\",\n    \"city\": \"Praha, Černý Most\",\n    \"postalCode\": \"19800\",\n    \"country\": \"CZ\",\n    \"address\": \"Kpt. Stránského 986/29, 198 00 Praha, Černý Most\",\n    \"latitude\": 50.103002,\n    \"longitude\": 14.5828,\n    \"rating\": 5,\n    \"ratingPercent\": 99.3,\n    \"reviewCount\": 17,\n    \"openingHours\": [\n      \"Středa Zavřeno\",\n      \"Čtvrtek 8:00–18:00\",\n      \"Pátek 8:00–18:00\",\n      \"Sobota Zavřeno\",\n      \"Neděle Zavřeno\"\n    ],\n    \"openNowText\": \"Zavřeno · otevírá zítra v 8:00\",\n    \"description\": \"Provádím práce hodinového manžela na Praze 9 a okolí. Nabízím malování, tapetování, štukování, stěrkování, vrtání, instalatérské a elektrikářské práce, péči o zahradu, úklidové, zednické práce, výrobu, montáž a opravy nábytku, drobné čalounické práce. Obklady a dlažby a jiné práce na dotaz.\",\n    \"socialLinks\": [],\n    \"recommended\": false,\n    \"logo\": \"https://d48-a.sdn.cz/d_48/c_img_G_C/KJcpbt.png?fl=res,48,48,1\",\n    \"image\": \"https://d48-a.sdn.cz/d_48/c_img_H_D/LBeoOO.jpeg?fl=res,600,400,3,ffffff\",\n    \"url\": \"https://www.firmy.cz/detail/12866319-hodinovy-manzel-ing-jiri-mares-praha-cerny-most.html\",\n    \"searchInput\": \"Instalatérství Praha\",\n    \"searchUrl\": \"https://www.firmy.cz/Remesla-a-sluzby/Remesla/Instalaterstvi-a-topenarstvi/Instalaterstvi/kraj-praha\",\n    \"position\": 4,\n    \"detailsScraped\": true,\n    \"scrapedAt\": \"2026-10-27T23:41:51.040Z\"\n  },\n  {\n    \"id\": \"14043914\",\n    \"name\": \"Profi-makač\",\n    \"phone\": \"+420 774 116 719\",\n    \"phoneE164\": \"+420774116719\",\n    \"phones\": [\n      \"+420 774 116 719\",\n      \"+420 608 766 304\"\n    ],\n    \"email\": null,\n    \"emails\": [],\n    \"website\": \"https://profimakac.cz\",\n    \"ico\": \"08382824\",\n    \"dataBoxId\": \"znmaigu\",\n    \"categories\": [\n      \"Stavební firmy\",\n      \"Elektromontážní a elektroinstalační práce\",\n      \"Instalatérství\",\n      \"Stavebnictví\",\n      \"Rekonstrukce a přestavby\"\n    ],\n    \"tags\": [\n      \"Rekonstrukce domu\",\n      \"Rekonstrukce koupelny\",\n      \"Odvoz suti\"\n    ],\n    \"features\": [],\n    \"street\": \"Budovcova 188/1\",\n    \"city\": \"Praha, Žižkov\",\n    \"postalCode\": \"13000\",\n    \"country\": \"CZ\",\n    \"address\": \"Budovcova 188/1, 130 00 Praha, Žižkov\",\n    \"latitude\": 50.087606,\n    \"longitude\": 14.457851,\n    \"rating\": 5,\n    \"ratingPercent\": 100,\n    \"reviewCount\": 11,\n    \"openingHours\": [\n      \"Středa Zavřeno\",\n      \"Čtvrtek 7:00–18:00\",\n      \"Pátek 7:00–18:00\",\n      \"Sobota 7:00–15:00\",\n      \"Neděle Zavřeno\"\n    ],\n    \"openNowText\": \"Zavřeno · otevírá zítra v 7:00\",\n    \"description\": \"Stavební firma Profi Makáč s. r. o. provádí kompletní rekonstrukce bytů, rodinných domů a komerčních prostor. Nabízíme rekonstrukce na klíč, fasády, střechy, zateplení, omítky, podlahy, obklady a další stavební práce. Působíme v Praze, Benešově a Středočeském kraji.\",\n    \"socialLinks\": [],\n    \"recommended\": true,\n    \"logo\": \"https://d48-a.sdn.cz/d_48/c_img_qD_A/kOyy3Gv43yC3TVQprQHVCNNb/70e9.png?fl=res,48,48,1\",\n    \"image\": \"https://d48-a.sdn.cz/d_48/c_img_qG_A/kcKfrMAkFCpZ9wEAMH84mk8/12a4.jpeg?fl=res,600,400,3,ffffff\",\n    \"url\": \"https://www.firmy.cz/detail/14043914-profi-makac-praha-zizkov.html\",\n    \"searchInput\": \"Instalatérství Praha\",\n    \"searchUrl\": \"https://www.firmy.cz/Remesla-a-sluzby/Remesla/Instalaterstvi-a-topenarstvi/Instalaterstvi/kraj-praha\",\n    \"position\": 6,\n    \"detailsScraped\": true,\n    \"scrapedAt\": \"2026-10-27T23:41:51.074Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Google Ads Transparency Center Scraper & API - Ad Library",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"queries\": [\n    \"allbirds.com\"\n  ],\n  \"region\": \"anywhere\",\n  \"format\": \"all\",\n  \"platform\": \"all\",\n  \"maxAdsPerQuery\": 10,\n  \"includeDetails\": false,\n  \"maxAdvertisersPerName\": 1,\n  \"maxConcurrency\": 10,\n  \"maxRequestRetries\": 8\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~google-ads-transparency-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~google-ads-transparency-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Google Ads Transparency Center scraper and ad library API: competitor domains, advertiser names or IDs, with region, format and date filters. One row per ad: advertiser, format, first/last shown, days shown, creative, ad link, regions. Daily new-ad monitoring. $0.045 per 1,000 ads.\n\n**Pricing:** pay per result ($0.05 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/google-ads-transparency-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~google-ads-transparency-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/google-ads-transparency-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"queries\": [\n    \"allbirds.com\"\n  ],\n  \"region\": \"anywhere\",\n  \"format\": \"all\",\n  \"platform\": \"all\",\n  \"maxAdsPerQuery\": 10,\n  \"includeDetails\": false,\n  \"maxAdvertisersPerName\": 1,\n  \"maxConcurrency\": 10,\n  \"maxRequestRetries\": 8\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~google-ads-transparency-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~google-ads-transparency-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Google Ads Transparency Center scraper and ad library API: competitor domains, advertiser names or IDs, with region, format and date filters. One row per ad: advertiser, format, first/last shown, days shown, creative, ad link, regions. Daily new-ad monitoring. $0.045 per 1,000 ads.\n\n**Pricing:** pay per result ($0.05 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/google-ads-transparency-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~google-ads-transparency-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/google-ads-transparency-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"position\": 1,\n    \"query\": \"allbirds.com\",\n    \"queryType\": \"domain\",\n    \"advertiserId\": \"AR01371945870127267841\",\n    \"advertiserName\": \"Allbirds Inc\",\n    \"creativeId\": \"CR02410131008503414785\",\n    \"format\": \"text\",\n    \"domain\": \"allbirds.com\",\n    \"firstShown\": \"2026-04-07T15:44:46.000Z\",\n    \"lastShown\": \"2026-10-10T16:50:18.000Z\",\n    \"daysShown\": 163,\n    \"imageUrl\": \"https://tpc.googlesyndication.com/archive/simgad/14549710068258611529\",\n    \"imageWidth\": 348,\n    \"imageHeight\": 503,\n    \"previewUrl\": null,\n    \"regionFilter\": \"anywhere\",\n    \"adUrl\": \"https://adstransparency.google.com/advertiser/AR01371945870127267841/creative/CR02410131008503414785?region=anywhere\",\n    \"advertiserUrl\": \"https://adstransparency.google.com/advertiser/AR01371945870127267841?region=anywhere\",\n    \"scrapedAt\": \"2026-10-10T17:18:19.423Z\"\n  },\n  {\n    \"position\": 11,\n    \"query\": \"allbirds.com\",\n    \"queryType\": \"domain\",\n    \"advertiserId\": \"AR01371945870127267841\",\n    \"advertiserName\": \"Allbirds Inc\",\n    \"creativeId\": \"CR04508276176740941825\",\n    \"format\": \"video\",\n    \"domain\": \"allbirds.com\",\n    \"firstShown\": \"2025-06-02T21:57:27.000Z\",\n    \"lastShown\": \"2026-10-10T06:44:58.000Z\",\n    \"daysShown\": 441,\n    \"imageUrl\": null,\n    \"imageWidth\": null,\n    \"imageHeight\": null,\n    \"previewUrl\": \"https://displayads-formats.googleusercontent.com/ads/preview/content.js?client=ads-integrity-transparency&obfuscatedCustomerId=4311800535&creativeId=755942691063&uiFeatures=12,54&adGroupId=181233758100&versionId=15&assets=%3DH4sIAAAAAAAAAONy5OLkOPL-zMT5jAJsXBwcx_pn7jUQ0OTi5Fi1fG3DYkYBDRBz3YyNlzgFmLk...\",\n    \"regionFilter\": \"anywhere\",\n    \"adUrl\": \"https://adstransparency.google.com/advertiser/AR01371945870127267841/creative/CR04508276176740941825?region=anywhere\",\n    \"advertiserUrl\": \"https://adstransparency.google.com/advertiser/AR01371945870127267841?region=anywhere\",\n    \"scrapedAt\": \"2026-10-10T17:18:19.940Z\"\n  },\n  {\n    \"position\": 45,\n    \"query\": \"allbirds.com\",\n    \"queryType\": \"domain\",\n    \"advertiserId\": \"AR01371945870127267841\",\n    \"advertiserName\": \"Allbirds Inc\",\n    \"creativeId\": \"CR10908757559317889025\",\n    \"format\": \"text\",\n    \"domain\": \"allbirds.com\",\n    \"firstShown\": \"2025-03-12T19:33:40.000Z\",\n    \"lastShown\": \"2026-10-10T00:53:48.000Z\",\n    \"daysShown\": 534,\n    \"imageUrl\": \"https://tpc.googlesyndication.com/archive/simgad/18199488945461523136\",\n    \"imageWidth\": 348,\n    \"imageHeight\": 321,\n    \"previewUrl\": null,\n    \"regionFilter\": \"anywhere\",\n    \"adUrl\": \"https://adstransparency.google.com/advertiser/AR01371945870127267841/creative/CR10908757559317889025?region=anywhere\",\n    \"advertiserUrl\": \"https://adstransparency.google.com/advertiser/AR01371945870127267841?region=anywhere\",\n    \"scrapedAt\": \"2026-10-10T17:19:23.957Z\",\n    \"topic\": null,\n    \"variantsCount\": 2,\n    \"variants\": [\n      {\n        \"imageUrl\": \"https://tpc.googlesyndication.com/archive/simgad/18199488945461523136\",\n        \"previewUrl\": null,\n        \"width\": 348,\n        \"height\": 321\n      },\n      {\n        \"imageUrl\": \"https://tpc.googlesyndication.com/archive/simgad/8468202034987102549\",\n        \"previewUrl\": null,\n        \"width\": 348,\n        \"height\": 174\n      }\n    ],\n    \"regionsCount\": 5,\n    \"regionCountries\": [\n      \"US\",\n      \"HR\",\n      \"MX\",\n      \"IS\",\n      \"SI\"\n    ],\n    \"regions\": [\n      {\n        \"country\": \"US\",\n        \"regionCode\": 2840,\n        \"firstShown\": null,\n        \"lastShown\": \"2026-10-09\",\n        \"impressionsMin\": null,\n        \"impressionsMax\": null,\n        \"platforms\": []\n      },\n      {\n        \"country\": \"HR\",\n        \"regionCode\": 2191,\n        \"firstShown\": \"2025-04-17\",\n        \"lastShown\": \"2026-08-31\",\n        \"impressionsMin\": null,\n        \"impressionsMax\": 1000,\n        \"platforms\": [\n          {\n            \"platform\": \"search\",\n            \"impressionsMin\": null,\n            \"impressionsMax\": 1000\n          }\n        ]\n      },\n      {\n        \"country\": \"MX\",\n        \"regionCode\": 2484,\n        \"firstShown\": null,\n        \"lastShown\": \"2026-08-19\",\n        \"impressionsMin\": null,\n        \"impressionsMax\": null,\n        \"platforms\": []\n      }\n    ],\n    \"euImpressionsMin\": 0,\n    \"euImpressionsMax\": 3000\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Yellow Pages US Scraper & API: Business Leads, Phones, Email",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchTerms\": [\n    \"plumber\"\n  ],\n  \"locations\": [\n    \"Charlotte, NC\"\n  ],\n  \"maxResults\": 10,\n  \"includeDetails\": false,\n  \"includeSponsored\": false,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~yellowpages-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~yellowpages-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Yellow Pages US scraper and API for business leads: keyword (plumber) plus US city or ZIP, or YellowPages URLs. One row per business: name, phone, address, website, categories, rating, hours, years in business; optional email, socials, GPS. Detail pages included. Weekly lead feeds. $0.95 per 1,000.\n\n**Pricing:** pay per result ($0.95 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/yellowpages-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~yellowpages-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/yellowpages-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"searchTerms\": [\n    \"plumber\"\n  ],\n  \"locations\": [\n    \"Charlotte, NC\"\n  ],\n  \"maxResults\": 10,\n  \"includeDetails\": false,\n  \"includeSponsored\": false,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~yellowpages-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~yellowpages-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Yellow Pages US scraper and API for business leads: keyword (plumber) plus US city or ZIP, or YellowPages URLs. One row per business: name, phone, address, website, categories, rating, hours, years in business; optional email, socials, GPS. Detail pages included. Weekly lead feeds. $0.95 per 1,000.\n\n**Pricing:** pay per result ($0.95 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/yellowpages-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~yellowpages-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/yellowpages-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"searchTerm\": \"roofing contractors\",\n    \"location\": \"Charlotte, NC\",\n    \"position\": 4,\n    \"name\": \"Compare Roofing Experts\",\n    \"ypid\": \"577849159\",\n    \"categories\": [\n      \"Roofing Contractors\",\n      \"Roofing Contractors-Commercial & Industrial\"\n    ],\n    \"rating\": null,\n    \"reviewCount\": null,\n    \"tripAdvisorRating\": null,\n    \"tripAdvisorReviewCount\": null,\n    \"priceRange\": null,\n    \"phone\": \"(888) 906-8599\",\n    \"address\": \"Serving the Charlotte Area\",\n    \"street\": null,\n    \"city\": null,\n    \"state\": null,\n    \"zip\": null,\n    \"website\": null,\n    \"yellowPagesUrl\": \"https://www.yellowpages.com/nationwide/mip/compare-roofing-experts-577849159?lid=1002193288314\",\n    \"openingHours\": [\n      \"Mo-Su\"\n    ],\n    \"openStatus\": \"open 24 hours\",\n    \"yearsInBusiness\": null,\n    \"yearsWithYellowPages\": 1,\n    \"snippet\": \"Finaly, a free service to assist homeowners in connecting with local service contractors. All contractors are independent allowing you to select a qualified…\",\n    \"thumbnail\": \"https://i4.ypcdn.com/videos/IY3000077285/IY3000077285.png?c3faa649a\",\n    \"isServiceAreaOnly\": true,\n    \"isSponsored\": false,\n    \"isClaimed\": true,\n    \"searchPage\": 1,\n    \"scrapedAt\": \"2026-09-24T05:30:26.929Z\",\n    \"email\": null,\n    \"description\": \"Finaly, a free service to assist homeowners in connecting with local service contractors. All contractors are independent allowing you to select a qualified Roofing Contracter in your area, based on what's important to you.You select the hired contractor who furnishes the necessary license and insur...\",\n    \"paymentMethods\": [\n      \"amex\",\n      \"master card\",\n      \"visa\"\n    ],\n    \"foundedYear\": null,\n    \"latitude\": null,\n    \"longitude\": null,\n    \"services\": [\n      \"Connect with a local roofing contractor for an estimate; A Contractor experiened for today's homeowners; replace or repair an existing roof; Select the right contractor for Asphalt; Flate ot Foam; Metal; Natural Slate; Tile; Wood Shake; Composite. We will help assighn the right contractor to solve y...\"\n    ],\n    \"socialLinks\": [],\n    \"extraPhones\": [],\n    \"aka\": null,\n    \"image\": \"https://i4.ypcdn.com/blob/8f1ef1418dd887b6f519a1b598757a968dfd6389\"\n  },\n  {\n    \"searchTerm\": \"roofing contractors\",\n    \"location\": \"Charlotte, NC\",\n    \"position\": 5,\n    \"name\": \"Roofing Contractors of America\",\n    \"ypid\": \"520015737\",\n    \"categories\": [\n      \"Roofing Contractors\",\n      \"General Contractors\",\n      \"Fire & Water Damage Restoration\"\n    ],\n    \"rating\": 5,\n    \"reviewCount\": 4,\n    \"tripAdvisorRating\": null,\n    \"tripAdvisorReviewCount\": null,\n    \"priceRange\": null,\n    \"phone\": \"(844) 251-9995\",\n    \"address\": \"10130 Perimeter Pkwy, Charlotte, NC 28216\",\n    \"street\": \"10130 Perimeter Pkwy\",\n    \"city\": \"Charlotte\",\n    \"state\": \"NC\",\n    \"zip\": \"28216\",\n    \"website\": \"http://roofingcontractorsofamerica.localsearch.com\",\n    \"yellowPagesUrl\": \"https://www.yellowpages.com/charlotte-nc/mip/roofing-contractors-of-america-520015737?lid=1001643842969\",\n    \"openingHours\": [\n      \"Mo-Su\"\n    ],\n    \"openStatus\": \"open 24 hours\",\n    \"yearsInBusiness\": null,\n    \"yearsWithYellowPages\": null,\n    \"snippet\": \"I just want to see that I had my hesitations about getting my roof done. Always hearing stories of people getting messed over, but I needed one so I did it. RCA was amazing. …\",\n    \"thumbnail\": \"https://i4.ypcdn.com/blob/fbe8d98e053d2241e122b33a51931e5458eef6e6_130x130_crop.jpg?c3faa649a\",\n    \"isServiceAreaOnly\": false,\n    \"isSponsored\": false,\n    \"isClaimed\": true,\n    \"searchPage\": 1,\n    \"scrapedAt\": \"2026-09-24T05:30:26.958Z\",\n    \"email\": \"admin@rcacarolina.com\",\n    \"description\": \"What we Promise? One thing is for sure that when we will finish the restoration, you will be surprised to see your home or office. You will definitely find it of better quality and utility than before. In almost every instance, whether we are doing repair after fire harm, storm damage or flood damag...\",\n    \"paymentMethods\": [\n      \"check\",\n      \"financing available\",\n      \"insurance\",\n      \"amex\",\n      \"visa\"\n    ],\n    \"foundedYear\": null,\n    \"latitude\": 35.347534,\n    \"longitude\": -80.85175,\n    \"services\": [\n      \"Storm Damage, Fire Damage, Water Damage, Mold Remediation, Roof Damage Restoration, Roof Repair, and Roof Installation, Gutter Replacement, Siding Replacement and Repair\"\n    ],\n    \"socialLinks\": [\n      \"https://www.facebook.com/RCACarolina/\",\n      \"https://twitter.com/RCACarolinas\",\n      \"https://www.instagram.com/rcacarolina/\",\n      \"https://www.youtube.com/channel/UCN2qS5-mWqEiXp2aAf4NAbA\",\n      \"https://plus.google.com/108350442151734276163?gclid=CPmpxv6Lm8kCFdgYgQodLo4KOA\"\n    ],\n    \"extraPhones\": [\n      \"Phone: (704) 251-9995\"\n    ],\n    \"aka\": null,\n    \"image\": \"https://i4.ypcdn.com/blob/fbe8d98e053d2241e122b33a51931e5458eef6e6\"\n  },\n  {\n    \"searchTerm\": \"roofing contractors\",\n    \"location\": \"Charlotte, NC\",\n    \"position\": 3,\n    \"name\": \"HomeRepairly Roofing\",\n    \"ypid\": \"582645296\",\n    \"categories\": [\n      \"Roofing Contractors\",\n      \"Gutters & Downspouts\",\n      \"Chimney Contractors\"\n    ],\n    \"rating\": null,\n    \"reviewCount\": null,\n    \"tripAdvisorRating\": null,\n    \"tripAdvisorReviewCount\": null,\n    \"priceRange\": null,\n    \"phone\": \"(866) 684-6781\",\n    \"address\": \"Serving the Charlotte Area\",\n    \"street\": null,\n    \"city\": null,\n    \"state\": null,\n    \"zip\": null,\n    \"website\": \"http://homerepairlyroofing.localsearch.com\",\n    \"yellowPagesUrl\": \"https://www.yellowpages.com/nationwide/mip/homerepairly-roofing-582645296?lid=1002195774053\",\n    \"openingHours\": [\n      \"Mo-Su\"\n    ],\n    \"openStatus\": \"open 24 hours\",\n    \"yearsInBusiness\": null,\n    \"yearsWithYellowPages\": null,\n    \"snippet\": \"No-Obligation Roofing Quotes from Local Contractors You'll be matched with a local, vetted roofer for your needs and budget, ensuring you get the best value and…\",\n    \"thumbnail\": \"https://i4.ypcdn.com/blob/ddbaa4eb18f57c0dab3923706755b01ba5d589d9_130x130_crop.jpg?c3faa649a\",\n    \"isServiceAreaOnly\": true,\n    \"isSponsored\": false,\n    \"isClaimed\": true,\n    \"searchPage\": 1,\n    \"scrapedAt\": \"2026-09-24T05:30:26.888Z\",\n    \"email\": null,\n    \"description\": \"No-Obligation Roofing Quotes from Local Contractors You'll be matched with a local, vetted roofer for your needs and budget, ensuring you get the best value and service available. \\\"Finally found a roofer I could trust. The guy they matched me with was super transparent and the quality of his work wa...\",\n    \"paymentMethods\": [\n      \"amex\",\n      \"master card\",\n      \"visa\"\n    ],\n    \"foundedYear\": null,\n    \"latitude\": null,\n    \"longitude\": null,\n    \"services\": [\n      \"What You Get with a Quote The roofing professionals in your area will conduct a thorough inspection of your roof, identifying any damage, wear and tear, or potential hazards. The inspection covers: Shingles, tiles, and overall roof surface. Gutters and downspouts. Flashing and seals around vents, ch...\"\n    ],\n    \"socialLinks\": [],\n    \"extraPhones\": [],\n    \"aka\": null,\n    \"image\": \"https://i3.ypcdn.com/blob/dd3ecbf4255a8babedf8bd7dcbd5e44b3fd94642\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "BBB Scraper & API - Better Business Bureau Leads & Ratings",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchQueries\": [\n    \"plumber\"\n  ],\n  \"locations\": [\n    \"Denver, CO\"\n  ],\n  \"accreditedOnly\": false,\n  \"maxDistanceMiles\": 0,\n  \"servingAreaOnly\": false,\n  \"skipOutOfBusiness\": true,\n  \"sort\": \"relevance\",\n  \"maxItems\": 10,\n  \"deepSearch\": true,\n  \"maxConcurrency\": 4,\n  \"maxRequestRetries\": 8\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~bbb-business-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~bbb-business-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "BBB scraper for Better Business Bureau (bbb.org) leads in the US and Canada: search by keywords, cities or ZIPs, filters or BBB URLs; deep search goes past BBB's 225 cap. One row per business: name, category, BBB rating, accreditation, phone, address, profile URL. No login. $0.40 per 1,000.\n\n**Pricing:** pay per result ($0.40 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/bbb-business-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~bbb-business-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/bbb-business-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"searchQueries\": [\n    \"plumber\"\n  ],\n  \"locations\": [\n    \"Denver, CO\"\n  ],\n  \"accreditedOnly\": false,\n  \"maxDistanceMiles\": 0,\n  \"servingAreaOnly\": false,\n  \"skipOutOfBusiness\": true,\n  \"sort\": \"relevance\",\n  \"maxItems\": 10,\n  \"deepSearch\": true,\n  \"maxConcurrency\": 4,\n  \"maxRequestRetries\": 8\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~bbb-business-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~bbb-business-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "BBB scraper for Better Business Bureau (bbb.org) leads in the US and Canada: search by keywords, cities or ZIPs, filters or BBB URLs; deep search goes past BBB's 225 cap. One row per business: name, category, BBB rating, accreditation, phone, address, profile URL. No login. $0.40 per 1,000.\n\n**Pricing:** pay per result ($0.40 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/bbb-business-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~bbb-business-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/bbb-business-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": \"1296_90156205_690834\",\n    \"businessId\": \"90156205\",\n    \"name\": \"Ennis Plumbing LLC\",\n    \"category\": \"Plumber\",\n    \"categories\": [\n      \"Plumber\",\n      \"Commercial Plumber\"\n    ],\n    \"rating\": \"A+\",\n    \"ratingScore\": 100,\n    \"accredited\": true,\n    \"phone\": \"(720) 660-9812\",\n    \"phones\": [\n      \"(720) 660-9812\"\n    ],\n    \"address\": \"4865 Golden Ct\",\n    \"city\": \"Denver\",\n    \"state\": \"CO\",\n    \"postalCode\": \"80212\",\n    \"country\": \"US\",\n    \"latitude\": 39.74,\n    \"longitude\": -104.97,\n    \"profileUrl\": \"https://www.bbb.org/us/co/denver/profile/plumber/ennis-plumbing-llc-1296-90156205\",\n    \"locationProfileUrl\": null,\n    \"leaveReviewUrl\": \"https://www.bbb.org/us/co/denver/profile/plumber/ennis-plumbing-llc-1296-90156205/leave-a-review\",\n    \"requestQuoteUrl\": \"https://www.bbb.org/greatwestpacific/quote/request-ennis-plumbing-llc-90156205\",\n    \"logoUrl\": null,\n    \"serviceArea\": \"Ennis Plumbing services Thornton, CO.\",\n    \"serviceAreas\": [\n      \"Thornton, CO\"\n    ],\n    \"isCharity\": false,\n    \"charitySeal\": false,\n    \"outOfBusiness\": false,\n    \"outOfBusinessCode\": null,\n    \"distanceMiles\": null,\n    \"localBbb\": \"BBB Great West + Pacific\",\n    \"localBbbId\": \"1296\",\n    \"categoryId\": \"10113-000\",\n    \"sourceQuery\": \"plumber\",\n    \"sourceLocation\": \"Denver, CO\",\n    \"position\": 1,\n    \"searchUrl\": \"https://www.bbb.org/search?find_loc=Denver%2C%20CO&find_text=plumber\",\n    \"scrapedAt\": \"2026-10-24T05:27:19.969Z\"\n  },\n  {\n    \"id\": \"1216_13198814_271893_1618795\",\n    \"businessId\": \"13198814\",\n    \"name\": \"Repipe Specialists of Colorado\",\n    \"category\": \"General Contractor\",\n    \"categories\": [\n      \"General Contractor\",\n      \"Plumber\",\n      \"Building Contractors\",\n      \"Pipe Line Contractors\"\n    ],\n    \"rating\": \"A+\",\n    \"ratingScore\": 97,\n    \"accredited\": true,\n    \"phone\": \"(800) 493-1631\",\n    \"phones\": [\n      \"(800) 493-1631\",\n      \"(818) 842-9900\",\n      \"(800) 737-4746\"\n    ],\n    \"address\": \"191 University Blvd Ste 145\",\n    \"city\": \"Denver\",\n    \"state\": \"CO\",\n    \"postalCode\": \"80206-4613\",\n    \"country\": \"US\",\n    \"latitude\": 39.71998977661133,\n    \"longitude\": -104.95986938476562,\n    \"profileUrl\": \"https://www.bbb.org/us/ca/north-hollywood/profile/general-contractor/repipe-specialists-1216-13198814\",\n    \"locationProfileUrl\": \"https://www.bbb.org/us/co/denver/profile/general-contractor/repipe-specialists-of-colorado-1296-90254831/addressId/892624\",\n    \"leaveReviewUrl\": \"https://www.bbb.org/us/ca/north-hollywood/profile/general-contractor/repipe-specialists-1216-13198814/leave-a-review\",\n    \"requestQuoteUrl\": \"https://www.bbb.org/losangelessiliconvalley/quote/request-repipe-specialists-13198814\",\n    \"logoUrl\": \"https://m.bbb.org/prod/ProfileImages/2025/58e46cfe-6139-43a5-ad0b-f7e8a722fdc1.png\",\n    \"serviceArea\": null,\n    \"serviceAreas\": [\n      \"Los Angeles County, CA\"\n    ],\n    \"isCharity\": false,\n    \"charitySeal\": false,\n    \"outOfBusiness\": false,\n    \"outOfBusinessCode\": null,\n    \"distanceMiles\": null,\n    \"localBbb\": \"BBB of Los Angeles & Silicon Valley\",\n    \"localBbbId\": \"1216\",\n    \"categoryId\": \"10035-000\",\n    \"sourceQuery\": \"plumber\",\n    \"sourceLocation\": \"Denver, CO\",\n    \"position\": 2,\n    \"searchUrl\": \"https://www.bbb.org/search?find_loc=Denver%2C%20CO&find_text=plumber\",\n    \"scrapedAt\": \"2026-10-24T05:27:19.969Z\"\n  },\n  {\n    \"id\": \"1296_90110341_851885\",\n    \"businessId\": \"90110341\",\n    \"name\": \"Larry the Plumber\",\n    \"category\": \"Heating and Air Conditioning\",\n    \"categories\": [\n      \"Heating and Air Conditioning\",\n      \"Plumber\",\n      \"Air Conditioning Contractors\",\n      \"Electrical Contractors\"\n    ],\n    \"rating\": \"A+\",\n    \"ratingScore\": 100,\n    \"accredited\": true,\n    \"phone\": \"(303) 872-8406\",\n    \"phones\": [\n      \"(303) 872-8406\",\n      \"(303) 280-5766\"\n    ],\n    \"address\": \"4620 E Colfax Ave\",\n    \"city\": \"Denver\",\n    \"state\": \"CO\",\n    \"postalCode\": \"80220-1202\",\n    \"country\": \"US\",\n    \"latitude\": 39.73996353149414,\n    \"longitude\": -104.93341827392578,\n    \"profileUrl\": \"https://www.bbb.org/us/co/denver/profile/heating-and-air-conditioning/squeaks-plumbing-heating-air-1296-90110341\",\n    \"locationProfileUrl\": null,\n    \"leaveReviewUrl\": \"https://www.bbb.org/us/co/denver/profile/heating-and-air-conditioning/squeaks-plumbing-heating-air-1296-90110341/leave-a-review\",\n    \"requestQuoteUrl\": \"https://www.bbb.org/greatwestpacific/quote/request-squeaks-plumbing-heating-air-90110341\",\n    \"logoUrl\": \"https://m.bbb.org/prod/ProfileImages/2024/51497784-1cde-45c5-b4d1-d4b2a84d5fc9.jpg\",\n    \"serviceArea\": \"Squeaks serves Denver, CO and surrounding areas.\",\n    \"serviceAreas\": [\n      \"Denver County, CO\",\n      \"Douglas County, CO\"\n    ],\n    \"isCharity\": false,\n    \"charitySeal\": false,\n    \"outOfBusiness\": false,\n    \"outOfBusinessCode\": null,\n    \"distanceMiles\": null,\n    \"localBbb\": \"BBB Great West + Pacific\",\n    \"localBbbId\": \"1296\",\n    \"categoryId\": \"10182-000\",\n    \"sourceQuery\": \"plumber\",\n    \"sourceLocation\": \"Denver, CO\",\n    \"position\": 3,\n    \"searchUrl\": \"https://www.bbb.org/search?find_loc=Denver%2C%20CO&find_text=plumber\",\n    \"scrapedAt\": \"2026-10-24T05:27:19.969Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Rightmove Estate Agents Scraper - UK Agent Phones & Leads",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"locations\": [\n    \"Bristol\",\n    \"BS8\"\n  ],\n  \"branchType\": \"ALL\",\n  \"radius\": \"0\",\n  \"includeDetails\": true,\n  \"minActiveListings\": 0,\n  \"maxResultsPerSearch\": 10,\n  \"maxResults\": 0,\n  \"maxConcurrency\": 8,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~rightmove-estate-agents-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~rightmove-estate-agents-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Rightmove estate agents scraper and API: every UK estate and letting agent branch by town, borough or postcode, with brand, company, address, sales / lettings / main phones, live listing counts, lat/lng and memberships. For B2B leads and weekly monitoring. $0.50 per 1,000 branches, no start fee.\n\n**Pricing:** pay per result ($0.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/rightmove-estate-agents-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~rightmove-estate-agents-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/rightmove-estate-agents-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"locations\": [\n    \"Bristol\",\n    \"BS8\"\n  ],\n  \"branchType\": \"ALL\",\n  \"radius\": \"0\",\n  \"includeDetails\": true,\n  \"minActiveListings\": 0,\n  \"maxResultsPerSearch\": 10,\n  \"maxResults\": 0,\n  \"maxConcurrency\": 8,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~rightmove-estate-agents-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~rightmove-estate-agents-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Rightmove estate agents scraper and API: every UK estate and letting agent branch by town, borough or postcode, with brand, company, address, sales / lettings / main phones, live listing counts, lat/lng and memberships. For B2B leads and weekly monitoring. $0.50 per 1,000 branches, no start fee.\n\n**Pricing:** pay per result ($0.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/rightmove-estate-agents-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~rightmove-estate-agents-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/rightmove-estate-agents-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"branchId\": 109492,\n    \"branchName\": \"Cotham\",\n    \"branchDisplayName\": \"Anthony James & Co, Cotham\",\n    \"brandName\": \"Anthony James & Co\",\n    \"companyName\": \"Anthony James & Co\",\n    \"companyId\": 39484,\n    \"brandId\": 47230,\n    \"companyType\": \"ila\",\n    \"address\": \"The Coach House, 38 Cotham Hill, Redland, Bristol, BS6 6LA\",\n    \"postcode\": \"BS6 6LA\",\n    \"outcode\": \"BS6\",\n    \"mainPhone\": \"0117 923 7316\",\n    \"salesPhone\": null,\n    \"lettingsPhone\": \"0117 463 2022\",\n    \"phones\": [\n      {\n        \"type\": \"LETTING\",\n        \"number\": \"0117 463 2022\",\n        \"directNumber\": \"0117 923 7316\"\n      }\n    ],\n    \"sales\": false,\n    \"lettings\": true,\n    \"commercial\": false,\n    \"newHomes\": false,\n    \"buildToRent\": false,\n    \"overseas\": false,\n    \"propertiesForSale\": null,\n    \"propertiesToLet\": 132,\n    \"latitude\": 51.463933767149044,\n    \"longitude\": -2.607845992013017,\n    \"industryAffiliations\": [],\n    \"networkBranchCount\": null,\n    \"pairedBranchId\": null,\n    \"brandColour\": null,\n    \"summary\": \"Anthony James & Co is a small private company, dedicated to student lettings for the past 18 years.\\nWe are committed to offering a fair and friendly service and with around 150 student properties we can help find the right home for you.\\nOur properties range in size from 1 bed flats to 15 bed houses,...\",\n    \"description\": \"Anthony James & Co is a small private company, dedicated to student lettings for the past 18 years.\\nWe are committed to offering a fair and friendly service and with around 150 student properties we can help find the right home for you.\\nOur properties range in size from 1 bed flats to 15 bed houses,...\",\n    \"logoUrl\": \"https://media.rightmove.co.uk/partner-logo/14275324-LOGO-1765971030.png\",\n    \"profileUrl\": \"https://www.rightmove.co.uk/estate-agents/agent/Anthony-James-and-Co/Cotham-109492.html\",\n    \"salesListingsUrl\": null,\n    \"lettingsListingsUrl\": \"https://www.rightmove.co.uk/property-to-rent/find/Anthony-James-and-Co/Cotham.html?locationIdentifier=BRANCH%5E109492&propertyStatus=all&includeLetAgreed=true\",\n    \"detailsScraped\": true,\n    \"mergedIntoBranchId\": null,\n    \"position\": 20,\n    \"searchLocation\": \"Bristol\",\n    \"searchLocationType\": \"REGION\",\n    \"searchBranchType\": \"ALL\",\n    \"searchQuery\": \"Bristol\",\n    \"searchUrl\": \"https://www.rightmove.co.uk/estate-agents/bristol.html\",\n    \"totalAgentsInSearch\": 247,\n    \"scrapedAt\": \"2026-11-24T02:43:55.719Z\"\n  },\n  {\n    \"branchId\": 89651,\n    \"branchName\": \"Southville\",\n    \"branchDisplayName\": \"Andrews Letting and Management, Southville\",\n    \"brandName\": \"Andrews Letting and Management\",\n    \"companyName\": \"Andrews Estate Agents\",\n    \"companyId\": 256,\n    \"brandId\": 16274,\n    \"companyType\": \"corporate\",\n    \"address\": \"215 North Street, Southville, Bristol, BS3 1JH\",\n    \"postcode\": \"BS3 1JH\",\n    \"outcode\": \"BS3\",\n    \"mainPhone\": \"0117 963 3000\",\n    \"salesPhone\": null,\n    \"lettingsPhone\": \"0117 463 0450\",\n    \"phones\": [\n      {\n        \"type\": \"LETTING\",\n        \"number\": \"0117 463 0450\",\n        \"directNumber\": \"0117 963 3000\"\n      }\n    ],\n    \"sales\": false,\n    \"lettings\": true,\n    \"commercial\": false,\n    \"newHomes\": false,\n    \"buildToRent\": false,\n    \"overseas\": false,\n    \"propertiesForSale\": null,\n    \"propertiesToLet\": 9,\n    \"latitude\": 51.44071595506061,\n    \"longitude\": -2.611566149891045,\n    \"industryAffiliations\": [],\n    \"networkBranchCount\": 30,\n    \"pairedBranchId\": 89648,\n    \"brandColour\": null,\n    \"summary\": \"Andrews began in the property business in 1946, and we?ve been operating in the Southville area since 2010. The Andrews philosophy is all about making life easier for you and we?re here to guide you through every step of your property journey.\\nWe are a full service agency, sharing knowledge and expe...\",\n    \"description\": \"About Us\\nWith roots dating back to 1946, Andrews has evolved into a prominent property specialist in Southern England. Boasting 44 sales and lettings branches, our growth is underpinned by a robust network of sales, lettings, and mortgage advisors based in Bath, Bristol, Gloucestershire, Kent, Londo...\",\n    \"logoUrl\": \"https://media.rightmove.co.uk/partner-logo/58848-LOGO-1765970524.png\",\n    \"profileUrl\": \"https://www.rightmove.co.uk/estate-agents/agent/Andrews-Letting-and-Management/Southville-89651.html\",\n    \"salesListingsUrl\": null,\n    \"lettingsListingsUrl\": \"https://www.rightmove.co.uk/property-to-rent/find/Andrews-Letting-and-Management/Southville.html?locationIdentifier=BRANCH%5E89651&propertyStatus=all&includeLetAgreed=true\",\n    \"detailsScraped\": true,\n    \"mergedIntoBranchId\": null,\n    \"position\": 19,\n    \"searchLocation\": \"Bristol\",\n    \"searchLocationType\": \"REGION\",\n    \"searchBranchType\": \"ALL\",\n    \"searchQuery\": \"Bristol\",\n    \"searchUrl\": \"https://www.rightmove.co.uk/estate-agents/bristol.html\",\n    \"totalAgentsInSearch\": 247,\n    \"scrapedAt\": \"2026-11-24T02:43:55.935Z\"\n  },\n  {\n    \"branchId\": 34313,\n    \"branchName\": \"Downend\",\n    \"branchDisplayName\": \"Andrews Letting and Management, Downend\",\n    \"brandName\": \"Andrews Letting and Management\",\n    \"companyName\": \"Andrews Estate Agents\",\n    \"companyId\": 256,\n    \"brandId\": 16274,\n    \"companyType\": \"corporate\",\n    \"address\": \"12 Badminton Road, Downend, Bristol, BS16 6BQ\",\n    \"postcode\": \"BS16 6BQ\",\n    \"outcode\": \"BS16\",\n    \"mainPhone\": \"0117 970 2244\",\n    \"salesPhone\": null,\n    \"lettingsPhone\": \"0117 463 6356\",\n    \"phones\": [\n      {\n        \"type\": \"LETTING\",\n        \"number\": \"0117 463 6356\",\n        \"directNumber\": \"0117 970 2244\"\n      }\n    ],\n    \"sales\": false,\n    \"lettings\": true,\n    \"commercial\": false,\n    \"newHomes\": false,\n    \"buildToRent\": false,\n    \"overseas\": false,\n    \"propertiesForSale\": null,\n    \"propertiesToLet\": 8,\n    \"latitude\": 51.48888754534044,\n    \"longitude\": -2.5030374336626924,\n    \"industryAffiliations\": [\n      \"National Association of Estate Agents\",\n      \"Association of Residential Letting Agents\"\n    ],\n    \"networkBranchCount\": 30,\n    \"pairedBranchId\": 4544,\n    \"brandColour\": null,\n    \"summary\": \"Andrews began in the property business in 1946, and we?ve been operating in the Downend area since 1987. The Andrews philosophy is all about making life easier for you and we?re here to guide you through every step of your property journey.\\nWe are a full service agency, sharing knowledge and experti...\",\n    \"description\": \"About Us\\nWith roots dating back to 1946, Andrews has evolved into a prominent property specialist in Southern England. Boasting 47 sales and lettings branches, our growth is underpinned by a robust network of sales, lettings, and mortgage advisors based in Bath, Bristol, Gloucestershire, Kent, Londo...\",\n    \"logoUrl\": \"https://media.rightmove.co.uk/partner-logo/58848-LOGO-1765970524.png\",\n    \"profileUrl\": \"https://www.rightmove.co.uk/estate-agents/agent/Andrews-Letting-and-Management/Downend-34313.html\",\n    \"salesListingsUrl\": null,\n    \"lettingsListingsUrl\": \"https://www.rightmove.co.uk/property-to-rent/find/Andrews-Letting-and-Management/Downend.html?locationIdentifier=BRANCH%5E34313&propertyStatus=all&includeLetAgreed=true\",\n    \"detailsScraped\": true,\n    \"mergedIntoBranchId\": null,\n    \"position\": 18,\n    \"searchLocation\": \"Bristol\",\n    \"searchLocationType\": \"REGION\",\n    \"searchBranchType\": \"ALL\",\n    \"searchQuery\": \"Bristol\",\n    \"searchUrl\": \"https://www.rightmove.co.uk/estate-agents/bristol.html\",\n    \"totalAgentsInSearch\": 247,\n    \"scrapedAt\": \"2026-11-24T02:43:56.109Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Scrap Yard Scraper - US Scrap Metal Yards, Phones & Hours",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cities\": [\n    \"Houston, TX\"\n  ],\n  \"maxResultsPerLocation\": 10,\n  \"maxResults\": 0,\n  \"includeDetails\": true,\n  \"withPhoneOnly\": false,\n  \"withWebsiteOnly\": false,\n  \"withHoursOnly\": false,\n  \"maxConcurrency\": 4,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~scrap-yards-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~scrap-yards-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Scrap yard scraper for the US: every scrap metal yard and recycling center on scrapyards.io by city, state or all 50 states. One row per yard: name, address, ZIP, phone, website, opening hours, services, latitude / longitude. Call lists and new-yard checks. $1.00 per 1,000 yards.\n\n**Pricing:** pay per result ($1.00 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/scrap-yards-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~scrap-yards-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/scrap-yards-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cities\": [\n    \"Houston, TX\"\n  ],\n  \"maxResultsPerLocation\": 10,\n  \"maxResults\": 0,\n  \"includeDetails\": true,\n  \"withPhoneOnly\": false,\n  \"withWebsiteOnly\": false,\n  \"withHoursOnly\": false,\n  \"maxConcurrency\": 4,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~scrap-yards-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~scrap-yards-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Scrap yard scraper for the US: every scrap metal yard and recycling center on scrapyards.io by city, state or all 50 states. One row per yard: name, address, ZIP, phone, website, opening hours, services, latitude / longitude. Call lists and new-yard checks. $1.00 per 1,000 yards.\n\n**Pricing:** pay per result ($1.00 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/scrap-yards-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~scrap-yards-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/scrap-yards-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"name\": \"A & A Metal Trading Company\",\n    \"streetAddress\": \"5601 Clinton Dr\",\n    \"city\": \"Houston\",\n    \"state\": \"TX\",\n    \"stateName\": \"Texas\",\n    \"postalCode\": \"77020\",\n    \"country\": \"US\",\n    \"fullAddress\": \"5601 Clinton Dr, Houston, TX 77020\",\n    \"latitude\": 29.76319,\n    \"longitude\": -95.31219,\n    \"phone\": \"(713) 673-5800\",\n    \"website\": \"http://anametals.dynadot.com\",\n    \"hours\": \"Mon - Fri: 8:00 am - 4:00 pm Sat - Sun Closed\",\n    \"openingHours\": [],\n    \"services\": [\n      \"Scrap Metals\"\n    ],\n    \"materials\": [],\n    \"listingSource\": \"name, address, phone and hours carried over from this site's earlier directory (imported May 9, 2026).\",\n    \"listingImportedOn\": \"2026-05-09\",\n    \"googleMapsUrl\": \"https://maps.google.com/?q=29.76319,-95.31219\",\n    \"yardId\": \"texas/houston/a-a-metal-trading-company\",\n    \"yardUrl\": \"https://scrapyards.io/scrap-yards/texas/houston/a-a-metal-trading-company/\",\n    \"cityUrl\": \"https://scrapyards.io/scrap-yards/texas/houston/\",\n    \"inputLocation\": \"Houston, TX\",\n    \"position\": 1,\n    \"sourceUrl\": \"https://scrapyards.io/scrap-yards/texas/houston/a-a-metal-trading-company/\",\n    \"scrapedAt\": \"2026-11-21T15:41:28.039Z\"\n  },\n  {\n    \"name\": \"A & R Recyclers\",\n    \"streetAddress\": \"1212 Westheimer Rd Ste 102-154\",\n    \"city\": \"Houston\",\n    \"state\": \"TX\",\n    \"stateName\": \"Texas\",\n    \"postalCode\": \"77006\",\n    \"country\": \"US\",\n    \"fullAddress\": \"1212 Westheimer Rd Ste 102-154, Houston, TX 77006\",\n    \"latitude\": 29.74459,\n    \"longitude\": -95.39405,\n    \"phone\": \"(713) 410-8333\",\n    \"website\": \"http://www.armetalrecyclers.com\",\n    \"hours\": null,\n    \"openingHours\": [],\n    \"services\": [\n      \"Recycling Centers\",\n      \"Recycling Equipment Services\",\n      \"Scrap Metals\"\n    ],\n    \"materials\": [],\n    \"listingSource\": \"name, address, phone and hours carried over from this site's earlier directory (imported May 9, 2026).\",\n    \"listingImportedOn\": \"2026-05-09\",\n    \"googleMapsUrl\": \"https://maps.google.com/?q=29.74459,-95.39405\",\n    \"yardId\": \"texas/houston/a-r-recyclers\",\n    \"yardUrl\": \"https://scrapyards.io/scrap-yards/texas/houston/a-r-recyclers/\",\n    \"cityUrl\": \"https://scrapyards.io/scrap-yards/texas/houston/\",\n    \"inputLocation\": \"Houston, TX\",\n    \"position\": 2,\n    \"sourceUrl\": \"https://scrapyards.io/scrap-yards/texas/houston/a-r-recyclers/\",\n    \"scrapedAt\": \"2026-11-21T15:41:28.579Z\"\n  },\n  {\n    \"name\": \"ABC Scrap Metal\",\n    \"streetAddress\": \"6449 North Fwy\",\n    \"city\": \"Houston\",\n    \"state\": \"TX\",\n    \"stateName\": \"Texas\",\n    \"postalCode\": \"77076\",\n    \"country\": \"US\",\n    \"fullAddress\": \"6449 North Fwy, Houston, TX 77076\",\n    \"latitude\": 29.85837,\n    \"longitude\": -95.40261,\n    \"phone\": \"(713) 694-3222\",\n    \"website\": null,\n    \"hours\": \"Mon - Fri: 8:00 am - 6:00 pm Sat: 9:00 am - 5:00 pm Sun Closed\",\n    \"openingHours\": [],\n    \"services\": [\n      \"Scrap Metals\"\n    ],\n    \"materials\": [],\n    \"listingSource\": \"name, address, phone and hours carried over from this site's earlier directory (imported May 9, 2026).\",\n    \"listingImportedOn\": \"2026-05-09\",\n    \"googleMapsUrl\": \"https://maps.google.com/?q=29.85837,-95.40261\",\n    \"yardId\": \"texas/houston/abc-scrap-metal\",\n    \"yardUrl\": \"https://scrapyards.io/scrap-yards/texas/houston/abc-scrap-metal/\",\n    \"cityUrl\": \"https://scrapyards.io/scrap-yards/texas/houston/\",\n    \"inputLocation\": \"Houston, TX\",\n    \"position\": 3,\n    \"sourceUrl\": \"https://scrapyards.io/scrap-yards/texas/houston/abc-scrap-metal/\",\n    \"scrapedAt\": \"2026-11-21T15:41:29.008Z\"\n  }\n]"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "APIFY_TOKEN",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

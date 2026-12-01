@@ -1,0 +1,119 @@
+{
+  "name": "Fresh SEC Form D fundings to Slack",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Fresh SEC Form D fundings to Slack\n\nPosts every startup that filed a Form D (raised $1M+) in the last day to a Slack channel. Sales, VC scouts and recruiters reach funded companies first.\n\n### Setup (3 min)\n1. Create a free Apify account and copy your API token (Settings > Integrations).\n2. In the HTTP node, add a Header Auth credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN`.\n3. Connect the destination node and pick your sheet/channel.\n\nScraper: https://apify.com/rel8ble/sec-form-d-funding-leads-scraper\nPay per result, billed to your own Apify account. Edit the JSON body to change filters.",
+        "height": 420,
+        "width": 380
+      },
+      "id": "node-4",
+      "name": "About this template",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -200,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "node-1",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.apify.com/v2/acts/rel8ble~sec-form-d-funding-leads-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"lastDays\": 1,\n  \"excludeFunds\": true,\n  \"minAmountSold\": 1000000\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "node-2",
+      "name": "Run rel8ble scraper (Apify API)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        470,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Apify token (Authorization: Bearer <token>)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "text": "=:moneybag: *{{ $json.companyName }}* ({{ $json.city }}, {{ $json.state }}) raised ${{ $json.totalAmountSold }} - {{ $json.industryGroup }}",
+        "otherOptions": {}
+      },
+      "id": "node-3",
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        690,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Run rel8ble scraper (Apify API)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run rel8ble scraper (Apify API)": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

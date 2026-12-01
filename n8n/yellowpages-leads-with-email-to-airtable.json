@@ -1,0 +1,174 @@
+{
+  "name": "Yellow Pages leads with email to Airtable",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Yellow Pages leads with email to Airtable\n\nWeekly local-business lead list from YellowPages.com (category + city), filtered to rows with an email, saved to Airtable as a lightweight CRM.\n\n### Setup (3 min)\n1. Create a free Apify account and copy your API token (Settings > Integrations).\n2. In the HTTP node, add a Header Auth credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN`.\n3. Connect the destination node and pick your sheet/channel.\n\nScraper: https://apify.com/rel8ble/yellowpages-scraper\nPay per result, billed to your own Apify account. Edit the JSON body to change filters.",
+        "height": 420,
+        "width": 380
+      },
+      "id": "node-5",
+      "name": "About this template",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -200,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "node-1",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.apify.com/v2/acts/rel8ble~yellowpages-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"searchTerms\": [\n    \"plumber\"\n  ],\n  \"locations\": [\n    \"Charlotte, NC\"\n  ],\n  \"maxResults\": 10,\n  \"includeDetails\": false,\n  \"includeSponsored\": false,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 10\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "node-2",
+      "name": "Run rel8ble scraper (Apify API)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        470,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Apify token (Authorization: Bearer <token>)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "node-3",
+      "name": "Keep rows with email",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        690,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "table": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "node-4",
+      "name": "Create Airtable records",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        910,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Run rel8ble scraper (Apify API)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run rel8ble scraper (Apify API)": {
+      "main": [
+        [
+          {
+            "node": "Keep rows with email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep rows with email": {
+      "main": [
+        [
+          {
+            "node": "Create Airtable records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

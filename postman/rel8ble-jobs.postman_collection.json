@@ -1,0 +1,631 @@
+{
+  "info": {
+    "name": "Rel8ble Scrapers - Job Boards",
+    "description": "Ready-to-run requests for 10 rel8ble scrapers on Apify (Job Boards).\n\n**Setup:** set the collection variable `APIFY_TOKEN` to your Apify API token (free account at https://apify.com, $5/month free credit). Every request runs an Actor and returns the scraped rows as JSON. You pay only per result, from your own Apify account.\n\nAll 153 rel8ble actors: https://apify.com/rel8ble  -  GitHub catalog: https://github.com/Rel8ble/rel8ble-scrapers-mcp",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Dice.com Jobs Scraper - US Tech Jobs, Salaries & Skills API",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchQueries\": [\n    \"python developer\"\n  ],\n  \"radius\": 30,\n  \"radiusUnit\": \"mi\",\n  \"includeRemote\": true,\n  \"postedWithinDays\": 0,\n  \"easyApplyOnly\": false,\n  \"willingToSponsorOnly\": false,\n  \"sort\": \"relevance\",\n  \"maxItems\": 10,\n  \"deepSearch\": true,\n  \"includeDetails\": false,\n  \"includeDescriptionHtml\": false,\n  \"includeCompanyDetails\": false,\n  \"maxConcurrency\": 10,\n  \"maxRequestRetries\": 8\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~dice-jobs-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~dice-jobs-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Dice.com jobs scraper and API for US tech jobs: search by keywords, locations, filters or Dice URLs. One row per job: title, company, location, salary (parsed), contract/full-time, remote/hybrid, date, URL; optional full description, skills and company profile. Past the 10k cap. $0.25 per 1,000.\n\n**Pricing:** pay per result ($0.25 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/dice-jobs-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~dice-jobs-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/dice-jobs-scraper"
+      },
+      "response": []
+    },
+    {
+      "name": "SEEK Jobs Scraper & API - Australia & NZ Jobs, Salaries",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchQueries\": [\n    \"data analyst\"\n  ],\n  \"country\": \"AU\",\n  \"classification\": \"any\",\n  \"postedWithinDays\": 0,\n  \"salaryMin\": 0,\n  \"salaryMax\": 0,\n  \"salaryType\": \"annual\",\n  \"sort\": \"relevance\",\n  \"maxItems\": 10,\n  \"deepSearch\": true,\n  \"includeDetails\": false,\n  \"includeDescriptionHtml\": false,\n  \"maxConcurrency\": 8,\n  \"maxRequestRetries\": 8\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~seek-jobs-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~seek-jobs-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "SEEK jobs scraper and SEEK API for seek.com.au and seek.co.nz. Search by keyword, location, category, salary or URL; get Australia and New Zealand job listings: title, company, parsed salary, work type, remote, date, URL, optional description. No 550-job cap. $0.15 per 1,000 jobs, no start fee.\n\n**Pricing:** pay per result ($0.15 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/seek-jobs-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~seek-jobs-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/seek-jobs-scraper"
+      },
+      "response": []
+    },
+    {
+      "name": "XING Jobs Scraper - DACH Job Ads, Salaries & Hiring API",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchQueries\": [\n    \"software engineer\"\n  ],\n  \"strictKeywordMatch\": false,\n  \"locations\": [\n    \"Berlin\"\n  ],\n  \"radius\": 20,\n  \"postedWithinDays\": 0,\n  \"salaryMin\": 0,\n  \"salaryMax\": 0,\n  \"language\": \"en\",\n  \"maxItems\": 10,\n  \"deepSearch\": true,\n  \"includeDetails\": false,\n  \"includeDescriptionHtml\": false,\n  \"maxConcurrency\": 10,\n  \"maxRequestRetries\": 8\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~xing-jobs-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~xing-jobs-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "XING jobs scraper and API for Germany, Austria and Switzerland: search by keywords, cities, filters or XING URLs. One row per job: title, company, location, salary, employment type, career level, remote, date, URL; optional full description. Past the 1,000 cap. No login. $0.08 per 1,000 jobs.\n\n**Pricing:** pay per result ($0.08 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/xing-jobs-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~xing-jobs-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/xing-jobs-scraper"
+      },
+      "response": []
+    },
+    {
+      "name": "Reed.co.uk Jobs Scraper - UK Jobs, Salaries & Recruiters API",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchQueries\": [\n    \"software developer\"\n  ],\n  \"distanceMiles\": 10,\n  \"workplace\": \"any\",\n  \"postedWithinDays\": 0,\n  \"graduateOnly\": false,\n  \"easyApplyOnly\": false,\n  \"visaSponsorshipOnly\": false,\n  \"salaryShownOnly\": false,\n  \"excludeTrainingCourses\": true,\n  \"maxItems\": 10,\n  \"deepSearch\": true,\n  \"includeDetails\": false,\n  \"includeDescriptionHtml\": false,\n  \"includeCompanyDetails\": false,\n  \"maxConcurrency\": 10,\n  \"maxRequestRetries\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~reed-jobs-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~reed-jobs-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Reed.co.uk jobs scraper and API for UK jobs: search by keywords, locations, filters or Reed URLs. One row per job: title, company, agency or employer, location, salary (parsed), contract type, remote/hybrid, date, URL; optional full description, skills and company profile. $0.19 per 1,000 jobs.\n\n**Pricing:** pay per result ($0.19 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/reed-jobs-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~reed-jobs-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/reed-jobs-scraper"
+      },
+      "response": []
+    },
+    {
+      "name": "ATS Jobs API & Scraper - Greenhouse, Lever, Workday, Ashby",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~ats-job-boards-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~ats-job-boards-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "ATS jobs scraper API for Greenhouse, Lever, Ashby and Workday, plus SmartRecruiters, Workable, Recruitee, Personio, Teamtailor, BambooHR. Paste board URLs, careers pages or company names. One row per open job: title, location, remote, salary, date, description. $0.09 per 1,000. Daily new-job feed.\n\n**Pricing:** pay per result ($0.09 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/ats-job-boards-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~ats-job-boards-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/ats-job-boards-scraper"
+      },
+      "response": []
+    },
+    {
+      "name": "Remote Jobs Aggregator & Scraper - Remote OK, WWR, Himalayas",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sources\": [\n    \"remoteok\",\n    \"weworkremotely\",\n    \"remotive\",\n    \"himalayas\",\n    \"jobicy\",\n    \"workingnomads\",\n    \"arbeitnow\"\n  ],\n  \"keywordsInDescription\": false,\n  \"includeWorldwide\": true,\n  \"includeUnknownLocation\": false,\n  \"includeNoSalary\": false,\n  \"dedupe\": true,\n  \"maxItems\": 10,\n  \"includeDescription\": true,\n  \"includeDescriptionHtml\": false,\n  \"maxConcurrency\": 10,\n  \"maxRequestRetries\": 6\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~remote-jobs-aggregator/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~remote-jobs-aggregator",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Remote jobs scraper and aggregator API: Remote OK, We Work Remotely, Remotive, Himalayas, Jobicy, Working Nomads and Arbeitnow in one deduplicated list. Filter by keyword, location, salary, days. One row per job: title, company, salary, who can apply, type, date, URLs. No login. $0.25 per 1,000.\n\n**Pricing:** pay per result ($0.25 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/remote-jobs-aggregator\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~remote-jobs-aggregator/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/remote-jobs-aggregator"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sources\": [\n    \"remoteok\",\n    \"weworkremotely\",\n    \"remotive\",\n    \"himalayas\",\n    \"jobicy\",\n    \"workingnomads\",\n    \"arbeitnow\"\n  ],\n  \"keywordsInDescription\": false,\n  \"includeWorldwide\": true,\n  \"includeUnknownLocation\": false,\n  \"includeNoSalary\": false,\n  \"dedupe\": true,\n  \"maxItems\": 10,\n  \"includeDescription\": true,\n  \"includeDescriptionHtml\": false,\n  \"maxConcurrency\": 10,\n  \"maxRequestRetries\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~remote-jobs-aggregator/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~remote-jobs-aggregator",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Remote jobs scraper and aggregator API: Remote OK, We Work Remotely, Remotive, Himalayas, Jobicy, Working Nomads and Arbeitnow in one deduplicated list. Filter by keyword, location, salary, days. One row per job: title, company, salary, who can apply, type, date, URLs. No login. $0.25 per 1,000.\n\n**Pricing:** pay per result ($0.25 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/remote-jobs-aggregator\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~remote-jobs-aggregator/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/remote-jobs-aggregator"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": \"remotive:2069746\",\n    \"source\": \"remotive\",\n    \"sourceName\": \"Remotive\",\n    \"sourceId\": \"2069746\",\n    \"sourceUrl\": \"https://remotive.com/remote-jobs/software-development/tech-lead-full-stack-rails-engineer-2069746\",\n    \"title\": \"Tech Lead Full-Stack Rails Engineer\",\n    \"company\": \"Mitre Media\",\n    \"companyUrl\": null,\n    \"companyLogo\": \"https://remotive.com/job/2069746/logo\",\n    \"location\": \"USA, Canada, USA timezones\",\n    \"locationRestrictions\": [\n      \"USA\",\n      \"Canada\",\n      \"USA timezones\"\n    ],\n    \"isWorldwide\": false,\n    \"timezoneRestrictions\": null,\n    \"employmentType\": \"Full-time\",\n    \"seniority\": null,\n    \"category\": \"Software Development\",\n    \"tags\": [\n      \"api\",\n      \"CSS\",\n      \"docker\",\n      \"elasticsearch\",\n      \"fullstack\"\n    ],\n    \"salaryText\": \"$170k - $200k\",\n    \"salaryMin\": 170000,\n    \"salaryMax\": 200000,\n    \"salaryCurrency\": \"USD\",\n    \"salaryPeriod\": \"year\",\n    \"salaryYearlyUsdMin\": 170000,\n    \"salaryYearlyUsdMax\": 200000,\n    \"postedAt\": \"2026-10-14T20:33:44.000Z\",\n    \"expiresAt\": null,\n    \"applyUrl\": \"https://remotive.com/remote-jobs/software-development/tech-lead-full-stack-rails-engineer-2069746\",\n    \"alsoListedOn\": [],\n    \"firstSeenAt\": null,\n    \"scrapedAt\": \"2026-10-16T20:39:17.789Z\",\n    \"description\": \"About Mitre Media\\n\\nMitre Media is redefining FinTech with AI-driven tools that empower millions of investors. Our portfolio, including Dividend.com and MutualFunds.com, leverages LLMs to deliver novel data insights and visually rich user experiences. For over a decade, we’ve served individual invest...\"\n  },\n  {\n    \"id\": \"remotive:1680495\",\n    \"source\": \"remotive\",\n    \"sourceName\": \"Remotive\",\n    \"sourceId\": \"1680495\",\n    \"sourceUrl\": \"https://remotive.com/remote-jobs/marketing/remote-office-assistant-1680495\",\n    \"title\": \"Remote Office Assistant\",\n    \"company\": \"Coalition Technologies\",\n    \"companyUrl\": null,\n    \"companyLogo\": \"https://remotive.com/job/1680495/logo\",\n    \"location\": \"Worldwide\",\n    \"locationRestrictions\": [\n      \"Worldwide\"\n    ],\n    \"isWorldwide\": true,\n    \"timezoneRestrictions\": null,\n    \"employmentType\": \"Full-time\",\n    \"seniority\": null,\n    \"category\": \"Marketing\",\n    \"tags\": [\n      \"CSS\",\n      \"excel\",\n      \"frontend\",\n      \"git\",\n      \"html\"\n    ],\n    \"salaryText\": \"$35,3k- $52k\",\n    \"salaryMin\": 35300,\n    \"salaryMax\": 52000,\n    \"salaryCurrency\": \"USD\",\n    \"salaryPeriod\": \"year\",\n    \"salaryYearlyUsdMin\": 35300,\n    \"salaryYearlyUsdMax\": 52000,\n    \"postedAt\": \"2026-10-11T20:17:27.000Z\",\n    \"expiresAt\": null,\n    \"applyUrl\": \"https://remotive.com/remote-jobs/marketing/remote-office-assistant-1680495\",\n    \"alsoListedOn\": [],\n    \"firstSeenAt\": null,\n    \"scrapedAt\": \"2026-10-16T20:39:17.789Z\",\n    \"description\": \"Coalition Technologies is seeking a reliable, detail-oriented, and highly organized Remote Office Assistant to support administrative, bookkeeping, billing, reporting, data entry, and internal operations tasks. This role is ideal for someone with strong communication skills, discretion, attention to...\"\n  },\n  {\n    \"id\": \"remotive:2086540\",\n    \"source\": \"remotive\",\n    \"sourceName\": \"Remotive\",\n    \"sourceId\": \"2086540\",\n    \"sourceUrl\": \"https://remotive.com/remote-jobs/sales/inside-sales-contractor-2086540\",\n    \"title\": \"Inside Sales Contractor\",\n    \"company\": \"Credit Wellness, LLC\",\n    \"companyUrl\": null,\n    \"companyLogo\": \"https://remotive.com/job/2086540/logo\",\n    \"location\": \"Worldwide\",\n    \"locationRestrictions\": [\n      \"Worldwide\"\n    ],\n    \"isWorldwide\": true,\n    \"timezoneRestrictions\": null,\n    \"employmentType\": \"Full-time\",\n    \"seniority\": null,\n    \"category\": \"Sales\",\n    \"tags\": [\n      \"CRM\",\n      \"google sheets\",\n      \"financial services\",\n      \"Inside Sales\"\n    ],\n    \"salaryText\": \"OTE $25k - $35k\",\n    \"salaryMin\": 25000,\n    \"salaryMax\": 35000,\n    \"salaryCurrency\": \"USD\",\n    \"salaryPeriod\": \"year\",\n    \"salaryYearlyUsdMin\": 25000,\n    \"salaryYearlyUsdMax\": 35000,\n    \"postedAt\": \"2026-10-08T21:47:32.000Z\",\n    \"expiresAt\": null,\n    \"applyUrl\": \"https://remotive.com/remote-jobs/sales/inside-sales-contractor-2086540\",\n    \"alsoListedOn\": [],\n    \"firstSeenAt\": null,\n    \"scrapedAt\": \"2026-10-16T20:39:17.789Z\",\n    \"description\": \"About Us\\n\\nWe are a financial services start up focusing on helping to improve consumer credit profiles. We are currently seeking KPI driven sales representatives looking to earn up to 45K in their first year while working remotely. We offer comprehensive training and continuous sales coaching to hel...\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Welcome to the Jungle Jobs Scraper & API - WTTJ Job Ads",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchQueries\": [\n    \"data analyst\"\n  ],\n  \"postedWithinDays\": 0,\n  \"salaryMin\": 0,\n  \"language\": \"en\",\n  \"sort\": \"relevance\",\n  \"maxItems\": 10,\n  \"deepSearch\": true,\n  \"includeDetails\": false,\n  \"maxConcurrency\": 10,\n  \"maxRequestRetries\": 6\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~welcome-to-the-jungle-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~welcome-to-the-jungle-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Welcome to the Jungle jobs scraper and WTTJ API. Search by keyword, country, city, contract, remote, profession or company, or WTTJ URLs. One row per job: title, company, size, sector, location, salary, contract, remote, date, URL; optional description. $0.15 per 1,000. Daily new-job feed.\n\n**Pricing:** pay per result ($0.15 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/welcome-to-the-jungle-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~welcome-to-the-jungle-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/welcome-to-the-jungle-scraper"
+      },
+      "response": []
+    },
+    {
+      "name": "JobStreet & JobsDB Scraper & API: MY/SG/PH/ID/HK/TH Jobs",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchQueries\": [\n    \"accountant\"\n  ],\n  \"country\": \"MY\",\n  \"classification\": \"any\",\n  \"postedWithinDays\": 0,\n  \"salaryMin\": 0,\n  \"salaryMax\": 0,\n  \"salaryType\": \"monthly\",\n  \"sort\": \"relevance\",\n  \"maxItems\": 10,\n  \"deepSearch\": true,\n  \"includeDetails\": false,\n  \"includeDescriptionHtml\": false,\n  \"maxConcurrency\": 8,\n  \"maxRequestRetries\": 8\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~jobstreet-jobsdb-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~jobstreet-jobsdb-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "JobStreet and JobsDB scraper and API for Malaysia, Singapore, Philippines, Indonesia, Hong Kong and Thailand. Search by keyword, location, category, salary or URL: title, company, salary, work type, remote, date, URL, optional description. $0.15 per 1,000 jobs, no start fee. Daily new-job feed.\n\n**Pricing:** pay per result ($0.15 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/jobstreet-jobsdb-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~jobstreet-jobsdb-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/jobstreet-jobsdb-scraper"
+      },
+      "response": []
+    },
+    {
+      "name": "Oracle HCM & Eightfold Jobs Scraper - Rippling, Jobvite, Gem",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"boardUrls\": [\n    \"https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs\",\n    \"https://paypal.eightfold.ai/careers?domain=paypal.com\",\n    \"https://ats.rippling.com/rippling/jobs\",\n    \"https://jobs.gem.com/gem\",\n    \"https://jobs.jobvite.com/nutanix/jobs\"\n  ],\n  \"maxJobsPerBoard\": 10,\n  \"includeDescription\": true,\n  \"includeDescriptionHtml\": false,\n  \"maxConcurrency\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~enterprise-ats-jobs-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~enterprise-ats-jobs-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Oracle HCM (Oracle Recruiting Cloud), Eightfold AI, Rippling, Gem and Jobvite jobs scraper and API: paste career-site URLs, filter by title, location, country, remote and date. One row per open job: title, company, location, remote, department, salary, posted date, description. $0.39 per 1,000.\n\n**Pricing:** pay per result ($0.39 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/enterprise-ats-jobs-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~enterprise-ats-jobs-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/enterprise-ats-jobs-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"boardUrls\": [\n    \"https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs\",\n    \"https://paypal.eightfold.ai/careers?domain=paypal.com\",\n    \"https://ats.rippling.com/rippling/jobs\",\n    \"https://jobs.gem.com/gem\",\n    \"https://jobs.jobvite.com/nutanix/jobs\"\n  ],\n  \"maxJobsPerBoard\": 10,\n  \"includeDescription\": true,\n  \"includeDescriptionHtml\": false,\n  \"maxConcurrency\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~enterprise-ats-jobs-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~enterprise-ats-jobs-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Oracle HCM (Oracle Recruiting Cloud), Eightfold AI, Rippling, Gem and Jobvite jobs scraper and API: paste career-site URLs, filter by title, location, country, remote and date. One row per open job: title, company, location, remote, department, salary, posted date, description. $0.39 per 1,000.\n\n**Pricing:** pay per result ($0.39 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/enterprise-ats-jobs-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~enterprise-ats-jobs-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/enterprise-ats-jobs-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": \"210726511\",\n    \"title\": \"International Private Bank, Private Banker, China Market, Vice President, based in Singapore\",\n    \"company\": \"JPMC\",\n    \"ats\": \"oracle\",\n    \"atsName\": \"Oracle Recruiting Cloud (Oracle HCM)\",\n    \"url\": \"https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210726511\",\n    \"applyUrl\": \"https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210726511\",\n    \"requisitionId\": \"300085042205755\",\n    \"boardUrl\": \"https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs\",\n    \"location\": \"Singapore, Singapore\",\n    \"locations\": [\n      \"Singapore, Singapore\"\n    ],\n    \"streetAddress\": \"88 Market Street\",\n    \"city\": \"Singapore\",\n    \"region\": null,\n    \"postalCode\": \"048948\",\n    \"country\": \"SG\",\n    \"latitude\": 1.28407,\n    \"longitude\": 103.85014,\n    \"workplaceType\": null,\n    \"isRemote\": false,\n    \"department\": \"Asset & Wealth Management\",\n    \"jobFamily\": \"Client Advisory\",\n    \"jobFunction\": \"Client Management\",\n    \"employmentType\": \"full-time\",\n    \"salaryMin\": null,\n    \"salaryMax\": null,\n    \"salaryCurrency\": null,\n    \"salaryPeriod\": null,\n    \"salaryText\": null,\n    \"publishedAt\": \"2026-11-19T02:27:57.000Z\",\n    \"updatedAt\": null,\n    \"validThrough\": \"2026-12-02T05:00:00.000Z\",\n    \"shortDescription\": \"As a Client Advisor, you are required to manage all aspects of client relationships to clients of J.P. Morgan Private Bank.\",\n    \"description\": \"Are you looking for an exciting opportunity to join a dynamic and growing team in a fast paced and challenging area? This is a unique opportunity for you to JP Morgan as Southeast Asia UHNW Client Advisor where you will support and manage all aspects of client relationships across the team. The regi...\",\n    \"position\": 22,\n    \"scrapedAt\": \"2026-11-19T06:35:26.448Z\"\n  },\n  {\n    \"id\": \"210780012\",\n    \"title\": \"Credit Support Manager II (AVP)\",\n    \"company\": \"JPMC\",\n    \"ats\": \"oracle\",\n    \"atsName\": \"Oracle Recruiting Cloud (Oracle HCM)\",\n    \"url\": \"https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210780012\",\n    \"applyUrl\": \"https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210780012\",\n    \"requisitionId\": \"300093793036701\",\n    \"boardUrl\": \"https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs\",\n    \"location\": \"Metro Manila, National Capital Region, Philippines\",\n    \"locations\": [\n      \"Metro Manila, National Capital Region, Philippines\"\n    ],\n    \"streetAddress\": \"11th Avenue corner 36th Street Uptown Bonifacio\",\n    \"city\": \"Taguig City\",\n    \"region\": null,\n    \"postalCode\": \"1635\",\n    \"country\": \"PH\",\n    \"latitude\": 0,\n    \"longitude\": 0,\n    \"workplaceType\": null,\n    \"isRemote\": false,\n    \"department\": \"Commercial & Investment Bank\",\n    \"jobFamily\": \"Lending Services\",\n    \"jobFunction\": \"Operations\",\n    \"employmentType\": \"full-time\",\n    \"salaryMin\": null,\n    \"salaryMax\": null,\n    \"salaryCurrency\": null,\n    \"salaryPeriod\": null,\n    \"salaryText\": null,\n    \"publishedAt\": \"2026-11-19T06:09:35.000Z\",\n    \"updatedAt\": null,\n    \"validThrough\": \"2026-11-28T16:00:00.000Z\",\n    \"shortDescription\": \"This position is responsible for providing leadership & overall management for Spreading/Document function in Manila.\",\n    \"description\": \"Are you looking for an exciting opportunity to join a dynamic and growing team in a fast paced and challenging environment?\\nAs a Credit Support Manager II (AVP) within the credit support team, you will meet and exceed the turn around time and accuracy rate as per the specified target.\\nJob responsibi...\",\n    \"position\": 23,\n    \"scrapedAt\": \"2026-11-19T06:35:26.450Z\"\n  },\n  {\n    \"id\": \"274922961581\",\n    \"title\": \"Software Engineer - Node.js/Java\",\n    \"company\": \"PayPal\",\n    \"ats\": \"eightfold\",\n    \"atsName\": \"Eightfold AI\",\n    \"url\": \"https://paypal.eightfold.ai/careers/job/274922961581\",\n    \"applyUrl\": \"https://paypal.eightfold.ai/careers/job/274922961581\",\n    \"requisitionId\": \"R0138424\",\n    \"boardUrl\": \"https://paypal.eightfold.ai/careers?domain=paypal.com\",\n    \"location\": \"Bangalore, Karnataka, India\",\n    \"locations\": [\n      \"Bangalore, Karnataka, India\"\n    ],\n    \"streetAddress\": null,\n    \"city\": \"Bengaluru\",\n    \"region\": \"KA\",\n    \"postalCode\": null,\n    \"country\": \"IN\",\n    \"latitude\": null,\n    \"longitude\": null,\n    \"workplaceType\": \"onsite\",\n    \"isRemote\": false,\n    \"department\": \"Cybersecurity Engineering\",\n    \"jobFamily\": null,\n    \"jobFunction\": null,\n    \"employmentType\": \"full-time\",\n    \"salaryMin\": null,\n    \"salaryMax\": null,\n    \"salaryCurrency\": null,\n    \"salaryPeriod\": null,\n    \"salaryText\": null,\n    \"publishedAt\": \"2026-11-19T00:00:00.000Z\",\n    \"updatedAt\": null,\n    \"validThrough\": null,\n    \"shortDescription\": null,\n    \"description\": \"The Company\\n\\nPayPal has been revolutionizing commerce globally for more than 25 years. Creating innovative experiences that make moving money, selling, and shopping simple, personalized, and secure, PayPal empowers consumers and businesses in approximately 200 markets to join and thrive in the globa...\",\n    \"position\": 62,\n    \"scrapedAt\": \"2026-11-19T06:35:31.089Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Marktplaats Scraper & API - 2dehands, 2ememain Ads & Prices",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchQueries\": [\n    \"fiets\"\n  ],\n  \"sites\": [\n    \"marktplaats.nl\"\n  ],\n  \"sellerType\": \"any\",\n  \"skipTopAds\": false,\n  \"maxItems\": 10,\n  \"maxPagesPerSearch\": 10,\n  \"includeDetails\": false,\n  \"maxConcurrency\": 3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~marktplaats-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~marktplaats-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Marktplaats.nl, 2dehands.be and 2ememain.be scraper and API: search second-hand ads by keyword, category or URL, filter by price, condition, seller type and date. One row per ad: title, price, condition, city, date, photos; views and full text with details. Scheduled new-ad alerts. $0.50 per 1,000.\n\n**Pricing:** pay per result ($0.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/marktplaats-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~marktplaats-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/marktplaats-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"searchQueries\": [\n    \"fiets\"\n  ],\n  \"sites\": [\n    \"marktplaats.nl\"\n  ],\n  \"sellerType\": \"any\",\n  \"skipTopAds\": false,\n  \"maxItems\": 10,\n  \"maxPagesPerSearch\": 10,\n  \"includeDetails\": false,\n  \"maxConcurrency\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~marktplaats-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~marktplaats-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Marktplaats.nl, 2dehands.be and 2ememain.be scraper and API: search second-hand ads by keyword, category or URL, filter by price, condition, seller type and date. One row per ad: title, price, condition, city, date, photos; views and full text with details. Scheduled new-ad alerts. $0.50 per 1,000.\n\n**Pricing:** pay per result ($0.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/marktplaats-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~marktplaats-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/marktplaats-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": \"m2465042584\",\n    \"url\": \"https://www.2ememain.be/v/telecoms/telephonie-mobile-apple-iphone/m2465042584-iphone-13-blanc\",\n    \"title\": \"Iphone 13 blanc\",\n    \"descriptionSnippet\": \"Iphone 13 couleur blanche 🤍 capacité de la batterie : 95 %\",\n    \"price\": 300,\n    \"priceType\": \"bidding_from\",\n    \"priceTypeRaw\": \"MIN_BID\",\n    \"currency\": \"EUR\",\n    \"condition\": \"Comme neuf\",\n    \"conditionCode\": \"like_new\",\n    \"delivery\": \"Enlèvement ou Envoi\",\n    \"brand\": null,\n    \"attributes\": {\n      \"delivery\": \"Enlèvement ou Envoi\",\n      \"condition\": \"Comme neuf\",\n      \"color\": \"Blanc\",\n      \"type\": \"IPhone 13\"\n    },\n    \"city\": \"Bornem\",\n    \"country\": \"Belgique\",\n    \"isAbroad\": false,\n    \"latitude\": 51.1,\n    \"longitude\": 4.24,\n    \"dateText\": \"Aujourd'hui\",\n    \"postedDate\": \"2026-11-12\",\n    \"isTopAd\": false,\n    \"priorityProduct\": \"NONE\",\n    \"isBusinessAd\": false,\n    \"isReserved\": false,\n    \"sellerId\": \"60282760\",\n    \"sellerVerified\": false,\n    \"categoryId\": 1953,\n    \"l1CategoryId\": 820,\n    \"imageUrl\": \"https://images.2dehands.com/api/v1/hz-twh-pro-listing/images/b9c616d7-ee4c-45f2-a2e4-7228d4313dbd?rule=ecg_mp_eps$_85.jpg\",\n    \"imageUrls\": [\n      \"https://images.2dehands.com/api/v1/hz-twh-pro-listing/images/b9c616d7-ee4c-45f2-a2e4-7228d4313dbd?rule=ecg_mp_eps$_85.jpg\",\n      \"https://images.2dehands.com/api/v1/hz-twh-pro-listing/images/86bb7dab-9b4d-4980-9b61-b8ad41bcc565?rule=ecg_mp_eps$_85.jpg\",\n      \"https://images.2dehands.com/api/v1/hz-twh-pro-listing/images/aba20737-d2bb-4d06-b6c7-6215e731aebe?rule=ecg_mp_eps$_85.jpg\"\n    ],\n    \"hasVideo\": false,\n    \"site\": \"2ememain.be\",\n    \"categoryName\": \"Téléphonie mobile | Apple iPhone\",\n    \"l1CategoryName\": \"Télécoms\",\n    \"searchQuery\": \"iphone 13\",\n    \"searchCategory\": null,\n    \"source\": \"2ememain.be \\\"iphone 13\\\"\",\n    \"position\": 4,\n    \"scrapedAt\": \"2026-11-15T18:23:39.814Z\",\n    \"description\": \"iPhone 13\\nCouleur blanche 🤍\\nCapacité de la batterie : 95 %\",\n    \"postedAt\": \"2026-11-12T16:45:05Z\",\n    \"viewCount\": 86,\n    \"favoritedCount\": 2,\n    \"sellerType\": \"private\",\n    \"sellerActiveYears\": 0,\n    \"shippingOptions\": [\n      \"Livré à domicile par Bpost pour € 7,10\"\n    ],\n    \"buyItNow\": false,\n    \"buyersProtection\": false,\n    \"imageCount\": 3,\n    \"detailsError\": null\n  },\n  {\n    \"id\": \"m2464634355\",\n    \"url\": \"https://www.2ememain.be/v/telecoms/telephonie-mobile-apple-iphone/m2464634355-iphone-13\",\n    \"title\": \"iPhone 13\",\n    \"descriptionSnippet\": \"Iphone 13 en bon état 78% de batterie\",\n    \"price\": 200,\n    \"priceType\": \"bidding_from\",\n    \"priceTypeRaw\": \"MIN_BID\",\n    \"currency\": \"EUR\",\n    \"condition\": \"Comme neuf\",\n    \"conditionCode\": \"like_new\",\n    \"delivery\": \"Enlèvement ou Envoi\",\n    \"brand\": null,\n    \"attributes\": {\n      \"delivery\": \"Enlèvement ou Envoi\",\n      \"condition\": \"Comme neuf\",\n      \"type\": \"IPhone 13\"\n    },\n    \"city\": \"Marke\",\n    \"country\": \"Belgique\",\n    \"isAbroad\": false,\n    \"latitude\": 50.78,\n    \"longitude\": 3.28,\n    \"dateText\": \"11 nov. 26\",\n    \"postedDate\": \"2026-11-11\",\n    \"isTopAd\": false,\n    \"priorityProduct\": \"NONE\",\n    \"isBusinessAd\": false,\n    \"isReserved\": false,\n    \"sellerId\": \"45236973\",\n    \"sellerVerified\": false,\n    \"categoryId\": 1953,\n    \"l1CategoryId\": 820,\n    \"imageUrl\": \"https://images.2dehands.com/api/v1/hz-twh-pro-listing/images/b757ef62-00f4-41fa-a45a-ec45b8b7d0d5?rule=ecg_mp_eps$_85.jpg\",\n    \"imageUrls\": [\n      \"https://images.2dehands.com/api/v1/hz-twh-pro-listing/images/b757ef62-00f4-41fa-a45a-ec45b8b7d0d5?rule=ecg_mp_eps$_85.jpg\",\n      \"https://images.2dehands.com/api/v1/hz-twh-pro-listing/images/97903cbe-caa3-4114-a33e-af1e9c211fda?rule=ecg_mp_eps$_85.jpg\",\n      \"https://images.2dehands.com/api/v1/hz-twh-pro-listing/images/104fb938-6395-44f7-9218-a7c79a06968f?rule=ecg_mp_eps$_85.jpg\",\n      \"https://images.2dehands.com/api/v1/hz-twh-pro-listing/images/8024f8b7-8d01-44a1-a246-f79443e42c55?rule=ecg_mp_eps$_85.jpg\",\n      \"https://images.2dehands.com/api/v1/hz-twh-pro-listing/images/57f06027-b3b4-452e-a584-3c7c3fa8439c?rule=ecg_mp_eps$_85.jpg\"\n    ],\n    \"hasVideo\": false,\n    \"site\": \"2ememain.be\",\n    \"categoryName\": \"Téléphonie mobile | Apple iPhone\",\n    \"l1CategoryName\": \"Télécoms\",\n    \"searchQuery\": \"iphone 13\",\n    \"searchCategory\": null,\n    \"source\": \"2ememain.be \\\"iphone 13\\\"\",\n    \"position\": 5,\n    \"scrapedAt\": \"2026-11-15T18:23:39.814Z\",\n    \"description\": \"iPhone 13 en bon état 78% de batterie\",\n    \"postedAt\": \"2026-11-11T14:34:47Z\",\n    \"viewCount\": 131,\n    \"favoritedCount\": 2,\n    \"sellerType\": \"private\",\n    \"sellerActiveYears\": 4,\n    \"shippingOptions\": [\n      \"Livré à domicile par Bpost pour € 7,10\"\n    ],\n    \"buyItNow\": false,\n    \"buyersProtection\": false,\n    \"imageCount\": 7,\n    \"detailsError\": null\n  }\n]"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "APIFY_TOKEN",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

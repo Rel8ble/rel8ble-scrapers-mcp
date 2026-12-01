@@ -1,0 +1,124 @@
+{
+  "name": "Trade-fair exhibitors to HubSpot companies",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Trade-fair exhibitors to HubSpot companies\n\nTurns the exhibitor list of a Messe Duesseldorf trade fair (MEDICA, drupa, K, boot, interpack...) into HubSpot companies so your team can book meetings before the show.\n\n### Setup (3 min)\n1. Create a free Apify account and copy your API token (Settings > Integrations).\n2. In the HTTP node, add a Header Auth credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN`.\n3. Connect the destination node and pick your sheet/channel.\n\nScraper: https://apify.com/rel8ble/messe-duesseldorf-exhibitors-scraper\nPay per result, billed to your own Apify account. Edit the JSON body to change filters.",
+        "height": 420,
+        "width": 380
+      },
+      "id": "node-4",
+      "name": "About this template",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -200,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "node-1",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.apify.com/v2/acts/rel8ble~messe-duesseldorf-exhibitors-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"fairs\": [\n    \"medica\"\n  ],\n  \"maxResultsPerFair\": 10,\n  \"includeDetails\": true,\n  \"includeSisterFairs\": false,\n  \"language\": \"en\",\n  \"withEmailOnly\": false,\n  \"withPhoneOnly\": false,\n  \"withWebsiteOnly\": false,\n  \"maxConcurrency\": 10,\n  \"maxRequestRetries\": 6\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "node-2",
+      "name": "Run rel8ble scraper (Apify API)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        470,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Apify token (Authorization: Bearer <token>)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "company",
+        "operation": "create",
+        "name": "={{ $json.companyName || $json.name }}",
+        "additionalFields": {
+          "websiteUrl": "={{ $json.website }}",
+          "city": "={{ $json.city }}",
+          "country": "={{ $json.country }}",
+          "phoneNumber": "={{ $json.phone }}",
+          "description": "={{ $json.description || \"\" }}"
+        }
+      },
+      "id": "node-3",
+      "name": "Create HubSpot company",
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.1,
+      "position": [
+        690,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Run rel8ble scraper (Apify API)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run rel8ble scraper (Apify API)": {
+      "main": [
+        [
+          {
+            "node": "Create HubSpot company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

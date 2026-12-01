@@ -1,0 +1,761 @@
+{
+  "info": {
+    "name": "Rel8ble Scrapers - Web Data, Reviews & News",
+    "description": "Ready-to-run requests for 8 rel8ble scrapers on Apify (Web Data, Reviews & News).\n\n**Setup:** set the collection variable `APIFY_TOKEN` to your Apify API token (free account at https://apify.com, $5/month free credit). Every request runs an Actor and returns the scraped rows as JSON. You pay only per result, from your own Apify account.\n\nAll 153 rel8ble actors: https://apify.com/rel8ble  -  GitHub catalog: https://github.com/Rel8ble/rel8ble-scrapers-mcp",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Telegram Channel Scraper & API - Messages, Views, No Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"channels\": [\n    \"durov\",\n    \"bloomberg\"\n  ],\n  \"maxPostsPerChannel\": 10,\n  \"includeChannelInfo\": true,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 6\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~telegram-channel-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~telegram-channel-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Telegram channel scraper and API, no login or API key: give it public channel names or t.me links, with an optional keyword and date cutoff. One row per post (text, date, views, reactions, engagement rate, media URLs, forwards, replies) plus a channel row with subscribers. $0.04 per 1,000 posts.\n\n**Pricing:** pay per result ($0.04 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/telegram-channel-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~telegram-channel-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/telegram-channel-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"channels\": [\n    \"durov\",\n    \"bloomberg\"\n  ],\n  \"maxPostsPerChannel\": 10,\n  \"includeChannelInfo\": true,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~telegram-channel-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~telegram-channel-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Telegram channel scraper and API, no login or API key: give it public channel names or t.me links, with an optional keyword and date cutoff. One row per post (text, date, views, reactions, engagement rate, media URLs, forwards, replies) plus a channel row with subscribers. $0.04 per 1,000 posts.\n\n**Pricing:** pay per result ($0.04 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/telegram-channel-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~telegram-channel-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/telegram-channel-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"type\": \"channel\",\n    \"username\": \"bloomberg\",\n    \"title\": \"Bloomberg\",\n    \"description\": \"The first word in business news.\",\n    \"subscribers\": 175000,\n    \"photos\": 800,\n    \"videos\": 49,\n    \"files\": null,\n    \"links\": 3180,\n    \"verified\": true,\n    \"photoUrl\": \"https://cdn5.telesco.pe/file/TczlHBZov8ip1o5c6XDvU97Ft-5Ns4iemumhfwCwHpfcW5SwgKot6p_x-dVKAD6ZI1UrncBG7ujgUbUZldjof-VVK6ZAunwB3fYLmouau_ouUVDnCSseQSaLW9696uHWk2Cj8Yri2ivV11O7HIwvbaDELblCYhzsHkCK9yr88nBIhQJj1OLU4uPl-B27RCsfpmhGKVOZnyhwjMYWqWpPaOtU1io_-6tCIEkMyUYE8RXYj-6Xy521Isyvl8NPS4ST_MyQaDL-vchDJR9...\",\n    \"url\": \"https://t.me/bloomberg\",\n    \"previewUrl\": \"https://t.me/s/bloomberg\",\n    \"previewAvailable\": true,\n    \"input\": \"bloomberg\",\n    \"scrapedAt\": \"2026-09-24T05:15:24.273Z\"\n  },\n  {\n    \"type\": \"post\",\n    \"channel\": \"bloomberg\",\n    \"channelId\": \"1488156064\",\n    \"postId\": 3225,\n    \"url\": \"https://t.me/bloomberg/3225\",\n    \"date\": \"2026-09-22T03:26:17.000Z\",\n    \"timestamp\": 1790047577,\n    \"edited\": false,\n    \"text\": \"Alibaba unveils new AI chip it says is China's most powerful and targets 20 gigawatts of data center capacity by 2032. https://bloom.bg/4ydroys\\n\\n📷: Qilai Shen/Bloomberg\",\n    \"textLength\": 169,\n    \"views\": 13400,\n    \"viewsText\": \"13.4K\",\n    \"reactionsTotal\": 173,\n    \"reactions\": [\n      {\n        \"emoji\": \"🔥\",\n        \"customEmojiId\": null,\n        \"isPaid\": false,\n        \"count\": 62,\n        \"countText\": \"62\"\n      },\n      {\n        \"emoji\": \"❤\",\n        \"customEmojiId\": null,\n        \"isPaid\": false,\n        \"count\": 33,\n        \"countText\": \"33\"\n      },\n      {\n        \"emoji\": \"👏\",\n        \"customEmojiId\": null,\n        \"isPaid\": false,\n        \"count\": 27,\n        \"countText\": \"27\"\n      },\n      {\n        \"emoji\": \"👍\",\n        \"customEmojiId\": null,\n        \"isPaid\": false,\n        \"count\": 23,\n        \"countText\": \"23\"\n      },\n      {\n        \"emoji\": \"🎉\",\n        \"customEmojiId\": null,\n        \"isPaid\": false,\n        \"count\": 13,\n        \"countText\": \"13\"\n      }\n    ],\n    \"mediaType\": \"photo\",\n    \"mediaUrls\": [\n      \"https://cdn5.telesco.pe/file/B-Vjm-tufLB1ZSrW02mbdWPcGpOMEBCtudUt3c_UWzO8ZB14tVDLXvp52CXPmCWyGqGTXYMAp3hRVw5dRhB_lU3RJBMt7Jw-3Eore-goooDK_VMvi8bWmNTYvKdadPJtOGNeYuD_plyFj7i6MUvA8mrBSaxW3pTJZ1WpimMnDrsNugEIwf7E88Aw7tJa3FrOx2fOsOtpixfi5CWjCd5oUYsg8yb9xKj5kK12MaGjvHX89ioAM6ZSFvcTTMg_XpvIchg12OAmTyXDYgR...\"\n    ],\n    \"isAlbum\": false,\n    \"photos\": [\n      {\n        \"url\": \"https://cdn5.telesco.pe/file/B-Vjm-tufLB1ZSrW02mbdWPcGpOMEBCtudUt3c_UWzO8ZB14tVDLXvp52CXPmCWyGqGTXYMAp3hRVw5dRhB_lU3RJBMt7Jw-3Eore-goooDK_VMvi8bWmNTYvKdadPJtOGNeYuD_plyFj7i6MUvA8mrBSaxW3pTJZ1WpimMnDrsNugEIwf7E88Aw7tJa3FrOx2fOsOtpixfi5CWjCd5oUYsg8yb9xKj5kK12MaGjvHX89ioAM6ZSFvcTTMg_XpvIchg12OAmTyXDYgR...\",\n        \"postUrl\": \"https://t.me/bloomberg/3225\"\n      }\n    ],\n    \"videos\": [],\n    \"roundVideos\": [],\n    \"audio\": [],\n    \"documents\": [],\n    \"sticker\": null,\n    \"poll\": null,\n    \"location\": null,\n    \"linkPreview\": null,\n    \"links\": [\n      \"https://bloom.bg/4ydroys\"\n    ],\n    \"hashtags\": [],\n    \"mentions\": [],\n    \"forwardedFrom\": null,\n    \"replyTo\": null,\n    \"author\": null,\n    \"unsupportedInPreview\": false,\n    \"channelTitle\": \"Bloomberg\",\n    \"input\": \"bloomberg\",\n    \"searchQuery\": null,\n    \"scrapedAt\": \"2026-09-24T05:15:24.280Z\"\n  },\n  {\n    \"type\": \"post\",\n    \"channel\": \"bloomberg\",\n    \"channelId\": \"1488156064\",\n    \"postId\": 3224,\n    \"url\": \"https://t.me/bloomberg/3224\",\n    \"date\": \"2026-09-03T03:10:11.000Z\",\n    \"timestamp\": 1788405011,\n    \"edited\": false,\n    \"text\": \"EXCLUSIVE: TikTok developer ByteDance secures a $30 billion loan in Asia’s second-largest dollar-denominated borrowing this year. Read more: https://bloom.bg/4dbLUqz\",\n    \"textLength\": 165,\n    \"views\": 42900,\n    \"viewsText\": \"42.9K\",\n    \"reactionsTotal\": 478,\n    \"reactions\": [\n      {\n        \"emoji\": \"❤\",\n        \"customEmojiId\": null,\n        \"isPaid\": false,\n        \"count\": 130,\n        \"countText\": \"130\"\n      },\n      {\n        \"emoji\": \"👍\",\n        \"customEmojiId\": null,\n        \"isPaid\": false,\n        \"count\": 84,\n        \"countText\": \"84\"\n      },\n      {\n        \"emoji\": \"🔥\",\n        \"customEmojiId\": null,\n        \"isPaid\": false,\n        \"count\": 79,\n        \"countText\": \"79\"\n      },\n      {\n        \"emoji\": \"👏\",\n        \"customEmojiId\": null,\n        \"isPaid\": false,\n        \"count\": 58,\n        \"countText\": \"58\"\n      },\n      {\n        \"emoji\": \"🎉\",\n        \"customEmojiId\": null,\n        \"isPaid\": false,\n        \"count\": 55,\n        \"countText\": \"55\"\n      }\n    ],\n    \"mediaType\": \"text\",\n    \"mediaUrls\": [],\n    \"isAlbum\": false,\n    \"photos\": [],\n    \"videos\": [],\n    \"roundVideos\": [],\n    \"audio\": [],\n    \"documents\": [],\n    \"sticker\": null,\n    \"poll\": null,\n    \"location\": null,\n    \"linkPreview\": {\n      \"url\": \"https://bloom.bg/4dbLUqz\",\n      \"siteName\": \"Bloomberg.com\",\n      \"title\": \"ByteDance Gets $30 Billion Loan, Asia’s Second-Largest This Year\",\n      \"description\": \"ByteDance Ltd., the developer of TikTok, has secured a $29.6 billion loan, according to people familiar with the matter, in Asia’s second-largest dollar-denominated borrowing this year.\",\n      \"image\": \"https://cdn4.telesco.pe/file/epYaDAbQmhXfvvOE9ZtJOgOcnBjdfIWBc541EN2_le2w_nKB8R1zmnptY8zzdCRjOnUfrjlAaiBBLDPgwwAmSIZGVIpnkp_Wb56pkLUj5k9af7L4VtPNcNHVZJURilQ6iaW1WxDWyOWgu430cB7POXtR912x6qkKI4C4VYFK4nZevvpxBtzvumjywdZArZAwfoUJTYGSF1rp_0n5oWs0vJXMD5Zl_KcfWmaep7Uwy14tyDq99pXtO0Xwyt9xDtZAlrJRIlReoLvWMEY...\"\n    },\n    \"links\": [\n      \"https://bloom.bg/4dbLUqz\"\n    ],\n    \"hashtags\": [],\n    \"mentions\": [],\n    \"forwardedFrom\": null,\n    \"replyTo\": null,\n    \"author\": null,\n    \"unsupportedInPreview\": false,\n    \"channelTitle\": \"Bloomberg\",\n    \"input\": \"bloomberg\",\n    \"searchQuery\": null,\n    \"scrapedAt\": \"2026-09-24T05:15:24.281Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "App Store Reviews Scraper & Google Play Reviews API",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"apps\": [\n    \"https://apps.apple.com/us/app/spotify-music-and-podcasts/id324684580\",\n    \"https://play.google.com/store/apps/details?id=com.spotify.music\"\n  ],\n  \"country\": \"us\",\n  \"language\": \"en\",\n  \"sort\": \"newest\",\n  \"maxReviewsPerApp\": 10,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 6\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~app-reviews-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~app-reviews-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "App Store reviews scraper and Google Play reviews API. Give it app URLs or IDs, with country, star and date filters. One row per review, iOS and Android in one table: rating, title, text, date, app version, reviewer, developer reply, app info. No login. $0.02 per 1,000 reviews.\n\n**Pricing:** pay per result ($0.02 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/app-reviews-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~app-reviews-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/app-reviews-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"apps\": [\n    \"https://apps.apple.com/us/app/spotify-music-and-podcasts/id324684580\",\n    \"https://play.google.com/store/apps/details?id=com.spotify.music\"\n  ],\n  \"country\": \"us\",\n  \"language\": \"en\",\n  \"sort\": \"newest\",\n  \"maxReviewsPerApp\": 10,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~app-reviews-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~app-reviews-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "App Store reviews scraper and Google Play reviews API. Give it app URLs or IDs, with country, star and date filters. One row per review, iOS and Android in one table: rating, title, text, date, app version, reviewer, developer reply, app info. No login. $0.02 per 1,000 reviews.\n\n**Pricing:** pay per result ($0.02 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/app-reviews-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~app-reviews-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/app-reviews-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"store\": \"appStore\",\n    \"appId\": \"389801252\",\n    \"appName\": \"Instagram\",\n    \"country\": \"us\",\n    \"language\": null,\n    \"reviewId\": \"14582405861\",\n    \"rating\": 1,\n    \"title\": \"New phone, lost 2fa, horrible customer service and account recover , please help\",\n    \"text\": \"⭐️ 1 Star\\n\\nExtremely frustrating account recovery experience. I got a new iPhone and my Instagram 2FA was set up through Duo Mobile, but the authenticator did not transfer to my new phone. I still have access to my email, my password, and can verify that I am the account owner.\\n\\nInstagram’s recovery...\",\n    \"reviewDate\": \"2026-09-23T02:52:26.000Z\",\n    \"reviewerName\": \"lev26374\",\n    \"reviewerImage\": null,\n    \"version\": null,\n    \"thumbsUp\": 0,\n    \"voteCount\": 0,\n    \"isEdited\": false,\n    \"developerReply\": null,\n    \"developerReplyDate\": null,\n    \"reviewUrl\": \"https://apps.apple.com/us/app/instagram/id389801252\",\n    \"appDeveloper\": \"Instagram, Inc.\",\n    \"appDeveloperId\": \"389801255\",\n    \"appBundleId\": \"com.burbn.instagram\",\n    \"appRating\": 4.69,\n    \"appRatingCount\": 29519258,\n    \"appReviewCount\": null,\n    \"appVersion\": \"448.0.0\",\n    \"appGenre\": \"Photo & Video\",\n    \"appPrice\": 0,\n    \"appCurrency\": \"USD\",\n    \"appContentRating\": \"12+\",\n    \"appReleased\": \"2010-10-06T08:12:41.000Z\",\n    \"appUpdated\": \"2026-09-21T15:59:55.000Z\",\n    \"appIcon\": \"https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f5/7f/2c/f57f2c00-2dff-4704-501b-ab6849c6277d/Prod-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg\",\n    \"appUrl\": \"https://apps.apple.com/us/app/instagram/id389801252\",\n    \"appInstalls\": null,\n    \"sort\": \"newest\",\n    \"position\": 1,\n    \"scrapedAt\": \"2026-09-24T05:38:19.907Z\"\n  },\n  {\n    \"store\": \"appStore\",\n    \"appId\": \"389801252\",\n    \"appName\": \"Instagram\",\n    \"country\": \"us\",\n    \"language\": null,\n    \"reviewId\": \"14582390745\",\n    \"rating\": 1,\n    \"title\": \"Request Review\",\n    \"text\": \"my Instagram account @theproblem_0, was suspended around the 13th of June, that same day I saw the suspension, I tried to appeal but it didn’t work. I then decided to maybe take a few days before I appeal again. I logged into my Instagram to appeal again. I couldn't see any message to appeal iso I c...\",\n    \"reviewDate\": \"2026-09-23T02:46:20.000Z\",\n    \"reviewerName\": \"Nasimahaha\",\n    \"reviewerImage\": null,\n    \"version\": null,\n    \"thumbsUp\": 0,\n    \"voteCount\": 0,\n    \"isEdited\": false,\n    \"developerReply\": null,\n    \"developerReplyDate\": null,\n    \"reviewUrl\": \"https://apps.apple.com/us/app/instagram/id389801252\",\n    \"appDeveloper\": \"Instagram, Inc.\",\n    \"appDeveloperId\": \"389801255\",\n    \"appBundleId\": \"com.burbn.instagram\",\n    \"appRating\": 4.69,\n    \"appRatingCount\": 29519258,\n    \"appReviewCount\": null,\n    \"appVersion\": \"448.0.0\",\n    \"appGenre\": \"Photo & Video\",\n    \"appPrice\": 0,\n    \"appCurrency\": \"USD\",\n    \"appContentRating\": \"12+\",\n    \"appReleased\": \"2010-10-06T08:12:41.000Z\",\n    \"appUpdated\": \"2026-09-21T15:59:55.000Z\",\n    \"appIcon\": \"https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f5/7f/2c/f57f2c00-2dff-4704-501b-ab6849c6277d/Prod-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg\",\n    \"appUrl\": \"https://apps.apple.com/us/app/instagram/id389801252\",\n    \"appInstalls\": null,\n    \"sort\": \"newest\",\n    \"position\": 2,\n    \"scrapedAt\": \"2026-09-24T05:38:19.911Z\"\n  },\n  {\n    \"store\": \"appStore\",\n    \"appId\": \"389801252\",\n    \"appName\": \"Instagram\",\n    \"country\": \"us\",\n    \"language\": null,\n    \"reviewId\": \"14582335290\",\n    \"rating\": 5,\n    \"title\": \"The pleasure of having instagram\",\n    \"text\": \"Not only have fun sharing my photos but seeing others. And from all around the world too.\",\n    \"reviewDate\": \"2026-09-23T02:24:33.000Z\",\n    \"reviewerName\": \"Tenniswriterlady\",\n    \"reviewerImage\": null,\n    \"version\": null,\n    \"thumbsUp\": 0,\n    \"voteCount\": 0,\n    \"isEdited\": false,\n    \"developerReply\": null,\n    \"developerReplyDate\": null,\n    \"reviewUrl\": \"https://apps.apple.com/us/app/instagram/id389801252\",\n    \"appDeveloper\": \"Instagram, Inc.\",\n    \"appDeveloperId\": \"389801255\",\n    \"appBundleId\": \"com.burbn.instagram\",\n    \"appRating\": 4.69,\n    \"appRatingCount\": 29519258,\n    \"appReviewCount\": null,\n    \"appVersion\": \"448.0.0\",\n    \"appGenre\": \"Photo & Video\",\n    \"appPrice\": 0,\n    \"appCurrency\": \"USD\",\n    \"appContentRating\": \"12+\",\n    \"appReleased\": \"2010-10-06T08:12:41.000Z\",\n    \"appUpdated\": \"2026-09-21T15:59:55.000Z\",\n    \"appIcon\": \"https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f5/7f/2c/f57f2c00-2dff-4704-501b-ab6849c6277d/Prod-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg\",\n    \"appUrl\": \"https://apps.apple.com/us/app/instagram/id389801252\",\n    \"appInstalls\": null,\n    \"sort\": \"newest\",\n    \"position\": 3,\n    \"scrapedAt\": \"2026-09-24T05:38:19.912Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Website Tech Stack Detector - Wappalyzer & BuiltWith Lookup",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"urls\": [\n    \"allbirds.com\",\n    \"techcrunch.com\",\n    \"nextjs.org\",\n    \"wix.com\"\n  ],\n  \"includeDns\": true,\n  \"includeEvidence\": true,\n  \"minConfidence\": 0,\n  \"includeFailed\": true,\n  \"maxConcurrency\": 10,\n  \"maxRequestRetries\": 3,\n  \"requestTimeoutSecs\": 30\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~website-tech-stack-detector/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~website-tech-stack-detector",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Website tech stack detector and BuiltWith / Wappalyzer alternative API for domain lists: one row per site with CMS, ecommerce platform, frameworks, analytics, ads, CDN, hosting, email provider and DNS, each with confidence and evidence. Bulk lookups. $0.20 per 1,000 websites, no API key.\n\n**Pricing:** pay per result ($0.20 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/website-tech-stack-detector\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~website-tech-stack-detector/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/website-tech-stack-detector"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"urls\": [\n    \"allbirds.com\",\n    \"techcrunch.com\",\n    \"nextjs.org\",\n    \"wix.com\"\n  ],\n  \"includeDns\": true,\n  \"includeEvidence\": true,\n  \"minConfidence\": 0,\n  \"includeFailed\": true,\n  \"maxConcurrency\": 10,\n  \"maxRequestRetries\": 3,\n  \"requestTimeoutSecs\": 30\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~website-tech-stack-detector/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~website-tech-stack-detector",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Website tech stack detector and BuiltWith / Wappalyzer alternative API for domain lists: one row per site with CMS, ecommerce platform, frameworks, analytics, ads, CDN, hosting, email provider and DNS, each with confidence and evidence. Bulk lookups. $0.20 per 1,000 websites, no API key.\n\n**Pricing:** pay per result ($0.20 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/website-tech-stack-detector\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~website-tech-stack-detector/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/website-tech-stack-detector"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"inputUrl\": \"smittenkitchen.com\",\n    \"url\": \"https://smittenkitchen.com/\",\n    \"domain\": \"smittenkitchen.com\",\n    \"statusCode\": 200,\n    \"blocked\": false,\n    \"pageTitle\": \"smitten kitchen &#8211; Fearless cooking from a tiny NYC kitchen.\",\n    \"technologyCount\": 16,\n    \"technologyNames\": [\n      \"Google Analytics\",\n      \"Google Tag Manager\",\n      \"Hashtag Labs\",\n      \"HSTS\",\n      \"Jetpack\"\n    ],\n    \"dnsTechnologies\": [\n      \"Microsoft 365\"\n    ],\n    \"cms\": [\n      \"WordPress\"\n    ],\n    \"pageBuilders\": [],\n    \"ecommerce\": [],\n    \"javascriptFrameworks\": [],\n    \"webFrameworks\": [],\n    \"uiFrameworks\": [],\n    \"javascriptLibraries\": [\n      \"jQuery\",\n      \"jQuery Migrate\"\n    ],\n    \"analytics\": [\n      \"Google Analytics\"\n    ],\n    \"tagManagers\": [\n      \"Google Tag Manager\"\n    ],\n    \"advertising\": [\n      \"Hashtag Labs\"\n    ],\n    \"marketingAutomation\": [],\n    \"paymentProcessors\": [],\n    \"cdn\": [],\n    \"hosting\": [\n      \"wp.cloud\"\n    ],\n    \"webServers\": [\n      \"Nginx\"\n    ],\n    \"programmingLanguages\": [\n      \"PHP\"\n    ],\n    \"databases\": [\n      \"MySQL\"\n    ],\n    \"security\": [\n      \"HSTS\"\n    ],\n    \"liveChat\": [],\n    \"cookieCompliance\": [],\n    \"abTesting\": [],\n    \"hostingProviders\": [],\n    \"server\": \"nginx\",\n    \"poweredBy\": null,\n    \"tlsIssuer\": \"Google Trust Services / WR1\",\n    \"tlsExpires\": \"2026-11-01T05:46:04.000Z\",\n    \"emailProvider\": \"Rackspace Email\",\n    \"emailSenders\": [],\n    \"dnsProvider\": \"WordPress.com (Automattic)\",\n    \"ipAddresses\": [\n      \"199.16.172.47\",\n      \"199.16.173.173\"\n    ],\n    \"ipv6\": false,\n    \"reverseDns\": [],\n    \"nameservers\": [\n      \"ns1.wordpress.com\",\n      \"ns2.wordpress.com\",\n      \"ns3.wordpress.com\"\n    ],\n    \"mxRecords\": [\n      \"mx1.emailsrvr.com\",\n      \"mx2.emailsrvr.com\"\n    ],\n    \"technologies\": [\n      {\n        \"name\": \"Google Analytics\",\n        \"version\": \"UA\",\n        \"confidence\": 100,\n        \"categories\": [\n          \"Analytics\"\n        ],\n        \"website\": \"https://google.com/analytics\",\n        \"source\": \"website\",\n        \"evidence\": [\n          {\n            \"type\": \"scriptSrc\",\n            \"match\": \"googletagmanager.com/gtag/js\"\n          },\n          {\n            \"type\": \"scripts\",\n            \"match\": \"gtag('config', 'UA-\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Google Tag Manager\",\n        \"version\": null,\n        \"confidence\": 100,\n        \"categories\": [\n          \"Tag managers\"\n        ],\n        \"website\": \"https://www.google.com/tagmanager\",\n        \"source\": \"website\",\n        \"evidence\": [\n          {\n            \"type\": \"scriptSrc\",\n            \"match\": \".googletagmanager.com/\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Hashtag Labs\",\n        \"version\": null,\n        \"confidence\": 100,\n        \"categories\": [\n          \"Advertising\"\n        ],\n        \"website\": \"https://hashtag-labs.com\",\n        \"source\": \"website\",\n        \"evidence\": [\n          {\n            \"type\": \"dom\",\n            \"key\": \"link[href*='//htlbid.com']\",\n            \"match\": \"element present\"\n          }\n        ]\n      },\n      {\n        \"name\": \"HSTS\",\n        \"version\": null,\n        \"confidence\": 100,\n        \"categories\": [\n          \"Security\"\n        ],\n        \"website\": \"https://www.rfc-editor.org/rfc/rfc6797#section-6.1\",\n        \"source\": \"website\",\n        \"evidence\": [\n          {\n            \"type\": \"headers\",\n            \"key\": \"strict-transport-security\",\n            \"match\": \"max-age=31536000\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Jetpack\",\n        \"version\": null,\n        \"confidence\": 100,\n        \"categories\": [\n          \"WordPress plugins\"\n        ],\n        \"website\": \"https://jetpack.com\",\n        \"source\": \"website\",\n        \"evidence\": [\n          {\n            \"type\": \"scriptSrc\",\n            \"match\": \"/wp-content/plugins/jetpack/\"\n          },\n          {\n            \"type\": \"dom\",\n            \"key\": \"link[href*='/wp-content/plugins/jetpack/']\",\n            \"match\": \"element present\"\n          }\n        ]\n      }\n    ],\n    \"responseTimeMs\": 152,\n    \"redirected\": false,\n    \"error\": null,\n    \"scrapedAt\": \"2026-09-24T05:23:22.596Z\"\n  },\n  {\n    \"inputUrl\": \"pinchofyum.com\",\n    \"url\": \"https://pinchofyum.com/\",\n    \"domain\": \"pinchofyum.com\",\n    \"statusCode\": 200,\n    \"blocked\": false,\n    \"pageTitle\": \"Pinch of Yum - A food blog with simple and tasty recipes.\",\n    \"technologyCount\": 24,\n    \"technologyNames\": [\n      \"Altis\",\n      \"Amazon CloudFront\",\n      \"Amazon Web Services\",\n      \"AWS Certificate Manager\",\n      \"Google Tag Manager\"\n    ],\n    \"dnsTechnologies\": [\n      \"Apple iCloud Mail\",\n      \"Cloudflare\",\n      \"Cloudflare DNS\",\n      \"Google Workspace\",\n      \"Meta\"\n    ],\n    \"cms\": [\n      \"Altis\",\n      \"WordPress\"\n    ],\n    \"pageBuilders\": [],\n    \"ecommerce\": [],\n    \"javascriptFrameworks\": [],\n    \"webFrameworks\": [],\n    \"uiFrameworks\": [\n      \"Tailwind CSS\"\n    ],\n    \"javascriptLibraries\": [],\n    \"analytics\": [],\n    \"tagManagers\": [\n      \"Google Tag Manager\"\n    ],\n    \"advertising\": [],\n    \"marketingAutomation\": [],\n    \"paymentProcessors\": [],\n    \"cdn\": [\n      \"Amazon CloudFront\"\n    ],\n    \"hosting\": [\n      \"Amazon Web Services\"\n    ],\n    \"webServers\": [\n      \"Nginx\"\n    ],\n    \"programmingLanguages\": [\n      \"PHP\"\n    ],\n    \"databases\": [\n      \"MySQL\"\n    ],\n    \"security\": [\n      \"AWS Certificate Manager\",\n      \"HSTS\"\n    ],\n    \"liveChat\": [],\n    \"cookieCompliance\": [],\n    \"abTesting\": [],\n    \"hostingProviders\": [\n      \"Amazon CloudFront\"\n    ],\n    \"server\": \"nginx\",\n    \"poweredBy\": null,\n    \"tlsIssuer\": \"Amazon / Amazon RSA 2048 M01\",\n    \"tlsExpires\": \"2027-02-17T23:59:59.000Z\",\n    \"emailProvider\": \"Google Workspace\",\n    \"emailSenders\": [\n      \"Google Workspace\",\n      \"SendGrid\"\n    ],\n    \"dnsProvider\": \"Cloudflare\",\n    \"ipAddresses\": [\n      \"13.226.238.44\",\n      \"13.226.238.32\",\n      \"13.226.238.39\",\n      \"13.226.238.11\"\n    ],\n    \"ipv6\": false,\n    \"reverseDns\": [\n      \"server-13-226-238-44.iad61.r.cloudfront.net\"\n    ],\n    \"nameservers\": [\n      \"roxy.ns.cloudflare.com\",\n      \"sam.ns.cloudflare.com\"\n    ],\n    \"mxRecords\": [\n      \"aspmx.l.google.com\",\n      \"alt1.aspmx.l.google.com\",\n      \"alt2.aspmx.l.google.com\",\n      \"alt3.aspmx.l.google.com\",\n      \"alt4.aspmx.l.google.com\"\n    ],\n    \"technologies\": [\n      {\n        \"name\": \"Altis\",\n        \"version\": null,\n        \"confidence\": 100,\n        \"categories\": [\n          \"CMS\"\n        ],\n        \"website\": \"https://www.altis-dxp.com\",\n        \"source\": \"website\",\n        \"evidence\": [\n          {\n            \"type\": \"meta\",\n            \"key\": \"generator\",\n            \"match\": \"Altis \"\n          }\n        ]\n      },\n      {\n        \"name\": \"Amazon CloudFront\",\n        \"version\": null,\n        \"confidence\": 100,\n        \"categories\": [\n          \"CDN\"\n        ],\n        \"website\": \"https://aws.amazon.com/cloudfront/\",\n        \"source\": \"website\",\n        \"evidence\": [\n          {\n            \"type\": \"headers\",\n            \"key\": \"via\",\n            \"match\": \"(CloudFront)\"\n          },\n          {\n            \"type\": \"headers\",\n            \"key\": \"x-amz-cf-id\",\n            \"match\": \"V510Y6uuK07vVYmIhNiPYi-451xShpYHeG-j-5U0-4LrOD-LrocaHQ==\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Amazon Web Services\",\n        \"version\": null,\n        \"confidence\": 100,\n        \"categories\": [\n          \"PaaS\"\n        ],\n        \"website\": \"https://aws.amazon.com/\",\n        \"source\": \"website\",\n        \"evidence\": [\n          {\n            \"type\": \"implied\",\n            \"key\": \"Amazon CloudFront\",\n            \"match\": \"implied by Amazon CloudFront\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Apple iCloud Mail\",\n        \"version\": null,\n        \"confidence\": 100,\n        \"categories\": [\n          \"Webmail\"\n        ],\n        \"website\": \"https://www.apple.com/icloud/\",\n        \"source\": \"dns\",\n        \"evidence\": [\n          {\n            \"type\": \"dns\",\n            \"key\": \"txt\",\n            \"match\": \"apple-domain\"\n          }\n        ]\n      },\n      {\n        \"name\": \"AWS Certificate Manager\",\n        \"version\": null,\n        \"confidence\": 100,\n        \"categories\": [\n          \"SSL/TLS certificate authorities\"\n        ],\n        \"website\": \"https://aws.amazon.com/certificate-manager/\",\n        \"source\": \"website\",\n        \"evidence\": [\n          {\n            \"type\": \"certIssuer\",\n            \"match\": \"Amazon\"\n          }\n        ]\n      }\n    ],\n    \"responseTimeMs\": 126,\n    \"redirected\": false,\n    \"error\": null,\n    \"scrapedAt\": \"2026-09-24T05:23:22.782Z\"\n  },\n  {\n    \"inputUrl\": \"hismileteeth.com\",\n    \"url\": \"https://hismileteeth.com/\",\n    \"domain\": \"hismileteeth.com\",\n    \"statusCode\": 200,\n    \"blocked\": false,\n    \"pageTitle\": \"Hismile™ Official | At-home Oral Care\",\n    \"technologyCount\": 17,\n    \"technologyNames\": [\n      \"Afterpay\",\n      \"Apple Pay\",\n      \"Cloudflare\",\n      \"HSTS\",\n      \"HTTP/3\"\n    ],\n    \"dnsTechnologies\": [\n      \"Apple iCloud Mail\",\n      \"Cloudflare DNS\",\n      \"Google Workspace\",\n      \"Mailgun\",\n      \"Meta\"\n    ],\n    \"cms\": [],\n    \"pageBuilders\": [],\n    \"ecommerce\": [\n      \"Shopify\"\n    ],\n    \"javascriptFrameworks\": [\n      \"Vue.js\"\n    ],\n    \"webFrameworks\": [],\n    \"uiFrameworks\": [],\n    \"javascriptLibraries\": [],\n    \"analytics\": [],\n    \"tagManagers\": [],\n    \"advertising\": [],\n    \"marketingAutomation\": [\n      \"Klaviyo\"\n    ],\n    \"paymentProcessors\": [\n      \"Afterpay\",\n      \"Apple Pay\",\n      \"PayPal\"\n    ],\n    \"cdn\": [\n      \"Cloudflare\"\n    ],\n    \"hosting\": [],\n    \"webServers\": [],\n    \"programmingLanguages\": [],\n    \"databases\": [],\n    \"security\": [\n      \"HSTS\",\n      \"Let's Encrypt\"\n    ],\n    \"liveChat\": [],\n    \"cookieCompliance\": [],\n    \"abTesting\": [],\n    \"hostingProviders\": [\n      \"Shopify\",\n      \"Cloudflare\"\n    ],\n    \"server\": \"cloudflare\",\n    \"poweredBy\": null,\n    \"tlsIssuer\": \"Let's Encrypt / YE2\",\n    \"tlsExpires\": \"2026-10-27T12:07:32.000Z\",\n    \"emailProvider\": \"Google Workspace\",\n    \"emailSenders\": [\n      \"Google Workspace\",\n      \"Shopify Email\",\n      \"Mailgun\",\n      \"SendGrid\"\n    ],\n    \"dnsProvider\": \"Cloudflare\",\n    \"ipAddresses\": [\n      \"23.227.38.32\"\n    ],\n    \"ipv6\": false,\n    \"reverseDns\": [\n      \"myshopify.com\"\n    ],\n    \"nameservers\": [\n      \"dion.ns.cloudflare.com\",\n      \"leah.ns.cloudflare.com\"\n    ],\n    \"mxRecords\": [\n      \"aspmx.l.google.com\",\n      \"alt1.aspmx.l.google.com\",\n      \"alt2.aspmx.l.google.com\",\n      \"alt3.aspmx.l.google.com\",\n      \"alt4.aspmx.l.google.com\"\n    ],\n    \"technologies\": [\n      {\n        \"name\": \"Afterpay\",\n        \"version\": null,\n        \"confidence\": 100,\n        \"categories\": [\n          \"Payment processors\",\n          \"Buy now pay later\"\n        ],\n        \"website\": \"https://www.afterpay.com/\",\n        \"source\": \"website\",\n        \"evidence\": [\n          {\n            \"type\": \"scripts\",\n            \"match\": \"Afterpay\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Apple iCloud Mail\",\n        \"version\": null,\n        \"confidence\": 100,\n        \"categories\": [\n          \"Webmail\"\n        ],\n        \"website\": \"https://www.apple.com/icloud/\",\n        \"source\": \"dns\",\n        \"evidence\": [\n          {\n            \"type\": \"dns\",\n            \"key\": \"txt\",\n            \"match\": \"apple-domain\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Apple Pay\",\n        \"version\": null,\n        \"confidence\": 100,\n        \"categories\": [\n          \"Payment processors\"\n        ],\n        \"website\": \"https://www.apple.com/apple-pay\",\n        \"source\": \"website\",\n        \"evidence\": [\n          {\n            \"type\": \"dom\",\n            \"key\": \"script#apple-pay-shop-capabilities\",\n            \"match\": \"element present\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Cloudflare\",\n        \"version\": null,\n        \"confidence\": 100,\n        \"categories\": [\n          \"CDN\"\n        ],\n        \"website\": \"https://www.cloudflare.com\",\n        \"source\": \"website\",\n        \"evidence\": [\n          {\n            \"type\": \"headers\",\n            \"key\": \"server\",\n            \"match\": \"cloudflare\"\n          },\n          {\n            \"type\": \"headers\",\n            \"key\": \"cf-cache-status\",\n            \"match\": \"DYNAMIC\"\n          },\n          {\n            \"type\": \"headers\",\n            \"key\": \"cf-ray\",\n            \"match\": \"a3ff5b565e0c4a0b-IAD\"\n          },\n          {\n            \"type\": \"dns\",\n            \"key\": \"ns\",\n            \"match\": \".cloudflare.com\"\n          },\n          {\n            \"type\": \"dns\",\n            \"key\": \"soa\",\n            \"match\": \".cloudflare.com\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Cloudflare DNS\",\n        \"version\": null,\n        \"confidence\": 100,\n        \"categories\": [\n          \"Hosting\"\n        ],\n        \"website\": \"https://www.cloudflare.com/application-services/products/dns/\",\n        \"source\": \"dns\",\n        \"evidence\": [\n          {\n            \"type\": \"dns\",\n            \"key\": \"ns\",\n            \"match\": \".ns.cloudflare.com\"\n          },\n          {\n            \"type\": \"dns\",\n            \"key\": \"soa\",\n            \"match\": \".ns.cloudflare.com\"\n          }\n        ]\n      }\n    ],\n    \"responseTimeMs\": 207,\n    \"redirected\": false,\n    \"error\": null,\n    \"scrapedAt\": \"2026-09-24T05:23:23.255Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Capterra Reviews Scraper & API - Pros, Cons & Ratings",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"products\": [\n    \"https://www.capterra.com/p/135003/Slack/\",\n    \"Asana\"\n  ],\n  \"maxReviewsPerProduct\": 10,\n  \"sortBy\": \"newest\",\n  \"fullReviewsOnly\": false,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 6\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~capterra-reviews-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~capterra-reviews-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Capterra reviews scraper and API. Input: product URLs or names on Capterra, GetApp or Software Advice, with star, company size, keyword and date filters. Output: one row per review: rating, pros, cons, sentiment, sub-ratings, industry, company size, date, vendor reply. No login. $0.75 per 1,000.\n\n**Pricing:** pay per result ($0.75 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/capterra-reviews-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~capterra-reviews-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/capterra-reviews-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    \"https://www.capterra.com/p/135003/Slack/\",\n    \"Asana\"\n  ],\n  \"maxReviewsPerProduct\": 10,\n  \"sortBy\": \"newest\",\n  \"fullReviewsOnly\": false,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~capterra-reviews-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~capterra-reviews-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Capterra reviews scraper and API. Input: product URLs or names on Capterra, GetApp or Software Advice, with star, company size, keyword and date filters. Output: one row per review: rating, pros, cons, sentiment, sub-ratings, industry, company size, date, vendor reply. No login. $0.75 per 1,000.\n\n**Pricing:** pay per result ($0.75 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/capterra-reviews-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~capterra-reviews-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/capterra-reviews-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"input\": \"https://www.getapp.com/project-management-planning-software/a/monday-com/\",\n    \"productName\": \"monday.com AI Work Platform\",\n    \"reviewId\": \"Capterra___7216113\",\n    \"reviewSource\": \"Capterra\",\n    \"reviewSourceId\": \"7216113\",\n    \"title\": \"Great time saver\",\n    \"rating\": 5,\n    \"pros\": \"The ability to enhance your automations and process using LLMs.\\nYou can also have it setting tasks based on certain criteria which is great\",\n    \"cons\": \"Nothing it was all very easy to use. Like most AI you need to understand how to talk to it but once you have that its very easy to ise\",\n    \"overallComments\": \"Positive it allows for one clikc actions which then launches an entire workflow and completes it in a very short space of time\",\n    \"reasonsForChoosing\": \"Easy of use, intergrations and general features\",\n    \"reasonsForSwitching\": null,\n    \"easeOfUseRating\": 5,\n    \"customerServiceRating\": 4,\n    \"featuresRating\": 5,\n    \"valueForMoneyRating\": 5,\n    \"date\": \"2026-09-20\",\n    \"dateTime\": \"2026-09-20T10:52:00Z\",\n    \"reviewerName\": \"Philip D.\",\n    \"reviewerIndustry\": \"Marketing and Advertising\",\n    \"reviewerCompanySize\": \"201-500 employees\",\n    \"reviewerCompanySizeCode\": \"E\",\n    \"reviewerVerified\": true,\n    \"reviewerAnonymous\": false,\n    \"timeUsed\": \"More than 2 years\",\n    \"usageFrequency\": \"Daily\",\n    \"incentive\": \"No incentive\",\n    \"vendorResponse\": null,\n    \"vendorResponseDate\": null,\n    \"productId\": \"c7f00a1b-c5c0-4be8-8c9b-a6d200b37696\",\n    \"productSeoId\": \"131008\",\n    \"productSlug\": \"monday-com\",\n    \"productUrl\": \"https://www.softwareadvice.com/marketing/monday-com-profile/\",\n    \"productReviewsUrl\": \"https://www.softwareadvice.com/marketing/monday-com-profile/reviews/\",\n    \"productLogo\": \"https://gdm-catalog-fmapi-prod.imgix.net/ProductLogo/464cd3be-e2b8-4f9b-a572-577e31770f58.png\",\n    \"productCategory\": \"Festival Management\",\n    \"productOverallRating\": 4.57,\n    \"productTotalReviews\": 6116,\n    \"productEaseOfUseRating\": 4.48,\n    \"productCustomerServiceRating\": 4.43,\n    \"productFeaturesRating\": 4.45,\n    \"productValueForMoneyRating\": 4.28,\n    \"productLikelihoodToRecommend\": 7.7,\n    \"productRatingBreakdown\": {\n      \"1star\": 24,\n      \"2star\": 52,\n      \"3star\": 320,\n      \"4star\": 1739,\n      \"5star\": 3981\n    },\n    \"page\": 1,\n    \"scrapedAt\": \"2026-09-24T05:24:15.878Z\"\n  },\n  {\n    \"input\": \"https://www.getapp.com/project-management-planning-software/a/monday-com/\",\n    \"productName\": \"monday.com AI Work Platform\",\n    \"reviewId\": \"Capterra___7215959\",\n    \"reviewSource\": \"Capterra\",\n    \"reviewSourceId\": \"7215959\",\n    \"title\": \"Solid feature set, but usability issues hold it back\",\n    \"rating\": 2,\n    \"pros\": \"Robust set of tools that covers task management and process tracking well, offering plenty of features to work with.\",\n    \"cons\": \"Too clunky to use, our team did not enjoy using the interface. Navigation felt unintuitive and it took longer than expected to get comfortable with basic tasks.\",\n    \"overallComments\": \"monday.com AI Work Platform offers a robust set of features on paper, covering task management and process tracking in one place. In practice, though, the interface got in the way more than it helped. Our team found it clunky to navigate and consistently struggled to enjoy using it day to day. The l...\",\n    \"reasonsForChoosing\": null,\n    \"reasonsForSwitching\": \"Was a mistake, mainly was features, then streak built them later.\",\n    \"easeOfUseRating\": 2,\n    \"customerServiceRating\": 3,\n    \"featuresRating\": 2,\n    \"valueForMoneyRating\": 1,\n    \"date\": \"2026-09-19\",\n    \"dateTime\": \"2026-09-19T19:40:04Z\",\n    \"reviewerName\": \"Jonathan G.\",\n    \"reviewerIndustry\": \"Hospital & Health Care\",\n    \"reviewerCompanySize\": \"1,001-5,000 employees\",\n    \"reviewerCompanySizeCode\": \"G\",\n    \"reviewerVerified\": true,\n    \"reviewerAnonymous\": false,\n    \"timeUsed\": \"Less than 2 years\",\n    \"usageFrequency\": \"Daily\",\n    \"incentive\": \"Nominal gift (e.g. gift card)\",\n    \"vendorResponse\": null,\n    \"vendorResponseDate\": null,\n    \"productId\": \"c7f00a1b-c5c0-4be8-8c9b-a6d200b37696\",\n    \"productSeoId\": \"131008\",\n    \"productSlug\": \"monday-com\",\n    \"productUrl\": \"https://www.softwareadvice.com/marketing/monday-com-profile/\",\n    \"productReviewsUrl\": \"https://www.softwareadvice.com/marketing/monday-com-profile/reviews/\",\n    \"productLogo\": \"https://gdm-catalog-fmapi-prod.imgix.net/ProductLogo/464cd3be-e2b8-4f9b-a572-577e31770f58.png\",\n    \"productCategory\": \"Festival Management\",\n    \"productOverallRating\": 4.57,\n    \"productTotalReviews\": 6116,\n    \"productEaseOfUseRating\": 4.48,\n    \"productCustomerServiceRating\": 4.43,\n    \"productFeaturesRating\": 4.45,\n    \"productValueForMoneyRating\": 4.28,\n    \"productLikelihoodToRecommend\": 7.7,\n    \"productRatingBreakdown\": {\n      \"1star\": 24,\n      \"2star\": 52,\n      \"3star\": 320,\n      \"4star\": 1739,\n      \"5star\": 3981\n    },\n    \"page\": 1,\n    \"scrapedAt\": \"2026-09-24T05:24:15.887Z\"\n  },\n  {\n    \"input\": \"https://www.getapp.com/project-management-planning-software/a/monday-com/\",\n    \"productName\": \"monday.com AI Work Platform\",\n    \"reviewId\": \"Capterra___7215241\",\n    \"reviewSource\": \"Capterra\",\n    \"reviewSourceId\": \"7215241\",\n    \"title\": \"Tracking billable hours takes twenty minutes now, instead of taking me two whole days.\",\n    \"rating\": 5,\n    \"pros\": \"I don’t usually write reviews, but this actually changed how we handle our case files. The automations manage our intake forms and conflict checks, so I’m not stuck chasing down spreadsheets anymore. Deadlines sync up across the whole team automatically, which saves us from sending constant email re...\",\n    \"cons\": \"The mobile app lags quite a bit when I'm trying to pull up case notes between hearings. Also, the notification volume can get to be a bit much if you're tagged on a few different boards at once, which is pretty distracting.\",\n    \"overallComments\": \"We switched over about eight months ago, back when our shared drives had become a total nightmare to navigate during discovery. The difference was obvious right away, we were finding documents so much faster, and keeping track of court dates got a lot easier, too.\",\n    \"reasonsForChoosing\": null,\n    \"reasonsForSwitching\": null,\n    \"easeOfUseRating\": 5,\n    \"customerServiceRating\": 5,\n    \"featuresRating\": 4,\n    \"valueForMoneyRating\": 5,\n    \"date\": \"2026-09-18\",\n    \"dateTime\": \"2026-09-18T00:17:46Z\",\n    \"reviewerName\": \"Thompson S.\",\n    \"reviewerIndustry\": \"Law Practice\",\n    \"reviewerCompanySize\": \"2-10 employees\",\n    \"reviewerCompanySizeCode\": \"B\",\n    \"reviewerVerified\": true,\n    \"reviewerAnonymous\": false,\n    \"timeUsed\": \"More than 2 years\",\n    \"usageFrequency\": \"Daily\",\n    \"incentive\": \"No incentive\",\n    \"vendorResponse\": null,\n    \"vendorResponseDate\": null,\n    \"productId\": \"c7f00a1b-c5c0-4be8-8c9b-a6d200b37696\",\n    \"productSeoId\": \"131008\",\n    \"productSlug\": \"monday-com\",\n    \"productUrl\": \"https://www.softwareadvice.com/marketing/monday-com-profile/\",\n    \"productReviewsUrl\": \"https://www.softwareadvice.com/marketing/monday-com-profile/reviews/\",\n    \"productLogo\": \"https://gdm-catalog-fmapi-prod.imgix.net/ProductLogo/464cd3be-e2b8-4f9b-a572-577e31770f58.png\",\n    \"productCategory\": \"Festival Management\",\n    \"productOverallRating\": 4.57,\n    \"productTotalReviews\": 6116,\n    \"productEaseOfUseRating\": 4.48,\n    \"productCustomerServiceRating\": 4.43,\n    \"productFeaturesRating\": 4.45,\n    \"productValueForMoneyRating\": 4.28,\n    \"productLikelihoodToRecommend\": 7.7,\n    \"productRatingBreakdown\": {\n      \"1star\": 24,\n      \"2star\": 52,\n      \"3star\": 320,\n      \"4star\": 1739,\n      \"5star\": 3981\n    },\n    \"page\": 1,\n    \"scrapedAt\": \"2026-09-24T05:24:15.891Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Google News Scraper & API - News Monitoring, Publisher URLs",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"queries\": [\n    \"artificial intelligence\"\n  ],\n  \"language\": \"en-US\",\n  \"country\": \"US\",\n  \"timeRange\": \"anytime\",\n  \"maxItemsPerQuery\": 10,\n  \"resolveUrls\": false,\n  \"includeArticleText\": false,\n  \"maxConcurrency\": 10,\n  \"maxRequestRetries\": 6\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~google-news-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~google-news-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Google News scraper and API: keywords, Google News topics or cities in any language and country, with hour-to-year or date-range filters. One row per article: headline, source, publish date, Google link, real publisher URL and optional full text (free). $0.20 per 1,000 articles, no start fee.\n\n**Pricing:** pay per result ($0.20 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/google-news-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~google-news-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/google-news-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"queries\": [\n    \"artificial intelligence\"\n  ],\n  \"language\": \"en-US\",\n  \"country\": \"US\",\n  \"timeRange\": \"anytime\",\n  \"maxItemsPerQuery\": 10,\n  \"resolveUrls\": false,\n  \"includeArticleText\": false,\n  \"maxConcurrency\": 10,\n  \"maxRequestRetries\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~google-news-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~google-news-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Google News scraper and API: keywords, Google News topics or cities in any language and country, with hour-to-year or date-range filters. One row per article: headline, source, publish date, Google link, real publisher URL and optional full text (free). $0.20 per 1,000 articles, no start fee.\n\n**Pricing:** pay per result ($0.20 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/google-news-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~google-news-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/google-news-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"position\": 1,\n    \"articleId\": \"CBMijwFBVV95cUxNaTV1aTVjdklWRlVSRk44SVpZck9ENF9lWFAxSWVBMmNZQmktWDVZUC04Tmd1aUwwM01WLVJ3Sl93XzRaRTY3S3hvNm5UMFV0MXZiQk1VU0RIR3l4aVJLZHhlSjJ0ZWdHR3Y5YndyMmI2WG9CNnNibU02QS0tWEZhd2NDeG9YYWZqenV1MVpHNA\",\n    \"title\": \"Trump says anyone who does not refer to AI as ‘super intelligence’ is ‘THE ENEMY'\",\n    \"sourceName\": \"Politico\",\n    \"sourceUrl\": \"https://www.politico.com\",\n    \"publishedAt\": \"2026-10-08T20:18:00.000Z\",\n    \"url\": \"https://news.google.com/rss/articles/CBMijwFBVV95cUxNaTV1aTVjdklWRlVSRk44SVpZck9ENF9lWFAxSWVBMmNZQmktWDVZUC04Tmd1aUwwM01WLVJ3Sl93XzRaRTY3S3hvNm5UMFV0MXZiQk1VU0RIR3l4aVJLZHhlSjJ0ZWdHR3Y5YndyMmI2WG9CNnNibU02QS0tWEZhd2NDeG9YYWZqenV1MVpHNA?oc=5\",\n    \"publisherUrl\": null,\n    \"urlResolved\": false,\n    \"googleNewsUrl\": \"https://news.google.com/rss/articles/CBMijwFBVV95cUxNaTV1aTVjdklWRlVSRk44SVpZck9ENF9lWFAxSWVBMmNZQmktWDVZUC04Tmd1aUwwM01WLVJ3Sl93XzRaRTY3S3hvNm5UMFV0MXZiQk1VU0RIR3l4aVJLZHhlSjJ0ZWdHR3Y5YndyMmI2WG9CNnNibU02QS0tWEZhd2NDeG9YYWZqenV1MVpHNA?oc=5\",\n    \"relatedArticles\": [],\n    \"relatedCount\": 0,\n    \"feedType\": \"search\",\n    \"query\": \"artificial intelligence\",\n    \"topic\": null,\n    \"location\": null,\n    \"searchQuery\": \"artificial intelligence\",\n    \"language\": \"en-US\",\n    \"country\": \"US\",\n    \"feedUrl\": \"https://news.google.com/rss/search?q=artificial+intelligence&hl=en-US&gl=US&ceid=US:en\",\n    \"scrapedAt\": \"2026-10-11T17:31:31.264Z\"\n  },\n  {\n    \"position\": 2,\n    \"articleId\": \"CBMidkFVX3lxTE1HOFdTWHoxdldqUHkzUVdGWXdhRXRjU1NZemxqWlU5YkY1bmdmQjExc2hWU2Q4a2RCNkRsMEppT2FPQTNzQmdybUVwWVlDb2NFNW9qcXFIaWdHYzJCNEhFNVFxdThDLUczdUdxeXlSMjhCcTNQbFE\",\n    \"title\": \"Trump really wants to make ‘super intelligence’ happen. Is it going to happen?\",\n    \"sourceName\": \"CNN\",\n    \"sourceUrl\": \"https://www.cnn.com\",\n    \"publishedAt\": \"2026-10-11T16:00:44.000Z\",\n    \"url\": \"https://news.google.com/rss/articles/CBMidkFVX3lxTE1HOFdTWHoxdldqUHkzUVdGWXdhRXRjU1NZemxqWlU5YkY1bmdmQjExc2hWU2Q4a2RCNkRsMEppT2FPQTNzQmdybUVwWVlDb2NFNW9qcXFIaWdHYzJCNEhFNVFxdThDLUczdUdxeXlSMjhCcTNQbFE?oc=5\",\n    \"publisherUrl\": null,\n    \"urlResolved\": false,\n    \"googleNewsUrl\": \"https://news.google.com/rss/articles/CBMidkFVX3lxTE1HOFdTWHoxdldqUHkzUVdGWXdhRXRjU1NZemxqWlU5YkY1bmdmQjExc2hWU2Q4a2RCNkRsMEppT2FPQTNzQmdybUVwWVlDb2NFNW9qcXFIaWdHYzJCNEhFNVFxdThDLUczdUdxeXlSMjhCcTNQbFE?oc=5\",\n    \"relatedArticles\": [],\n    \"relatedCount\": 0,\n    \"feedType\": \"search\",\n    \"query\": \"artificial intelligence\",\n    \"topic\": null,\n    \"location\": null,\n    \"searchQuery\": \"artificial intelligence\",\n    \"language\": \"en-US\",\n    \"country\": \"US\",\n    \"feedUrl\": \"https://news.google.com/rss/search?q=artificial+intelligence&hl=en-US&gl=US&ceid=US:en\",\n    \"scrapedAt\": \"2026-10-11T17:31:31.264Z\"\n  },\n  {\n    \"position\": 3,\n    \"articleId\": \"CBMiyAFBVV95cUxOcFMybW5yQnJTWVd4SWpnWjE1QjR3Ykc5T2s1YTdYejFMLWljUHpRNW5yd0FSQnpUdWgwV09QN24yeEJaaGYwTUo5MHBGcWdGR3VJaUhYRmtvem8xdGIwUVRESHF6c0htelN6OUlFUTFVa1RrTmNlR1FOdjIwX2Vncmxfczg1MlBEbzJhZWV4Nk4xVFUxQjZNbzREVzFlYjlYMU9YOTZpWUJfS0EtZXI3RU1vV3FfVHZNa203T0p0MWFfeUY4b1J5cw\",\n    \"title\": \"Editorial cartoons for Oct. 11, 2026: GOP midterm jitters, AI unleashed, Cornell fallout\",\n    \"sourceName\": \"Syracuse.com\",\n    \"sourceUrl\": \"https://www.syracuse.com\",\n    \"publishedAt\": \"2026-10-11T12:00:00.000Z\",\n    \"url\": \"https://news.google.com/rss/articles/CBMiyAFBVV95cUxOcFMybW5yQnJTWVd4SWpnWjE1QjR3Ykc5T2s1YTdYejFMLWljUHpRNW5yd0FSQnpUdWgwV09QN24yeEJaaGYwTUo5MHBGcWdGR3VJaUhYRmtvem8xdGIwUVRESHF6c0htelN6OUlFUTFVa1RrTmNlR1FOdjIwX2Vncmxfczg1MlBEbzJhZWV4Nk4xVFUxQjZNbzREVzFlYjlYMU9YOTZpWUJfS0EtZXI3RU1vV3FfVHZNa203T0p0MWF...\",\n    \"publisherUrl\": null,\n    \"urlResolved\": false,\n    \"googleNewsUrl\": \"https://news.google.com/rss/articles/CBMiyAFBVV95cUxOcFMybW5yQnJTWVd4SWpnWjE1QjR3Ykc5T2s1YTdYejFMLWljUHpRNW5yd0FSQnpUdWgwV09QN24yeEJaaGYwTUo5MHBGcWdGR3VJaUhYRmtvem8xdGIwUVRESHF6c0htelN6OUlFUTFVa1RrTmNlR1FOdjIwX2Vncmxfczg1MlBEbzJhZWV4Nk4xVFUxQjZNbzREVzFlYjlYMU9YOTZpWUJfS0EtZXI3RU1vV3FfVHZNa203T0p0MWF...\",\n    \"relatedArticles\": [],\n    \"relatedCount\": 0,\n    \"feedType\": \"search\",\n    \"query\": \"artificial intelligence\",\n    \"topic\": null,\n    \"location\": null,\n    \"searchQuery\": \"artificial intelligence\",\n    \"language\": \"en-US\",\n    \"country\": \"US\",\n    \"feedUrl\": \"https://news.google.com/rss/search?q=artificial+intelligence&hl=en-US&gl=US&ceid=US:en\",\n    \"scrapedAt\": \"2026-10-11T17:31:31.264Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Currency Exchange Rates API - ECB & Central Bank FX Rates",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sources\": [\n    \"ecb\"\n  ],\n  \"baseCurrency\": \"USD\",\n  \"currencies\": [\n    \"EUR\",\n    \"GBP\",\n    \"JPY\",\n    \"CAD\",\n    \"CHF\"\n  ],\n  \"maxResults\": 0,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~central-bank-exchange-rates/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~central-bank-exchange-rates",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Currency exchange rates API with official central bank FX rates (ECB, NBP Poland, CNB Czech, Bank of Canada, Norges Bank): latest or historical daily rates, 150+ currencies, any base currency. One row per date and pair: rate, inverse rate, source bank. No login or API key. $0.15 per 1,000 rates.\n\n**Pricing:** pay per result ($0.15 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/central-bank-exchange-rates\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~central-bank-exchange-rates/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/central-bank-exchange-rates"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sources\": [\n    \"ecb\"\n  ],\n  \"baseCurrency\": \"USD\",\n  \"currencies\": [\n    \"EUR\",\n    \"GBP\",\n    \"JPY\",\n    \"CAD\",\n    \"CHF\"\n  ],\n  \"maxResults\": 0,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~central-bank-exchange-rates/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~central-bank-exchange-rates",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Currency exchange rates API with official central bank FX rates (ECB, NBP Poland, CNB Czech, Bank of Canada, Norges Bank): latest or historical daily rates, 150+ currencies, any base currency. One row per date and pair: rate, inverse rate, source bank. No login or API key. $0.15 per 1,000 rates.\n\n**Pricing:** pay per result ($0.15 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/central-bank-exchange-rates\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~central-bank-exchange-rates/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/central-bank-exchange-rates"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"date\": \"2026-09-24\",\n    \"base\": \"USD\",\n    \"quote\": \"EUR\",\n    \"rate\": 0.8797396,\n    \"inverseRate\": 1.1367,\n    \"pair\": \"USD/EUR\",\n    \"quoteName\": \"Euro\",\n    \"source\": \"ecb\",\n    \"sourceName\": \"European Central Bank (euro foreign exchange reference rates)\",\n    \"sourceHomeCurrency\": \"EUR\",\n    \"calculation\": \"official\",\n    \"sourcePublishedRate\": 1.1367,\n    \"sourceQuoteConvention\": \"1 EUR = x USD\",\n    \"nbpTable\": null,\n    \"scrapedAt\": \"2026-09-25T05:17:16.274Z\"\n  },\n  {\n    \"date\": \"2026-09-24\",\n    \"base\": \"USD\",\n    \"quote\": \"PLN\",\n    \"rate\": 3.857,\n    \"inverseRate\": 0.25926886,\n    \"pair\": \"USD/PLN\",\n    \"quoteName\": \"Polish zloty\",\n    \"source\": \"nbp\",\n    \"sourceName\": \"National Bank of Poland (NBP average rates, tables A and B)\",\n    \"sourceHomeCurrency\": \"PLN\",\n    \"calculation\": \"official\",\n    \"sourcePublishedRate\": 3.857,\n    \"sourceQuoteConvention\": \"1 USD = x PLN\",\n    \"nbpTable\": \"A 186/A/NBP/2026\",\n    \"scrapedAt\": \"2026-09-25T05:17:16.274Z\"\n  },\n  {\n    \"date\": \"2026-09-24\",\n    \"base\": \"USD\",\n    \"quote\": \"JPY\",\n    \"rate\": 158.83146,\n    \"inverseRate\": 0.0062959819,\n    \"pair\": \"USD/JPY\",\n    \"quoteName\": \"Japanese yen\",\n    \"source\": \"boc\",\n    \"sourceName\": \"Bank of Canada (daily average exchange rates)\",\n    \"sourceHomeCurrency\": \"CAD\",\n    \"calculation\": \"cross rate via CAD\",\n    \"sourcePublishedRate\": null,\n    \"sourceQuoteConvention\": null,\n    \"nbpTable\": null,\n    \"scrapedAt\": \"2026-09-25T05:17:16.274Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Google Trends Scraper & API - Interest, Related Queries",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~google-trends-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~google-trends-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Google Trends scraper and API: keywords (compare up to 5), country and time range in; interest over time (0-100), by region, top and rising related queries and topics, plus trending searches out. No API key or browser. $0.29 per 1,000 keyword reports; the most-used rival charges $6.00 (1 Dec 2026).\n\n**Pricing:** pay per result ($0.29 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/google-trends-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~google-trends-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/google-trends-scraper"
+      },
+      "response": []
+    },
+    {
+      "name": "Internet Archive Scraper - archive.org Books, PDFs & Media",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"queries\": [\n    \"apollo 11\"\n  ],\n  \"searchIn\": \"metadata\",\n  \"mediaTypes\": [\n    \"movies\"\n  ],\n  \"sortBy\": \"downloads\",\n  \"maxResults\": 10,\n  \"includeFiles\": false,\n  \"maxConcurrency\": 10,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~internet-archive-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~internet-archive-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Internet Archive scraper and archive.org search API: keywords, advanced queries, whole collections or item IDs, filtered by media type, year, language. One row per item: title, creator, year, subjects, license, downloads, rating, optional PDF/EPUB/MP3 links. No login. $0.19 per 1,000 items.\n\n**Pricing:** pay per result ($0.19 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/internet-archive-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~internet-archive-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/internet-archive-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"queries\": [\n    \"apollo 11\"\n  ],\n  \"searchIn\": \"metadata\",\n  \"mediaTypes\": [\n    \"movies\"\n  ],\n  \"sortBy\": \"downloads\",\n  \"maxResults\": 10,\n  \"includeFiles\": false,\n  \"maxConcurrency\": 10,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~internet-archive-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~internet-archive-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Internet Archive scraper and archive.org search API: keywords, advanced queries, whole collections or item IDs, filtered by media type, year, language. One row per item: title, creator, year, subjects, license, downloads, rating, optional PDF/EPUB/MP3 links. No login. $0.19 per 1,000 items.\n\n**Pricing:** pay per result ($0.19 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/internet-archive-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~internet-archive-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/internet-archive-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"query\": \"apollo 11\",\n    \"position\": 2,\n    \"identifier\": \"Apollo11Audio\",\n    \"title\": \"Apollo 11\",\n    \"mediaType\": \"audio\",\n    \"creator\": \"NASA\",\n    \"creators\": [\n      \"NASA\"\n    ],\n    \"description\": \"The Apollo 11 mission. Digitized, cataloged and archived by the Houston Audio Control Room, at the NASA Johnson Space Center.\",\n    \"date\": null,\n    \"year\": null,\n    \"publisher\": null,\n    \"language\": [],\n    \"subjects\": [\n      \"NASA\",\n      \"Apollo 11\",\n      \"Apollo 11 MOCR ACR Collection\"\n    ],\n    \"collections\": [\n      \"nasaaudiocollection\",\n      \"nasa\",\n      \"apolloaudiocollection\"\n    ],\n    \"licenseUrl\": \"http://creativecommons.org/publicdomain/mark/1.0/\",\n    \"rights\": null,\n    \"downloads\": 295152,\n    \"downloadsLastWeek\": 726,\n    \"downloadsLastMonth\": 2442,\n    \"favorites\": 256,\n    \"reviewCount\": 10,\n    \"avgRating\": 5,\n    \"itemSizeBytes\": 283797281247,\n    \"fileFormats\": [\n      \"Abbyy GZ\",\n      \"Columbia Peaks\",\n      \"DjVu\",\n      \"DjVuTXT\",\n      \"Djvu XML\"\n    ],\n    \"pageCount\": null,\n    \"runtime\": null,\n    \"isbn\": [],\n    \"publicDate\": \"2010-12-07T20:18:08Z\",\n    \"addedDate\": \"2010-12-07T19:45:10Z\",\n    \"url\": \"https://archive.org/details/Apollo11Audio\",\n    \"thumbnailUrl\": \"https://archive.org/services/img/Apollo11Audio\",\n    \"downloadUrl\": \"https://archive.org/download/Apollo11Audio\",\n    \"scrapedAt\": \"2026-09-25T04:55:01.351Z\",\n    \"fullDescription\": \"The Apollo 11 mission. \\nDigitized, cataloged and archived by the Houston Audio Control Room, at the NASA Johnson Space Center.\",\n    \"filesCount\": 110,\n    \"files\": [\n      {\n        \"name\": \"11-03301.mp3\",\n        \"format\": \"VBR MP3\",\n        \"source\": \"original\",\n        \"sizeBytes\": 71183839,\n        \"lengthSeconds\": 4448.83,\n        \"md5\": \"b97628e961d17ced7c603cc9cad459b6\",\n        \"url\": \"https://archive.org/download/Apollo11Audio/11-03301.mp3\"\n      },\n      {\n        \"name\": \"11-03302.mp3\",\n        \"format\": \"VBR MP3\",\n        \"source\": \"original\",\n        \"sizeBytes\": 48382076,\n        \"lengthSeconds\": 3023.72,\n        \"md5\": \"f98fd7bcfea37fa8489fa40b71211bb2\",\n        \"url\": \"https://archive.org/download/Apollo11Audio/11-03302.mp3\"\n      },\n      {\n        \"name\": \"11-03303.mp3\",\n        \"format\": \"VBR MP3\",\n        \"source\": \"original\",\n        \"sizeBytes\": 35872976,\n        \"lengthSeconds\": 2241.9,\n        \"md5\": \"ef7119296d39ac0762acb18e6697cf05\",\n        \"url\": \"https://archive.org/download/Apollo11Audio/11-03303.mp3\"\n      }\n    ]\n  },\n  {\n    \"query\": \"moby dick\",\n    \"position\": 2,\n    \"identifier\": \"mobydickorwhale01melvuoft\",\n    \"title\": \"Moby-Dick; or, The whale\",\n    \"mediaType\": \"texts\",\n    \"creator\": \"Melville, Herman, 1819-1891\",\n    \"creators\": [\n      \"Melville, Herman, 1819-1891\"\n    ],\n    \"description\": \"26\",\n    \"date\": \"1922-01-01\",\n    \"year\": 1922,\n    \"publisher\": \"London Constable\",\n    \"language\": [\n      \"eng\"\n    ],\n    \"subjects\": [],\n    \"collections\": [\n      \"robarts\",\n      \"toronto\",\n      \"university_of_toronto\"\n    ],\n    \"licenseUrl\": null,\n    \"rights\": null,\n    \"downloads\": 135030,\n    \"downloadsLastWeek\": 678,\n    \"downloadsLastMonth\": 3738,\n    \"favorites\": 208,\n    \"reviewCount\": 1,\n    \"avgRating\": 0,\n    \"itemSizeBytes\": 648030033,\n    \"fileFormats\": [\n      \"Abbyy GZ\",\n      \"Animated GIF\",\n      \"Cloth Cover Detection Log\",\n      \"Daisy\",\n      \"DjVuTXT\"\n    ],\n    \"pageCount\": 398,\n    \"runtime\": null,\n    \"isbn\": [],\n    \"publicDate\": \"2006-12-06T16:57:58Z\",\n    \"addedDate\": \"2006-12-07T00:57:53Z\",\n    \"url\": \"https://archive.org/details/mobydickorwhale01melvuoft\",\n    \"thumbnailUrl\": \"https://archive.org/services/img/mobydickorwhale01melvuoft\",\n    \"downloadUrl\": \"https://archive.org/download/mobydickorwhale01melvuoft\",\n    \"scrapedAt\": \"2026-09-25T04:55:01.353Z\",\n    \"fullDescription\": \"26\",\n    \"filesCount\": 2,\n    \"files\": [\n      {\n        \"name\": \"mobydickorwhale01melvuoft.epub\",\n        \"format\": \"EPUB\",\n        \"source\": \"derivative\",\n        \"sizeBytes\": 1433807,\n        \"lengthSeconds\": null,\n        \"md5\": \"c78305e972609a88a73bf61242926249\",\n        \"url\": \"https://archive.org/download/mobydickorwhale01melvuoft/mobydickorwhale01melvuoft.epub\"\n      },\n      {\n        \"name\": \"mobydickorwhale01melvuoft.pdf\",\n        \"format\": \"Text PDF\",\n        \"source\": \"derivative\",\n        \"sizeBytes\": 29450706,\n        \"lengthSeconds\": null,\n        \"md5\": \"59fd808324a7969ca19d3ee1e6e1043c\",\n        \"url\": \"https://archive.org/download/mobydickorwhale01melvuoft/mobydickorwhale01melvuoft.pdf\"\n      }\n    ]\n  },\n  {\n    \"query\": \"apollo 11\",\n    \"position\": 1,\n    \"identifier\": \"Apollo1116mmOnboardFilm\",\n    \"title\": \"APOLLO 11 16MM ONBOARD FILM\",\n    \"mediaType\": \"movies\",\n    \"creator\": \"NASA/Johnson Space Center\",\n    \"creators\": [\n      \"NASA/Johnson Space Center\"\n    ],\n    \"description\": \"Film taken includes scenes taken out Lunar Module (LM) window documenting lunar surface Extravehicular Activity (EVA) and LM ascent, rendezvous and maneuver for docking during lunar orbit. Also includes views from the Lunar Module (LM) during descent and landing on moon, Neil Armstrong descending to\",\n    \"date\": \"1969-01-01\",\n    \"year\": 1969,\n    \"publisher\": null,\n    \"language\": [],\n    \"subjects\": [\n      \"What -- Apollo 11\",\n      \"space\",\n      \"nasa\",\n      \"Apollo 11\",\n      \"16MM\"\n    ],\n    \"collections\": [\n      \"nasa-apollo-multimedia-gallery\",\n      \"nasa\",\n      \"movies\"\n    ],\n    \"licenseUrl\": null,\n    \"rights\": null,\n    \"downloads\": 300997,\n    \"downloadsLastWeek\": 73,\n    \"downloadsLastMonth\": 308,\n    \"favorites\": 188,\n    \"reviewCount\": 6,\n    \"avgRating\": 3.83,\n    \"itemSizeBytes\": 5493529016,\n    \"fileFormats\": [\n      \"512Kb MPEG4\",\n      \"Animated GIF\",\n      \"MPEG1\",\n      \"Ogg Video\",\n      \"Thumbnail\"\n    ],\n    \"pageCount\": null,\n    \"runtime\": null,\n    \"isbn\": [],\n    \"publicDate\": \"2009-05-30T00:41:55Z\",\n    \"addedDate\": \"2009-05-29T19:08:29Z\",\n    \"url\": \"https://archive.org/details/Apollo1116mmOnboardFilm\",\n    \"thumbnailUrl\": \"https://archive.org/services/img/Apollo1116mmOnboardFilm\",\n    \"downloadUrl\": \"https://archive.org/download/Apollo1116mmOnboardFilm\",\n    \"scrapedAt\": \"2026-09-25T04:55:01.294Z\",\n    \"fullDescription\": \"Film taken includes scenes taken out Lunar Module (LM) window documenting lunar surface Extravehicular Activity (EVA) and LM ascent, rendezvous and maneuver for docking during lunar orbit. Also includes views from the Lunar Module (LM) during descent and landing on moon, Neil Armstrong descending to\",\n    \"filesCount\": 1,\n    \"files\": [\n      {\n        \"name\": \"apollo11_6_1.mp4\",\n        \"format\": \"h.264\",\n        \"source\": \"derivative\",\n        \"sizeBytes\": 479484222,\n        \"lengthSeconds\": 5456.49,\n        \"md5\": \"2af0e1367c721864a2898b82ada8f787\",\n        \"url\": \"https://archive.org/download/Apollo1116mmOnboardFilm/apollo11_6_1.mp4\"\n      }\n    ]\n  }\n]"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "APIFY_TOKEN",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

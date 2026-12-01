@@ -1,0 +1,961 @@
+{
+  "info": {
+    "name": "Rel8ble Scrapers - Classifieds & Marketplaces",
+    "description": "Ready-to-run requests for 10 rel8ble scrapers on Apify (Classifieds & Marketplaces).\n\n**Setup:** set the collection variable `APIFY_TOKEN` to your Apify API token (free account at https://apify.com, $5/month free credit). Every request runs an Actor and returns the scraped rows as JSON. You pay only per result, from your own Apify account.\n\nAll 153 rel8ble actors: https://apify.com/rel8ble  -  GitHub catalog: https://github.com/Rel8ble/rel8ble-scrapers-mcp",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Vinted Scraper & API - Listings, Prices, Brands, 23 Markets",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchQueries\": [\n    \"nike\"\n  ],\n  \"countries\": [\n    \"fr\"\n  ],\n  \"sort\": \"relevance\",\n  \"maxItems\": 10,\n  \"deepSearch\": true,\n  \"includeDetails\": false,\n  \"maxConcurrency\": 10,\n  \"maxRequestRetries\": 10,\n  \"residentialFallback\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~vinted-search-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~vinted-search-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Vinted scraper and API: search second-hand Vinted listings on 23 country sites by keyword, brand, size, condition, colour, category and price, or paste Vinted URLs. One row per listing: title, brand, size, condition, price, total with fee, photos, favourites, URL. No start fee. $0.15 per 1,000.\n\n**Pricing:** pay per result ($0.15 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/vinted-search-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~vinted-search-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/vinted-search-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"searchQueries\": [\n    \"nike\"\n  ],\n  \"countries\": [\n    \"fr\"\n  ],\n  \"sort\": \"relevance\",\n  \"maxItems\": 10,\n  \"deepSearch\": true,\n  \"includeDetails\": false,\n  \"maxConcurrency\": 10,\n  \"maxRequestRetries\": 10,\n  \"residentialFallback\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~vinted-search-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~vinted-search-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Vinted scraper and API: search second-hand Vinted listings on 23 country sites by keyword, brand, size, condition, colour, category and price, or paste Vinted URLs. One row per listing: title, brand, size, condition, price, total with fee, photos, favourites, URL. No start fee. $0.15 per 1,000.\n\n**Pricing:** pay per result ($0.15 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/vinted-search-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~vinted-search-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/vinted-search-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": \"10566968584\",\n    \"url\": \"https://www.vinted.fr/items/10566968584-veste-nike\",\n    \"title\": \"Veste Nike\",\n    \"brand\": \"Nike\",\n    \"size\": \"S\",\n    \"condition\": \"Bon état\",\n    \"conditionCode\": \"good\",\n    \"price\": 10,\n    \"currency\": \"EUR\",\n    \"discountedPrice\": null,\n    \"buyerProtectionFee\": 1.2,\n    \"totalPrice\": 11.2,\n    \"photoUrl\": \"https://images1.vinted.net/t/05_002e1_YQA4LbLN3ztibFuyXRN66RSe/f800/a8710baa.webp?s=7042b567f1fb4db85ea60ac86b91855a5fb81c6b\",\n    \"photoUrls\": [\n      \"https://images1.vinted.net/t/05_002e1_YQA4LbLN3ztibFuyXRN66RSe/f800/a8710baa.webp?s=7042b567f1fb4db85ea60ac86b91855a5fb81c6b\"\n    ],\n    \"favouritesCount\": 0,\n    \"isPromoted\": false,\n    \"sellerId\": \"3157150288\",\n    \"sellerIsBusiness\": false,\n    \"country\": \"fr\",\n    \"domain\": \"www.vinted.fr\",\n    \"searchQuery\": \"nike\",\n    \"position\": 1,\n    \"scrapedAt\": \"2026-10-28T09:17:25.091Z\"\n  },\n  {\n    \"id\": \"10566968571\",\n    \"url\": \"https://www.vinted.fr/items/10566968571-scarpe-da-calcio-con-tacchetti-nike-numero-38\",\n    \"title\": \"Scarpe da Calcio con tacchetti Nike numero 38\",\n    \"brand\": \"Nike\",\n    \"size\": \"38\",\n    \"condition\": \"Neuf sans étiquette\",\n    \"conditionCode\": \"new_without_tags\",\n    \"price\": 25,\n    \"currency\": \"EUR\",\n    \"discountedPrice\": null,\n    \"buyerProtectionFee\": 1.95,\n    \"totalPrice\": 26.95,\n    \"photoUrl\": \"https://images1.vinted.net/t/01_01f95_sTfmjc6QVy7oxp9eMwriVCWD/f800/f086000c.webp?s=3001865213b4fcddbb60ec695613774b264159ef\",\n    \"photoUrls\": [\n      \"https://images1.vinted.net/t/01_01f95_sTfmjc6QVy7oxp9eMwriVCWD/f800/f086000c.webp?s=3001865213b4fcddbb60ec695613774b264159ef\"\n    ],\n    \"favouritesCount\": 0,\n    \"isPromoted\": false,\n    \"sellerId\": \"51744834\",\n    \"sellerIsBusiness\": false,\n    \"country\": \"fr\",\n    \"domain\": \"www.vinted.fr\",\n    \"searchQuery\": \"nike\",\n    \"position\": 2,\n    \"scrapedAt\": \"2026-10-28T09:17:25.091Z\"\n  },\n  {\n    \"id\": \"10181867077\",\n    \"url\": \"https://www.vinted.fr/items/10181867077-pantalones-de-chandal-tipo-capri-cortavientos-de-nike\",\n    \"title\": \"Pantalones de chándal tipo capri cortavientos de Nike\",\n    \"brand\": \"Nike\",\n    \"size\": \"M\",\n    \"condition\": \"Très bon état\",\n    \"conditionCode\": \"very_good\",\n    \"price\": 10,\n    \"currency\": \"EUR\",\n    \"discountedPrice\": null,\n    \"buyerProtectionFee\": 1.2,\n    \"totalPrice\": 11.2,\n    \"photoUrl\": \"https://images1.vinted.net/t/02_01b25_ZDFZFY4mKnZU4UwjzeVeEYgW/f800/5b6ec640.webp?s=92b77a8f326fe227dad3f229859cf26eb55e8a68\",\n    \"photoUrls\": [\n      \"https://images1.vinted.net/t/02_01b25_ZDFZFY4mKnZU4UwjzeVeEYgW/f800/5b6ec640.webp?s=92b77a8f326fe227dad3f229859cf26eb55e8a68\"\n    ],\n    \"favouritesCount\": 0,\n    \"isPromoted\": false,\n    \"sellerId\": \"3179115867\",\n    \"sellerIsBusiness\": false,\n    \"country\": \"fr\",\n    \"domain\": \"www.vinted.fr\",\n    \"searchQuery\": \"nike\",\n    \"position\": 3,\n    \"scrapedAt\": \"2026-10-28T09:17:25.091Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Kleinanzeigen Scraper & API: eBay Kleinanzeigen Ads & Prices",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchQueries\": [\n    \"fahrrad\"\n  ],\n  \"sellerType\": \"any\",\n  \"adType\": \"offer\",\n  \"buyNowOnly\": false,\n  \"shipping\": \"any\",\n  \"sort\": \"newest\",\n  \"maxItems\": 10,\n  \"deepSearch\": true,\n  \"includeDetails\": false,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 8,\n  \"residentialFallback\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~kleinanzeigen-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~kleinanzeigen-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Kleinanzeigen scraper and API (formerly eBay Kleinanzeigen): search German classifieds by keyword, category, city/PLZ + radius, price, seller type. One result = one ad: title, price, place, date, shop, photos, URL. Details included, no start fee. $0.20 per 1,000, lowest paid price, 27 Nov 2026.\n\n**Pricing:** pay per result ($0.20 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/kleinanzeigen-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~kleinanzeigen-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/kleinanzeigen-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"searchQueries\": [\n    \"fahrrad\"\n  ],\n  \"sellerType\": \"any\",\n  \"adType\": \"offer\",\n  \"buyNowOnly\": false,\n  \"shipping\": \"any\",\n  \"sort\": \"newest\",\n  \"maxItems\": 10,\n  \"deepSearch\": true,\n  \"includeDetails\": false,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 8,\n  \"residentialFallback\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~kleinanzeigen-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~kleinanzeigen-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Kleinanzeigen scraper and API (formerly eBay Kleinanzeigen): search German classifieds by keyword, category, city/PLZ + radius, price, seller type. One result = one ad: title, price, place, date, shop, photos, URL. Details included, no start fee. $0.20 per 1,000, lowest paid price, 27 Nov 2026.\n\n**Pricing:** pay per result ($0.20 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/kleinanzeigen-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~kleinanzeigen-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/kleinanzeigen-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": \"2866016380\",\n    \"url\": \"https://www.kleinanzeigen.de/s-anzeige/-super-angebote-gebrauchte-rennraeder-gravel-trekking-ab-500-/2866016380-217-6433\",\n    \"title\": \"✨SUPER-ANGEBOTE Gebrauchte Rennräder Gravel Trekking ab 500€\",\n    \"price\": null,\n    \"priceText\": \"VB\",\n    \"priceType\": \"negotiable\",\n    \"oldPrice\": null,\n    \"currency\": \"EUR\",\n    \"descriptionSnippet\": \"✨SUPER-ANGEBOTE bei Bicycle-REpublic: die besten Fahrräder zum besten Preis! Reduzierte Preise auf...\",\n    \"postalCode\": \"80686\",\n    \"city\": \"Laim\",\n    \"state\": null,\n    \"locationId\": \"6433\",\n    \"distanceKm\": null,\n    \"postedAt\": \"2026-10-07\",\n    \"postedText\": \"07.10.2026\",\n    \"categoryId\": \"217\",\n    \"categoryName\": \"Fahrräder & Zubehör\",\n    \"parentCategoryName\": \"Auto, Rad & Boot\",\n    \"adType\": \"offer\",\n    \"sellerType\": \"commercial\",\n    \"sellerId\": \"137467003\",\n    \"shopName\": \"Bicycle-REpublic | The land of 2nd hand bikes\",\n    \"shopUrl\": \"https://www.kleinanzeigen.de/pro/bicycle-republic\",\n    \"shippingAvailable\": true,\n    \"buyNowEnabled\": false,\n    \"tags\": [],\n    \"imageUrl\": \"https://img.kleinanzeigen.de/api/v1/prod-ads/images/05/05d1ee2b-adf7-4337-acad-667eac9f152b?rule=$_59.AUTO\",\n    \"imageUrls\": [\n      \"https://img.kleinanzeigen.de/api/v1/prod-ads/images/05/05d1ee2b-adf7-4337-acad-667eac9f152b?rule=$_59.AUTO\",\n      \"https://img.kleinanzeigen.de/api/v1/prod-ads/images/2e/2e35a65e-1953-4081-8f8f-8d42a2e828c5?rule=$_59.AUTO\",\n      \"https://img.kleinanzeigen.de/api/v1/prod-ads/images/48/48a994f0-9e38-4e1f-aa00-0642abcd4848?rule=$_59.AUTO\",\n      \"https://img.kleinanzeigen.de/api/v1/prod-ads/images/ea/ea9e884d-eea9-4f4f-b576-d1f19f42e6fb?rule=$_59.AUTO\",\n      \"https://img.kleinanzeigen.de/api/v1/prod-ads/images/5b/5bf55ff4-5bb8-4ffc-9e8f-badf720ac55b?rule=$_59.AUTO\"\n    ],\n    \"imageCount\": 5,\n    \"hasVideo\": false,\n    \"isTopAd\": true,\n    \"isHighlighted\": false,\n    \"searchQuery\": \"fahrrad\",\n    \"searchPlace\": null,\n    \"position\": 1,\n    \"scrapedAt\": \"2026-10-28T05:28:40.649Z\"\n  },\n  {\n    \"id\": \"3548768837\",\n    \"url\": \"https://www.kleinanzeigen.de/s-anzeige/husqvarna-mc2-e-bike-221km-neuwertig/3548768837-217-8306\",\n    \"title\": \"Husqvarna MC2 E-Bike, 221km, neuwertig\",\n    \"price\": 1900,\n    \"priceText\": \"1.900 €\",\n    \"priceType\": \"fixed\",\n    \"oldPrice\": 1990,\n    \"currency\": \"EUR\",\n    \"descriptionSnippet\": \"Husqvarna MC 2 E-Bike, Shimano EP 8 Motor mit 85 NM, 630 Watt Akku , erst 221 Km gelaufen....\",\n    \"postalCode\": \"79790\",\n    \"city\": \"Küssaberg\",\n    \"state\": \"Baden-Württemberg\",\n    \"locationId\": \"8306\",\n    \"distanceKm\": null,\n    \"postedAt\": \"2026-10-22\",\n    \"postedText\": \"22.10.2026\",\n    \"categoryId\": \"217\",\n    \"categoryName\": \"Fahrräder & Zubehör\",\n    \"parentCategoryName\": \"Auto, Rad & Boot\",\n    \"adType\": \"offer\",\n    \"sellerType\": \"private\",\n    \"sellerId\": null,\n    \"shopName\": null,\n    \"shopUrl\": null,\n    \"shippingAvailable\": false,\n    \"buyNowEnabled\": false,\n    \"tags\": [],\n    \"imageUrl\": \"https://img.kleinanzeigen.de/api/v1/prod-ads/images/ff/ffd304e4-7671-4e55-aad4-b660a95bdc44?rule=$_59.AUTO\",\n    \"imageUrls\": [\n      \"https://img.kleinanzeigen.de/api/v1/prod-ads/images/ff/ffd304e4-7671-4e55-aad4-b660a95bdc44?rule=$_59.AUTO\",\n      \"https://img.kleinanzeigen.de/api/v1/prod-ads/images/31/311bff60-0eca-4992-a36b-a561d1ffb37b?rule=$_59.AUTO\",\n      \"https://img.kleinanzeigen.de/api/v1/prod-ads/images/72/72af856d-60e2-41b6-a7f6-65ba95f54f4e?rule=$_59.AUTO\",\n      \"https://img.kleinanzeigen.de/api/v1/prod-ads/images/d3/d30f4c39-8dfd-4eb8-bdf6-5cddb1975b6f?rule=$_59.AUTO\",\n      \"https://img.kleinanzeigen.de/api/v1/prod-ads/images/88/885113e0-1b79-4767-955b-32bb7a09a5c4?rule=$_59.AUTO\"\n    ],\n    \"imageCount\": 10,\n    \"hasVideo\": false,\n    \"isTopAd\": true,\n    \"isHighlighted\": false,\n    \"searchQuery\": \"fahrrad\",\n    \"searchPlace\": null,\n    \"position\": 2,\n    \"scrapedAt\": \"2026-10-28T05:28:40.649Z\"\n  },\n  {\n    \"id\": \"3554461225\",\n    \"url\": \"https://www.kleinanzeigen.de/s-anzeige/rennrad-zu-verkaufen/3554461225-217-6896\",\n    \"title\": \"Rennrad zu verkaufen\",\n    \"price\": 900,\n    \"priceText\": \"900 € VB\",\n    \"priceType\": \"negotiable\",\n    \"oldPrice\": null,\n    \"currency\": \"EUR\",\n    \"descriptionSnippet\": \"Cresta Rennrad 52er Rahmen mit Campagnolo chorus Schaltung und Bremsen.Kurbel 170cm\",\n    \"postalCode\": \"96129\",\n    \"city\": \"Strullendorf\",\n    \"state\": \"Bayern\",\n    \"locationId\": \"6896\",\n    \"distanceKm\": null,\n    \"postedAt\": \"2026-10-28T05:26:00.000Z\",\n    \"postedText\": \"Heute, 06:26\",\n    \"categoryId\": \"217\",\n    \"categoryName\": \"Fahrräder & Zubehör\",\n    \"parentCategoryName\": \"Auto, Rad & Boot\",\n    \"adType\": \"offer\",\n    \"sellerType\": \"private\",\n    \"sellerId\": null,\n    \"shopName\": null,\n    \"shopUrl\": null,\n    \"shippingAvailable\": true,\n    \"buyNowEnabled\": false,\n    \"tags\": [],\n    \"imageUrl\": \"https://img.kleinanzeigen.de/api/v1/prod-ads/images/18/18a2cbff-4f28-44f7-b016-4aa1a11ea025?rule=$_59.AUTO\",\n    \"imageUrls\": [\n      \"https://img.kleinanzeigen.de/api/v1/prod-ads/images/18/18a2cbff-4f28-44f7-b016-4aa1a11ea025?rule=$_59.AUTO\",\n      \"https://img.kleinanzeigen.de/api/v1/prod-ads/images/cd/cd201174-391d-4c44-9933-891188c59ee9?rule=$_59.AUTO\",\n      \"https://img.kleinanzeigen.de/api/v1/prod-ads/images/51/51520e67-b6ad-46cb-b86c-531fadf2f537?rule=$_59.AUTO\"\n    ],\n    \"imageCount\": 3,\n    \"hasVideo\": false,\n    \"isTopAd\": false,\n    \"isHighlighted\": false,\n    \"searchQuery\": \"fahrrad\",\n    \"searchPlace\": null,\n    \"position\": 3,\n    \"scrapedAt\": \"2026-10-28T05:28:40.649Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "AutoScout24 Scraper & API - Car Listings, Prices & Dealers",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"make\": \"Volkswagen\",\n  \"model\": \"Golf\",\n  \"countries\": [\n    \"DE\"\n  ],\n  \"vehicleType\": \"car\",\n  \"sellerType\": \"any\",\n  \"sort\": \"relevance\",\n  \"includeSponsored\": true,\n  \"includeDetails\": false,\n  \"deepSearch\": true,\n  \"maxItemsPerSearch\": 10,\n  \"maxItems\": 10,\n  \"maxConcurrency\": 4,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~autoscout24-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~autoscout24-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "AutoScout24 scraper and API: car listings from DE, AT, BE, ES, FR, IT, LU and NL by make, model, filters or search URL. One row per listing: title, year, km, fuel, gearbox, power, price with AutoScout24's price rating, dealer and phone, URL. Daily new-listing feeds. $0.19 per 1,000, no start fee.\n\n**Pricing:** pay per result ($0.19 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/autoscout24-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~autoscout24-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/autoscout24-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"make\": \"Volkswagen\",\n  \"model\": \"Golf\",\n  \"countries\": [\n    \"DE\"\n  ],\n  \"vehicleType\": \"car\",\n  \"sellerType\": \"any\",\n  \"sort\": \"relevance\",\n  \"includeSponsored\": true,\n  \"includeDetails\": false,\n  \"deepSearch\": true,\n  \"maxItemsPerSearch\": 10,\n  \"maxItems\": 10,\n  \"maxConcurrency\": 4,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~autoscout24-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~autoscout24-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "AutoScout24 scraper and API: car listings from DE, AT, BE, ES, FR, IT, LU and NL by make, model, filters or search URL. One row per listing: title, year, km, fuel, gearbox, power, price with AutoScout24's price rating, dealer and phone, URL. Daily new-listing feeds. $0.19 per 1,000, no start fee.\n\n**Pricing:** pay per result ($0.19 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/autoscout24-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~autoscout24-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/autoscout24-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": \"13010eb9-e935-4914-951d-1465a7d134e8\",\n    \"title\": \"BMW 320\",\n    \"version\": \"i touring *STHZ*SPORT*XENON*NAVI*LEDER*\",\n    \"subtitle\": null,\n    \"make\": \"BMW\",\n    \"model\": \"320\",\n    \"modelGroup\": \"3 Series\",\n    \"variant\": \"Touring\",\n    \"engine\": \"320i\",\n    \"vehicleType\": \"Car\",\n    \"offerType\": \"used\",\n    \"isNew\": false,\n    \"firstRegistration\": \"2005-01\",\n    \"mileageKm\": 336100,\n    \"fuel\": \"Gasoline\",\n    \"fuelCode\": \"b\",\n    \"transmission\": \"Manual\",\n    \"powerKw\": 125,\n    \"powerHp\": 170,\n    \"engineDisplacementCcm\": 2.171,\n    \"fuelConsumption\": null,\n    \"co2Emission\": null,\n    \"price\": 799,\n    \"currency\": \"EUR\",\n    \"priceText\": \"€ 799\",\n    \"priceRating\": null,\n    \"isVatDeductible\": false,\n    \"previousPrice\": null,\n    \"isSuperDeal\": false,\n    \"isDamaged\": false,\n    \"availableNow\": true,\n    \"availableFrom\": null,\n    \"country\": \"DE\",\n    \"zip\": \"85276\",\n    \"city\": \"Pfaffenhofen an der Ilm\",\n    \"street\": \"Lebzelterstr. 7\",\n    \"sellerType\": \"Dealer\",\n    \"sellerName\": \"MYAUTOCENTER OHG\",\n    \"sellerId\": \"24363553\",\n    \"sellerContactName\": \"ein Anruf zu Ihrem Traumwagen\",\n    \"sellerPhones\": [\n      \"+49 (0)844 - 1797960200\",\n      \"+49 (0)8441 - 879460\"\n    ],\n    \"sellerRating\": 4.5,\n    \"sellerRatingsCount\": 255,\n    \"sellerPage\": \"https://www.autoscout24.com/dealerinfo/myautocenter-ohg?atype=C\",\n    \"sellerLogo\": \"https://prod.pictures.autoscout24.net/dealer-info/24363553-original-cb542f07-f0ec-462c-ab90-a8bf26b13394.png/resize/100x50%3E/quality/90\",\n    \"isSponsored\": false,\n    \"adTier\": \"T50\",\n    \"leadsRange\": \"Zero\",\n    \"images\": [\n      \"https://prod.pictures.autoscout24.net/listing-images/13010eb9-e935-4914-951d-1465a7d134e8_88b11556-24b7-4f75-ae56-60462c2a7e64.jpg/250x188.webp\",\n      \"https://prod.pictures.autoscout24.net/listing-images/13010eb9-e935-4914-951d-1465a7d134e8_df551a69-cbc0-41e8-82dd-5d40c8839758.jpg/250x188.webp\",\n      \"https://prod.pictures.autoscout24.net/listing-images/13010eb9-e935-4914-951d-1465a7d134e8_62386687-b13f-42c0-9a35-4a3b4332f804.jpg/250x188.webp\",\n      \"https://prod.pictures.autoscout24.net/listing-images/13010eb9-e935-4914-951d-1465a7d134e8_658dc7f1-6156-4869-9555-60f8ffe48a81.jpg/250x188.webp\",\n      \"https://prod.pictures.autoscout24.net/listing-images/13010eb9-e935-4914-951d-1465a7d134e8_ff06c565-e5df-4d82-b0d3-de2e24ef3e92.jpg/250x188.webp\"\n    ],\n    \"imageCount\": 50,\n    \"url\": \"https://www.autoscout24.com/offers/bmw-320-i-touring-sthz-sport-xenon-navi-leder-gasoline-black-cat_ma13mo1641-13010eb9-e935-4914-951d-1465a7d134e8\",\n    \"sourceSearch\": \"all cars, DE\",\n    \"page\": 1,\n    \"position\": 1,\n    \"scrapedAt\": \"2026-10-21T18:10:24.172Z\"\n  },\n  {\n    \"id\": \"b1e72abd-7cd3-44c3-aa72-510f0482035c\",\n    \"title\": \"BMW 120\",\n    \"version\": \"d Lim. Shadow Line Leder Navi Temp SHZ\",\n    \"subtitle\": null,\n    \"make\": \"BMW\",\n    \"model\": \"120\",\n    \"modelGroup\": \"1 Series\",\n    \"variant\": \"Hatchback 3-Door\",\n    \"engine\": \"120d\",\n    \"vehicleType\": \"Car\",\n    \"offerType\": \"used\",\n    \"isNew\": false,\n    \"firstRegistration\": \"2008-02\",\n    \"mileageKm\": 388450,\n    \"fuel\": \"Diesel\",\n    \"fuelCode\": \"d\",\n    \"transmission\": \"Automatic\",\n    \"powerKw\": 130,\n    \"powerHp\": 177,\n    \"engineDisplacementCcm\": 1.995,\n    \"fuelConsumption\": null,\n    \"co2Emission\": null,\n    \"price\": 1999,\n    \"currency\": \"EUR\",\n    \"priceText\": \"€ 1,999\",\n    \"priceRating\": \"super price\",\n    \"isVatDeductible\": false,\n    \"previousPrice\": null,\n    \"isSuperDeal\": false,\n    \"isDamaged\": false,\n    \"availableNow\": true,\n    \"availableFrom\": null,\n    \"country\": \"DE\",\n    \"zip\": \"84030\",\n    \"city\": \"Landshut\",\n    \"street\": \"Waldkirchener Straße 9\",\n    \"sellerType\": \"Dealer\",\n    \"sellerName\": \"Autopark Alam GmbH\",\n    \"sellerId\": \"18353356\",\n    \"sellerContactName\": \"Elias Alam\",\n    \"sellerPhones\": [\n      \"+49 (0)871 - 20659709\",\n      \"+49 (0)871 - 14354200\",\n      \"+49 (0)871 - 14354200\"\n    ],\n    \"sellerRating\": 5,\n    \"sellerRatingsCount\": 446,\n    \"sellerPage\": \"https://www.autoscout24.com/dealerinfo/autopark-alam-gmbh?atype=C\",\n    \"sellerLogo\": \"https://prod.pictures.autoscout24.net/dealer-info/18353356-original-08ee3d91-b3c8-4031-a2f6-0be18024d17f/resize/100x50%3E/quality/90\",\n    \"isSponsored\": false,\n    \"adTier\": \"T50\",\n    \"leadsRange\": \"Some\",\n    \"images\": [\n      \"https://prod.pictures.autoscout24.net/listing-images/b1e72abd-7cd3-44c3-aa72-510f0482035c_cb6e5cf8-4280-435a-9c60-5003d5260a00.jpg/250x188.webp\",\n      \"https://prod.pictures.autoscout24.net/listing-images/b1e72abd-7cd3-44c3-aa72-510f0482035c_b7a78b32-0d27-491d-a17b-fe4665263b11.jpg/250x188.webp\",\n      \"https://prod.pictures.autoscout24.net/listing-images/b1e72abd-7cd3-44c3-aa72-510f0482035c_8fa68df4-d914-47b2-bb8b-fbaf2fa55375.jpg/250x188.webp\",\n      \"https://prod.pictures.autoscout24.net/listing-images/b1e72abd-7cd3-44c3-aa72-510f0482035c_f0ad0b19-5a95-418a-bfa9-cd82edfc1b2c.jpg/250x188.webp\",\n      \"https://prod.pictures.autoscout24.net/listing-images/b1e72abd-7cd3-44c3-aa72-510f0482035c_5a692fe3-a885-479a-bd15-815537d30e88.jpg/250x188.webp\"\n    ],\n    \"imageCount\": 37,\n    \"url\": \"https://www.autoscout24.com/offers/bmw-120-d-lim-shadow-line-leder-navi-temp-shz-diesel-white-cat_ma13mo18482-b1e72abd-7cd3-44c3-aa72-510f0482035c\",\n    \"sourceSearch\": \"all cars, DE\",\n    \"page\": 1,\n    \"position\": 2,\n    \"scrapedAt\": \"2026-10-21T18:10:24.172Z\"\n  },\n  {\n    \"id\": \"f2c6357e-96cc-4d52-9239-3660ce8775a1\",\n    \"title\": \"Jaguar XE\",\n    \"version\": \"XE Diesel 20d Aut. Prestige\",\n    \"subtitle\": null,\n    \"make\": \"Jaguar\",\n    \"model\": \"XE\",\n    \"modelGroup\": \"XE\",\n    \"variant\": null,\n    \"engine\": null,\n    \"vehicleType\": \"Car\",\n    \"offerType\": \"used\",\n    \"isNew\": false,\n    \"firstRegistration\": \"2018-12\",\n    \"mileageKm\": 152000,\n    \"fuel\": \"Diesel\",\n    \"fuelCode\": \"d\",\n    \"transmission\": \"Automatic\",\n    \"powerKw\": 132,\n    \"powerHp\": 179,\n    \"engineDisplacementCcm\": 1.999,\n    \"fuelConsumption\": null,\n    \"co2Emission\": null,\n    \"price\": 6890,\n    \"currency\": \"EUR\",\n    \"priceText\": \"€ 6,890\",\n    \"priceRating\": null,\n    \"isVatDeductible\": false,\n    \"previousPrice\": null,\n    \"isSuperDeal\": false,\n    \"isDamaged\": false,\n    \"availableNow\": true,\n    \"availableFrom\": null,\n    \"country\": \"DE\",\n    \"zip\": \"46238\",\n    \"city\": \"Bottrop\",\n    \"street\": \"An der Knippenburg 108\",\n    \"sellerType\": \"Dealer\",\n    \"sellerName\": \"DriveX\",\n    \"sellerId\": \"61701398\",\n    \"sellerContactName\": \"Hassan Haidar\",\n    \"sellerPhones\": [\n      \"+49 (0)204 - 17230739\",\n      \"+49 (0)155 - 67439668\",\n      \"+49 (0)155 - 67439668\"\n    ],\n    \"sellerRating\": 5,\n    \"sellerRatingsCount\": 7,\n    \"sellerPage\": \"https://www.autoscout24.com/dealerinfo/drivex?atype=C\",\n    \"sellerLogo\": \"https://prod.pictures.autoscout24.net/dealer-info/61701398-original-6d3e4e37-a1b8-4d03-9d81-528ee0699e79.jpg/resize/100x50%3E/quality/90\",\n    \"isSponsored\": false,\n    \"adTier\": \"T10\",\n    \"leadsRange\": \"Zero\",\n    \"images\": [\n      \"https://prod.pictures.autoscout24.net/listing-images/f2c6357e-96cc-4d52-9239-3660ce8775a1_6c569cc8-05f9-46f1-999d-d1c94e908ace.jpg/250x188.webp\",\n      \"https://prod.pictures.autoscout24.net/listing-images/f2c6357e-96cc-4d52-9239-3660ce8775a1_8100e7c4-4321-45d4-8aa7-c1e25e010933.jpg/250x188.webp\",\n      \"https://prod.pictures.autoscout24.net/listing-images/f2c6357e-96cc-4d52-9239-3660ce8775a1_7ecfbf77-7f16-4d49-88d2-5227e71bfc4d.jpg/250x188.webp\",\n      \"https://prod.pictures.autoscout24.net/listing-images/f2c6357e-96cc-4d52-9239-3660ce8775a1_90d00419-b7f7-4825-a88a-4829f44b7c9c.jpg/250x188.webp\",\n      \"https://prod.pictures.autoscout24.net/listing-images/f2c6357e-96cc-4d52-9239-3660ce8775a1_9bfcca98-c668-4752-b076-407aeba367bc.jpg/250x188.webp\"\n    ],\n    \"imageCount\": 28,\n    \"url\": \"https://www.autoscout24.com/offers/jaguar-xe-xe-diesel-20d-aut-prestige-diesel-black-cat_ma37mo21078-f2c6357e-96cc-4d52-9239-3660ce8775a1\",\n    \"sourceSearch\": \"all cars, DE\",\n    \"page\": 1,\n    \"position\": 3,\n    \"scrapedAt\": \"2026-10-21T18:10:24.172Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Bazos Scraper - Bazos.cz, .sk, .pl, .at Listings & Prices",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"countries\": [\n    \"cz\"\n  ],\n  \"sections\": [\n    \"mobil/apple\"\n  ],\n  \"adType\": \"offer\",\n  \"skipPromoted\": false,\n  \"maxItems\": 10,\n  \"maxPagesPerSource\": 10,\n  \"includeDetails\": false,\n  \"maxConcurrency\": 3,\n  \"maxRequestRetries\": 6\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~bazos-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~bazos-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Bazos scraper for bazos.cz, bazos.sk, bazos.pl and bazos.at: newest second-hand listings by section or sub-category, filtered by keywords, price, place and date. One row per ad: title, price, condition, place, postcode, date, views, photos, URL. Scheduled new-ad alerts. No login. $0.30 per 1,000.\n\n**Pricing:** pay per result ($0.30 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/bazos-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~bazos-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/bazos-scraper"
+      },
+      "response": []
+    },
+    {
+      "name": "Craigslist Scraper & API - Listings, Prices, Cars, Housing",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchQueries\": [\n    \"bike\"\n  ],\n  \"areas\": [\n    \"sfbay\"\n  ],\n  \"hasImage\": false,\n  \"postedToday\": false,\n  \"searchTitlesOnly\": false,\n  \"bundleDuplicates\": false,\n  \"sellerType\": \"any\",\n  \"sort\": \"newest\",\n  \"maxResults\": 10,\n  \"deepSearch\": true,\n  \"includeDetails\": false,\n  \"includeNearbyAreas\": false,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 8\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~craigslist-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~craigslist-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Craigslist scraper and API for any Craigslist site (US, CA, UK, worldwide): keywords, areas, categories, price, ZIP + radius or search URLs, past the 10,000 cap. One row per listing: title, price, place, date, photos, URL; details included. New-listing alerts. $0.35 per 1,000, no start fee.\n\n**Pricing:** pay per result ($0.35 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/craigslist-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~craigslist-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/craigslist-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"searchQueries\": [\n    \"bike\"\n  ],\n  \"areas\": [\n    \"sfbay\"\n  ],\n  \"hasImage\": false,\n  \"postedToday\": false,\n  \"searchTitlesOnly\": false,\n  \"bundleDuplicates\": false,\n  \"sellerType\": \"any\",\n  \"sort\": \"newest\",\n  \"maxResults\": 10,\n  \"deepSearch\": true,\n  \"includeDetails\": false,\n  \"includeNearbyAreas\": false,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 8\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~craigslist-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~craigslist-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Craigslist scraper and API for any Craigslist site (US, CA, UK, worldwide): keywords, areas, categories, price, ZIP + radius or search URLs, past the 10,000 cap. One row per listing: title, price, place, date, photos, URL; details included. New-listing alerts. $0.35 per 1,000, no start fee.\n\n**Pricing:** pay per result ($0.35 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/craigslist-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~craigslist-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/craigslist-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": \"7945555761\",\n    \"url\": \"https://www.craigslist.org/view/d/san-jose-shimano-dura-ace-fc-r9200/oL1HBzLT5wnuaD5dh5cExu\",\n    \"postingUrl\": \"https://sfbay.craigslist.org/sby/bop/d/san-jose-shimano-dura-ace-fc-r9200/7945555761.html\",\n    \"uuid\": \"oL1HBzLT5wnuaD5dh5cExu\",\n    \"title\": \"Shimano Dura-Ace FC-R9200 Crankset 165MM 52/36\",\n    \"price\": 525,\n    \"priceText\": \"$525\",\n    \"currency\": \"USD\",\n    \"categoryId\": 197,\n    \"category\": \"bop\",\n    \"categoryName\": \"bicycle parts - by owner\",\n    \"area\": \"sfbay\",\n    \"areaName\": \"SF bay area\",\n    \"subarea\": \"sby\",\n    \"subareaName\": \"south bay area\",\n    \"location\": \"san jose north\",\n    \"neighborhood\": \"san jose north\",\n    \"country\": \"US\",\n    \"latitude\": 37.4,\n    \"longitude\": -121.86,\n    \"distanceMiles\": null,\n    \"postedAt\": \"2026-10-20T00:28:29.000Z\",\n    \"imageUrl\": \"https://images.craigslist.org/00101_byIGVMeS4UP_0CI0t2_600x450.jpg\",\n    \"imageUrls\": [\n      \"https://images.craigslist.org/00101_byIGVMeS4UP_0CI0t2_1200x900.jpg\",\n      \"https://images.craigslist.org/01414_lD1uEDeTqlL_0lM0t2_1200x900.jpg\",\n      \"https://images.craigslist.org/00G0G_jFxcRlfHMYS_0CI0t2_1200x900.jpg\",\n      \"https://images.craigslist.org/01111_6EOT65ZXvQm_0CI0t2_1200x900.jpg\",\n      \"https://images.craigslist.org/00A0A_iaRiz64E2OI_0CI0t2_1200x900.jpg\"\n    ],\n    \"imageCount\": 9,\n    \"bedrooms\": null,\n    \"sqft\": null,\n    \"odometer\": null,\n    \"salary\": null,\n    \"jobTitle\": null,\n    \"company\": null,\n    \"eventDates\": null,\n    \"duplicateCount\": null,\n    \"isNearbyArea\": false,\n    \"searchQuery\": \"bike\",\n    \"searchArea\": \"sfbay\",\n    \"searchUrl\": \"https://sfbay.craigslist.org/search/sss?query=bike&sort=date\",\n    \"position\": 1,\n    \"scrapedAt\": \"2026-10-20T00:30:35.137Z\"\n  },\n  {\n    \"id\": \"7955635439\",\n    \"url\": \"https://www.craigslist.org/view/d/san-jose-rent-scicon-bike-travel-case/f7eg72xmCh1JAekWxf7u7r\",\n    \"postingUrl\": \"https://sfbay.craigslist.org/sby/bik/d/san-jose-rent-scicon-bike-travel-case/7955635439.html\",\n    \"uuid\": \"f7eg72xmCh1JAekWxf7u7r\",\n    \"title\": \"Rent Scicon Bike Travel Case\",\n    \"price\": 50,\n    \"priceText\": \"$50\",\n    \"currency\": \"USD\",\n    \"categoryId\": 68,\n    \"category\": \"bik\",\n    \"categoryName\": \"bicycles - by owner\",\n    \"area\": \"sfbay\",\n    \"areaName\": \"SF bay area\",\n    \"subarea\": \"sby\",\n    \"subareaName\": \"south bay area\",\n    \"location\": \"san jose north\",\n    \"neighborhood\": \"san jose north\",\n    \"country\": \"US\",\n    \"latitude\": 37.4,\n    \"longitude\": -121.86,\n    \"distanceMiles\": null,\n    \"postedAt\": \"2026-10-20T00:28:25.000Z\",\n    \"imageUrl\": \"https://images.craigslist.org/00I0I_eRsBHNnkzAO_0jm0jm_600x450.jpg\",\n    \"imageUrls\": [\n      \"https://images.craigslist.org/00I0I_eRsBHNnkzAO_0jm0jm_1200x900.jpg\",\n      \"https://images.craigslist.org/00L0L_65Gm2g5Hsdl_0g80g8_1200x900.jpg\",\n      \"https://images.craigslist.org/00i0i_i03G3lZan1O_0lM0t2_1200x900.jpg\",\n      \"https://images.craigslist.org/00C0C_cUE5AEsZyK7_0CI0t2_1200x900.jpg\",\n      \"https://images.craigslist.org/00000_B8IQAlbQnG_0CI0t2_1200x900.jpg\"\n    ],\n    \"imageCount\": 8,\n    \"bedrooms\": null,\n    \"sqft\": null,\n    \"odometer\": null,\n    \"salary\": null,\n    \"jobTitle\": null,\n    \"company\": null,\n    \"eventDates\": null,\n    \"duplicateCount\": null,\n    \"isNearbyArea\": false,\n    \"searchQuery\": \"bike\",\n    \"searchArea\": \"sfbay\",\n    \"searchUrl\": \"https://sfbay.craigslist.org/search/sss?query=bike&sort=date\",\n    \"position\": 2,\n    \"scrapedAt\": \"2026-10-20T00:30:35.137Z\"\n  },\n  {\n    \"id\": \"7962306537\",\n    \"url\": \"https://www.craigslist.org/view/d/saratoga-specialized-mountain-bice-m4/5s2KE1YXiuWy6FK2rYjMoA\",\n    \"postingUrl\": \"https://sfbay.craigslist.org/sby/bik/d/saratoga-specialized-mountain-bice-m4/7962306537.html\",\n    \"uuid\": \"5s2KE1YXiuWy6FK2rYjMoA\",\n    \"title\": \"Specialized mountain bice M4\",\n    \"price\": 200,\n    \"priceText\": \"$200\",\n    \"currency\": \"USD\",\n    \"categoryId\": 68,\n    \"category\": \"bik\",\n    \"categoryName\": \"bicycles - by owner\",\n    \"area\": \"sfbay\",\n    \"areaName\": \"SF bay area\",\n    \"subarea\": \"sby\",\n    \"subareaName\": \"south bay area\",\n    \"location\": \"Saratoga\",\n    \"neighborhood\": null,\n    \"country\": \"US\",\n    \"latitude\": 37.26,\n    \"longitude\": -122.01,\n    \"distanceMiles\": null,\n    \"postedAt\": \"2026-10-20T00:27:52.000Z\",\n    \"imageUrl\": \"https://images.craigslist.org/01515_lxY2un4sBEJ_0CI0t1_600x450.jpg\",\n    \"imageUrls\": [\n      \"https://images.craigslist.org/01515_lxY2un4sBEJ_0CI0t1_1200x900.jpg\",\n      \"https://images.craigslist.org/00V0V_iFAAZHK7pgz_0CI0t1_1200x900.jpg\",\n      \"https://images.craigslist.org/00f0f_lpPK7Ex8lfe_0t10CI_1200x900.jpg\",\n      \"https://images.craigslist.org/00f0f_dJtEL6zysHP_0CI0t1_1200x900.jpg\",\n      \"https://images.craigslist.org/00t0t_fkWHFUH6Vuf_0CI0t1_1200x900.jpg\"\n    ],\n    \"imageCount\": 23,\n    \"bedrooms\": null,\n    \"sqft\": null,\n    \"odometer\": null,\n    \"salary\": null,\n    \"jobTitle\": null,\n    \"company\": null,\n    \"eventDates\": null,\n    \"duplicateCount\": null,\n    \"isNearbyArea\": false,\n    \"searchQuery\": \"bike\",\n    \"searchArea\": \"sfbay\",\n    \"searchUrl\": \"https://sfbay.craigslist.org/search/sss?query=bike&sort=date\",\n    \"position\": 3,\n    \"scrapedAt\": \"2026-10-20T00:30:35.137Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "OLX Scraper & API - Romania, Portugal, Bulgaria, Ukraine Ads",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchQueries\": [\n    \"iphone\"\n  ],\n  \"countries\": [\n    \"ro\"\n  ],\n  \"sellerType\": \"any\",\n  \"sortBy\": \"relevance\",\n  \"skipPromoted\": false,\n  \"maxItems\": 10,\n  \"maxPagesPerSearch\": 10,\n  \"maxConcurrency\": 3,\n  \"maxRequestRetries\": 6\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~olx-classifieds-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~olx-classifieds-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "OLX.ro, OLX.pt, OLX.bg and OLX.ua scraper and API (Romania, Portugal, Bulgaria, Ukraine): search by keyword, category, city, URL, filter by price, seller and date. One row per ad: title, full description, price, condition, private or business, attributes, city, posted time, photos. $0.40 per 1,000.\n\n**Pricing:** pay per result ($0.40 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/olx-classifieds-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~olx-classifieds-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/olx-classifieds-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"searchQueries\": [\n    \"iphone\"\n  ],\n  \"countries\": [\n    \"ro\"\n  ],\n  \"sellerType\": \"any\",\n  \"sortBy\": \"relevance\",\n  \"skipPromoted\": false,\n  \"maxItems\": 10,\n  \"maxPagesPerSearch\": 10,\n  \"maxConcurrency\": 3,\n  \"maxRequestRetries\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~olx-classifieds-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~olx-classifieds-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "OLX.ro, OLX.pt, OLX.bg and OLX.ua scraper and API (Romania, Portugal, Bulgaria, Ukraine): search by keyword, category, city, URL, filter by price, seller and date. One row per ad: title, full description, price, condition, private or business, attributes, city, posted time, photos. $0.40 per 1,000.\n\n**Pricing:** pay per result ($0.40 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/olx-classifieds-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~olx-classifieds-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/olx-classifieds-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": \"286504482\",\n    \"url\": \"https://www.olx.ro/d/oferta/ispotmobile-ro-iphone-14-128gb-garantie-2-ani-IDjo8U2.html\",\n    \"title\": \"ispotmobile.ro  iPhone 14 128GB Garanție 2 ani\",\n    \"description\": \"iSPOT MOBILE® – MAGAZIN TELEFOANE SECOND HAND - www.ispotmobile.ro\\n iPhone 14 – 128GB – mai multe culori disponibile\\n• Stare foarte bună de funcționare\\n• Verificat și testat complet\\n• Deblocat în orice rețea\\n• Gata de utilizare\\n\\n-\\n\\nBUCĂȚI DISPONIBILE\\n\\n-\\n\\n• Starlight – baterie 86% – grad uzură A – r...\",\n    \"price\": 1799,\n    \"currency\": \"RON\",\n    \"priceText\": \"1 799 lei\",\n    \"negotiable\": false,\n    \"isFree\": false,\n    \"isExchange\": false,\n    \"condition\": \"Utilizat\",\n    \"conditionCode\": \"used\",\n    \"sellerType\": \"business\",\n    \"attributes\": {\n      \"Model\": \"iPhone 14\",\n      \"Garantie\": \"garantie\",\n      \"Stare\": \"Utilizat\"\n    },\n    \"categoryId\": \"948\",\n    \"categoryName\": \"iPhone\",\n    \"categoryPath\": \"Electronice si electrocasnice > Telefoane > iPhone\",\n    \"categoryType\": \"electronics\",\n    \"city\": \"Bistrita\",\n    \"district\": null,\n    \"region\": \"Bistrita-Nasaud\",\n    \"country\": \"Romania\",\n    \"latitude\": 47.13,\n    \"longitude\": 24.5,\n    \"postedAt\": \"2025-04-29T19:43:19+03:00\",\n    \"refreshedAt\": \"2026-11-14T10:52:21+02:00\",\n    \"validUntil\": \"2026-12-08T21:44:40+02:00\",\n    \"isPromoted\": true,\n    \"isHighlighted\": true,\n    \"isUrgent\": false,\n    \"courierDelivery\": true,\n    \"isJob\": false,\n    \"salary\": null,\n    \"imageUrl\": \"https://frankfurt.apollo.olxcdn.com:443/v1/files/qs28zsjem53i2-RO/image;s=1000x1000\",\n    \"imageUrls\": [\n      \"https://frankfurt.apollo.olxcdn.com:443/v1/files/qs28zsjem53i2-RO/image;s=1000x1000\",\n      \"https://frankfurt.apollo.olxcdn.com:443/v1/files/u2w2ap67puk23-RO/image;s=1000x1000\"\n    ],\n    \"imageCount\": 2,\n    \"site\": \"olx.ro\",\n    \"searchQuery\": \"iphone\",\n    \"searchCategory\": null,\n    \"searchLocation\": null,\n    \"source\": \"\\\"iphone\\\" on olx.ro\",\n    \"position\": 1,\n    \"scrapedAt\": \"2026-11-16T18:34:41.371Z\"\n  },\n  {\n    \"id\": \"294219422\",\n    \"url\": \"https://www.olx.ro/d/oferta/iphone-18-pro-max-256gb-garantie-2-ani-seria9-ro-IDjUwUy.html\",\n    \"title\": \"Iphone 18 Pro Max 256gb / Garantie 2 Ani / Seria9.ro\",\n    \"description\": \"Vezi dacă mai e disponibil pe seria9.ro\\n\\n- iPhone 18 Pro Max / Stare NOU / 256gb / de la 8300 lei\\n———————————————————————\\n- iPhone 18Pro Max / Stare NOU / 512gb / de la 9300 lei\\n———————————————————————\\n- iPhone 18Pro Max / Stare NOU / 1TB / de la 11800 lei\\n———————————————————————\\n-  iPhone 18Pro Max...\",\n    \"price\": 8299.99,\n    \"currency\": \"RON\",\n    \"priceText\": \"8 299,99 lei\",\n    \"negotiable\": false,\n    \"isFree\": false,\n    \"isExchange\": false,\n    \"condition\": \"Nou\",\n    \"conditionCode\": \"new\",\n    \"sellerType\": \"business\",\n    \"attributes\": {\n      \"Model\": \"iPhone 18 Pro Max\",\n      \"Garantie\": \"garantie\",\n      \"Stare\": \"Nou\"\n    },\n    \"categoryId\": \"948\",\n    \"categoryName\": \"iPhone\",\n    \"categoryPath\": \"Electronice si electrocasnice > Telefoane > iPhone\",\n    \"categoryType\": \"electronics\",\n    \"city\": \"Timisoara\",\n    \"district\": null,\n    \"region\": \"Timis\",\n    \"country\": \"Romania\",\n    \"latitude\": 45.75,\n    \"longitude\": 21.23,\n    \"postedAt\": \"2025-10-16T14:16:34+03:00\",\n    \"refreshedAt\": \"2026-11-15T16:38:22+02:00\",\n    \"validUntil\": \"2026-12-13T11:17:29+02:00\",\n    \"isPromoted\": true,\n    \"isHighlighted\": true,\n    \"isUrgent\": false,\n    \"courierDelivery\": false,\n    \"isJob\": false,\n    \"salary\": null,\n    \"imageUrl\": \"https://frankfurt.apollo.olxcdn.com:443/v1/files/2x5m0nlsgvus-RO/image;s=1000x1000\",\n    \"imageUrls\": [\n      \"https://frankfurt.apollo.olxcdn.com:443/v1/files/2x5m0nlsgvus-RO/image;s=1000x1000\"\n    ],\n    \"imageCount\": 1,\n    \"site\": \"olx.ro\",\n    \"searchQuery\": \"iphone\",\n    \"searchCategory\": null,\n    \"searchLocation\": null,\n    \"source\": \"\\\"iphone\\\" on olx.ro\",\n    \"position\": 2,\n    \"scrapedAt\": \"2026-11-16T18:34:41.371Z\"\n  },\n  {\n    \"id\": \"294215946\",\n    \"url\": \"https://www.olx.ro/d/oferta/iphone-16-pro-128gb-natural-titanium-baterie99-garantie-12-luni-atsgsm-ro-IDjUw0u.html\",\n    \"title\": \"iPhone 16 Pro 128Gb Natural titanium/Baterie99%/Garantie 12 luni @atsgsm.ro\",\n    \"description\": \"** IPHONE 16 PRO 128GB NATURAL TITANIUM **\\n\\nComenzile se plasează pe atsgsm.ro\\n\\nID08743\\n\\nTelefonul este in stare excelenta\\n\\nViața bateriei 99%/162 încărcări\\n\\nLIBER RETEA,Suporta orice cartela sim si actualizare de soft,fara risc de blocare sau restricționare!\\n\\nTelefoanele beneficiaza de garantie 12 ...\",\n    \"price\": 3500,\n    \"currency\": \"RON\",\n    \"priceText\": \"3 500 lei\",\n    \"negotiable\": false,\n    \"isFree\": false,\n    \"isExchange\": false,\n    \"condition\": \"Utilizat\",\n    \"conditionCode\": \"used\",\n    \"sellerType\": \"business\",\n    \"attributes\": {\n      \"Model\": \"iPhone 16 Pro\",\n      \"Garantie\": \"garantie\",\n      \"Stare\": \"Utilizat\"\n    },\n    \"categoryId\": \"948\",\n    \"categoryName\": \"iPhone\",\n    \"categoryPath\": \"Electronice si electrocasnice > Telefoane > iPhone\",\n    \"categoryType\": \"electronics\",\n    \"city\": \"Oradea\",\n    \"district\": null,\n    \"region\": \"Bihor\",\n    \"country\": \"Romania\",\n    \"latitude\": 47.05,\n    \"longitude\": 21.92,\n    \"postedAt\": \"2025-10-16T13:10:03+03:00\",\n    \"refreshedAt\": \"2026-11-14T16:26:03+02:00\",\n    \"validUntil\": \"2026-12-10T12:10:04+02:00\",\n    \"isPromoted\": true,\n    \"isHighlighted\": true,\n    \"isUrgent\": false,\n    \"courierDelivery\": true,\n    \"isJob\": false,\n    \"salary\": null,\n    \"imageUrl\": \"https://frankfurt.apollo.olxcdn.com:443/v1/files/y9w2kerks46v3-RO/image;s=1000x1000\",\n    \"imageUrls\": [\n      \"https://frankfurt.apollo.olxcdn.com:443/v1/files/y9w2kerks46v3-RO/image;s=1000x1000\",\n      \"https://frankfurt.apollo.olxcdn.com:443/v1/files/pb2ecu9snwyv3-RO/image;s=1000x1000\",\n      \"https://frankfurt.apollo.olxcdn.com:443/v1/files/jtx5b9pdomji2-RO/image;s=1000x1000\",\n      \"https://frankfurt.apollo.olxcdn.com:443/v1/files/rzu8b32z21761-RO/image;s=1000x1000\",\n      \"https://frankfurt.apollo.olxcdn.com:443/v1/files/n86skvnyock33-RO/image;s=1000x1000\"\n    ],\n    \"imageCount\": 6,\n    \"site\": \"olx.ro\",\n    \"searchQuery\": \"iphone\",\n    \"searchCategory\": null,\n    \"searchLocation\": null,\n    \"source\": \"\\\"iphone\\\" on olx.ro\",\n    \"position\": 3,\n    \"scrapedAt\": \"2026-11-16T18:34:41.371Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Kijiji Scraper & API - Canada Classifieds, Prices, Cars",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchQueries\": [\n    \"bike\"\n  ],\n  \"sellerType\": \"any\",\n  \"skipTopAds\": false,\n  \"maxItems\": 10,\n  \"maxPagesPerSearch\": 10,\n  \"includeDetails\": false,\n  \"maxConcurrency\": 3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~kijiji-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~kijiji-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Kijiji.ca scraper and API: search Canadian classifieds by keyword, category, province or city, or paste URLs; filter by price, condition, seller type and date. One row per ad: title, price, condition, city, posted time, photos, URL; car make / year / km. Scheduled new-ad alerts. $0.50 per 1,000.\n\n**Pricing:** pay per result ($0.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/kijiji-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~kijiji-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/kijiji-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"searchQueries\": [\n    \"bike\"\n  ],\n  \"sellerType\": \"any\",\n  \"skipTopAds\": false,\n  \"maxItems\": 10,\n  \"maxPagesPerSearch\": 10,\n  \"includeDetails\": false,\n  \"maxConcurrency\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~kijiji-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~kijiji-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Kijiji.ca scraper and API: search Canadian classifieds by keyword, category, province or city, or paste URLs; filter by price, condition, seller type and date. One row per ad: title, price, condition, city, posted time, photos, URL; car make / year / km. Scheduled new-ad alerts. $0.50 per 1,000.\n\n**Pricing:** pay per result ($0.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/kijiji-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~kijiji-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/kijiji-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": \"1746135946\",\n    \"url\": \"https://www.kijiji.ca/v-cell-phone/cranbrook/iphone-13-promax-128gb/1746135946\",\n    \"title\": \"iPhone 13 ProMax 128GB\",\n    \"descriptionSnippet\": \"No cracks or chips, just upgraded\",\n    \"price\": 400,\n    \"originalPrice\": null,\n    \"priceType\": \"fixed\",\n    \"priceDrop\": false,\n    \"currency\": \"CAD\",\n    \"condition\": null,\n    \"conditionCode\": null,\n    \"sellerType\": \"private\",\n    \"fulfillment\": null,\n    \"payment\": null,\n    \"vehicleMake\": null,\n    \"vehicleModel\": null,\n    \"vehicleYear\": null,\n    \"mileageKm\": null,\n    \"attributes\": {\n      \"phonebrand\": \"apple\",\n      \"forsaleby\": \"ownr\",\n      \"phonecarrier\": \"unlck\"\n    },\n    \"city\": \"Cranbrook\",\n    \"province\": \"BC\",\n    \"postalCodePrefix\": \"V1C\",\n    \"latitude\": 49.52,\n    \"longitude\": -115.79,\n    \"locationId\": \"1700224\",\n    \"postedAt\": \"2026-11-13T16:47:06.000Z\",\n    \"sortingDate\": \"2026-11-13T16:47:06.000Z\",\n    \"isTopAd\": false,\n    \"isHighlighted\": false,\n    \"isShowcase\": false,\n    \"posterId\": \"1044159230\",\n    \"posterRating\": null,\n    \"posterVerified\": false,\n    \"categoryId\": \"760\",\n    \"categoryName\": \"Cell Phones\",\n    \"categoryPath\": \"Buy & Sell > Phones > Cell Phones\",\n    \"imageUrl\": \"https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/c8/c845f65f-3bda-418c-8567-a0ed2bed3cff?rule=kijijica-960-jpg\",\n    \"imageUrls\": [\n      \"https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/c8/c845f65f-3bda-418c-8567-a0ed2bed3cff?rule=kijijica-960-jpg\",\n      \"https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/6b/6b6f6827-4ce6-40e1-a1d6-e9f5c7addf16?rule=kijijica-960-jpg\"\n    ],\n    \"imageCount\": 2,\n    \"searchQuery\": \"iphone 13\",\n    \"searchLocation\": \"British Columbia\",\n    \"searchCategory\": \"Buy & Sell > Phones\",\n    \"source\": \"\\\"iphone 13\\\" in Phones - British Columbia\",\n    \"position\": 2,\n    \"scrapedAt\": \"2026-11-15T18:31:31.468Z\",\n    \"attributeLabels\": {\n      \"Brand\": \"Apple\",\n      \"For Sale By\": \"Owner\",\n      \"Carrier\": \"Unlocked\"\n    },\n    \"description\": \"No cracks or chips, just upgraded\",\n    \"listingType\": \"OFFER\",\n    \"status\": \"ACTIVE\",\n    \"endDate\": \"2027-01-12T16:47:06.000Z\",\n    \"views\": 41,\n    \"hasVideo\": false,\n    \"detailsError\": null\n  },\n  {\n    \"id\": \"1745607765\",\n    \"url\": \"https://www.kijiji.ca/v-cell-phone/vancouver/iphone-13-pro-100-battery-health/1745607765\",\n    \"title\": \"IPhone 13 Pro 100% Battery Health\",\n    \"descriptionSnippet\": \"Selling a like-new iPhone 13 Pro with 128 GB storage and 100 percent battery health. Comes with screen protector and protective case. Unlocked for all carriers.\",\n    \"price\": 400,\n    \"originalPrice\": null,\n    \"priceType\": \"fixed\",\n    \"priceDrop\": false,\n    \"currency\": \"CAD\",\n    \"condition\": null,\n    \"conditionCode\": null,\n    \"sellerType\": \"private\",\n    \"fulfillment\": null,\n    \"payment\": null,\n    \"vehicleMake\": null,\n    \"vehicleModel\": null,\n    \"vehicleYear\": null,\n    \"mileageKm\": null,\n    \"attributes\": {\n      \"phonebrand\": \"apple\",\n      \"forsaleby\": \"ownr\",\n      \"phonecarrier\": \"unlck\"\n    },\n    \"city\": \"Vancouver\",\n    \"province\": \"BC\",\n    \"postalCodePrefix\": \"V6B\",\n    \"latitude\": 49.28,\n    \"longitude\": -123.12,\n    \"locationId\": \"1700287\",\n    \"postedAt\": \"2026-11-01T18:21:06.000Z\",\n    \"sortingDate\": \"2026-11-01T18:21:06.000Z\",\n    \"isTopAd\": false,\n    \"isHighlighted\": false,\n    \"isShowcase\": false,\n    \"posterId\": \"1046527318\",\n    \"posterRating\": null,\n    \"posterVerified\": false,\n    \"categoryId\": \"760\",\n    \"categoryName\": \"Cell Phones\",\n    \"categoryPath\": \"Buy & Sell > Phones > Cell Phones\",\n    \"imageUrl\": \"https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/bf/bfb7ac23-f1b8-440c-89b1-15912a69821c?rule=kijijica-960-jpg\",\n    \"imageUrls\": [\n      \"https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/bf/bfb7ac23-f1b8-440c-89b1-15912a69821c?rule=kijijica-960-jpg\",\n      \"https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/c6/c67cd0ea-e07c-4612-94eb-59a255275d74?rule=kijijica-960-jpg\"\n    ],\n    \"imageCount\": 2,\n    \"searchQuery\": \"iphone 13\",\n    \"searchLocation\": \"British Columbia\",\n    \"searchCategory\": \"Buy & Sell > Phones\",\n    \"source\": \"\\\"iphone 13\\\" in Phones - British Columbia\",\n    \"position\": 6,\n    \"scrapedAt\": \"2026-11-15T18:31:31.468Z\",\n    \"attributeLabels\": {\n      \"Brand\": \"Apple\",\n      \"For Sale By\": \"Owner\",\n      \"Carrier\": \"Unlocked\"\n    },\n    \"description\": \"Selling a like-new iPhone 13 Pro with 128 GB storage and 100 percent battery health. Comes with screen protector and protective case. Unlocked for all carriers.\",\n    \"listingType\": \"OFFER\",\n    \"status\": \"ACTIVE\",\n    \"endDate\": \"2026-12-31T18:21:06.000Z\",\n    \"views\": 185,\n    \"hasVideo\": false,\n    \"detailsError\": null\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Mercari Japan Scraper & API - Sold Prices & Yen Listings",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchTerms\": [\n    \"nintendo switch\"\n  ],\n  \"maxResultsPerSearch\": 10,\n  \"status\": \"on_sale\",\n  \"sort\": \"relevance\",\n  \"priceMin\": 0,\n  \"priceMax\": 0,\n  \"freeShippingOnly\": false,\n  \"itemSource\": \"all\",\n  \"includeDetails\": false,\n  \"withImagesOnly\": false,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~mercari-japan-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~mercari-japan-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Mercari Japan (メルカリ) scraper and API: search jp.mercari.com by keyword or URL. One row per item: title, yen price, on sale or sold, condition, brand, photos, shipping, link; optional description and likes. Sold-price research, resale sourcing, new-listing alerts. No login. $0.50 per 1,000 items.\n\n**Pricing:** pay per result ($0.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/mercari-japan-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~mercari-japan-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/mercari-japan-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"searchTerms\": [\n    \"nintendo switch\"\n  ],\n  \"maxResultsPerSearch\": 10,\n  \"status\": \"on_sale\",\n  \"sort\": \"relevance\",\n  \"priceMin\": 0,\n  \"priceMax\": 0,\n  \"freeShippingOnly\": false,\n  \"itemSource\": \"all\",\n  \"includeDetails\": false,\n  \"withImagesOnly\": false,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~mercari-japan-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~mercari-japan-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Mercari Japan (メルカリ) scraper and API: search jp.mercari.com by keyword or URL. One row per item: title, yen price, on sale or sold, condition, brand, photos, shipping, link; optional description and likes. Sold-price research, resale sourcing, new-listing alerts. No login. $0.50 per 1,000 items.\n\n**Pricing:** pay per result ($0.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/mercari-japan-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~mercari-japan-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/mercari-japan-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"itemId\": \"m38088842545\",\n    \"itemType\": \"mercari\",\n    \"title\": \"ゼルダの伝説 ブレス オブ ザ ワイルド Switch\",\n    \"priceJpy\": 4100,\n    \"status\": \"on_sale\",\n    \"conditionId\": 3,\n    \"condition\": \"No noticeable scratches or stains\",\n    \"conditionJa\": \"目立った傷や汚れなし\",\n    \"shippingPaidBy\": \"seller\",\n    \"shippingMethodId\": 14,\n    \"categoryId\": 702,\n    \"brandId\": null,\n    \"brandName\": null,\n    \"brandNameJa\": null,\n    \"isAuction\": false,\n    \"auctionEndsAt\": null,\n    \"auctionBids\": null,\n    \"promotions\": [],\n    \"imageUrl\": \"https://static.mercdn.net/item/detail/webp/photos/m38088842545_1.jpg?1795274227\",\n    \"imageUrls\": [\n      \"https://static.mercdn.net/item/detail/webp/photos/m38088842545_1.jpg?1795274227\"\n    ],\n    \"thumbnailUrl\": \"https://static.mercdn.net/thumb/item/webp/m38088842545_1.jpg?1795274227\",\n    \"shopId\": null,\n    \"createdAt\": \"2026-11-21T15:17:07.000Z\",\n    \"updatedAt\": \"2026-11-21T15:17:07.000Z\",\n    \"url\": \"https://jp.mercari.com/item/m38088842545\",\n    \"description\": null,\n    \"categoryName\": null,\n    \"categoryPath\": null,\n    \"shippingMethod\": null,\n    \"shippingFrom\": null,\n    \"shippingDuration\": null,\n    \"likes\": null,\n    \"comments\": null,\n    \"searchKeyword\": \"nintendo switch\",\n    \"inputSearch\": \"\\\"nintendo switch\\\"\",\n    \"position\": 1,\n    \"sourceUrl\": \"https://jp.mercari.com/search?keyword=nintendo+switch&status=on_sale&sort=score&order=desc\",\n    \"scrapedAt\": \"2026-11-21T15:51:42.880Z\"\n  },\n  {\n    \"itemId\": \"m22554546972\",\n    \"itemType\": \"mercari\",\n    \"title\": \"Switch ポケットモンスター バイオレット ポケモン\",\n    \"priceJpy\": 3480,\n    \"status\": \"on_sale\",\n    \"conditionId\": 3,\n    \"condition\": \"No noticeable scratches or stains\",\n    \"conditionJa\": \"目立った傷や汚れなし\",\n    \"shippingPaidBy\": \"seller\",\n    \"shippingMethodId\": 14,\n    \"categoryId\": 702,\n    \"brandId\": null,\n    \"brandName\": null,\n    \"brandNameJa\": null,\n    \"isAuction\": false,\n    \"auctionEndsAt\": null,\n    \"auctionBids\": null,\n    \"promotions\": [],\n    \"imageUrl\": \"https://static.mercdn.net/item/detail/webp/photos/m22554546972_1.jpg?1795275369\",\n    \"imageUrls\": [\n      \"https://static.mercdn.net/item/detail/webp/photos/m22554546972_1.jpg?1795275369\"\n    ],\n    \"thumbnailUrl\": \"https://static.mercdn.net/thumb/item/webp/m22554546972_1.jpg?1795275369\",\n    \"shopId\": null,\n    \"createdAt\": \"2026-11-21T15:36:09.000Z\",\n    \"updatedAt\": \"2026-11-21T15:36:09.000Z\",\n    \"url\": \"https://jp.mercari.com/item/m22554546972\",\n    \"description\": null,\n    \"categoryName\": null,\n    \"categoryPath\": null,\n    \"shippingMethod\": null,\n    \"shippingFrom\": null,\n    \"shippingDuration\": null,\n    \"likes\": null,\n    \"comments\": null,\n    \"searchKeyword\": \"nintendo switch\",\n    \"inputSearch\": \"\\\"nintendo switch\\\"\",\n    \"position\": 2,\n    \"sourceUrl\": \"https://jp.mercari.com/search?keyword=nintendo+switch&status=on_sale&sort=score&order=desc\",\n    \"scrapedAt\": \"2026-11-21T15:51:42.884Z\"\n  },\n  {\n    \"itemId\": \"m16478962432\",\n    \"itemType\": \"mercari\",\n    \"title\": \"Switch 大乱闘スマッシュブラザーズ SPECIAL\",\n    \"priceJpy\": 4400,\n    \"status\": \"on_sale\",\n    \"conditionId\": 3,\n    \"condition\": \"No noticeable scratches or stains\",\n    \"conditionJa\": \"目立った傷や汚れなし\",\n    \"shippingPaidBy\": \"seller\",\n    \"shippingMethodId\": 17,\n    \"categoryId\": 702,\n    \"brandId\": 7572,\n    \"brandName\": \"Nintendo Switch\",\n    \"brandNameJa\": \"Nintendo Switch\",\n    \"isAuction\": false,\n    \"auctionEndsAt\": null,\n    \"auctionBids\": null,\n    \"promotions\": [],\n    \"imageUrl\": \"https://static.mercdn.net/item/detail/webp/photos/m16478962432_1.jpg?1795273969\",\n    \"imageUrls\": [\n      \"https://static.mercdn.net/item/detail/webp/photos/m16478962432_1.jpg?1795273969\"\n    ],\n    \"thumbnailUrl\": \"https://static.mercdn.net/thumb/item/webp/m16478962432_1.jpg?1795273969\",\n    \"shopId\": null,\n    \"createdAt\": \"2026-11-21T15:12:49.000Z\",\n    \"updatedAt\": \"2026-11-21T15:12:49.000Z\",\n    \"url\": \"https://jp.mercari.com/item/m16478962432\",\n    \"description\": null,\n    \"categoryName\": null,\n    \"categoryPath\": null,\n    \"shippingMethod\": null,\n    \"shippingFrom\": null,\n    \"shippingDuration\": null,\n    \"likes\": null,\n    \"comments\": null,\n    \"searchKeyword\": \"nintendo switch\",\n    \"inputSearch\": \"\\\"nintendo switch\\\"\",\n    \"position\": 3,\n    \"sourceUrl\": \"https://jp.mercari.com/search?keyword=nintendo+switch&status=on_sale&sort=score&order=desc\",\n    \"scrapedAt\": \"2026-11-21T15:51:42.886Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Landwirt.com Scraper - Used Tractors & Farm Machinery",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchTerms\": [\n    \"Fendt Vario\",\n    \"John Deere 6R\"\n  ],\n  \"offerType\": \"all\",\n  \"sellerType\": \"all\",\n  \"minPrice\": 0,\n  \"maxPrice\": 0,\n  \"minYear\": 0,\n  \"maxYear\": 0,\n  \"minHours\": 0,\n  \"maxHours\": 0,\n  \"minPower\": 0,\n  \"maxPower\": 0,\n  \"listedWithinDays\": \"any\",\n  \"maxResultsPerSearch\": 10,\n  \"maxResults\": 0,\n  \"includeDetails\": false,\n  \"maxConcurrency\": 3,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~landwirt-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~landwirt-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Scrape landwirt.com used tractors, combines, farm, forestry and construction machinery (AT, DE + 20 countries): price, year, hours, power, dealer, location, photos; optional specs, equipment. Bulk terms, categories, URLs. $0.50 / 1,000.\n\n**Pricing:** pay per result ($0.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/landwirt-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~landwirt-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/landwirt-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"searchTerms\": [\n    \"Fendt Vario\",\n    \"John Deere 6R\"\n  ],\n  \"offerType\": \"all\",\n  \"sellerType\": \"all\",\n  \"minPrice\": 0,\n  \"maxPrice\": 0,\n  \"minYear\": 0,\n  \"maxYear\": 0,\n  \"minHours\": 0,\n  \"maxHours\": 0,\n  \"minPower\": 0,\n  \"maxPower\": 0,\n  \"listedWithinDays\": \"any\",\n  \"maxResultsPerSearch\": 10,\n  \"maxResults\": 0,\n  \"includeDetails\": false,\n  \"maxConcurrency\": 3,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~landwirt-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~landwirt-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Scrape landwirt.com used tractors, combines, farm, forestry and construction machinery (AT, DE + 20 countries): price, year, hours, power, dealer, location, photos; optional specs, equipment. Bulk terms, categories, URLs. $0.50 / 1,000.\n\n**Pricing:** pay per result ($0.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/landwirt-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~landwirt-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/landwirt-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"listingId\": \"7741104\",\n    \"url\": \"https://www.landwirt.com/detail/john-deere-6r-250-7741104\",\n    \"title\": \"John Deere 6R 250\",\n    \"brand\": \"John Deere\",\n    \"model\": null,\n    \"category\": \"Traktoren\",\n    \"subcategory\": \"Standard Traktoren\",\n    \"categoryGroup\": \"Landtechnik\",\n    \"categoryPath\": \"traktoren/standard-traktoren\",\n    \"offerType\": \"new\",\n    \"offerTypeDe\": \"Neumaschinen\",\n    \"price\": 252000,\n    \"priceNet\": 210000,\n    \"discountedPrice\": null,\n    \"discountRate\": null,\n    \"vatNote\": \"inkl. 20 % MwSt.\",\n    \"currency\": \"EUR\",\n    \"priceOnRequest\": false,\n    \"dealerPriceOnly\": false,\n    \"year\": 2026,\n    \"hours\": 340,\n    \"powerHp\": 250,\n    \"powerKw\": 183.87,\n    \"mileageKm\": null,\n    \"shortDescription\": \"AdBlue, Druckluftbremse, Klimaanlage, Kabinenfederung, Kriechgang, EHR, gefederte Vorderachse, ISOBUS, Fronthydraulik, druckloser Rücklauf, Außenbedienung Heckzapfwelle, Radio,\",\n    \"imageUrl\": \"https://static.landwirt.com/3293-ceb8ab620122ba56c167f312e2964587-7741104-0vb.jpg\",\n    \"thumbnailUrl\": \"https://static.landwirt.com/3293-ceb8ab620122ba56c167f312e2964587-7741104-0.jpg\",\n    \"photoCount\": 20,\n    \"sellerType\": \"dealer\",\n    \"dealerName\": \"LTC-Korneuburg\",\n    \"dealerId\": \"3293\",\n    \"dealerUrl\": \"https://www.landwirt.com/dealer/info/ltc-korneuburg-3293\",\n    \"location\": \"2100 Korneuburg\",\n    \"postalCode\": \"2100\",\n    \"countryCode\": \"AT\",\n    \"latitude\": 48.34472,\n    \"longitude\": 16.3314901,\n    \"reserved\": false,\n    \"auction\": false,\n    \"featured\": false,\n    \"hasVideo\": false,\n    \"listedAt\": null,\n    \"inputSearch\": \"\\\"John Deere 6R\\\"\",\n    \"searchPage\": 1,\n    \"totalResultsForSearch\": 360,\n    \"position\": 1,\n    \"sourceUrl\": \"https://www.landwirt.com/maschinenmarkt?searchString=John+Deere+6R\",\n    \"scrapedAt\": \"2026-11-30T06:00:36.741Z\"\n  },\n  {\n    \"listingId\": \"7647951\",\n    \"url\": \"https://www.landwirt.com/detail/john-deere-6150r-7647951\",\n    \"title\": \"John Deere 6150R\",\n    \"brand\": \"John Deere\",\n    \"model\": \"6150R\",\n    \"category\": \"Traktoren\",\n    \"subcategory\": \"Standard Traktoren\",\n    \"categoryGroup\": \"Landtechnik\",\n    \"categoryPath\": \"traktoren/standard-traktoren\",\n    \"offerType\": \"used\",\n    \"offerTypeDe\": \"Gebrauchtmaschinen\",\n    \"price\": 79500,\n    \"priceNet\": 70353.98,\n    \"discountedPrice\": null,\n    \"discountRate\": null,\n    \"vatNote\": \"inkl. 13% MwSt./Verm.\",\n    \"currency\": \"EUR\",\n    \"priceOnRequest\": false,\n    \"dealerPriceOnly\": false,\n    \"year\": 2012,\n    \"hours\": 5900,\n    \"powerHp\": 150,\n    \"powerKw\": 110.32,\n    \"mileageKm\": null,\n    \"shortDescription\": \"Druckluftbremse, Klimaanlage, Kabinenfederung, Kriechgang, EHR, gefederte Vorderachse, ISOBUS, Fronthydraulik, Außenbedienung Heckzapfwelle, Radio, Luftsitz, Fahrzeugpapiere vo\",\n    \"imageUrl\": \"https://static.landwirt.com/3293-d115a06c8eb040eb2d8614645d103111-7647951-0vb.jpg\",\n    \"thumbnailUrl\": \"https://static.landwirt.com/3293-d115a06c8eb040eb2d8614645d103111-7647951-0.jpg\",\n    \"photoCount\": 18,\n    \"sellerType\": \"dealer\",\n    \"dealerName\": \"LTC-Korneuburg\",\n    \"dealerId\": \"3293\",\n    \"dealerUrl\": \"https://www.landwirt.com/dealer/info/ltc-korneuburg-3293\",\n    \"location\": \"2100 Korneuburg\",\n    \"postalCode\": \"2100\",\n    \"countryCode\": \"AT\",\n    \"latitude\": 48.34472,\n    \"longitude\": 16.3314901,\n    \"reserved\": false,\n    \"auction\": false,\n    \"featured\": false,\n    \"hasVideo\": false,\n    \"listedAt\": null,\n    \"inputSearch\": \"\\\"John Deere 6R\\\"\",\n    \"searchPage\": 1,\n    \"totalResultsForSearch\": 360,\n    \"position\": 2,\n    \"sourceUrl\": \"https://www.landwirt.com/maschinenmarkt?searchString=John+Deere+6R\",\n    \"scrapedAt\": \"2026-11-30T06:00:36.745Z\"\n  },\n  {\n    \"listingId\": \"7647933\",\n    \"url\": \"https://www.landwirt.com/detail/john-deere-6r-195-7647933\",\n    \"title\": \"John Deere 6R 195\",\n    \"brand\": \"John Deere\",\n    \"model\": null,\n    \"category\": \"Traktoren\",\n    \"subcategory\": \"Standard Traktoren\",\n    \"categoryGroup\": \"Landtechnik\",\n    \"categoryPath\": \"traktoren/standard-traktoren\",\n    \"offerType\": \"demo\",\n    \"offerTypeDe\": \"Vorführmaschinen\",\n    \"price\": 159900,\n    \"priceNet\": 133250,\n    \"discountedPrice\": null,\n    \"discountRate\": null,\n    \"vatNote\": \"inkl. 20 % MwSt.\",\n    \"currency\": \"EUR\",\n    \"priceOnRequest\": false,\n    \"dealerPriceOnly\": false,\n    \"year\": 2023,\n    \"hours\": 870,\n    \"powerHp\": 195,\n    \"powerKw\": 143.42,\n    \"mileageKm\": null,\n    \"shortDescription\": \"AdBlue, Druckluftbremse, Klimaanlage, Kabinenfederung, EHR, gefederte Vorderachse, ISOBUS, Fronthydraulik, druckloser Rücklauf, Außenbedienung Heckzapfwelle, Radio, Luftsitz, Fa\",\n    \"imageUrl\": \"https://static.landwirt.com/3293-6c2c49ff8316e186180e0d39520d16cb-7647933-0vb.jpg\",\n    \"thumbnailUrl\": \"https://static.landwirt.com/3293-6c2c49ff8316e186180e0d39520d16cb-7647933-0.jpg\",\n    \"photoCount\": 26,\n    \"sellerType\": \"dealer\",\n    \"dealerName\": \"LTC-Korneuburg\",\n    \"dealerId\": \"3293\",\n    \"dealerUrl\": \"https://www.landwirt.com/dealer/info/ltc-korneuburg-3293\",\n    \"location\": \"2100 Korneuburg\",\n    \"postalCode\": \"2100\",\n    \"countryCode\": \"AT\",\n    \"latitude\": 48.34472,\n    \"longitude\": 16.3314901,\n    \"reserved\": false,\n    \"auction\": false,\n    \"featured\": false,\n    \"hasVideo\": false,\n    \"listedAt\": null,\n    \"inputSearch\": \"\\\"John Deere 6R\\\"\",\n    \"searchPage\": 1,\n    \"totalResultsForSearch\": 360,\n    \"position\": 3,\n    \"sourceUrl\": \"https://www.landwirt.com/maschinenmarkt?searchString=John+Deere+6R\",\n    \"scrapedAt\": \"2026-11-30T06:00:36.747Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "TREFAC Scraper - Treasure Factory Japan Second-Hand Fashion",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"keywords\": [\n    \"NIKE\",\n    \"LOUIS VUITTON\"\n  ],\n  \"gender\": \"all\",\n  \"minPrice\": 0,\n  \"maxPrice\": 0,\n  \"priceType\": \"all\",\n  \"market\": \"all\",\n  \"includeOutOfStock\": false,\n  \"sortBy\": \"relevance\",\n  \"maxResultsPerSearch\": 10,\n  \"maxResults\": 0,\n  \"includeDetails\": false,\n  \"maxConcurrency\": 4,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~trefac-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~trefac-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Scrape trefac.jp (Treasure Factory, Japan's second-hand fashion chain): title, brand, size, colour, price in JPY, sale badge, store, photos; optional model number, condition rank, accessories. Bulk keywords, categories, URLs. $0.80 / 1,000.\n\n**Pricing:** pay per result ($0.80 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/trefac-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~trefac-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/trefac-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"keywords\": [\n    \"NIKE\",\n    \"LOUIS VUITTON\"\n  ],\n  \"gender\": \"all\",\n  \"minPrice\": 0,\n  \"maxPrice\": 0,\n  \"priceType\": \"all\",\n  \"market\": \"all\",\n  \"includeOutOfStock\": false,\n  \"sortBy\": \"relevance\",\n  \"maxResultsPerSearch\": 10,\n  \"maxResults\": 0,\n  \"includeDetails\": false,\n  \"maxConcurrency\": 4,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~trefac-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~trefac-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Scrape trefac.jp (Treasure Factory, Japan's second-hand fashion chain): title, brand, size, colour, price in JPY, sale badge, store, photos; optional model number, condition rank, accessories. Bulk keywords, categories, URLs. $0.80 / 1,000.\n\n**Pricing:** pay per result ($0.80 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/trefac-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~trefac-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/trefac-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"itemId\": \"3334818\",\n    \"itemCode\": \"1089001215667485\",\n    \"url\": \"https://www.trefac.jp/store/1089001215667485/c3334818/\",\n    \"title\": \"OFF-WHITE × NIKE DUNK LOW 1 OF 50 \\\"WHITE 1\\\"\",\n    \"brand\": \"NIKE\",\n    \"brandReading\": \"ナイキ\",\n    \"color\": \"ホワイト\",\n    \"colorEn\": \"white\",\n    \"size\": \"26\",\n    \"gender\": \"men\",\n    \"genderJa\": \"メンズ\",\n    \"price\": 33000,\n    \"priceExTax\": 30000,\n    \"currency\": \"JPY\",\n    \"onSale\": true,\n    \"labels\": [\n      \"SALE\"\n    ],\n    \"labelsEn\": [\n      \"sale\"\n    ],\n    \"unusedBadge\": false,\n    \"storeName\": \"浦和中尾店\",\n    \"storeId\": \"485\",\n    \"storeUrl\": \"https://www.trefac.jp/store/tcpsb/?step=1&shop=485\",\n    \"imageUrl\": \"https://www.trefac.jp/image/item/1089001215667485/1089001215667485_01_6743w.jpeg\",\n    \"thumbnailUrl\": \"https://www.trefac.jp/image/item/1089001215667485/w144/1089001215667485_01_6743w.jpeg\",\n    \"inStock\": true,\n    \"inputSearch\": \"\\\"NIKE\\\"\",\n    \"searchPage\": 1,\n    \"totalResultsForSearch\": 14126,\n    \"position\": 1,\n    \"sourceUrl\": \"https://www.trefac.jp/store/tcpsb/?step=1&srchword=NIKE&disp_num=90\",\n    \"scrapedAt\": \"2026-11-24T07:02:02.037Z\"\n  },\n  {\n    \"itemId\": \"3308697\",\n    \"itemCode\": \"1022009111104026\",\n    \"url\": \"https://www.trefac.jp/store/1022009111104026/c3308697/\",\n    \"title\": \"LOUIS VUITTON モノグラム・グルーブ 2つ折り財布\",\n    \"brand\": \"LOUIS VUITTON\",\n    \"brandReading\": \"ルイ ヴィトン\",\n    \"color\": null,\n    \"colorEn\": null,\n    \"size\": \"\",\n    \"gender\": \"unisex\",\n    \"genderJa\": \"メンズ/レディース\",\n    \"price\": 11000,\n    \"priceExTax\": 10000,\n    \"currency\": \"JPY\",\n    \"onSale\": true,\n    \"labels\": [\n      \"SALE\"\n    ],\n    \"labelsEn\": [\n      \"sale\"\n    ],\n    \"unusedBadge\": false,\n    \"storeName\": \"上福岡店\",\n    \"storeId\": \"26\",\n    \"storeUrl\": \"https://www.trefac.jp/store/tcpsb/?step=1&shop=26\",\n    \"imageUrl\": \"https://www.trefac.jp/image/item/1022009111104026/1022009111104026_01_3914w.jpeg\",\n    \"thumbnailUrl\": \"https://www.trefac.jp/image/item/1022009111104026/w144/1022009111104026_01_3914w.jpeg\",\n    \"inStock\": true,\n    \"inputSearch\": \"\\\"LOUIS VUITTON\\\"\",\n    \"searchPage\": 1,\n    \"totalResultsForSearch\": 8194,\n    \"position\": 1,\n    \"sourceUrl\": \"https://www.trefac.jp/store/tcpsb/?step=1&srchword=LOUIS+VUITTON&disp_num=90\",\n    \"scrapedAt\": \"2026-11-24T07:02:02.071Z\"\n  },\n  {\n    \"itemId\": \"3326020\",\n    \"itemCode\": \"1002009508678002\",\n    \"url\": \"https://www.trefac.jp/store/1002009508678002/c3326020/\",\n    \"title\": \"NIKE There Skateboards SB Dunk Low Pro \\\"Anthracite and Gorge Green\\\" ローカットスニーカー\",\n    \"brand\": \"NIKE×There Skateboards\",\n    \"brandReading\": \"ナイキ×ゼアスケートボード\",\n    \"color\": \"グリーン×ブラック\",\n    \"colorEn\": \"green / black\",\n    \"size\": \"28.5cm\",\n    \"gender\": \"men\",\n    \"genderJa\": \"メンズ\",\n    \"price\": 17600,\n    \"priceExTax\": 16000,\n    \"currency\": \"JPY\",\n    \"onSale\": true,\n    \"labels\": [\n      \"SALE\"\n    ],\n    \"labelsEn\": [\n      \"sale\"\n    ],\n    \"unusedBadge\": false,\n    \"storeName\": \"草加店\",\n    \"storeId\": \"2\",\n    \"storeUrl\": \"https://www.trefac.jp/store/tcpsb/?step=1&shop=2\",\n    \"imageUrl\": \"https://www.trefac.jp/image/item/1002009508678002/1002009508678002_01_3106w.jpeg\",\n    \"thumbnailUrl\": \"https://www.trefac.jp/image/item/1002009508678002/w144/1002009508678002_01_3106w.jpeg\",\n    \"inStock\": true,\n    \"inputSearch\": \"\\\"NIKE\\\"\",\n    \"searchPage\": 1,\n    \"totalResultsForSearch\": 14126,\n    \"name\": \"NIKE There Skateboards NIKE There Skateboards SB Dunk Low Pro \\\"Anthracite and Gorge Green\\\" ローカットスニーカー サイズ:28.5cm\",\n    \"modelNumber\": \"HF7743-001\",\n    \"material\": null,\n    \"conditionRank\": 3,\n    \"conditionJa\": \"やや傷や汚れがあり\",\n    \"conditionEn\": \"some scratches or marks\",\n    \"conditionNote\": \"こちらの商品は中古品の為、使用に伴います細かなキズ、汚れがございます。店頭にて展示販売を行っている為、記載に無い細かなキズ、汚れが見受けられる場合がございます。\",\n    \"accessories\": \"特になし\",\n    \"categoryPath\": \"シューズ > スニーカー\",\n    \"category\": \"シューズ\",\n    \"categoryEn\": \"shoes\",\n    \"subcategory\": \"スニーカー\",\n    \"tagSize\": \"28.5cm\",\n    \"referenceSize\": \"28.5cm\",\n    \"measurements\": {\n      \"全高\": \"約10cm\",\n      \"ヒール\": \"約2.9cm\",\n      \"アウトソール\": \"約31cm\"\n    },\n    \"description\": \"【アイテム名】NIKE There Skateboards SB Dunk Low Pro Anthracite and Gorge Green ローカットスニーカー【カラー】グリーン×ブラック【型番】HF7743-001【状態】こちらの商品は中古品の為、使用に伴います細かなキズ、汚れがございます。店頭にて展示販売を行っている為、記載に無い細かなキズ、汚れが見受けられる場合がございます。\",\n    \"imageUrls\": [\n      \"https://www.trefac.jp/image/item/1002009508678002/1002009508678002_01_3106w.jpeg\",\n      \"https://www.trefac.jp/image/item/1002009508678002/1002009508678002_02_0723w.jpeg\",\n      \"https://www.trefac.jp/image/item/1002009508678002/1002009508678002_03_2663w.jpeg\",\n      \"https://www.trefac.jp/image/item/1002009508678002/1002009508678002_04_3769w.jpeg\",\n      \"https://www.trefac.jp/image/item/1002009508678002/1002009508678002_05_7618w.jpeg\"\n    ],\n    \"photoCount\": 10,\n    \"shippingFee\": 650,\n    \"points\": 160,\n    \"availability\": \"InStock\",\n    \"storeFullName\": \"トレジャーファクトリー草加店\",\n    \"specs\": {\n      \"ブランド名\": \"NIKE × There Skateboards （ナイキ×ゼアスケートボード）\",\n      \"性別\": \"メンズ\",\n      \"カテゴリ\": \"シューズ > スニーカー\",\n      \"送料\": \"¥650（税込）\",\n      \"コンディション\": \"★★★☆☆☆ （やや傷や汚れがあり）\",\n      \"付属品\": \"特になし\",\n      \"アイテム名\": \"NIKE There Skateboards SB Dunk Low Pro \\\"Anthracite and Gorge Green\\\" ローカットスニーカー\",\n      \"カラー\": \"グリーン×ブラック\",\n      \"型番\": \"HF7743-001\",\n      \"状態\": \"こちらの商品は中古品の為、使用に伴います細かなキズ、汚れがございます。店頭にて展示販売を行っている為、記載に無い細かなキズ、汚れが見受けられる場合がございます。\"\n    },\n    \"detailsScraped\": true,\n    \"position\": 1,\n    \"sourceUrl\": \"https://www.trefac.jp/store/1002009508678002/c3326020/\",\n    \"scrapedAt\": \"2026-11-24T07:04:54.577Z\"\n  }\n]"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "APIFY_TOKEN",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

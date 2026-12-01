@@ -1,0 +1,1116 @@
+{
+  "info": {
+    "name": "Rel8ble Scrapers - E-commerce Products & Prices",
+    "description": "Ready-to-run requests for 11 rel8ble scrapers on Apify (E-commerce Products & Prices).\n\n**Setup:** set the collection variable `APIFY_TOKEN` to your Apify API token (free account at https://apify.com, $5/month free credit). Every request runs an Actor and returns the scraped rows as JSON. You pay only per result, from your own Apify account.\n\nAll 153 rel8ble actors: https://apify.com/rel8ble  -  GitHub catalog: https://github.com/Rel8ble/rel8ble-scrapers-mcp",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Amazon Bestsellers Scraper - Best Sellers & New Releases API",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"categoryUrls\": [\n    \"https://www.amazon.com/Best-Sellers-Electronics/zgbs/electronics/\"\n  ],\n  \"domain\": \"amazon.com\",\n  \"listType\": \"bestsellers\",\n  \"maxItemsPerList\": 10,\n  \"includeSubcategories\": false,\n  \"maxSubcategories\": 10,\n  \"maxConcurrency\": 3,\n  \"maxRequestRetries\": 8\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~amazon-bestsellers-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~amazon-bestsellers-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Amazon Bestsellers scraper and API: top 100 Best Sellers or New Releases for any category on any Amazon marketplace (.com, .co.uk, .de ...). Give list URLs or category IDs, with subcategories. One row per product: rank, ASIN, title, price, rating, reviews. Daily rank tracking, $0.20 per 1,000.\n\n**Pricing:** pay per result ($0.20 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/amazon-bestsellers-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~amazon-bestsellers-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/amazon-bestsellers-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoryUrls\": [\n    \"https://www.amazon.com/Best-Sellers-Electronics/zgbs/electronics/\"\n  ],\n  \"domain\": \"amazon.com\",\n  \"listType\": \"bestsellers\",\n  \"maxItemsPerList\": 10,\n  \"includeSubcategories\": false,\n  \"maxSubcategories\": 10,\n  \"maxConcurrency\": 3,\n  \"maxRequestRetries\": 8\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~amazon-bestsellers-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~amazon-bestsellers-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Amazon Bestsellers scraper and API: top 100 Best Sellers or New Releases for any category on any Amazon marketplace (.com, .co.uk, .de ...). Give list URLs or category IDs, with subcategories. One row per product: rank, ASIN, title, price, rating, reviews. Daily rank tracking, $0.20 per 1,000.\n\n**Pricing:** pay per result ($0.20 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/amazon-bestsellers-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~amazon-bestsellers-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/amazon-bestsellers-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"rank\": 1,\n    \"asin\": \"B08JHCVHTY\",\n    \"title\": \"blink plus plan with monthly auto-renewal\",\n    \"price\": 11.99,\n    \"priceText\": \"$11.99\",\n    \"currency\": \"USD\",\n    \"rating\": 4.4,\n    \"ratingsCount\": 280900,\n    \"imageUrl\": \"https://images-na.ssl-images-amazon.com/images/I/31YHGbJsldL._AC_UL900_SR900,600_.png\",\n    \"url\": \"https://www.amazon.com/dp/B08JHCVHTY\",\n    \"listType\": \"bestsellers\",\n    \"listName\": \"Best Sellers in Electronics\",\n    \"categoryId\": \"electronics\",\n    \"categoryNodeId\": \"electronics\",\n    \"categoryPath\": \"Any Department > Electronics(Current)\",\n    \"listUrl\": \"https://www.amazon.com/gp/bestsellers/electronics\",\n    \"marketplace\": \"amazon.com\",\n    \"page\": 1,\n    \"scrapedAt\": \"2026-10-08T00:36:48.481Z\"\n  },\n  {\n    \"rank\": 31,\n    \"asin\": \"B0C3HCD34R\",\n    \"title\": \"soundcore by Anker Q20i Hybrid Active Noise Cancelling Headphones, Black | Over-Ear, Bluetooth, 40H ANC Playtime, Hi-Res Audio, Big Bass, Transparency Mode, Customize via App, Travel, Home, Office\",\n    \"price\": 37.97,\n    \"priceText\": \"$37.97\",\n    \"currency\": \"USD\",\n    \"rating\": 4.5,\n    \"ratingsCount\": 37924,\n    \"imageUrl\": \"https://images-na.ssl-images-amazon.com/images/I/71XBzSvq-NL._AC_UL900_SR900,600_.jpg\",\n    \"url\": \"https://www.amazon.com/dp/B0C3HCD34R\",\n    \"listType\": \"bestsellers\",\n    \"listName\": \"Best Sellers in Electronics\",\n    \"categoryId\": \"electronics\",\n    \"categoryNodeId\": \"electronics\",\n    \"categoryPath\": \"Any Department > Electronics(Current)\",\n    \"listUrl\": \"https://www.amazon.com/gp/bestsellers/electronics\",\n    \"marketplace\": \"amazon.com\",\n    \"page\": 1,\n    \"scrapedAt\": \"2026-10-08T00:36:48.481Z\"\n  },\n  {\n    \"rank\": 51,\n    \"asin\": \"B09Z6Q2MLC\",\n    \"title\": \"(2 Pack) Replacement Remote Control for Roku TV, for TCL Roku/Onn Roku TVs | for Hisense Roku/Sharp Roku/Element Roku/Westinghouse Roku/Philips Roku Smart TV (Not for Stick & Box) Ready Out of the Box\",\n    \"price\": 8.48,\n    \"priceText\": \"$8.48\",\n    \"currency\": \"USD\",\n    \"rating\": 4.5,\n    \"ratingsCount\": 75210,\n    \"imageUrl\": \"https://images-na.ssl-images-amazon.com/images/I/71Z6Vs6+hDL._AC_UL900_SR900,600_.jpg\",\n    \"url\": \"https://www.amazon.com/dp/B09Z6Q2MLC\",\n    \"listType\": \"bestsellers\",\n    \"listName\": \"Best Sellers in Electronics\",\n    \"categoryId\": \"electronics\",\n    \"categoryNodeId\": \"electronics\",\n    \"categoryPath\": \"Any Department > Electronics(Current)\",\n    \"listUrl\": \"https://www.amazon.com/gp/bestsellers/electronics\",\n    \"marketplace\": \"amazon.com\",\n    \"page\": 2,\n    \"scrapedAt\": \"2026-10-08T00:36:50.267Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Amazon Search Scraper & API - Products, Prices, ASINs, Ranks",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"keywords\": [\n    \"wireless earbuds\"\n  ],\n  \"domain\": \"amazon.com\",\n  \"department\": \"aps\",\n  \"sort\": \"relevance\",\n  \"maxItemsPerSearch\": 10,\n  \"includeSponsored\": true,\n  \"includeDetails\": false,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 4,\n  \"datacenterFirst\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~amazon-search-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~amazon-search-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Amazon search scraper and Amazon search results API: search Amazon by keyword or URL on any marketplace (.com, .co.uk, .de, .co.jp, .in...). One row per product: rank, ASIN, title, price, list price, rating, ratings count, bought last month, sponsored/badge flags. $0.50 per 1,000; details optional.\n\n**Pricing:** pay per result ($0.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/amazon-search-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~amazon-search-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/amazon-search-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"keywords\": [\n    \"wireless earbuds\"\n  ],\n  \"domain\": \"amazon.com\",\n  \"department\": \"aps\",\n  \"sort\": \"relevance\",\n  \"maxItemsPerSearch\": 10,\n  \"includeSponsored\": true,\n  \"includeDetails\": false,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 4,\n  \"datacenterFirst\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~amazon-search-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~amazon-search-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Amazon search scraper and Amazon search results API: search Amazon by keyword or URL on any marketplace (.com, .co.uk, .de, .co.jp, .in...). One row per product: rank, ASIN, title, price, list price, rating, ratings count, bought last month, sponsored/badge flags. $0.50 per 1,000; details optional.\n\n**Pricing:** pay per result ($0.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/amazon-search-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~amazon-search-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/amazon-search-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"position\": 3,\n    \"organicPosition\": 1,\n    \"asin\": \"B0FQF32239\",\n    \"title\": \"Apple AirPods Pro 3 Wireless In-Ear Headphones, Active Noise Cancellation, Heart Rate Monitor, Hearing Aid Function, Bluetooth Headphones, 3D Audio, Hi-Fi Sound, Charging via USB-C\",\n    \"brand\": null,\n    \"price\": 201.5,\n    \"priceText\": \"USD 201.50\",\n    \"listPrice\": 234.47,\n    \"listPriceText\": \"USD 234.47\",\n    \"currency\": \"EUR\",\n    \"unitPriceText\": null,\n    \"offersText\": null,\n    \"rating\": 4.6,\n    \"ratingsCount\": 11400,\n    \"boughtLastMonth\": 5000,\n    \"boughtLastMonthText\": \"5K+ bought in past month\",\n    \"isSponsored\": false,\n    \"isBestSeller\": false,\n    \"isAmazonChoice\": false,\n    \"isPrime\": false,\n    \"primeExclusive\": false,\n    \"dealText\": null,\n    \"couponText\": null,\n    \"deliveryText\": \"USD 12.14 delivery Mon 26 OctDelivers to United States\",\n    \"variantsText\": null,\n    \"isSmallBusiness\": false,\n    \"imageUrl\": \"https://m.media-amazon.com/images/I/61VHVpa4wvL.jpg\",\n    \"thumbnailUrl\": \"https://m.media-amazon.com/images/I/61VHVpa4wvL._AC_UY218_.jpg\",\n    \"url\": \"https://www.amazon.de/dp/B0FQF32239\",\n    \"page\": 1,\n    \"keyword\": \"kopfhörer\",\n    \"searchUrl\": \"https://www.amazon.de/s?k=kopfh%C3%B6rer&i=electronics\",\n    \"marketplace\": \"amazon.de\",\n    \"scrapedAt\": \"2026-10-08T17:54:36.611Z\"\n  },\n  {\n    \"position\": 3,\n    \"organicPosition\": 1,\n    \"asin\": \"B0FQFB8FMG\",\n    \"title\": \"Apple AirPods Pro 3 Wireless Earbuds with Active Noise Cancellation Live Translation, Heart Rate Sensing, Hearing Aid Feature, Bluetooth Headphones, Spatial Audio, USB-C Charging\",\n    \"brand\": \"Apple\",\n    \"price\": 199,\n    \"priceText\": \"$199.00\",\n    \"listPrice\": 249,\n    \"listPriceText\": \"$249.00\",\n    \"currency\": \"USD\",\n    \"unitPriceText\": null,\n    \"offersText\": \"7+ used & new offers\",\n    \"rating\": 4.4,\n    \"ratingsCount\": 16100,\n    \"boughtLastMonth\": 10000,\n    \"boughtLastMonthText\": \"10K+ bought in past month\",\n    \"isSponsored\": false,\n    \"isBestSeller\": true,\n    \"isAmazonChoice\": false,\n    \"isPrime\": false,\n    \"primeExclusive\": false,\n    \"dealText\": null,\n    \"couponText\": null,\n    \"deliveryText\": \"Join Prime to get FREE delivery Sat, Oct 10Or Non-members get FREE delivery Tue, Oct 13\",\n    \"variantsText\": null,\n    \"isSmallBusiness\": false,\n    \"imageUrl\": \"https://m.media-amazon.com/images/I/61solmQSSlL.jpg\",\n    \"thumbnailUrl\": \"https://m.media-amazon.com/images/I/61solmQSSlL._AC_UY218_.jpg\",\n    \"url\": \"https://www.amazon.com/dp/B0FQFB8FMG\",\n    \"page\": 1,\n    \"details\": {\n      \"title\": \"Apple AirPods Pro 3 Wireless Earbuds with Active Noise Cancellation\",\n      \"brand\": \"Apple\",\n      \"bulletPoints\": [\n        \"WORLD’S BEST IN-EAR ACTIVE NOISE CANCELLATION — Removes up to 2x more unwanted noise than AirPods Pro 2* so you can stay fully immersed in the moment.*\",\n        \"BREAKTHROUGH AUDIO PERFORMANCE — Experience breathtaking, three-dimensional audio with AirPods Pro 3. A new acoustic architecture delivers transformed bass, detailed clarity so you can hear every instrument, and stunningly vivid vocals.\",\n        \"HEART RATE SENSING — Built-in heart rate sensing lets you track your heart rate and calories burned for up to 50 different workout types.* With iPhone, you will have access to the Move ring, step count, and the new Workout Buddy,* powered by Apple Intelligence.*\",\n        \"LIVE TRANSLATION — Communicate across language barriers using Live Translation,* enabled by Apple Intelligence.*\",\n        \"EXTENDED BATTERY LIFE — Get up to 8 hours of listening time with Active Noise Cancellation on a single charge. Or up to 10 hours in Transparency using the Hearing Aid feature.*\"\n      ],\n      \"description\": null,\n      \"price\": 199,\n      \"priceText\": \"$199.00\",\n      \"listPrice\": 249,\n      \"listPriceText\": \"$249.00\",\n      \"currency\": \"USD\",\n      \"savingsText\": \"-20%\",\n      \"availability\": \"In Stock\",\n      \"soldBy\": null,\n      \"shipsFrom\": \"Amazon.com Amazon.com\",\n      \"rating\": 4.4,\n      \"ratingsCount\": 16166,\n      \"boughtLastMonth\": 10000,\n      \"boughtLastMonthText\": \"10K+ bought in past month\",\n      \"bestSellersRank\": [],\n      \"categories\": [],\n      \"images\": [\n        \"https://m.media-amazon.com/images/I/61solmQSSlL.jpg\",\n        \"https://m.media-amazon.com/images/I/218Mmzk0EaL.jpg\",\n        \"https://m.media-amazon.com/images/I/41FWmjqyWCL.jpg\",\n        \"https://m.media-amazon.com/images/I/31lVocDBpEL.jpg\",\n        \"https://m.media-amazon.com/images/I/41QfH3P6ToL.jpg\"\n      ],\n      \"overview\": {\n        \"Brand\": \"Apple\",\n        \"Color\": \"White\",\n        \"Ear Placement\": \"In Ear\",\n        \"Form Factor\": \"In Ear\",\n        \"Impedance\": \"24 ohm\"\n      },\n      \"specs\": {\n        \"Product Dimensions\": \"1.1 x 0.8 x 1.2 inches\",\n        \"Item Weight\": \"9.07 g\",\n        \"Manufacturer\": \"Apple\",\n        \"ASIN\": \"B0FQFB8FMG\",\n        \"Item model number\": \"MFHP4LL/A\",\n        \"Batteries\": \"3 Lithium Ion batteries required. (included)\",\n        \"Date First Available\": \"September 8, 2025\",\n        \"Units\": \"1 Count\",\n        \"Number Of Items\": \"1\"\n      },\n      \"manufacturer\": \"Apple\",\n      \"modelNumber\": \"MFHP4LL/A\",\n      \"dateFirstAvailable\": \"September 8, 2025\",\n      \"variantCount\": null,\n      \"variationNames\": null,\n      \"couponText\": \"Offer Up to 3 free months of Apple Arcade, Fitness+, and News+. Terms apply.\",\n      \"deliveryText\": \"FREE delivery Tuesday, October 13\"\n    },\n    \"keyword\": \"wireless earbuds\",\n    \"searchUrl\": \"https://www.amazon.com/s?k=wireless+earbuds\",\n    \"marketplace\": \"amazon.com\",\n    \"scrapedAt\": \"2026-10-08T17:58:59.636Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "AliExpress Scraper - Product Search, Prices & Orders Sold",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"keywords\": [\n    \"phone case\"\n  ],\n  \"sort\": \"relevance\",\n  \"freeShippingOnly\": false,\n  \"choiceOnly\": false,\n  \"shipToCountry\": \"US\",\n  \"currency\": \"USD\",\n  \"maxItemsPerSearch\": 10,\n  \"includeAds\": true,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 8\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~aliexpress-search-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~aliexpress-search-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "AliExpress scraper and API for product and dropshipping research: search by keyword, URL or category. One row per product: price, original price, discount, rating, exact orders sold, store, Choice and ad flags, delivery days, images, URL. Any ship-to country and currency. $0.10 per 1,000.\n\n**Pricing:** pay per result ($0.10 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/aliexpress-search-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~aliexpress-search-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/aliexpress-search-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"keywords\": [\n    \"phone case\"\n  ],\n  \"sort\": \"relevance\",\n  \"freeShippingOnly\": false,\n  \"choiceOnly\": false,\n  \"shipToCountry\": \"US\",\n  \"currency\": \"USD\",\n  \"maxItemsPerSearch\": 10,\n  \"includeAds\": true,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 8\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~aliexpress-search-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~aliexpress-search-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "AliExpress scraper and API for product and dropshipping research: search by keyword, URL or category. One row per product: price, original price, discount, rating, exact orders sold, store, Choice and ad flags, delivery days, images, URL. Any ship-to country and currency. $0.10 per 1,000.\n\n**Pricing:** pay per result ($0.10 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/aliexpress-search-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~aliexpress-search-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/aliexpress-search-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"position\": 1,\n    \"productId\": \"1005007539958713\",\n    \"title\": \"AJAZZ AK820 and AK820PRO Mechanical Gaming Keyboard 75% Layout PBT OEM Keycap RGB Backlight Full Key Anti-Ghosting Type-C\",\n    \"price\": 21.7,\n    \"originalPrice\": 60.83,\n    \"discountPercent\": 64,\n    \"currency\": \"USD\",\n    \"priceIsNewShopperDeal\": false,\n    \"newShopperSavings\": null,\n    \"regularPrice\": 21.7,\n    \"rating\": 4.9,\n    \"ordersCount\": 34938,\n    \"ordersText\": \"30K+ sold\",\n    \"storeName\": null,\n    \"isAd\": false,\n    \"isChoice\": true,\n    \"tags\": [],\n    \"deliveryDaysMin\": 7,\n    \"deliveryDaysMax\": 13,\n    \"deliveryDateMin\": \"2026-10-16\",\n    \"deliveryDateMax\": \"2026-10-22\",\n    \"categoryId\": \"70802\",\n    \"categoryPath\": [\n      \"7\",\n      \"200001081\",\n      \"200001082\",\n      \"70802\"\n    ],\n    \"listedAt\": \"2024-08-26\",\n    \"imageUrl\": \"https://ae-pic-a1.aliexpress-media.com/kf/Sc14985377fa3443d94a54a26f353815ev.jpg\",\n    \"images\": [\n      \"https://ae-pic-a1.aliexpress-media.com/kf/Sc14985377fa3443d94a54a26f353815ev.jpg\",\n      \"https://ae-pic-a1.aliexpress-media.com/kf/Seb9b47b64e034245a67081a39a146c48T.png\",\n      \"https://ae-pic-a1.aliexpress-media.com/kf/Se21821fa0c47417995bb6b3a8f31759bZ.png\",\n      \"https://ae-pic-a1.aliexpress-media.com/kf/S29b21edf8d894cb4bdc370e01e7a2068E.png\",\n      \"https://ae-pic-a1.aliexpress-media.com/kf/S821fd472e09145b48db0e023d3173e39P.png\"\n    ],\n    \"url\": \"https://www.aliexpress.com/item/1005007539958713.html\",\n    \"page\": 1,\n    \"keyword\": \"mechanical keyboard\",\n    \"categoryIdFilter\": null,\n    \"shipToCountry\": \"US\",\n    \"searchUrl\": \"https://www.aliexpress.com/w/wholesale-mechanical-keyboard.html?SearchText=mechanical+keyboard&SortType=total_tranpro_desc\",\n    \"scrapedAt\": \"2026-10-09T17:17:59.901Z\"\n  },\n  {\n    \"position\": 2,\n    \"productId\": \"1005008406353375\",\n    \"title\": \"Akko MonsGeek FUN68 FUN60 PRO&MAX  HE Magnetic Keyboard 60% 65% Gaming Keyboards Rapid Trigger 8K Custom Keyboard Gamer Esports\",\n    \"price\": 32.55,\n    \"originalPrice\": 69.24,\n    \"discountPercent\": 53,\n    \"currency\": \"USD\",\n    \"priceIsNewShopperDeal\": false,\n    \"newShopperSavings\": null,\n    \"regularPrice\": 32.55,\n    \"rating\": 4.9,\n    \"ordersCount\": 22237,\n    \"ordersText\": \"20K+ sold\",\n    \"storeName\": null,\n    \"isAd\": false,\n    \"isChoice\": true,\n    \"tags\": [],\n    \"deliveryDaysMin\": 7,\n    \"deliveryDaysMax\": 13,\n    \"deliveryDateMin\": \"2026-10-16\",\n    \"deliveryDateMax\": \"2026-10-22\",\n    \"categoryId\": \"70802\",\n    \"categoryPath\": [\n      \"7\",\n      \"200001081\",\n      \"200001082\",\n      \"70802\"\n    ],\n    \"listedAt\": \"2025-01-20\",\n    \"imageUrl\": \"https://ae-pic-a1.aliexpress-media.com/kf/S37011dfc89404cea953c13908fa7c059Y.jpg\",\n    \"images\": [\n      \"https://ae-pic-a1.aliexpress-media.com/kf/S37011dfc89404cea953c13908fa7c059Y.jpg\",\n      \"https://ae-pic-a1.aliexpress-media.com/kf/Sc2c8d56f1a8d44dfaae4f30edc34edaaq.jpg\",\n      \"https://ae-pic-a1.aliexpress-media.com/kf/Sc808cc83bde2400f9ebb1d2e3a483a11q.jpg\",\n      \"https://ae-pic-a1.aliexpress-media.com/kf/S652f3465ad2041eaa86c5fb3b3fce82f7.jpg\",\n      \"https://ae-pic-a1.aliexpress-media.com/kf/S45ee231ddd254a429403a4b2264defcfO.jpg\"\n    ],\n    \"url\": \"https://www.aliexpress.com/item/1005008406353375.html\",\n    \"page\": 1,\n    \"keyword\": \"mechanical keyboard\",\n    \"categoryIdFilter\": null,\n    \"shipToCountry\": \"US\",\n    \"searchUrl\": \"https://www.aliexpress.com/w/wholesale-mechanical-keyboard.html?SearchText=mechanical+keyboard&SortType=total_tranpro_desc\",\n    \"scrapedAt\": \"2026-10-09T17:17:59.905Z\"\n  },\n  {\n    \"position\": 3,\n    \"productId\": \"1005009916209766\",\n    \"title\": \"AJAZZ NK61 Wired Mechanical Gaming Keyboard, Supports Full-Key Hot-Swapping, Suitable for Both Office Work and Gaming\",\n    \"price\": 11.87,\n    \"originalPrice\": 41.22,\n    \"discountPercent\": 71,\n    \"currency\": \"USD\",\n    \"priceIsNewShopperDeal\": true,\n    \"newShopperSavings\": null,\n    \"regularPrice\": null,\n    \"rating\": 4.9,\n    \"ordersCount\": 16991,\n    \"ordersText\": \"10K+ sold\",\n    \"storeName\": null,\n    \"isAd\": false,\n    \"isChoice\": true,\n    \"tags\": [],\n    \"deliveryDaysMin\": 7,\n    \"deliveryDaysMax\": 13,\n    \"deliveryDateMin\": \"2026-10-16\",\n    \"deliveryDateMax\": \"2026-10-22\",\n    \"categoryId\": \"70802\",\n    \"categoryPath\": [\n      \"7\",\n      \"200001081\",\n      \"200001082\",\n      \"70802\"\n    ],\n    \"listedAt\": \"2025-09-08\",\n    \"imageUrl\": \"https://ae-pic-a1.aliexpress-media.com/kf/S7894a690b89949a787f04433bd1cbf0aE.png\",\n    \"images\": [\n      \"https://ae-pic-a1.aliexpress-media.com/kf/S7894a690b89949a787f04433bd1cbf0aE.png\",\n      \"https://ae-pic-a1.aliexpress-media.com/kf/S3c6e0e3634fa4a78aca3ab02cba50f16k.png\",\n      \"https://ae-pic-a1.aliexpress-media.com/kf/S14b2d171d27a4f4ba77062c1a24a7a98b.jpg\",\n      \"https://ae-pic-a1.aliexpress-media.com/kf/S21b1450744eb4ce1807663e0f49e93cbL.jpg\",\n      \"https://ae-pic-a1.aliexpress-media.com/kf/Sc8d2cac89c4249f5a9f1a4758755a363Z.jpg\"\n    ],\n    \"url\": \"https://www.aliexpress.com/item/1005009916209766.html\",\n    \"page\": 1,\n    \"keyword\": \"mechanical keyboard\",\n    \"categoryIdFilter\": null,\n    \"shipToCountry\": \"US\",\n    \"searchUrl\": \"https://www.aliexpress.com/w/wholesale-mechanical-keyboard.html?SearchText=mechanical+keyboard&SortType=total_tranpro_desc\",\n    \"scrapedAt\": \"2026-10-09T17:17:59.907Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "eBay Scraper & API - Search Listings, Prices & Sellers",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"queries\": [\n    \"wireless earbuds\"\n  ],\n  \"site\": \"ebay.com\",\n  \"listingType\": \"active\",\n  \"buyingFormat\": \"all\",\n  \"freeShippingOnly\": false,\n  \"itemLocation\": \"any\",\n  \"sort\": \"best-match\",\n  \"searchInDescription\": false,\n  \"includeSponsored\": true,\n  \"includeFewerWordMatches\": false,\n  \"maxItemsPerSearch\": 10,\n  \"maxItems\": 10,\n  \"maxConcurrency\": 3,\n  \"maxRequestRetries\": 6\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~ebay-search-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~ebay-search-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "eBay scraper and search API for 18 eBay sites (US, UK, DE, AU ...): keywords or eBay search URLs with price, condition, auction / Buy It Now, shipping and sort filters. One row per listing: price, shipping, condition, bids, sold count, seller feedback, URL. No login. $0.45 per 1,000, no start fee.\n\n**Pricing:** pay per result ($0.45 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/ebay-search-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~ebay-search-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/ebay-search-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"queries\": [\n    \"wireless earbuds\"\n  ],\n  \"site\": \"ebay.com\",\n  \"listingType\": \"active\",\n  \"buyingFormat\": \"all\",\n  \"freeShippingOnly\": false,\n  \"itemLocation\": \"any\",\n  \"sort\": \"best-match\",\n  \"searchInDescription\": false,\n  \"includeSponsored\": true,\n  \"includeFewerWordMatches\": false,\n  \"maxItemsPerSearch\": 10,\n  \"maxItems\": 10,\n  \"maxConcurrency\": 3,\n  \"maxRequestRetries\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~ebay-search-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~ebay-search-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "eBay scraper and search API for 18 eBay sites (US, UK, DE, AU ...): keywords or eBay search URLs with price, condition, auction / Buy It Now, shipping and sort filters. One row per listing: price, shipping, condition, bids, sold count, seller feedback, URL. No login. $0.45 per 1,000, no start fee.\n\n**Pricing:** pay per result ($0.45 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/ebay-search-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~ebay-search-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/ebay-search-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"itemId\": \"126409498277\",\n    \"title\": \"NEW Skullcandy Riff Wireless Bluetooth On-Ear Headphones with Mic Black\",\n    \"subtitle\": null,\n    \"condition\": \"Brand New\",\n    \"price\": 39.95,\n    \"priceText\": \"$39.95\",\n    \"currency\": \"USD\",\n    \"priceTo\": null,\n    \"originalPrice\": null,\n    \"discountPercent\": null,\n    \"discountText\": null,\n    \"unitPriceText\": null,\n    \"buyingFormat\": \"Buy It Now\",\n    \"acceptsBestOffer\": false,\n    \"bidCount\": null,\n    \"timeLeft\": null,\n    \"soldDate\": null,\n    \"soldDateText\": null,\n    \"shippingText\": \"+$55.39 delivery\",\n    \"shippingCost\": 55.39,\n    \"freeShipping\": false,\n    \"itemLocation\": \"United States\",\n    \"soldCount\": 340,\n    \"watchers\": null,\n    \"sellerName\": \"alphadailydeals\",\n    \"sellerType\": null,\n    \"sellerFeedbackPercent\": 99.8,\n    \"sellerFeedbackCount\": 59300,\n    \"isSponsored\": true,\n    \"categoryId\": \"112529\",\n    \"variantId\": null,\n    \"extraInfo\": [],\n    \"imageUrl\": \"https://i.ebayimg.com/images/g/5p4AAOSwzAZjYuC9/s-l500.jpg\",\n    \"thumbnailUrl\": \"https://i.ebayimg.com/images/g/5p4AAOSwzAZjYuC9/s-l500.jpg\",\n    \"itemUrl\": \"https://www.ebay.com/itm/126409498277\",\n    \"site\": \"ebay.com\",\n    \"listingType\": \"active\",\n    \"sourceSearch\": \"\\\"wireless earbuds\\\", on ebay.com\",\n    \"searchUrl\": \"https://www.ebay.com/sch/i.html?_nkw=wireless+earbuds&_ipg=240\",\n    \"page\": 1,\n    \"rank\": 1,\n    \"scrapedAt\": \"2026-10-20T18:03:03.172Z\"\n  },\n  {\n    \"itemId\": \"136833906145\",\n    \"title\": \"Cleer ARC 4 Open-Ear Sport Headphones with Dolby Audio & THX Certified Sound\",\n    \"subtitle\": \"IPX7 Workouts & Running Sport Earbuds, 32H Playtime\",\n    \"condition\": \"Brand New\",\n    \"price\": 79.99,\n    \"priceText\": \"$79.99\",\n    \"currency\": \"USD\",\n    \"priceTo\": null,\n    \"originalPrice\": 99.99,\n    \"discountPercent\": 20,\n    \"discountText\": null,\n    \"unitPriceText\": null,\n    \"buyingFormat\": \"Buy It Now\",\n    \"acceptsBestOffer\": false,\n    \"bidCount\": null,\n    \"timeLeft\": null,\n    \"soldDate\": null,\n    \"soldDateText\": null,\n    \"shippingText\": \"+$33.63 delivery\",\n    \"shippingCost\": 33.63,\n    \"freeShipping\": false,\n    \"itemLocation\": \"United States\",\n    \"soldCount\": null,\n    \"watchers\": 159,\n    \"sellerName\": \"cleer-audio\",\n    \"sellerType\": null,\n    \"sellerFeedbackPercent\": 99.1,\n    \"sellerFeedbackCount\": 846,\n    \"isSponsored\": true,\n    \"categoryId\": \"112529\",\n    \"variantId\": \"435376059585\",\n    \"extraInfo\": [],\n    \"imageUrl\": \"https://i.ebayimg.com/images/g/mKgAAeSwh-VpOJP~/s-l500.jpg\",\n    \"thumbnailUrl\": \"https://i.ebayimg.com/images/g/mKgAAeSwh-VpOJP~/s-l500.jpg\",\n    \"itemUrl\": \"https://www.ebay.com/itm/136833906145\",\n    \"site\": \"ebay.com\",\n    \"listingType\": \"active\",\n    \"sourceSearch\": \"\\\"wireless earbuds\\\", on ebay.com\",\n    \"searchUrl\": \"https://www.ebay.com/sch/i.html?_nkw=wireless+earbuds&_ipg=240\",\n    \"page\": 1,\n    \"rank\": 2,\n    \"scrapedAt\": \"2026-10-20T18:03:03.172Z\"\n  },\n  {\n    \"itemId\": \"800578188879\",\n    \"title\": \"Original Samsung Galaxy Buds2 SM-R177 -Right, Left Earbuds Replacement\",\n    \"subtitle\": null,\n    \"condition\": \"Pre-Owned\",\n    \"price\": 29.99,\n    \"priceText\": \"$29.99\",\n    \"currency\": \"USD\",\n    \"priceTo\": null,\n    \"originalPrice\": null,\n    \"discountPercent\": null,\n    \"discountText\": null,\n    \"unitPriceText\": null,\n    \"buyingFormat\": \"Buy It Now\",\n    \"acceptsBestOffer\": false,\n    \"bidCount\": null,\n    \"timeLeft\": null,\n    \"soldDate\": null,\n    \"soldDateText\": null,\n    \"shippingText\": \"+$30.96 delivery\",\n    \"shippingCost\": 30.96,\n    \"freeShipping\": false,\n    \"itemLocation\": \"United States\",\n    \"soldCount\": null,\n    \"watchers\": null,\n    \"sellerName\": \"electrified_deals\",\n    \"sellerType\": null,\n    \"sellerFeedbackPercent\": 99.5,\n    \"sellerFeedbackCount\": 18700,\n    \"isSponsored\": true,\n    \"categoryId\": \"112529\",\n    \"variantId\": \"657560787868\",\n    \"extraInfo\": [],\n    \"imageUrl\": \"https://i.ebayimg.com/images/g/43AAAeSw-0FqrEq3/s-l500.jpg\",\n    \"thumbnailUrl\": \"https://i.ebayimg.com/images/g/43AAAeSw-0FqrEq3/s-l140.jpg\",\n    \"itemUrl\": \"https://www.ebay.com/itm/800578188879\",\n    \"site\": \"ebay.com\",\n    \"listingType\": \"active\",\n    \"sourceSearch\": \"\\\"wireless earbuds\\\", on ebay.com\",\n    \"searchUrl\": \"https://www.ebay.com/sch/i.html?_nkw=wireless+earbuds&_ipg=240\",\n    \"page\": 1,\n    \"rank\": 3,\n    \"scrapedAt\": \"2026-10-20T18:03:03.172Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Shopify Products Scraper & API - Prices, Variants, Stock",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"storeUrls\": [\n    \"www.allbirds.com\"\n  ],\n  \"outputMode\": \"product\",\n  \"maxProductsPerStore\": 10,\n  \"onlyAvailable\": false,\n  \"onSaleOnly\": false,\n  \"includeDescriptionHtml\": false,\n  \"maxConcurrency\": 10,\n  \"maxRequestRetries\": 6\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~shopify-store-products-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~shopify-store-products-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Shopify scraper and products API: give it Shopify store, collection or product URLs. One row per product or variant: title, price, compare-at price, discount, stock flag, variants, SKUs, options, vendor, tags, images, dates. No login or start fee, failed stores free. Just $0.12 per 1,000 products.\n\n**Pricing:** pay per result ($0.12 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/shopify-store-products-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~shopify-store-products-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/shopify-store-products-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"storeUrls\": [\n    \"www.allbirds.com\"\n  ],\n  \"outputMode\": \"product\",\n  \"maxProductsPerStore\": 10,\n  \"onlyAvailable\": false,\n  \"onSaleOnly\": false,\n  \"includeDescriptionHtml\": false,\n  \"maxConcurrency\": 10,\n  \"maxRequestRetries\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~shopify-store-products-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~shopify-store-products-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Shopify scraper and products API: give it Shopify store, collection or product URLs. One row per product or variant: title, price, compare-at price, discount, stock flag, variants, SKUs, options, vendor, tags, images, dates. No login or start fee, failed stores free. Just $0.12 per 1,000 products.\n\n**Pricing:** pay per result ($0.12 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/shopify-store-products-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~shopify-store-products-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/shopify-store-products-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"storeDomain\": \"www.allbirds.com\",\n    \"storeName\": \"Allbirds\",\n    \"storeCountry\": \"US\",\n    \"productId\": \"7340901859408\",\n    \"title\": \"Women's Allbirds Flip Flop - Dusty Pink\",\n    \"handle\": \"womens-allbirds-flip-flop-dusty-pink\",\n    \"url\": \"https://www.allbirds.com/products/womens-allbirds-flip-flop-dusty-pink\",\n    \"vendor\": \"Allbirds\",\n    \"productType\": \"Shoes\",\n    \"tags\": [\n      \"allbirds::carbon-score => undefined\",\n      \"allbirds::cfId => color-a4d5d0f6620dc304306f503bf67bc5f9\",\n      \"allbirds::complete => true\",\n      \"allbirds::edition => limited\",\n      \"allbirds::gender => womens\"\n    ],\n    \"price\": 25,\n    \"priceMin\": 25,\n    \"priceMax\": 25,\n    \"compareAtPrice\": 50,\n    \"currency\": \"USD\",\n    \"discountPercent\": 50,\n    \"onSale\": true,\n    \"available\": true,\n    \"variantsCount\": 7,\n    \"variants\": [\n      {\n        \"variantId\": \"42146889039952\",\n        \"title\": \"5\",\n        \"sku\": \"A12513W050\",\n        \"price\": 25,\n        \"compareAtPrice\": 50,\n        \"discountPercent\": 50,\n        \"available\": false,\n        \"option1\": \"5\",\n        \"option2\": null,\n        \"option3\": null,\n        \"optionValues\": {\n          \"Size\": \"5\"\n        },\n        \"grams\": 455,\n        \"requiresShipping\": true,\n        \"taxable\": true,\n        \"barcode\": null,\n        \"imageUrl\": \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12513_26Q2_Allbirds-Flip-Flop-Dusty-Pink_PDP_LEFT.png?v=1774646345\",\n        \"url\": \"https://www.allbirds.com/products/womens-allbirds-flip-flop-dusty-pink?variant=42146889039952\",\n        \"createdAt\": \"2026-03-27T21:03:50.000Z\",\n        \"updatedAt\": \"2026-10-10T17:37:35.000Z\"\n      },\n      {\n        \"variantId\": \"42146889072720\",\n        \"title\": \"6\",\n        \"sku\": \"A12513W060\",\n        \"price\": 25,\n        \"compareAtPrice\": 50,\n        \"discountPercent\": 50,\n        \"available\": false,\n        \"option1\": \"6\",\n        \"option2\": null,\n        \"option3\": null,\n        \"optionValues\": {\n          \"Size\": \"6\"\n        },\n        \"grams\": 492,\n        \"requiresShipping\": true,\n        \"taxable\": true,\n        \"barcode\": null,\n        \"imageUrl\": \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12513_26Q2_Allbirds-Flip-Flop-Dusty-Pink_PDP_LEFT.png?v=1774646345\",\n        \"url\": \"https://www.allbirds.com/products/womens-allbirds-flip-flop-dusty-pink?variant=42146889072720\",\n        \"createdAt\": \"2026-03-27T21:03:50.000Z\",\n        \"updatedAt\": \"2026-10-10T17:37:35.000Z\"\n      },\n      {\n        \"variantId\": \"42146889105488\",\n        \"title\": \"7\",\n        \"sku\": \"A12513W070\",\n        \"price\": 25,\n        \"compareAtPrice\": 50,\n        \"discountPercent\": 50,\n        \"available\": false,\n        \"option1\": \"7\",\n        \"option2\": null,\n        \"option3\": null,\n        \"optionValues\": {\n          \"Size\": \"7\"\n        },\n        \"grams\": 503,\n        \"requiresShipping\": true,\n        \"taxable\": true,\n        \"barcode\": null,\n        \"imageUrl\": \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12513_26Q2_Allbirds-Flip-Flop-Dusty-Pink_PDP_LEFT.png?v=1774646345\",\n        \"url\": \"https://www.allbirds.com/products/womens-allbirds-flip-flop-dusty-pink?variant=42146889105488\",\n        \"createdAt\": \"2026-03-27T21:03:50.000Z\",\n        \"updatedAt\": \"2026-10-10T17:37:35.000Z\"\n      },\n      {\n        \"variantId\": \"42146889138256\",\n        \"title\": \"8\",\n        \"sku\": \"A12513W080\",\n        \"price\": 25,\n        \"compareAtPrice\": 50,\n        \"discountPercent\": 50,\n        \"available\": false,\n        \"option1\": \"8\",\n        \"option2\": null,\n        \"option3\": null,\n        \"optionValues\": {\n          \"Size\": \"8\"\n        },\n        \"grams\": 516,\n        \"requiresShipping\": true,\n        \"taxable\": true,\n        \"barcode\": null,\n        \"imageUrl\": \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12513_26Q2_Allbirds-Flip-Flop-Dusty-Pink_PDP_LEFT.png?v=1774646345\",\n        \"url\": \"https://www.allbirds.com/products/womens-allbirds-flip-flop-dusty-pink?variant=42146889138256\",\n        \"createdAt\": \"2026-03-27T21:03:50.000Z\",\n        \"updatedAt\": \"2026-10-10T17:37:35.000Z\"\n      },\n      {\n        \"variantId\": \"42146889171024\",\n        \"title\": \"9\",\n        \"sku\": \"A12513W090\",\n        \"price\": 25,\n        \"compareAtPrice\": 50,\n        \"discountPercent\": 50,\n        \"available\": false,\n        \"option1\": \"9\",\n        \"option2\": null,\n        \"option3\": null,\n        \"optionValues\": {\n          \"Size\": \"9\"\n        },\n        \"grams\": 592,\n        \"requiresShipping\": true,\n        \"taxable\": true,\n        \"barcode\": null,\n        \"imageUrl\": \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12513_26Q2_Allbirds-Flip-Flop-Dusty-Pink_PDP_LEFT.png?v=1774646345\",\n        \"url\": \"https://www.allbirds.com/products/womens-allbirds-flip-flop-dusty-pink?variant=42146889171024\",\n        \"createdAt\": \"2026-03-27T21:03:50.000Z\",\n        \"updatedAt\": \"2026-10-10T17:37:35.000Z\"\n      }\n    ],\n    \"options\": [\n      {\n        \"name\": \"Size\",\n        \"position\": 1,\n        \"values\": [\n          \"5\",\n          \"6\",\n          \"7\",\n          \"8\",\n          \"9\"\n        ]\n      }\n    ],\n    \"imageUrl\": \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12513_26Q2_Allbirds-Flip-Flop-Dusty-Pink_PDP_LEFT.png?v=1774646345\",\n    \"images\": [\n      \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12513_26Q2_Allbirds-Flip-Flop-Dusty-Pink_PDP_LEFT.png?v=1774646345\",\n      \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12513_26Q2_Allbirds-Flip-Flop-Dusty-Pink_PDP_BACK.png?v=1774646345\",\n      \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12513_26Q2_Allbirds-Flip-Flop-Dusty-Pink_PDP_TD.png?v=1774646346\",\n      \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12513_26Q2_Allbirds-Flip-Flop-Dusty-Pink_PDP_SOLE.png?v=1774646346\",\n      \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12513_26Q2_Allbirds-Flip-Flop-Dusty-Pink_PDP_PAIR_3Q.png?v=1774646345\"\n    ],\n    \"description\": \"Sun on your feet. Comfort underneath. Light, easy, and made for warm weather, these flip flops bring everyday comfort to sunny days, beach walks, and everything in between. Just slip them on and go.\",\n    \"createdAt\": \"2026-03-27T21:03:50.000Z\",\n    \"publishedAt\": \"2026-09-25T23:58:13.000Z\",\n    \"updatedAt\": \"2026-10-10T17:37:35.000Z\",\n    \"scrapedAt\": \"2026-10-10T17:37:35.646Z\"\n  },\n  {\n    \"storeDomain\": \"www.allbirds.com\",\n    \"storeName\": \"Allbirds\",\n    \"storeCountry\": \"US\",\n    \"productId\": \"7258385809488\",\n    \"title\": \"Men's Canvas Runner NZ - Deep Navy Stripes (Blizzard Sole)\",\n    \"handle\": \"mens-canvas-runner-nz\",\n    \"url\": \"https://www.allbirds.com/products/mens-canvas-runner-nz\",\n    \"vendor\": \"Allbirds\",\n    \"productType\": \"Shoes\",\n    \"tags\": [\n      \"allbirds::carbon-score => undefined\",\n      \"allbirds::cfId => color-1cef6be0d20d9c20d604095208afc4c8\",\n      \"allbirds::complete => true\",\n      \"allbirds::edition => limited\",\n      \"allbirds::gender => mens\"\n    ],\n    \"price\": 100,\n    \"priceMin\": 100,\n    \"priceMax\": 100,\n    \"compareAtPrice\": null,\n    \"currency\": \"USD\",\n    \"discountPercent\": null,\n    \"onSale\": false,\n    \"available\": true,\n    \"variantsCount\": 13,\n    \"variants\": [\n      {\n        \"variantId\": \"41884546990160\",\n        \"title\": \"8\",\n        \"sku\": \"A12498M080\",\n        \"price\": 100,\n        \"compareAtPrice\": null,\n        \"discountPercent\": null,\n        \"available\": false,\n        \"option1\": \"8\",\n        \"option2\": null,\n        \"option3\": null,\n        \"optionValues\": {\n          \"Size\": \"8\"\n        },\n        \"grams\": 715,\n        \"requiresShipping\": true,\n        \"taxable\": true,\n        \"barcode\": null,\n        \"imageUrl\": \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12500_26Q1_Runner-NZ-Canvas-Stripes-Deep-Navy-Blizzard-Sole_PDP_LEFT.png?v=1774550585\",\n        \"url\": \"https://www.allbirds.com/products/mens-canvas-runner-nz?variant=41884546990160\",\n        \"createdAt\": \"2025-12-04T20:15:25.000Z\",\n        \"updatedAt\": \"2026-10-10T17:37:35.000Z\"\n      },\n      {\n        \"variantId\": \"41884547022928\",\n        \"title\": \"8.5\",\n        \"sku\": \"A12498M085\",\n        \"price\": 100,\n        \"compareAtPrice\": null,\n        \"discountPercent\": null,\n        \"available\": true,\n        \"option1\": \"8.5\",\n        \"option2\": null,\n        \"option3\": null,\n        \"optionValues\": {\n          \"Size\": \"8.5\"\n        },\n        \"grams\": 726,\n        \"requiresShipping\": true,\n        \"taxable\": true,\n        \"barcode\": null,\n        \"imageUrl\": \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12500_26Q1_Runner-NZ-Canvas-Stripes-Deep-Navy-Blizzard-Sole_PDP_LEFT.png?v=1774550585\",\n        \"url\": \"https://www.allbirds.com/products/mens-canvas-runner-nz?variant=41884547022928\",\n        \"createdAt\": \"2025-12-04T20:15:25.000Z\",\n        \"updatedAt\": \"2026-10-10T17:37:35.000Z\"\n      },\n      {\n        \"variantId\": \"41884547055696\",\n        \"title\": \"9\",\n        \"sku\": \"A12498M090\",\n        \"price\": 100,\n        \"compareAtPrice\": null,\n        \"discountPercent\": null,\n        \"available\": false,\n        \"option1\": \"9\",\n        \"option2\": null,\n        \"option3\": null,\n        \"optionValues\": {\n          \"Size\": \"9\"\n        },\n        \"grams\": 745,\n        \"requiresShipping\": true,\n        \"taxable\": true,\n        \"barcode\": null,\n        \"imageUrl\": \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12500_26Q1_Runner-NZ-Canvas-Stripes-Deep-Navy-Blizzard-Sole_PDP_LEFT.png?v=1774550585\",\n        \"url\": \"https://www.allbirds.com/products/mens-canvas-runner-nz?variant=41884547055696\",\n        \"createdAt\": \"2025-12-04T20:15:25.000Z\",\n        \"updatedAt\": \"2026-10-10T17:37:35.000Z\"\n      },\n      {\n        \"variantId\": \"41884547088464\",\n        \"title\": \"9.5\",\n        \"sku\": \"A12498M095\",\n        \"price\": 100,\n        \"compareAtPrice\": null,\n        \"discountPercent\": null,\n        \"available\": false,\n        \"option1\": \"9.5\",\n        \"option2\": null,\n        \"option3\": null,\n        \"optionValues\": {\n          \"Size\": \"9.5\"\n        },\n        \"grams\": 777,\n        \"requiresShipping\": true,\n        \"taxable\": true,\n        \"barcode\": null,\n        \"imageUrl\": \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12500_26Q1_Runner-NZ-Canvas-Stripes-Deep-Navy-Blizzard-Sole_PDP_LEFT.png?v=1774550585\",\n        \"url\": \"https://www.allbirds.com/products/mens-canvas-runner-nz?variant=41884547088464\",\n        \"createdAt\": \"2025-12-04T20:15:25.000Z\",\n        \"updatedAt\": \"2026-10-10T17:37:35.000Z\"\n      },\n      {\n        \"variantId\": \"41884547121232\",\n        \"title\": \"10\",\n        \"sku\": \"A12498M100\",\n        \"price\": 100,\n        \"compareAtPrice\": null,\n        \"discountPercent\": null,\n        \"available\": true,\n        \"option1\": \"10\",\n        \"option2\": null,\n        \"option3\": null,\n        \"optionValues\": {\n          \"Size\": \"10\"\n        },\n        \"grams\": 786,\n        \"requiresShipping\": true,\n        \"taxable\": true,\n        \"barcode\": null,\n        \"imageUrl\": \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12500_26Q1_Runner-NZ-Canvas-Stripes-Deep-Navy-Blizzard-Sole_PDP_LEFT.png?v=1774550585\",\n        \"url\": \"https://www.allbirds.com/products/mens-canvas-runner-nz?variant=41884547121232\",\n        \"createdAt\": \"2025-12-04T20:15:25.000Z\",\n        \"updatedAt\": \"2026-10-10T17:37:35.000Z\"\n      }\n    ],\n    \"options\": [\n      {\n        \"name\": \"Size\",\n        \"position\": 1,\n        \"values\": [\n          \"8\",\n          \"8.5\",\n          \"9\",\n          \"9.5\",\n          \"10\"\n        ]\n      }\n    ],\n    \"imageUrl\": \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12500_26Q1_Runner-NZ-Canvas-Stripes-Deep-Navy-Blizzard-Sole_PDP_LEFT.png?v=1774550585\",\n    \"images\": [\n      \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12500_26Q1_Runner-NZ-Canvas-Stripes-Deep-Navy-Blizzard-Sole_PDP_LEFT.png?v=1774550585\",\n      \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12500_26Q1_Runner-NZ-Canvas-Stripes-Deep-Navy-Blizzard-Sole_PDP_BACK.png?v=1774550584\",\n      \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12500_26Q1_Runner-NZ-Canvas-Stripes-Deep-Navy-Blizzard-Sole_PDP_TD.png?v=1774550586\",\n      \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12500_26Q1_Runner-NZ-Canvas-Stripes-Deep-Navy-Blizzard-Sole_PDP_SOLE.png?v=1774550584\",\n      \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12500_26Q1_Runner-NZ-Canvas-Stripes-Deep-Navy-Blizzard-Sole_PDP_PAIR_3Q.png?v=1774550585\"\n    ],\n    \"description\": null,\n    \"createdAt\": \"2025-12-04T20:15:25.000Z\",\n    \"publishedAt\": \"2026-09-25T23:58:09.000Z\",\n    \"updatedAt\": \"2026-10-10T17:37:35.000Z\",\n    \"scrapedAt\": \"2026-10-10T17:37:35.646Z\"\n  },\n  {\n    \"storeDomain\": \"www.allbirds.com\",\n    \"storeName\": \"Allbirds\",\n    \"storeCountry\": \"US\",\n    \"productId\": \"7258384564304\",\n    \"title\": \"Women's Canvas Runner NZ - Deep Navy Stripes (Blizzard Sole)\",\n    \"handle\": \"womens-canvas-runner-nz\",\n    \"url\": \"https://www.allbirds.com/products/womens-canvas-runner-nz\",\n    \"vendor\": \"Allbirds\",\n    \"productType\": \"Shoes\",\n    \"tags\": [\n      \"allbirds::carbon-score => undefined\",\n      \"allbirds::cfId => color-d7abb4d45ba4287f808f45adf8aff699\",\n      \"allbirds::complete => true\",\n      \"allbirds::edition => limited\",\n      \"allbirds::gender => womens\"\n    ],\n    \"price\": 100,\n    \"priceMin\": 100,\n    \"priceMax\": 100,\n    \"compareAtPrice\": null,\n    \"currency\": \"USD\",\n    \"discountPercent\": null,\n    \"onSale\": false,\n    \"available\": true,\n    \"variantsCount\": 13,\n    \"variants\": [\n      {\n        \"variantId\": \"41884542894160\",\n        \"title\": \"5\",\n        \"sku\": \"A12500W050\",\n        \"price\": 100,\n        \"compareAtPrice\": null,\n        \"discountPercent\": null,\n        \"available\": false,\n        \"option1\": \"5\",\n        \"option2\": null,\n        \"option3\": null,\n        \"optionValues\": {\n          \"Size\": \"5\"\n        },\n        \"grams\": 543,\n        \"requiresShipping\": true,\n        \"taxable\": true,\n        \"barcode\": null,\n        \"imageUrl\": \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12500_26Q1_Runner-NZ-Canvas-Stripes-Deep-Navy-Blizzard-Sole_PDP_LEFT_bda73f01-c2a8-43d5-b680-0a4e86b8926f.png?v=1774550676\",\n        \"url\": \"https://www.allbirds.com/products/womens-canvas-runner-nz?variant=41884542894160\",\n        \"createdAt\": \"2025-12-04T20:02:15.000Z\",\n        \"updatedAt\": \"2026-10-10T17:37:35.000Z\"\n      },\n      {\n        \"variantId\": \"41884542926928\",\n        \"title\": \"5.5\",\n        \"sku\": \"A12500W055\",\n        \"price\": 100,\n        \"compareAtPrice\": null,\n        \"discountPercent\": null,\n        \"available\": false,\n        \"option1\": \"5.5\",\n        \"option2\": null,\n        \"option3\": null,\n        \"optionValues\": {\n          \"Size\": \"5.5\"\n        },\n        \"grams\": 563,\n        \"requiresShipping\": true,\n        \"taxable\": true,\n        \"barcode\": null,\n        \"imageUrl\": \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12500_26Q1_Runner-NZ-Canvas-Stripes-Deep-Navy-Blizzard-Sole_PDP_LEFT_bda73f01-c2a8-43d5-b680-0a4e86b8926f.png?v=1774550676\",\n        \"url\": \"https://www.allbirds.com/products/womens-canvas-runner-nz?variant=41884542926928\",\n        \"createdAt\": \"2025-12-04T20:02:15.000Z\",\n        \"updatedAt\": \"2026-10-10T17:37:35.000Z\"\n      },\n      {\n        \"variantId\": \"41884542959696\",\n        \"title\": \"6\",\n        \"sku\": \"A12500W060\",\n        \"price\": 100,\n        \"compareAtPrice\": null,\n        \"discountPercent\": null,\n        \"available\": false,\n        \"option1\": \"6\",\n        \"option2\": null,\n        \"option3\": null,\n        \"optionValues\": {\n          \"Size\": \"6\"\n        },\n        \"grams\": 566,\n        \"requiresShipping\": true,\n        \"taxable\": true,\n        \"barcode\": null,\n        \"imageUrl\": \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12500_26Q1_Runner-NZ-Canvas-Stripes-Deep-Navy-Blizzard-Sole_PDP_LEFT_bda73f01-c2a8-43d5-b680-0a4e86b8926f.png?v=1774550676\",\n        \"url\": \"https://www.allbirds.com/products/womens-canvas-runner-nz?variant=41884542959696\",\n        \"createdAt\": \"2025-12-04T20:02:15.000Z\",\n        \"updatedAt\": \"2026-10-10T17:37:35.000Z\"\n      },\n      {\n        \"variantId\": \"41884542992464\",\n        \"title\": \"6.5\",\n        \"sku\": \"A12500W065\",\n        \"price\": 100,\n        \"compareAtPrice\": null,\n        \"discountPercent\": null,\n        \"available\": true,\n        \"option1\": \"6.5\",\n        \"option2\": null,\n        \"option3\": null,\n        \"optionValues\": {\n          \"Size\": \"6.5\"\n        },\n        \"grams\": 579,\n        \"requiresShipping\": true,\n        \"taxable\": true,\n        \"barcode\": null,\n        \"imageUrl\": \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12500_26Q1_Runner-NZ-Canvas-Stripes-Deep-Navy-Blizzard-Sole_PDP_LEFT_bda73f01-c2a8-43d5-b680-0a4e86b8926f.png?v=1774550676\",\n        \"url\": \"https://www.allbirds.com/products/womens-canvas-runner-nz?variant=41884542992464\",\n        \"createdAt\": \"2025-12-04T20:02:15.000Z\",\n        \"updatedAt\": \"2026-10-10T17:37:35.000Z\"\n      },\n      {\n        \"variantId\": \"41884543025232\",\n        \"title\": \"7\",\n        \"sku\": \"A12500W070\",\n        \"price\": 100,\n        \"compareAtPrice\": null,\n        \"discountPercent\": null,\n        \"available\": false,\n        \"option1\": \"7\",\n        \"option2\": null,\n        \"option3\": null,\n        \"optionValues\": {\n          \"Size\": \"7\"\n        },\n        \"grams\": 588,\n        \"requiresShipping\": true,\n        \"taxable\": true,\n        \"barcode\": null,\n        \"imageUrl\": \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12500_26Q1_Runner-NZ-Canvas-Stripes-Deep-Navy-Blizzard-Sole_PDP_LEFT_bda73f01-c2a8-43d5-b680-0a4e86b8926f.png?v=1774550676\",\n        \"url\": \"https://www.allbirds.com/products/womens-canvas-runner-nz?variant=41884543025232\",\n        \"createdAt\": \"2025-12-04T20:02:15.000Z\",\n        \"updatedAt\": \"2026-10-10T17:37:35.000Z\"\n      }\n    ],\n    \"options\": [\n      {\n        \"name\": \"Size\",\n        \"position\": 1,\n        \"values\": [\n          \"5\",\n          \"5.5\",\n          \"6\",\n          \"6.5\",\n          \"7\"\n        ]\n      }\n    ],\n    \"imageUrl\": \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12500_26Q1_Runner-NZ-Canvas-Stripes-Deep-Navy-Blizzard-Sole_PDP_LEFT_bda73f01-c2a8-43d5-b680-0a4e86b8926f.png?v=1774550676\",\n    \"images\": [\n      \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12500_26Q1_Runner-NZ-Canvas-Stripes-Deep-Navy-Blizzard-Sole_PDP_LEFT_bda73f01-c2a8-43d5-b680-0a4e86b8926f.png?v=1774550676\",\n      \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12500_26Q1_Runner-NZ-Canvas-Stripes-Deep-Navy-Blizzard-Sole_PDP_BACK_be217915-f0bb-49d4-bca2-6ac0f2952d79.png?v=1774550675\",\n      \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12500_26Q1_Runner-NZ-Canvas-Stripes-Deep-Navy-Blizzard-Sole_PDP_TD_04ed436b-bc16-44af-b9a5-e895c22c8d75.png?v=1774550675\",\n      \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12500_26Q1_Runner-NZ-Canvas-Stripes-Deep-Navy-Blizzard-Sole_PDP_SOLE_f354be9e-16fd-480f-b8dd-d640d4a4140d.png?v=1774550675\",\n      \"https://cdn.shopify.com/s/files/1/1104/4168/files/A12500_26Q1_Runner-NZ-Canvas-Stripes-Deep-Navy-Blizzard-Sole_PDP_PAIR_3Q_70564a83-ada8-4e2f-9ac1-28055a3a18cd.png?v=1774550675\"\n    ],\n    \"description\": null,\n    \"createdAt\": \"2025-12-04T20:02:15.000Z\",\n    \"publishedAt\": \"2026-09-25T23:58:08.000Z\",\n    \"updatedAt\": \"2026-10-10T17:37:35.000Z\",\n    \"scrapedAt\": \"2026-10-10T17:37:35.646Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Woolworths Scraper: Australian Grocery Prices & Specials API",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchQueries\": [\n    \"milk\",\n    \"coffee\"\n  ],\n  \"specials\": \"none\",\n  \"maxItems\": 10,\n  \"sort\": \"relevance\",\n  \"specialsOnly\": false,\n  \"includeNutrition\": false,\n  \"excludeMarketplace\": false,\n  \"includeSponsored\": true,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 8\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~woolworths-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~woolworths-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Woolworths scraper and API: woolworths.com.au grocery prices by keyword, category, specials list, stock code or URL. One row per product: name, brand, size, price, was price, unit price, special, barcode, stock, category, ingredients. $0.19 per 1,000, no start fee. Daily price monitoring.\n\n**Pricing:** pay per result ($0.19 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/woolworths-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~woolworths-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/woolworths-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"searchQueries\": [\n    \"milk\",\n    \"coffee\"\n  ],\n  \"specials\": \"none\",\n  \"maxItems\": 10,\n  \"sort\": \"relevance\",\n  \"specialsOnly\": false,\n  \"includeNutrition\": false,\n  \"excludeMarketplace\": false,\n  \"includeSponsored\": true,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 8\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~woolworths-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~woolworths-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Woolworths scraper and API: woolworths.com.au grocery prices by keyword, category, specials list, stock code or URL. One row per product: name, brand, size, price, was price, unit price, special, barcode, stock, category, ingredients. $0.19 per 1,000, no start fee. Daily price monitoring.\n\n**Pricing:** pay per result ($0.19 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/woolworths-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~woolworths-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/woolworths-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"stockcode\": \"84628\",\n    \"name\": \"Arnott's Tim Tam Original Family Pack Chocolate Biscuits 365g\",\n    \"brand\": \"Arnott's\",\n    \"packageSize\": \"365g\",\n    \"url\": \"https://www.woolworths.com.au/shop/productdetails/84628/arnott-s-tim-tam-original-family-pack-chocolate-biscuits\",\n    \"imageUrl\": \"https://cdn1.woolworths.media/content/wowproductimages/large/084628.jpg\",\n    \"barcode\": \"9310072010816\",\n    \"price\": 6.4,\n    \"wasPrice\": 8,\n    \"saveAmount\": 1.6,\n    \"discountPercent\": 20,\n    \"unitPrice\": 1.75,\n    \"unitPriceMeasure\": \"100G\",\n    \"unitPriceText\": \"$1.75 / 100G\",\n    \"soldBy\": \"Each\",\n    \"currency\": \"AUD\",\n    \"isOnSpecial\": true,\n    \"isHalfPrice\": false,\n    \"isOnlineOnly\": false,\n    \"isNew\": false,\n    \"promotionType\": \"Special\",\n    \"promotionLabel\": \"Save $1.60\",\n    \"promotionNote\": null,\n    \"badge\": \"20% Off\",\n    \"inStorePrice\": 6.4,\n    \"inStoreWasPrice\": 8,\n    \"inStoreIsOnSpecial\": true,\n    \"isAvailable\": true,\n    \"isInStock\": true,\n    \"isPurchasable\": true,\n    \"supplyLimit\": 27,\n    \"ageRestricted\": false,\n    \"department\": \"Snacks & Confectionery\",\n    \"category\": \"Biscuits & Crackers\",\n    \"subcategory\": \"Biscuits & Cookies\",\n    \"departments\": [\n      \"Snacks & Confectionery\"\n    ],\n    \"categories\": [\n      \"Biscuits & Crackers\"\n    ],\n    \"subcategories\": [\n      \"Biscuits & Cookies\"\n    ],\n    \"variety\": \"Chocolate Biscuits\",\n    \"isMarketplace\": false,\n    \"vendor\": null,\n    \"description\": \"Arnott's Tim Tam Original Chocolate Biscuit Large Pack is made with irresistible real chocolate. The most irresistible chocolate biscuit.\\n\\nTreat everyone to a moment of indulgence with the Arnott’s Tim Tam Original family pack. Made with irresistible real chocolate, these biscuits are the perfect wa...\",\n    \"ingredients\": \"Milk Chocolate (38%) Sugar, Milk Solids, Cocoa Butter, Cocoa Mass, Vegetable Oil (Contains Soy), Emulsifiers (Soy Lecithin, E476), Flavour, Wheat Flour, Sugar, Vegetable Oil Antioxidant (E307b From Soy), Golden Syrup, Food Colours (Caramel III, Beet Red, Cochineal), Starch (Wheat), Cocoa Powder, Sal...\",\n    \"allergensContain\": [\n      \"Milk\",\n      \"Gluten\",\n      \"Soy\",\n      \"Wheat\"\n    ],\n    \"allergensMayContain\": [\n      \"Egg\",\n      \"Tree Nuts\",\n      \"Peanuts\",\n      \"Sesame\"\n    ],\n    \"allergyStatement\": [\n      \"Fish Free\"\n    ],\n    \"dietaryClaims\": [],\n    \"healthStarRating\": 0.5,\n    \"storageInstructions\": \"Store in a cool, dry place in an airtight, lightproof container.\",\n    \"images\": [\n      \"https://cdn1.woolworths.media/content/wowproductimages/large/084628.jpg\"\n    ],\n    \"nutrition\": {\n      \"servingSize\": \"18.3 G\",\n      \"servingsPerPack\": \"20.0\",\n      \"per100\": {\n        \"Carbohydrate\": \"65.6g\",\n        \"Dietary Fibre\": \"1.6g\",\n        \"Energy\": \"2200.0kJ\",\n        \"Fat Saturated\": \"15.1g\",\n        \"Fat Total\": \"26.9g\",\n        \"Protein\": \"4.4g\",\n        \"Sodium\": \"129.0mg\",\n        \"Sugars\": \"45.9g\"\n      },\n      \"perServing\": {\n        \"Carbohydrate\": \"12.0g\",\n        \"Dietary Fibre\": \"0.3g\",\n        \"Energy\": \"403.0kJ\",\n        \"Fat Saturated\": \"2.8g\",\n        \"Fat Total\": \"5.0g\",\n        \"Protein\": \"0.9g\",\n        \"Sodium\": \"24.0mg\",\n        \"Sugars\": \"8.4g\"\n      }\n    },\n    \"isSponsored\": false,\n    \"source\": \"search\",\n    \"sourceQuery\": \"tim tam\",\n    \"page\": 1,\n    \"positionOnPage\": 4,\n    \"scrapedAt\": \"2026-10-12T17:44:05.339Z\"\n  },\n  {\n    \"stockcode\": \"49622\",\n    \"name\": \"Golden Crumpets Round 6 pack\",\n    \"brand\": \"Golden\",\n    \"packageSize\": \"6 pack\",\n    \"url\": \"https://www.woolworths.com.au/shop/productdetails/49622/golden-crumpets-round\",\n    \"imageUrl\": \"https://cdn1.woolworths.media/content/wowproductimages/large/049622.jpg\",\n    \"barcode\": \"9310043003014\",\n    \"price\": 2.4,\n    \"wasPrice\": 4.8,\n    \"saveAmount\": 2.4,\n    \"discountPercent\": 50,\n    \"unitPrice\": 0.4,\n    \"unitPriceMeasure\": \"1EA\",\n    \"unitPriceText\": \"$0.40 / 1EA\",\n    \"soldBy\": \"Each\",\n    \"currency\": \"AUD\",\n    \"isOnSpecial\": true,\n    \"isHalfPrice\": true,\n    \"isOnlineOnly\": false,\n    \"isNew\": false,\n    \"promotionType\": \"Special\",\n    \"promotionLabel\": \"Save $2.40\",\n    \"promotionNote\": null,\n    \"badge\": \"Half Price\",\n    \"inStorePrice\": 2.4,\n    \"inStoreWasPrice\": 4.8,\n    \"inStoreIsOnSpecial\": false,\n    \"isAvailable\": true,\n    \"isInStock\": true,\n    \"isPurchasable\": true,\n    \"supplyLimit\": 36,\n    \"ageRestricted\": false,\n    \"department\": \"Bakery\",\n    \"category\": \"Packaged Bread & Bakery\",\n    \"subcategory\": \"Crumpets & Pancakes\",\n    \"departments\": [\n      \"Back to School\",\n      \"Lunch Box\",\n      \"Bakery\"\n    ],\n    \"categories\": [\n      \"Snacks\",\n      \"Snacks\",\n      \"Packaged Bread & Bakery\"\n    ],\n    \"subcategories\": [\n      \"Bakery Snacks\",\n      \"Bakery Snacks\",\n      \"Crumpets & Pancakes\"\n    ],\n    \"variety\": \"Round\",\n    \"isMarketplace\": false,\n    \"vendor\": null,\n    \"description\": \"At Golden we made these products for you to enjoy.\\n\\nThis product is designed to be toasted. Enjoy by popping it into the toaster, air fryer, pan, or under the grill until golden brown. Spread with butter and add the toppings of your choice.\\n\\nLow in Sugar\\n\\nKEEP REFRIGERATED AT HOME\\n\\nNo Artificial Col...\",\n    \"ingredients\": \"Wheat Flour, Water, Raising Agents (450, 500), Iodised Salt, Preservatives (282, 234), Dextrose, Vitamins (Thiamin, Folic Acid).\",\n    \"allergensContain\": [\n      \"Gluten\",\n      \"Wheat\"\n    ],\n    \"allergensMayContain\": [],\n    \"allergyStatement\": [\n      \"Egg Free\",\n      \"Fish Free\",\n      \"Soy Free\"\n    ],\n    \"dietaryClaims\": [\n      \"Halal\",\n      \"Low Fat\",\n      \"Low Sugar\",\n      \"Vegan\",\n      \"Vegetarian\"\n    ],\n    \"healthStarRating\": 3,\n    \"storageInstructions\": \"KEEP REFRIGERATED AT HOME. Recommended frozen shelf life, 2 months. On thawing consume immediately, do not refreeze.\",\n    \"images\": [\n      \"https://cdn1.woolworths.media/content/wowproductimages/large/049622.jpg\"\n    ],\n    \"nutrition\": {\n      \"servingSize\": \"50.0 G\",\n      \"servingsPerPack\": \"6.0\",\n      \"per100\": {\n        \"Carbohydrate\": \"37.0g\",\n        \"Dietary Fibre\": \"2.2g\",\n        \"Energy\": \"795.0kJ\",\n        \"Fat Saturated\": \"0.2g\",\n        \"Fat Total\": \"1.3g\",\n        \"Protein\": \"6.3g\",\n        \"Sodium\": \"670.0mg\",\n        \"Sugars\": \"2.0g\"\n      },\n      \"perServing\": {\n        \"Carbohydrate\": \"18.5g\",\n        \"Dietary Fibre\": \"1.1g\",\n        \"Energy\": \"398.0kJ\",\n        \"Fat Saturated\": \"0.1g\",\n        \"Fat Total\": \"0.6g\",\n        \"Monounsaturated\": \"0.05g\",\n        \"Polyunsaturated\": \"0.2g\",\n        \"Potassium\": \"38.5mg\",\n        \"Protein\": \"3.2g\",\n        \"Sodium\": \"335.0mg\",\n        \"Sugars\": \"1.0g\",\n        \"Trans\": \"3.44mg\"\n      }\n    },\n    \"isSponsored\": false,\n    \"source\": \"specials\",\n    \"sourceQuery\": \"specials/half-price\",\n    \"page\": 1,\n    \"positionOnPage\": 1,\n    \"scrapedAt\": \"2026-10-12T17:44:07.848Z\"\n  },\n  {\n    \"stockcode\": \"88436\",\n    \"name\": \"Dairy Farmers Full Cream Milk 2L\",\n    \"brand\": \"Dairy Farmers\",\n    \"packageSize\": \"2L\",\n    \"url\": \"https://www.woolworths.com.au/shop/productdetails/88436/dairy-farmers-full-cream-milk-full-cream-milk\",\n    \"imageUrl\": \"https://cdn1.woolworths.media/content/wowproductimages/large/088436.jpg\",\n    \"barcode\": \"9310199012717\",\n    \"price\": 4.7,\n    \"wasPrice\": null,\n    \"saveAmount\": null,\n    \"discountPercent\": null,\n    \"unitPrice\": 2.35,\n    \"unitPriceMeasure\": \"1L\",\n    \"unitPriceText\": \"$2.35 / 1L\",\n    \"soldBy\": \"Each\",\n    \"currency\": \"AUD\",\n    \"isOnSpecial\": false,\n    \"isHalfPrice\": false,\n    \"isOnlineOnly\": false,\n    \"isNew\": false,\n    \"promotionType\": null,\n    \"promotionLabel\": null,\n    \"promotionNote\": null,\n    \"badge\": \"Australian Milk\",\n    \"inStorePrice\": 4.7,\n    \"inStoreWasPrice\": null,\n    \"inStoreIsOnSpecial\": false,\n    \"isAvailable\": true,\n    \"isInStock\": true,\n    \"isPurchasable\": true,\n    \"supplyLimit\": 36,\n    \"ageRestricted\": false,\n    \"department\": \"Dairy, Eggs & Fridge\",\n    \"category\": \"Milk\",\n    \"subcategory\": \"Full Cream Milk\",\n    \"departments\": [\n      \"Container Bonus Credits\",\n      \"Dairy, Eggs & Fridge\"\n    ],\n    \"categories\": [\n      \"Milk\"\n    ],\n    \"subcategories\": [\n      \"Full Cream Milk\"\n    ],\n    \"variety\": \"Full Cream Milk\",\n    \"isMarketplace\": false,\n    \"vendor\": null,\n    \"description\": \"Dairy Farmers Full Cream Milk 2L is Australian owned, made and loved.\\n\\nRich, creamy and nutritious, it naturally provides 8 essential nutrients to support a healthy mind and body:\\n\\n• Protein – for muscle growth and repair\\n• Calcium and phosphorous – for strong bones and teeth\\n• Iodine and vitamin B5...\",\n    \"ingredients\": \"Milk.\",\n    \"allergensContain\": [\n      \"Milk\"\n    ],\n    \"allergensMayContain\": [],\n    \"allergyStatement\": [\n      \"Egg Free\",\n      \"Fish Free\",\n      \"Gluten Free\",\n      \"Soy Free\",\n      \"Wheat Free\"\n    ],\n    \"dietaryClaims\": [\n      \"Gluten Free\",\n      \"Low Salt\",\n      \"Source of Protein\",\n      \"Vegetarian\"\n    ],\n    \"healthStarRating\": 4,\n    \"storageInstructions\": \"Keep refrigerated below 4C. Store u\",\n    \"images\": [\n      \"https://cdn0.woolworths.media/content/wowproductimages/large/088436.jpg\",\n      \"https://cdn0.woolworths.media/content/wowproductimages/large/088436_2.jpg\",\n      \"https://cdn0.woolworths.media/content/wowproductimages/large/088436_7.jpg\",\n      \"https://cdn0.woolworths.media/content/wowproductimages/large/088436_8.jpg\",\n      \"https://cdn0.woolworths.media/content/wowproductimages/large/088436_9.jpg\"\n    ],\n    \"nutrition\": {\n      \"servingSize\": \"250.0 ML\",\n      \"servingsPerPack\": \"8.0\",\n      \"per100\": {\n        \"Calcium\": \"118.0mg\",\n        \"Carbohydrate\": \"4.4g\",\n        \"Energy\": \"259.0kJ\",\n        \"Fat Saturated\": \"2.3g\",\n        \"Fat Total\": \"3.4g\",\n        \"Potassium\": \"143.0mg\",\n        \"Protein\": \"3.4g\",\n        \"Sodium\": \"44.0mg\",\n        \"Sugars\": \"4.4g\",\n        \"Vitamin B2\": \"0.15mg\"\n      },\n      \"perServing\": {\n        \"Calcium\": \"295.0mg\",\n        \"Carbohydrate\": \"11.0g\",\n        \"Cholesterol\": \"25mg\",\n        \"Energy\": \"648.0kJ\",\n        \"Fat Saturated\": \"5.8g\",\n        \"Fat Total\": \"8.5g\",\n        \"Monounsaturated\": \"2.23g\",\n        \"Polyunsaturated\": \"0.23g\",\n        \"Potassium\": \"358.00mg\",\n        \"Protein\": \"8.5g\",\n        \"Sodium\": \"110.0mg\",\n        \"Sugars\": \"11.0g\",\n        \"Trans\": \"283.2mg\",\n        \"Vitamin B2\": \"0.38mg\"\n      }\n    },\n    \"countryOfOrigin\": \"Australia\",\n    \"countryOfOriginStatement\": \"Product of Australia\",\n    \"isSponsored\": false,\n    \"source\": \"product\",\n    \"sourceQuery\": \"88436\",\n    \"page\": null,\n    \"positionOnPage\": null,\n    \"scrapedAt\": \"2026-10-12T17:44:05.568Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "ALDI Australia Scraper & API - Prices & Special Buys",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchQueries\": [\n    \"milk\",\n    \"coffee\"\n  ],\n  \"specialBuys\": \"none\",\n  \"maxItems\": 10,\n  \"sort\": \"relevance\",\n  \"includeDetails\": false,\n  \"maxConcurrency\": 10,\n  \"maxRequestRetries\": 8\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~aldi-au-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~aldi-au-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "ALDI Australia scraper and prices API: aldi.com.au grocery prices by keyword, category, Special Buys, product URL or the whole range (about 3,200 products). One row per product: name, brand, size, price, unit price, category, Special Buy date, images, URL. Daily price monitoring. $0.20 per 1,000.\n\n**Pricing:** pay per result ($0.20 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/aldi-au-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~aldi-au-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/aldi-au-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"searchQueries\": [\n    \"milk\",\n    \"coffee\"\n  ],\n  \"specialBuys\": \"none\",\n  \"maxItems\": 10,\n  \"sort\": \"relevance\",\n  \"includeDetails\": false,\n  \"maxConcurrency\": 10,\n  \"maxRequestRetries\": 8\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~aldi-au-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~aldi-au-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "ALDI Australia scraper and prices API: aldi.com.au grocery prices by keyword, category, Special Buys, product URL or the whole range (about 3,200 products). One row per product: name, brand, size, price, unit price, category, Special Buy date, images, URL. Daily price monitoring. $0.20 per 1,000.\n\n**Pricing:** pay per result ($0.20 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/aldi-au-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~aldi-au-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/aldi-au-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"sku\": \"000000000000398691\",\n    \"name\": \"Light Milk 2L\",\n    \"brand\": \"FARMDALE\",\n    \"size\": \"2 l\",\n    \"price\": 3.39,\n    \"priceText\": \"$3.39\",\n    \"unitPrice\": 1.7,\n    \"unitPriceBasis\": \"1 L\",\n    \"unitPriceText\": \"$1.70 per 1 L\",\n    \"currency\": \"AUD\",\n    \"soldBy\": \"each\",\n    \"department\": \"Dairy, Eggs & Fridge\",\n    \"category\": \"Milk\",\n    \"categoryPath\": \"Dairy, Eggs & Fridge > Milk\",\n    \"categoryId\": \"1111111160\",\n    \"isSpecialBuy\": false,\n    \"onSaleDate\": null,\n    \"onSaleText\": null,\n    \"ageRestriction\": null,\n    \"imageUrl\": \"https://dm.apac.cms.aldi.cx/is/image/aldiprodapac/product/jpg/scaleWidth/1000/93645b60-eb11-4046-b28e-2b441f8585a4/farmdale-light-milk-2l\",\n    \"images\": [\n      \"https://dm.apac.cms.aldi.cx/is/image/aldiprodapac/product/jpg/scaleWidth/1000/93645b60-eb11-4046-b28e-2b441f8585a4/farmdale-light-milk-2l\",\n      \"https://dm.apac.cms.aldi.cx/is/image/aldiprodapac/product/jpg/scaleWidth/1000/3179b931-650a-453c-a82b-3ac344442f53/farmdale-light-milk-2l\",\n      \"https://dm.apac.cms.aldi.cx/is/image/aldiprodapac/product/jpg/scaleWidth/1000/ccc9b1b9-6113-409c-a97e-ca1d6517d57e/farmdale-light-milk-2l\"\n    ],\n    \"url\": \"https://www.aldi.com.au/product/farmdale-light-milk-2l-000000000000398691\",\n    \"storeId\": \"G452\",\n    \"storeSuburb\": \"Glenmore Park\",\n    \"storeState\": \"NSW\",\n    \"source\": \"search\",\n    \"sourceQuery\": \"milk\",\n    \"position\": 3,\n    \"scrapedAt\": \"2026-10-12T17:58:17.906Z\"\n  },\n  {\n    \"sku\": \"000000000365575001\",\n    \"name\": \"Chocolate Ice Cream Topping 615g\",\n    \"brand\": \"BROOKDALE\",\n    \"size\": \"615 g\",\n    \"price\": 1.89,\n    \"priceText\": \"$1.89\",\n    \"unitPrice\": 0.31,\n    \"unitPriceBasis\": \"100 g\",\n    \"unitPriceText\": \"$0.31 per 100 g\",\n    \"currency\": \"AUD\",\n    \"soldBy\": \"each\",\n    \"department\": \"Pantry\",\n    \"category\": \"Condiments & Dressings\",\n    \"categoryPath\": \"Pantry > Condiments & Dressings\",\n    \"categoryId\": \"1111111178\",\n    \"isSpecialBuy\": false,\n    \"onSaleDate\": null,\n    \"onSaleText\": null,\n    \"ageRestriction\": null,\n    \"imageUrl\": \"https://dm.apac.cms.aldi.cx/is/image/aldiprodapac/product/jpg/scaleWidth/1000/397f0705-e848-4663-8b0c-e88b7db88e12/brookdale-chocolate-ice-cream-topping-615g\",\n    \"images\": [\n      \"https://dm.apac.cms.aldi.cx/is/image/aldiprodapac/product/jpg/scaleWidth/1000/397f0705-e848-4663-8b0c-e88b7db88e12/brookdale-chocolate-ice-cream-topping-615g\",\n      \"https://dm.apac.cms.aldi.cx/is/image/aldiprodapac/product/jpg/scaleWidth/1000/533f123f-f126-46c2-ad08-90003599ff37/brookdale-chocolate-ice-cream-topping-615g\",\n      \"https://dm.apac.cms.aldi.cx/is/image/aldiprodapac/product/jpg/scaleWidth/1000/98e12fd0-e373-4760-b26a-e03ab8c766d9/brookdale-chocolate-ice-cream-topping-615g\",\n      \"https://dm.apac.cms.aldi.cx/is/image/aldiprodapac/product/jpg/scaleWidth/1000/4861e827-33b9-4ac0-9721-7e9f1dfc9d53/brookdale-chocolate-ice-cream-topping-615g\",\n      \"https://dm.apac.cms.aldi.cx/is/image/aldiprodapac/product/jpg/scaleWidth/1000/c41b764b-39cb-4e52-a60d-ab7240207120/brookdale-chocolate-ice-cream-topping-615g\"\n    ],\n    \"url\": \"https://www.aldi.com.au/product/brookdale-chocolate-ice-cream-topping-615g-000000000365575001\",\n    \"storeId\": \"G215\",\n    \"storeSuburb\": \"West End\",\n    \"storeState\": \"QLD\",\n    \"source\": \"search\",\n    \"sourceQuery\": \"chocolate\",\n    \"position\": 57,\n    \"scrapedAt\": \"2026-10-12T17:55:49.488Z\",\n    \"description\": \"Delightfully sweet and delicious chocolate flavoured ice cream topping. No artificial colours or flavours. Suitable for Vegans and Vegetarians.\",\n    \"ingredients\": \"Water, Sugar, Thickeners (1422, 415), Alkalised Cocoa Powder (3%), Natural Chocolate Flavour, Preservative (202), Salt, Acidity Regulator (330).\",\n    \"allergenStatements\": [\n      \"May contain: Almonds\"\n    ],\n    \"storageInstructions\": \"Shelf Stable (resealable container, perishable after opening): Store in a cool, dry place. Once opened, store refrigerated below 4°C.\",\n    \"usageInstructions\": null,\n    \"variant\": null,\n    \"variantOptions\": [],\n    \"variantSkus\": []\n  },\n  {\n    \"sku\": \"000000000400165001\",\n    \"name\": \"Pool Chemical Buffer 2kg\",\n    \"brand\": \"POWER FORCE\",\n    \"size\": \"2 kg\",\n    \"price\": 9.99,\n    \"priceText\": \"$9.99\",\n    \"unitPrice\": 5,\n    \"unitPriceBasis\": \"1 kg\",\n    \"unitPriceText\": \"$5.00 per 1 kg\",\n    \"currency\": \"AUD\",\n    \"soldBy\": \"each\",\n    \"department\": null,\n    \"category\": null,\n    \"categoryPath\": null,\n    \"categoryId\": null,\n    \"isSpecialBuy\": true,\n    \"onSaleDate\": \"2026-10-24\",\n    \"onSaleText\": \"On Sale Sat 24 Oct\",\n    \"ageRestriction\": null,\n    \"imageUrl\": \"https://dm.apac.cms.aldi.cx/is/image/aldiprodapac/product/jpg/scaleWidth/1000/897097fd-029a-4d5b-8347-f4e843e3b5c0/power-force-pool-chemical-buffer-2kg\",\n    \"images\": [\n      \"https://dm.apac.cms.aldi.cx/is/image/aldiprodapac/product/jpg/scaleWidth/1000/897097fd-029a-4d5b-8347-f4e843e3b5c0/power-force-pool-chemical-buffer-2kg\",\n      \"https://dm.apac.cms.aldi.cx/is/image/aldiprodapac/product/jpg/scaleWidth/1000/8a90227f-09ea-40c8-8f53-cd9c6b4264dc/power-force-pool-chemical-buffer-2kg\"\n    ],\n    \"url\": \"https://www.aldi.com.au/product/power-force-pool-chemical-buffer-2kg-000000000400165001\",\n    \"storeId\": \"G215\",\n    \"storeSuburb\": \"West End\",\n    \"storeState\": \"QLD\",\n    \"source\": \"specialBuys\",\n    \"sourceQuery\": \"2026-10-24\",\n    \"position\": 14,\n    \"scrapedAt\": \"2026-10-12T17:56:01.109Z\",\n    \"description\": \"Raises alkalinity in pool water and helps control fluctuating pH levels so overall chlorine efficiency is improved. Safe to use with all pool linings.\",\n    \"ingredients\": null,\n    \"allergenStatements\": [],\n    \"storageInstructions\": null,\n    \"usageInstructions\": \"\\\"Dissolve Power Force® pH Buffer in a bucket of pool water, then distribute about the surface of the pool with the filter running for 4-6 hours.Always test water before adding chemicals with Test Strips. Ensure pH is in the desired range of 7.2 - 7.6. Total Alkalinity level should bemaintained betwe...\",\n    \"variant\": \"Buffer 2kg\",\n    \"variantOptions\": [\n      \"Buffer 2kg\",\n      \"Stabiliser 1.5kg\"\n    ],\n    \"variantSkus\": [\n      \"000000000400165001\",\n      \"000000000400165002\"\n    ]\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Sephora Scraper & API - Products, Prices, Shades & Stock",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchQueries\": [\n    \"mascara\"\n  ],\n  \"country\": \"us\",\n  \"includeDetails\": false,\n  \"sortBy\": \"relevance\",\n  \"onSaleOnly\": false,\n  \"newOnly\": false,\n  \"maxItemsPerQuery\": 10,\n  \"maxItems\": 10,\n  \"maxConcurrency\": 2,\n  \"maxRequestRetries\": 5,\n  \"detailsUseProxy\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~sephora-products-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~sephora-products-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Sephora scraper and API: Sephora US and Canada beauty products by keyword, category, brand or URL. One row per product: brand, name, price, sale price, rating, reviews, badges, shades / sizes with stock, ingredients, images, URL. $0.85 per 1,000, no start fee.\n\n**Pricing:** pay per result ($0.85 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/sephora-products-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~sephora-products-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/sephora-products-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"searchQueries\": [\n    \"mascara\"\n  ],\n  \"country\": \"us\",\n  \"includeDetails\": false,\n  \"sortBy\": \"relevance\",\n  \"onSaleOnly\": false,\n  \"newOnly\": false,\n  \"maxItemsPerQuery\": 10,\n  \"maxItems\": 10,\n  \"maxConcurrency\": 2,\n  \"maxRequestRetries\": 5,\n  \"detailsUseProxy\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~sephora-products-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~sephora-products-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Sephora scraper and API: Sephora US and Canada beauty products by keyword, category, brand or URL. One row per product: brand, name, price, sale price, rating, reviews, badges, shades / sizes with stock, ingredients, images, URL. $0.85 per 1,000, no start fee.\n\n**Pricing:** pay per result ($0.85 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/sephora-products-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~sephora-products-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/sephora-products-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"productId\": \"P467208\",\n    \"name\": \"Lash Idôle Lengthening & Volumizing Mascara\",\n    \"brand\": \"Lancôme\",\n    \"url\": \"https://www.sephora.com/product/lancome-lash-idole-lash-lifting-volumizing-mascara-P467208?skuId=2417145\",\n    \"skuId\": \"2417145\",\n    \"listPrice\": \"$16.00 - $30.00\",\n    \"price\": 16,\n    \"priceMax\": 30,\n    \"regularPrice\": 16,\n    \"regularPriceMax\": 30,\n    \"salePrice\": null,\n    \"valuePrice\": null,\n    \"isOnSale\": false,\n    \"rating\": 4.4998,\n    \"reviews\": 10785,\n    \"variantsCount\": 2,\n    \"variationType\": null,\n    \"isNew\": false,\n    \"isBestseller\": true,\n    \"isLimitedEdition\": false,\n    \"isSephoraExclusive\": false,\n    \"isOnlineOnly\": false,\n    \"isAppExclusive\": false,\n    \"skuType\": null,\n    \"pickupEligible\": false,\n    \"sameDayDeliveryEligible\": false,\n    \"shipToHomeEligible\": false,\n    \"sponsored\": false,\n    \"image\": \"https://www.sephora.com/productimages/sku/s2417145-main-zoom.jpg\",\n    \"imageAlt\": \"Lancôme - Lash Idôle Lengthening & Volumizing Mascara\",\n    \"detailsIncluded\": false,\n    \"currency\": \"USD\",\n    \"position\": 1,\n    \"sourceType\": \"search\",\n    \"sourceQuery\": \"mascara\",\n    \"scrapedAt\": \"2026-10-22T18:45:19.918Z\"\n  },\n  {\n    \"productId\": \"P431750\",\n    \"name\": \"Limitless Lash Mascara - Clean Lengthening Mascara\",\n    \"brand\": \"ILIA\",\n    \"url\": \"https://www.sephora.com/product/limitless-lash-mascara-P431750?skuId=2850378\",\n    \"skuId\": \"2850378\",\n    \"listPrice\": \"$17.00 - $32.00\",\n    \"price\": 17,\n    \"priceMax\": 32,\n    \"regularPrice\": 17,\n    \"regularPriceMax\": 32,\n    \"salePrice\": null,\n    \"valuePrice\": null,\n    \"isOnSale\": false,\n    \"rating\": 4.1324,\n    \"reviews\": 7817,\n    \"variantsCount\": 2,\n    \"variationType\": null,\n    \"isNew\": false,\n    \"isBestseller\": true,\n    \"isLimitedEdition\": false,\n    \"isSephoraExclusive\": false,\n    \"isOnlineOnly\": false,\n    \"isAppExclusive\": false,\n    \"skuType\": null,\n    \"pickupEligible\": false,\n    \"sameDayDeliveryEligible\": false,\n    \"shipToHomeEligible\": false,\n    \"sponsored\": false,\n    \"image\": \"https://www.sephora.com/productimages/sku/s2850378-main-zoom.jpg\",\n    \"imageAlt\": \"ILIA - Limitless Lash Mascara - Clean Lengthening Mascara\",\n    \"detailsIncluded\": false,\n    \"currency\": \"USD\",\n    \"position\": 2,\n    \"sourceType\": \"search\",\n    \"sourceQuery\": \"mascara\",\n    \"scrapedAt\": \"2026-10-22T18:45:19.919Z\"\n  },\n  {\n    \"productId\": \"P381000\",\n    \"name\": \"Better Than Sex Volumizing & Lengthening Mascara\",\n    \"brand\": \"Too Faced\",\n    \"url\": \"https://www.sephora.com/product/better-than-sex-mascara-P381000?skuId=1533439\",\n    \"skuId\": \"1533439\",\n    \"listPrice\": \"$16.00 - $29.00\",\n    \"price\": 16,\n    \"priceMax\": 29,\n    \"regularPrice\": 16,\n    \"regularPriceMax\": 29,\n    \"salePrice\": null,\n    \"valuePrice\": null,\n    \"isOnSale\": false,\n    \"rating\": 3.7162,\n    \"reviews\": 19692,\n    \"variantsCount\": 3,\n    \"variationType\": null,\n    \"isNew\": false,\n    \"isBestseller\": true,\n    \"isLimitedEdition\": false,\n    \"isSephoraExclusive\": false,\n    \"isOnlineOnly\": false,\n    \"isAppExclusive\": false,\n    \"skuType\": null,\n    \"pickupEligible\": false,\n    \"sameDayDeliveryEligible\": false,\n    \"shipToHomeEligible\": false,\n    \"sponsored\": false,\n    \"image\": \"https://www.sephora.com/productimages/sku/s1533439-main-zoom.jpg\",\n    \"imageAlt\": \"Too Faced - Better Than Sex Volumizing & Lengthening Mascara\",\n    \"detailsIncluded\": false,\n    \"currency\": \"USD\",\n    \"position\": 3,\n    \"sourceType\": \"search\",\n    \"sourceQuery\": \"mascara\",\n    \"scrapedAt\": \"2026-10-22T18:45:19.919Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Coles Scraper & API - Australia Grocery Prices & Specials",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchQueries\": [\n    \"milk\"\n  ],\n  \"specials\": \"none\",\n  \"maxItems\": 10,\n  \"includeDetails\": false,\n  \"includeSponsored\": false,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 8\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~coles-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~coles-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Coles scraper and Coles API: coles.com.au grocery prices by keyword, category, weekly specials or URL. One row per product: price, was price, unit price, half-price / multibuy special, stock, category; barcode, nutrition and store prices free. $0.29 per 1,000. Weekly specials monitoring.\n\n**Pricing:** pay per result ($0.29 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/coles-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~coles-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/coles-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"searchQueries\": [\n    \"milk\"\n  ],\n  \"specials\": \"none\",\n  \"maxItems\": 10,\n  \"includeDetails\": false,\n  \"includeSponsored\": false,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 8\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~coles-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~coles-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Coles scraper and Coles API: coles.com.au grocery prices by keyword, category, weekly specials or URL. One row per product: price, was price, unit price, half-price / multibuy special, stock, category; barcode, nutrition and store prices free. $0.29 per 1,000. Weekly specials monitoring.\n\n**Pricing:** pay per result ($0.29 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/coles-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~coles-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/coles-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"productId\": \"5111440\",\n    \"name\": \"95% Sugar Free Banana Bread Slices\",\n    \"brand\": \"Noshu\",\n    \"fullName\": \"NOSHU 95% SUGAR FREE BANANA BREAD SLICES\",\n    \"size\": \"240g\",\n    \"url\": \"https://www.coles.com.au/product/noshu-95percent-sugar-free-banana-bread-slices-240g-5111440\",\n    \"imageUrl\": \"https://cdn.productimages.coles.com.au/productimages/5/5111440.jpg\",\n    \"price\": 7.5,\n    \"wasPrice\": null,\n    \"saveAmount\": null,\n    \"discountPercent\": null,\n    \"unitPrice\": 3.13,\n    \"unitPriceQuantity\": 100,\n    \"unitPriceUnit\": \"g\",\n    \"unitPriceText\": \"$3.13/ 100g\",\n    \"isWeighted\": false,\n    \"currency\": \"AUD\",\n    \"isOnSpecial\": false,\n    \"promotionTag\": null,\n    \"specialType\": null,\n    \"offerDescription\": null,\n    \"multiBuy\": null,\n    \"onlineOnlySpecial\": false,\n    \"available\": true,\n    \"availabilityType\": null,\n    \"availableQuantity\": null,\n    \"retailLimit\": 20,\n    \"promotionalLimit\": 12,\n    \"ageRestricted\": false,\n    \"department\": \"Bakery\",\n    \"category\": \"Packaged Cakes & Sweet Treats\",\n    \"aisle\": \"Tea Cakes\",\n    \"categoryIds\": {\n      \"department\": \"8892906\",\n      \"category\": \"8892916\",\n      \"aisle\": \"8892987\"\n    },\n    \"merchandiseHierarchy\": {\n      \"tradeProfitCentre\": \"BAKEHOUSE\",\n      \"categoryGroup\": \"BAKERY CAKES/YEAST\",\n      \"category\": \"BAKERY PACKAGED CAKE\",\n      \"subCategory\": \"CAKES\",\n      \"className\": \"SMALL CAKES\"\n    },\n    \"storeAisle\": null,\n    \"freshnessGuarantee\": null,\n    \"variationsCount\": null,\n    \"isSponsored\": false,\n    \"source\": \"product\",\n    \"sourceQuery\": \"/product/noshu-95percent-sugar-free-banana-bread-slices-240g-5111440\",\n    \"page\": null,\n    \"positionOnPage\": null,\n    \"storeId\": null,\n    \"scrapedAt\": \"2026-09-24T05:29:57.190Z\",\n    \"barcode\": \"9351777001617\",\n    \"longDescription\": \"Noshu's 95% Sugar Free Banana Bread Slices are delicious, ready-to-eat treats that are perfectly portioned into 4 pieces for exciting school lunchboxes, kids snacking or grown-up treats. Plus, these great little cakes are a lower carb option and made with no artificial colours or flavours.\",\n    \"ingredients\": \"Banana (25%), Wheat Flour, Free Range Egg, Non-GMO Erythritol, Vegetable Glycerine, Isomalto-Oligosaccharides (Soluble Fibre), Canola Oil, Polydextrose, Unsalted Butter, Water, Molasses, Raising Agents (450,500), Guar Gum, Natural Flavours, Monk Fruit Extract, Steviol Glycosides (Stevia Leaf Extract...\",\n    \"allergens\": \"Contains Egg, Gluten, Milk, Wheat\\nMay Contain Almond, Hazelnut, Macadamia, Peanut, Pecan\",\n    \"dietary\": \"Low in Sugar, No Artificial Flavours or Colours\",\n    \"storage\": \"For maximum freshness, store pack in a cool, dry place out of direct sunlight.\",\n    \"usage\": null,\n    \"dimensions\": \"50.00 x 122.00 x 120.00 mm\",\n    \"countryOfOrigin\": \"Australia\",\n    \"countryOfOriginStatement\": \"Made in Australia from at least 45% Australian ingredients\",\n    \"australianContentPercent\": 40,\n    \"nutrition\": {\n      \"servingsPerPackage\": 4,\n      \"servingSize\": \"60g\",\n      \"perServing\": {\n        \"Energy (kJ)\": \"647 kJ\",\n        \"Protein\": \"2.7 g\",\n        \"Fat - Total\": \"6.8 g\",\n        \"Fat - Saturated\": \"1.2 g\",\n        \"Carbohydrate\": \"14.3 g\",\n        \"Sugars - Total\": \"2.8 g\",\n        \"Dietary Fibre\": \"7 g\",\n        \"Sodium\": \"115 mg\"\n      },\n      \"per100\": {\n        \"Energy (kJ)\": \"1080 kJ\",\n        \"Protein\": \"4.5 g\",\n        \"Fat - Total\": \"11.3 g\",\n        \"Fat - Saturated\": \"2 g\",\n        \"Carbohydrate\": \"23.8 g\",\n        \"Sugars - Total\": \"4.7 g\",\n        \"Dietary Fibre\": \"11.7 g\",\n        \"Sodium\": \"191 mg\"\n      }\n    },\n    \"nutritionalClaims\": null,\n    \"images\": [\n      \"https://shop.coles.com.au/wcsstore/Coles-CAS/images/5/1/1/5111440.jpg\",\n      \"https://shop.coles.com.au/wcsstore/Coles-CAS/images/5/1/1/5111440_L.jpg\",\n      \"https://shop.coles.com.au/wcsstore/Coles-CAS/images/5/1/1/5111440_R.jpg\",\n      \"https://shop.coles.com.au/wcsstore/Coles-CAS/images/5/1/1/5111440_B.jpg\"\n    ],\n    \"brandId\": \"1486449521\",\n    \"lastUpdated\": \"2026-09-24T05:29:56Z\"\n  },\n  {\n    \"productId\": \"2351720\",\n    \"name\": \"Dairy Milk Hazelnut Chocolate Block\",\n    \"brand\": \"Cadbury\",\n    \"fullName\": \"CADBURY FAMILY BLOCK CHOCOLATE:HAZELNUT:.:180 GRAM\",\n    \"size\": \"180g\",\n    \"url\": \"https://www.coles.com.au/product/cadbury-dairy-milk-hazelnut-chocolate-block-180g-2351720\",\n    \"imageUrl\": \"https://cdn.productimages.coles.com.au/productimages/2/2351720.jpg\",\n    \"price\": 5.5,\n    \"wasPrice\": 8,\n    \"saveAmount\": 2.5,\n    \"discountPercent\": 31,\n    \"unitPrice\": 3.06,\n    \"unitPriceQuantity\": 100,\n    \"unitPriceUnit\": \"g\",\n    \"unitPriceText\": \"$3.06/ 100g\",\n    \"isWeighted\": false,\n    \"currency\": \"AUD\",\n    \"isOnSpecial\": true,\n    \"promotionTag\": \"special\",\n    \"specialType\": \"price_drop\",\n    \"offerDescription\": \"save $2.50\",\n    \"multiBuy\": null,\n    \"onlineOnlySpecial\": false,\n    \"available\": true,\n    \"availabilityType\": \"InStoreAndOnline\",\n    \"availableQuantity\": 877,\n    \"retailLimit\": 20,\n    \"promotionalLimit\": 12,\n    \"ageRestricted\": false,\n    \"department\": \"Chips, Chocolates & Snacks\",\n    \"category\": \"Chocolates\",\n    \"aisle\": \"Chocolate Blocks\",\n    \"categoryIds\": {\n      \"department\": \"8916201\",\n      \"category\": \"657635263\",\n      \"aisle\": \"657635638\"\n    },\n    \"merchandiseHierarchy\": {\n      \"tradeProfitCentre\": \"GROCERY\",\n      \"categoryGroup\": \"IMPULSE\",\n      \"category\": \"CONFECTIONERY\",\n      \"subCategory\": \"BLOCK CHOCOLATE\",\n      \"className\": \"EVERYDAY\"\n    },\n    \"storeAisle\": null,\n    \"freshnessGuarantee\": null,\n    \"variationsCount\": 27,\n    \"isSponsored\": false,\n    \"source\": \"search\",\n    \"sourceQuery\": \"chocolate\",\n    \"page\": 1,\n    \"positionOnPage\": 10,\n    \"storeId\": null,\n    \"scrapedAt\": \"2026-09-24T05:29:53.686Z\",\n    \"barcode\": \"9300617064923\",\n    \"longDescription\": \"There's a moment - right when your teeth break through smooth milk chocolate and hit that first whole hazelnut - where everything just feels right. Cadbury Dairy Milk Hazelnut Milk Chocolate Block 180g is a delicious marriage of creamy, velvety Cadbury Dairy Milk milk chocolate and crunchy, golden h...\",\n    \"ingredients\": \"Full Cream Milk, Sugar, Hazelnuts, Cocoa Butter, Cocoa Mass, Milk Solids, Emulsifiers (Soy Lecithin, 476), Flavours.\",\n    \"allergens\": \"Contains Hazelnut, Milk, Soy\\nMay Contain Peanut, Wheat\",\n    \"dietary\": null,\n    \"storage\": \"Please store in cool, dry conditions.\",\n    \"usage\": null,\n    \"dimensions\": \"178.00 x 86.00 x 12.00 mm\",\n    \"countryOfOrigin\": \"Australia\",\n    \"countryOfOriginStatement\": \"Made in Australia from Imported and Local Ingredients\",\n    \"australianContentPercent\": 0,\n    \"nutrition\": {\n      \"servingsPerPackage\": 7.2,\n      \"servingSize\": \"25g\",\n      \"perServing\": {\n        \"Energy\": \"585 kJ\",\n        \"Protein\": \"2.3 g\",\n        \"Fat - Total\": \"9.1 g\",\n        \"Fat - Saturated\": \"4.0 g\",\n        \"Carbohydrate\": \"11.9 g\",\n        \"Sugars - Total\": \"11.6 g\",\n        \"Sodium\": \"17 mg\"\n      },\n      \"per100\": {\n        \"Energy\": \"2340 kJ\",\n        \"Protein\": \"9.0 g\",\n        \"Fat - Total\": \"36.2 g\",\n        \"Fat - Saturated\": \"16.1 g\",\n        \"Carbohydrate\": \"47.7 g\",\n        \"Sugars - Total\": \"46.4 g\",\n        \"Sodium\": \"67 mg\"\n      }\n    },\n    \"nutritionalClaims\": null,\n    \"images\": [\n      \"https://shop.coles.com.au/wcsstore/Coles-CAS/images/2/3/5/2351720.jpg\",\n      \"https://shop.coles.com.au/wcsstore/Coles-CAS/images/2/3/5/2351720_L.jpg\",\n      \"https://shop.coles.com.au/wcsstore/Coles-CAS/images/2/3/5/2351720_R.jpg\",\n      \"https://shop.coles.com.au/wcsstore/Coles-CAS/images/2/3/5/2351720_B.jpg\"\n    ],\n    \"brandId\": \"2146288555\",\n    \"lastUpdated\": \"2026-09-24T05:29:57Z\"\n  },\n  {\n    \"productId\": \"2351709\",\n    \"name\": \"Dairy Milk Chocolate Block\",\n    \"brand\": \"Cadbury\",\n    \"fullName\": \"CADBURY FAMILY BLOCK CHOCOLATE:DAIRY MILK:.:180 GRAM\",\n    \"size\": \"180g\",\n    \"url\": \"https://www.coles.com.au/product/cadbury-dairy-milk-chocolate-block-180g-2351709\",\n    \"imageUrl\": \"https://cdn.productimages.coles.com.au/productimages/2/2351709.jpg\",\n    \"price\": 5.5,\n    \"wasPrice\": 8,\n    \"saveAmount\": 2.5,\n    \"discountPercent\": 31,\n    \"unitPrice\": 3.06,\n    \"unitPriceQuantity\": 100,\n    \"unitPriceUnit\": \"g\",\n    \"unitPriceText\": \"$3.06/ 100g\",\n    \"isWeighted\": false,\n    \"currency\": \"AUD\",\n    \"isOnSpecial\": true,\n    \"promotionTag\": \"special\",\n    \"specialType\": \"price_drop\",\n    \"offerDescription\": \"save $2.50\",\n    \"multiBuy\": null,\n    \"onlineOnlySpecial\": false,\n    \"available\": true,\n    \"availabilityType\": \"InStoreAndOnline\",\n    \"availableQuantity\": 1620,\n    \"retailLimit\": 20,\n    \"promotionalLimit\": 12,\n    \"ageRestricted\": false,\n    \"department\": \"Chips, Chocolates & Snacks\",\n    \"category\": \"Chocolates\",\n    \"aisle\": \"Chocolate Blocks\",\n    \"categoryIds\": {\n      \"department\": \"8916201\",\n      \"category\": \"657635263\",\n      \"aisle\": \"657635638\"\n    },\n    \"merchandiseHierarchy\": {\n      \"tradeProfitCentre\": \"GROCERY\",\n      \"categoryGroup\": \"IMPULSE\",\n      \"category\": \"CONFECTIONERY\",\n      \"subCategory\": \"BLOCK CHOCOLATE\",\n      \"className\": \"EVERYDAY\"\n    },\n    \"storeAisle\": null,\n    \"freshnessGuarantee\": null,\n    \"variationsCount\": 32,\n    \"isSponsored\": false,\n    \"source\": \"search\",\n    \"sourceQuery\": \"chocolate\",\n    \"page\": 1,\n    \"positionOnPage\": 1,\n    \"storeId\": null,\n    \"scrapedAt\": \"2026-09-24T05:29:53.593Z\",\n    \"barcode\": \"9300617064879\",\n    \"longDescription\": \"The classic taste of smooth & creamy Cadbury Dairy Milk milk chocolate. Unwrap the family sharing block and be greeted by the irresistible aroma of the classic Cadbury Dairy Milk milk Chocolate. With every bite, you'll experience the smooth & creamy goodness that has made Cadbury a beloved household...\",\n    \"ingredients\": null,\n    \"allergens\": \"Contains Milk, Soy\\nMay Contain Gluten, Peanut, Wheat\",\n    \"dietary\": null,\n    \"storage\": \"Please store in cool, dry conditions.\",\n    \"usage\": null,\n    \"dimensions\": \"178.00 x 86.00 x 12.00 mm\",\n    \"countryOfOrigin\": \"Australia\",\n    \"countryOfOriginStatement\": \"Made in Australia from Imported and Local Ingredients\",\n    \"australianContentPercent\": 0,\n    \"nutrition\": null,\n    \"nutritionalClaims\": null,\n    \"images\": [\n      \"https://shop.coles.com.au/wcsstore/Coles-CAS/images/2/3/5/2351709.jpg\",\n      \"https://shop.coles.com.au/wcsstore/Coles-CAS/images/2/3/5/2351709_L.jpg\",\n      \"https://shop.coles.com.au/wcsstore/Coles-CAS/images/2/3/5/2351709_R.jpg\"\n    ],\n    \"brandId\": \"2146288555\",\n    \"lastUpdated\": \"2026-09-24T05:29:58Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Magento Scraper & API - Products, Prices, Stock, SKUs, Variants",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"storeUrls\": [\n    \"www.vitamix.com\"\n  ],\n  \"onSaleOnly\": false,\n  \"inStockOnly\": false,\n  \"sortBy\": \"relevance\",\n  \"sortOrder\": \"desc\",\n  \"maxProductsPerStore\": 10,\n  \"includeVariants\": false,\n  \"includeDescription\": false,\n  \"maxConcurrency\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~magento-store-products-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~magento-store-products-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Magento products scraper and API (Magento 2 / Adobe Commerce): paste store, category or product URLs, filter by keyword, SKU, price, sale or stock. One row per product: name, SKU, final and regular price, discount, stock, options, variants, images. No login. Daily price monitoring. $0.70 per 1,000.\n\n**Pricing:** pay per result ($0.70 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/magento-store-products-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~magento-store-products-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/magento-store-products-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"storeUrls\": [\n    \"www.vitamix.com\"\n  ],\n  \"onSaleOnly\": false,\n  \"inStockOnly\": false,\n  \"sortBy\": \"relevance\",\n  \"sortOrder\": \"desc\",\n  \"maxProductsPerStore\": 10,\n  \"includeVariants\": false,\n  \"includeDescription\": false,\n  \"maxConcurrency\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~magento-store-products-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~magento-store-products-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Magento products scraper and API (Magento 2 / Adobe Commerce): paste store, category or product URLs, filter by keyword, SKU, price, sale or stock. One row per product: name, SKU, final and regular price, discount, stock, options, variants, images. No login. Daily price monitoring. $0.70 per 1,000.\n\n**Pricing:** pay per result ($0.70 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/magento-store-products-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~magento-store-products-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/magento-store-products-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"storeDomain\": \"vitamix.com\",\n    \"storeName\": \"Default Store View\",\n    \"productId\": 3920,\n    \"productUid\": \"MzkyMA==\",\n    \"sku\": \"Certified Reconditioned Alta Pro\",\n    \"name\": \"Certified Reconditioned Alta™ Pro\",\n    \"type\": \"configurable\",\n    \"url\": \"https://www.vitamix.com/default/certified-reconditioned-alta-pro\",\n    \"urlKey\": \"certified-reconditioned-alta-pro\",\n    \"price\": 299.95,\n    \"regularPrice\": 549.95,\n    \"onSale\": true,\n    \"discountPercent\": 45.46,\n    \"discountAmount\": 250,\n    \"priceMin\": 299.95,\n    \"priceMax\": 299.95,\n    \"currency\": \"USD\",\n    \"inStock\": true,\n    \"stockStatus\": \"IN_STOCK\",\n    \"onlyLeftInStock\": null,\n    \"rating\": null,\n    \"ratingPercent\": null,\n    \"reviewCount\": 0,\n    \"categories\": [\n      \"All Blenders\",\n      \"Blenders\",\n      \"Certified Reconditioned Series\",\n      \"Shop\"\n    ],\n    \"categoryPaths\": [\n      \"shop/blenders\",\n      \"shop/allblenders\",\n      \"shop/certified-reconditioned-series\",\n      \"shop\"\n    ],\n    \"configurableOptions\": [\n      {\n        \"name\": \"Swatch Color\",\n        \"code\": \"color\",\n        \"values\": [\n          \"Black\",\n          \"White\"\n        ]\n      }\n    ],\n    \"variantCount\": 2,\n    \"variants\": [\n      {\n        \"sku\": \"075917\",\n        \"attributes\": \"color: Black\",\n        \"price\": 299.95,\n        \"regularPrice\": 549.95,\n        \"inStock\": true\n      },\n      {\n        \"sku\": \"075958\",\n        \"attributes\": \"color: White\",\n        \"price\": 299.95,\n        \"regularPrice\": 549.95,\n        \"inStock\": true\n      }\n    ],\n    \"imageUrl\": \"https://www.vitamix.com/media/catalog/product/cache/0cb7719e3fa3862ac1d4b622c1e313b9/a/l/alta-pro-recon-pdp-1200x1200-blk-front-build_2.jpg\",\n    \"images\": [\n      \"https://www.vitamix.com/media/catalog/product/cache/0cb7719e3fa3862ac1d4b622c1e313b9/a/l/alta-pro-recon-pdp-1200x1200-blk-front-build_2.jpg\",\n      \"https://www.vitamix.com/media/catalog/product/cache/0cb7719e3fa3862ac1d4b622c1e313b9/m/e/media_818a621522afa6a9df23f53ac892c3eb508421b9.png\",\n      \"https://www.vitamix.com/media/catalog/product/cache/0cb7719e3fa3862ac1d4b622c1e313b9/a/l/alta-pro-recon-pdp-1200x1200-blk-environment-2_1.jpg\"\n    ],\n    \"shortDescription\": \"- Series : Alta Pro\\n\\r\\n- Container Capacity: 64 Oz.\\n\\r\\n- Variable Speed Control: Yes\\n\\r\\n- Programs: 3\\n\\r\\n- Touch Screen: No\\n\\r\\n- Timer: Yes\\n\\r\\n- Pulse: Yes\\n\\r\\n- What You Can Make: All Techniques\\n\\r\\n- Self-Detect Technology : No\\n\\r\\n- Dishwasher Safe Container: Yes\\n\\r\\n- Dimensions: 9.75 x 7.75 x 17 in.\\n\\r\\n- HP: ...\",\n    \"description\": null,\n    \"newFromDate\": null,\n    \"searchKeyword\": null,\n    \"sourceQuery\": \"category All Blenders\",\n    \"scrapedAt\": \"2026-11-19T02:46:05.930Z\",\n    \"position\": 1\n  },\n  {\n    \"storeDomain\": \"vitamix.com\",\n    \"storeName\": \"Default Store View\",\n    \"productId\": 3692,\n    \"productUid\": \"MzY5Mg==\",\n    \"sku\": \"VBNDAX5KS\",\n    \"name\": \"Ascent® X5 SmartPrep™ Kitchen System\",\n    \"type\": \"bundle\",\n    \"url\": \"https://www.vitamix.com/default/ascent-x5-smartprep-kitchen-system\",\n    \"urlKey\": \"ascent-x5-smartprep-kitchen-system\",\n    \"price\": 704.07,\n    \"regularPrice\": 749.95,\n    \"onSale\": true,\n    \"discountPercent\": 6.12,\n    \"discountAmount\": 45.88,\n    \"priceMin\": 704.07,\n    \"priceMax\": 704.07,\n    \"currency\": \"USD\",\n    \"inStock\": true,\n    \"stockStatus\": \"IN_STOCK\",\n    \"onlyLeftInStock\": null,\n    \"rating\": null,\n    \"ratingPercent\": null,\n    \"reviewCount\": 0,\n    \"categories\": [\n      \"All Blenders\",\n      \"Food Processing\",\n      \"Blenders\",\n      \"Shop\",\n      \"Kitchen Systems\"\n    ],\n    \"categoryPaths\": [\n      \"shop/blenders\",\n      \"shop/food-processing\",\n      \"shop/allblenders\",\n      \"shop\",\n      \"shop/kitchen-systems\"\n    ],\n    \"configurableOptions\": [],\n    \"variantCount\": null,\n    \"variants\": null,\n    \"imageUrl\": \"https://www.vitamix.com/media/catalog/product/cache/0cb7719e3fa3862ac1d4b622c1e313b9/x/5/x5-smartprep-ks-pdp-2000x2000-brushed-stainless.jpg\",\n    \"images\": [\n      \"https://www.vitamix.com/media/catalog/product/cache/0cb7719e3fa3862ac1d4b622c1e313b9/x/5/x5-smartprep-ks-pdp-2000x2000-brushed-stainless.jpg\",\n      \"https://www.vitamix.com/media/catalog/product/cache/0cb7719e3fa3862ac1d4b622c1e313b9/x/5/x5-smartprep-kitchen-system-brushed-stainless-620x620_3.jpg\",\n      \"https://www.vitamix.com/media/catalog/product/cache/0cb7719e3fa3862ac1d4b622c1e313b9/a/s/ascent_x5_kitchen_vignette_nobook_1_1.png\"\n    ],\n    \"shortDescription\": \"- Series: Ascent X\\n\\r\\n- Container Capacity: 48 Oz., 12-Cups\\n\\r\\n- Programs: 10\\n\\r\\n- Touch Screen: Yes\\n\\r\\n- Timer: Yes\\n\\r\\n- Pulse: Yes\\n\\r\\n- Self-Detect Technology: Yes\\n\\r\\n- Dishwasher Safe: Yes\\n\\r\\n- Dimensions: 9.75 x 7.75 x 17 in. (X5), 11.75 x 8.5 x 12.75 in. (Food Processor Attachment)\\n\\r\\n- HP: 2.2 HP - pea...\",\n    \"description\": null,\n    \"newFromDate\": null,\n    \"searchKeyword\": null,\n    \"sourceQuery\": \"category All Blenders\",\n    \"scrapedAt\": \"2026-11-19T02:46:05.936Z\",\n    \"position\": 2\n  },\n  {\n    \"storeDomain\": \"vitamix.com\",\n    \"storeName\": \"Default Store View\",\n    \"productId\": 3501,\n    \"productUid\": \"MzUwMQ==\",\n    \"sku\": \"VBNDIBCB\",\n    \"name\": \"5-Speed Immersion Blender Complete Bundle\",\n    \"type\": \"bundle\",\n    \"url\": \"https://www.vitamix.com/default/5-speed-immersion-blender-complete-bundle\",\n    \"urlKey\": \"5-speed-immersion-blender-complete-bundle\",\n    \"price\": 215.98,\n    \"regularPrice\": 239.9,\n    \"onSale\": true,\n    \"discountPercent\": 9.97,\n    \"discountAmount\": 23.92,\n    \"priceMin\": 215.98,\n    \"priceMax\": 260.95,\n    \"currency\": \"USD\",\n    \"inStock\": true,\n    \"stockStatus\": \"IN_STOCK\",\n    \"onlyLeftInStock\": null,\n    \"rating\": null,\n    \"ratingPercent\": null,\n    \"reviewCount\": 0,\n    \"categories\": [\n      \"All Blenders\",\n      \"Immersion Blender\",\n      \"Blenders\",\n      \"Shop\",\n      \"Shop Now!\"\n    ],\n    \"categoryPaths\": [\n      \"shop/blenders\",\n      \"shop/immersion-blending\",\n      \"shop/allblenders\",\n      \"shop\",\n      \"shop/sales\"\n    ],\n    \"configurableOptions\": [],\n    \"variantCount\": null,\n    \"variants\": null,\n    \"imageUrl\": \"https://www.vitamix.com/media/catalog/product/cache/0cb7719e3fa3862ac1d4b622c1e313b9/5/-/5-speed-ib-complete-bundle-pdp-2000x2000-hero-blk.jpg\",\n    \"images\": [\n      \"https://www.vitamix.com/media/catalog/product/cache/0cb7719e3fa3862ac1d4b622c1e313b9/5/-/5-speed-ib-complete-bundle-pdp-2000x2000-hero-blk.jpg\",\n      \"https://www.vitamix.com/media/catalog/product/cache/0cb7719e3fa3862ac1d4b622c1e313b9/5/-/5-speed-ib-complete-bundle-pdp-2000x2000-group-blk.jpg\",\n      \"https://www.vitamix.com/media/catalog/product/cache/0cb7719e3fa3862ac1d4b622c1e313b9/i/b/ib-mini-chopper-pdp-2000x2000-front_2.jpg\"\n    ],\n    \"shortDescription\": \"- Series: Immersion\\n\\r\\n- Dimensions: 18 x 3 x 3 in.\\n\\r\\n- HP: 625 Watts\\n\\r\\n- Warranty: 3 Years\",\n    \"description\": null,\n    \"newFromDate\": null,\n    \"searchKeyword\": null,\n    \"sourceQuery\": \"category All Blenders\",\n    \"scrapedAt\": \"2026-11-19T02:46:06.150Z\",\n    \"position\": 3\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "WooCommerce Products Scraper - Prices, Stock, SKUs, Variants",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"storeUrls\": [\n    \"barefootbuttons.com\"\n  ],\n  \"onSaleOnly\": false,\n  \"inStockOnly\": false,\n  \"withSkuOnly\": false,\n  \"sortBy\": \"date\",\n  \"sortOrder\": \"desc\",\n  \"maxProductsPerStore\": 10,\n  \"includeVariations\": false,\n  \"includeDescription\": true,\n  \"maxConcurrency\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~woocommerce-store-products-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~woocommerce-store-products-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "WooCommerce products scraper and API: paste store, category or product URLs, filter by keyword, category, price, sale or stock. One row per product: name, SKU, price, sale price, stock qty, categories, attributes, variations, rating, images. No login. Daily price monitoring. $0.45 per 1,000.\n\n**Pricing:** pay per result ($0.45 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/woocommerce-store-products-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~woocommerce-store-products-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/woocommerce-store-products-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"storeUrls\": [\n    \"barefootbuttons.com\"\n  ],\n  \"onSaleOnly\": false,\n  \"inStockOnly\": false,\n  \"withSkuOnly\": false,\n  \"sortBy\": \"date\",\n  \"sortOrder\": \"desc\",\n  \"maxProductsPerStore\": 10,\n  \"includeVariations\": false,\n  \"includeDescription\": true,\n  \"maxConcurrency\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~woocommerce-store-products-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~woocommerce-store-products-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "WooCommerce products scraper and API: paste store, category or product URLs, filter by keyword, category, price, sale or stock. One row per product: name, SKU, price, sale price, stock qty, categories, attributes, variations, rating, images. No login. Daily price monitoring. $0.45 per 1,000.\n\n**Pricing:** pay per result ($0.45 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/woocommerce-store-products-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~woocommerce-store-products-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/woocommerce-store-products-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"storeDomain\": \"barefootbuttons.com\",\n    \"productId\": 564,\n    \"parentId\": null,\n    \"name\": \"Barefoot Buttons V1 Mini Black – Guitar Pedal Footswitch Topper\",\n    \"slug\": \"v1-mini-black-footswitch-topper\",\n    \"url\": \"https://barefootbuttons.com/product/v1-mini-black-footswitch-topper/\",\n    \"type\": \"simple\",\n    \"sku\": \"19-V1-MN-BK\",\n    \"price\": 8.95,\n    \"regularPrice\": 8.95,\n    \"salePrice\": null,\n    \"onSale\": false,\n    \"discountPercent\": null,\n    \"priceMin\": 8.95,\n    \"priceMax\": 8.95,\n    \"currency\": \"USD\",\n    \"currencySymbol\": \"$\",\n    \"inStock\": false,\n    \"stockStatus\": \"out-of-stock\",\n    \"stockText\": \"Out of stock\",\n    \"stockQuantity\": 0,\n    \"onBackorder\": false,\n    \"purchasable\": true,\n    \"soldIndividually\": false,\n    \"averageRating\": null,\n    \"reviewCount\": 0,\n    \"categories\": [\n      \"V1\"\n    ],\n    \"categorySlugs\": [\n      \"v1\"\n    ],\n    \"tags\": [\n      \"Black\",\n      \"V1 Mini\"\n    ],\n    \"brands\": [],\n    \"attributes\": [\n      {\n        \"name\": \"Color\",\n        \"values\": [\n          \"Black\"\n        ],\n        \"usedForVariations\": false\n      },\n      {\n        \"name\": \"Size\",\n        \"values\": [\n          \"Mini\"\n        ],\n        \"usedForVariations\": false\n      }\n    ],\n    \"variationCount\": 0,\n    \"variations\": null,\n    \"imageUrl\": \"https://barefootbuttons.com/wp-content/uploads/2026/05/barefoot-buttons-v1-mini-black-footswitch-topper.png\",\n    \"images\": [\n      \"https://barefootbuttons.com/wp-content/uploads/2026/05/barefoot-buttons-v1-mini-black-footswitch-topper.png\",\n      \"https://barefootbuttons.com/wp-content/uploads/2026/05/barefoot-buttons-v1-mini-black-footswitch-topper-bottom.png\",\n      \"https://barefootbuttons.com/wp-content/uploads/2026/04/V1-Mini-Black-Straight.png\"\n    ],\n    \"shortDescription\": null,\n    \"description\": \"The V1 Mini in Black delivers a sleek, timeless look in a more compact footprint, perfect for tighter pedalboard layouts. Designed for common 3PDT switches 3/8″ (10mm), it makes your switches easier to see and hit while keeping your LEDs visible.\\n\\nFeatures & Compatibility\\n\\n- Fits most standard 3PDT \",\n    \"weight\": null,\n    \"dimensions\": null,\n    \"minPurchaseQuantity\": 1,\n    \"maxPurchaseQuantity\": 9999,\n    \"searchKeyword\": null,\n    \"sourceQuery\": \"all products\",\n    \"storeApiUrl\": \"https://barefootbuttons.com/wp-json/wc/store/v1/products\",\n    \"scrapedAt\": \"2026-11-19T02:33:01.455Z\",\n    \"position\": 1\n  },\n  {\n    \"storeDomain\": \"barefootbuttons.com\",\n    \"productId\": 575,\n    \"parentId\": null,\n    \"name\": \"Barefoot Buttons V1 Tallboy Mini Silver – Guitar Pedal Footswitch Topper\",\n    \"slug\": \"v1-tallboy-mini-silver-footswitch-topper\",\n    \"url\": \"https://barefootbuttons.com/product/v1-tallboy-mini-silver-footswitch-topper/\",\n    \"type\": \"simple\",\n    \"sku\": \"18-V1-TM-SV\",\n    \"price\": 8.95,\n    \"regularPrice\": 8.95,\n    \"salePrice\": null,\n    \"onSale\": false,\n    \"discountPercent\": null,\n    \"priceMin\": 8.95,\n    \"priceMax\": 8.95,\n    \"currency\": \"USD\",\n    \"currencySymbol\": \"$\",\n    \"inStock\": true,\n    \"stockStatus\": \"in-stock\",\n    \"stockText\": \"76 in stock\",\n    \"stockQuantity\": 76,\n    \"onBackorder\": false,\n    \"purchasable\": true,\n    \"soldIndividually\": false,\n    \"averageRating\": null,\n    \"reviewCount\": 0,\n    \"categories\": [\n      \"V1\"\n    ],\n    \"categorySlugs\": [\n      \"v1\"\n    ],\n    \"tags\": [\n      \"Silver\",\n      \"Tallboy Mini\",\n      \"V1 Tallboy Mini\"\n    ],\n    \"brands\": [],\n    \"attributes\": [\n      {\n        \"name\": \"Color\",\n        \"values\": [\n          \"Silver\"\n        ],\n        \"usedForVariations\": false\n      },\n      {\n        \"name\": \"Size\",\n        \"values\": [\n          \"Tallboy Mini\"\n        ],\n        \"usedForVariations\": false\n      }\n    ],\n    \"variationCount\": 0,\n    \"variations\": null,\n    \"imageUrl\": \"https://barefootbuttons.com/wp-content/uploads/2026/05/barefoot-buttons-v1-tallboy-mini-silver-footswitch-topper.png\",\n    \"images\": [\n      \"https://barefootbuttons.com/wp-content/uploads/2026/05/barefoot-buttons-v1-tallboy-mini-silver-footswitch-topper.png\",\n      \"https://barefootbuttons.com/wp-content/uploads/2026/05/barefoot-buttons-v1-tallboy-mini-silver-footswitch-topper-bottom.png\",\n      \"https://barefootbuttons.com/wp-content/uploads/2026/04/V1-Tallboy-Mini-Silver-Straight.png\"\n    ],\n    \"shortDescription\": null,\n    \"description\": \"The V1 Tallboy Mini Silver delivers a clean, high end look with the same compact 3/4″ footprint as the Mini but with about 1/4″ added height, giving your switches a boost when you need it. Designed for common 3PDT switches 3/8″ (14.3mm), it makes your switches easier to access and easier to engage.\\n\",\n    \"weight\": null,\n    \"dimensions\": null,\n    \"minPurchaseQuantity\": 1,\n    \"maxPurchaseQuantity\": 76,\n    \"searchKeyword\": null,\n    \"sourceQuery\": \"all products\",\n    \"storeApiUrl\": \"https://barefootbuttons.com/wp-json/wc/store/v1/products\",\n    \"scrapedAt\": \"2026-11-19T02:33:01.463Z\",\n    \"position\": 3\n  },\n  {\n    \"storeDomain\": \"porterandyork.com\",\n    \"productId\": 132,\n    \"parentId\": null,\n    \"name\": \"Filet Mignon\",\n    \"slug\": \"buy-filet-mignon\",\n    \"url\": \"https://porterandyork.com/product/buy-filet-mignon/\",\n    \"type\": \"variable\",\n    \"sku\": \"PY1330\",\n    \"price\": 28,\n    \"regularPrice\": 28,\n    \"salePrice\": null,\n    \"onSale\": false,\n    \"discountPercent\": null,\n    \"priceMin\": 28,\n    \"priceMax\": 50,\n    \"currency\": \"USD\",\n    \"currencySymbol\": \"$\",\n    \"inStock\": true,\n    \"stockStatus\": \"in-stock\",\n    \"stockText\": null,\n    \"stockQuantity\": null,\n    \"onBackorder\": false,\n    \"purchasable\": true,\n    \"soldIndividually\": false,\n    \"averageRating\": null,\n    \"reviewCount\": 0,\n    \"categories\": [\n      \"Steaks\",\n      \"Beef\"\n    ],\n    \"categorySlugs\": [\n      \"steak\",\n      \"buy-beef-online\"\n    ],\n    \"tags\": [\n      \"Never Frozen\",\n      \"Filet Mignon\",\n      \"meat\",\n      \"Steak\",\n      \"Filet\"\n    ],\n    \"brands\": [],\n    \"attributes\": [\n      {\n        \"name\": \"Size\",\n        \"values\": [\n          \"8 oz, USDA Choice+\",\n          \"8 oz, USDA Prime\",\n          \"10 oz, USDA Choice+\",\n          \"10 oz, USDA Prime\",\n          \"8 oz, USDA Choice+ Bacon Wrapped\"\n        ],\n        \"usedForVariations\": true\n      }\n    ],\n    \"variationCount\": 6,\n    \"variations\": [\n      {\n        \"variationId\": 58795,\n        \"sku\": \"PY133012\",\n        \"attributes\": \"Size: 12 oz USDA Choice+\",\n        \"price\": 40,\n        \"regularPrice\": 40,\n        \"salePrice\": null,\n        \"onSale\": false,\n        \"inStock\": true,\n        \"stockQuantity\": null,\n        \"imageUrl\": null\n      },\n      {\n        \"variationId\": 58794,\n        \"sku\": \"PY133512\",\n        \"attributes\": \"Size: 12 oz USDA Prime\",\n        \"price\": 50,\n        \"regularPrice\": 50,\n        \"salePrice\": null,\n        \"onSale\": false,\n        \"inStock\": true,\n        \"stockQuantity\": null,\n        \"imageUrl\": null\n      },\n      {\n        \"variationId\": 1227,\n        \"sku\": \"py13308\",\n        \"attributes\": \"Size: 8 oz, USDA Choice+\",\n        \"price\": 28,\n        \"regularPrice\": 28,\n        \"salePrice\": null,\n        \"onSale\": false,\n        \"inStock\": true,\n        \"stockQuantity\": null,\n        \"imageUrl\": null\n      },\n      {\n        \"variationId\": 1226,\n        \"sku\": \"py13358\",\n        \"attributes\": \"Size: 8 oz, USDA Prime\",\n        \"price\": 35,\n        \"regularPrice\": 35,\n        \"salePrice\": null,\n        \"onSale\": false,\n        \"inStock\": true,\n        \"stockQuantity\": null,\n        \"imageUrl\": null\n      },\n      {\n        \"variationId\": 1225,\n        \"sku\": \"py133510\",\n        \"attributes\": \"Size: 10 oz, USDA Prime\",\n        \"price\": 40,\n        \"regularPrice\": 40,\n        \"salePrice\": null,\n        \"onSale\": false,\n        \"inStock\": true,\n        \"stockQuantity\": null,\n        \"imageUrl\": null\n      }\n    ],\n    \"imageUrl\": \"https://porterandyork.com/wp-content/uploads/AB2A20022-e1498795584257.jpg\",\n    \"images\": [\n      \"https://porterandyork.com/wp-content/uploads/AB2A20022-e1498795584257.jpg\",\n      \"https://porterandyork.com/wp-content/uploads/AB2A2009.jpg\",\n      \"https://porterandyork.com/wp-content/uploads/filet-newsletter.jpg\"\n    ],\n    \"shortDescription\": null,\n    \"description\": \"The term “filet mignon” is a French term meaning small fillet and originally referred to the beginning portion of the tenderloin that is smaller in size than the center section. In most butcher shops, the term is now used to refer to any steak that is cut from the tenderloin – sometimes even needing\",\n    \"weight\": null,\n    \"dimensions\": \"11 × 6 × 6 in\",\n    \"minPurchaseQuantity\": 2,\n    \"maxPurchaseQuantity\": 9999,\n    \"searchKeyword\": null,\n    \"sourceQuery\": \"all products\",\n    \"storeApiUrl\": \"https://porterandyork.com/wp-json/wc/store/v1/products\",\n    \"scrapedAt\": \"2026-11-19T02:33:04.444Z\",\n    \"position\": 5\n  }\n]"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "APIFY_TOKEN",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

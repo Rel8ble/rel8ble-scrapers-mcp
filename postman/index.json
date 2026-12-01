@@ -1,0 +1,68 @@
+[
+  {
+    "cat": "b2b-suppliers",
+    "title": "Rel8ble Scrapers - B2B Suppliers & Sourcing",
+    "file": "rel8ble-b2b-suppliers.postman_collection.json",
+    "count": 33
+  },
+  {
+    "cat": "classifieds",
+    "title": "Rel8ble Scrapers - Classifieds & Marketplaces",
+    "file": "rel8ble-classifieds.postman_collection.json",
+    "count": 10
+  },
+  {
+    "cat": "ecommerce",
+    "title": "Rel8ble Scrapers - E-commerce Products & Prices",
+    "file": "rel8ble-ecommerce.postman_collection.json",
+    "count": 11
+  },
+  {
+    "cat": "travel",
+    "title": "Rel8ble Scrapers - Travel (Flights & Hotels)",
+    "file": "rel8ble-travel.postman_collection.json",
+    "count": 2
+  },
+  {
+    "cat": "web-data",
+    "title": "Rel8ble Scrapers - Web Data, Reviews & News",
+    "file": "rel8ble-web-data.postman_collection.json",
+    "count": 8
+  },
+  {
+    "cat": "lead-gen",
+    "title": "Rel8ble Scrapers - Lead Generation & Business Directories",
+    "file": "rel8ble-lead-gen.postman_collection.json",
+    "count": 14
+  },
+  {
+    "cat": "trade-fairs",
+    "title": "Rel8ble Scrapers - Trade-Fair Exhibitor Lists",
+    "file": "rel8ble-trade-fairs.postman_collection.json",
+    "count": 19
+  },
+  {
+    "cat": "jobs",
+    "title": "Rel8ble Scrapers - Job Boards",
+    "file": "rel8ble-jobs.postman_collection.json",
+    "count": 10
+  },
+  {
+    "cat": "company-registers",
+    "title": "Rel8ble Scrapers - Company Registers & Funding Data",
+    "file": "rel8ble-company-registers.postman_collection.json",
+    "count": 15
+  },
+  {
+    "cat": "real-estate",
+    "title": "Rel8ble Scrapers - Real Estate Listings",
+    "file": "rel8ble-real-estate.postman_collection.json",
+    "count": 12
+  },
+  {
+    "cat": "certifications",
+    "title": "Rel8ble Scrapers - Certification & Licence Registries",
+    "file": "rel8ble-certifications.postman_collection.json",
+    "count": 19
+  }
+]

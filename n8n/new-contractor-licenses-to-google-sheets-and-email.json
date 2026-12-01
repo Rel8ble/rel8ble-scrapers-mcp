@@ -1,0 +1,180 @@
+{
+  "name": "New contractor licences to Google Sheets and email digest",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## New contractor licences to Google Sheets and email digest\n\nEvery morning, pull newly issued US contractor licences, append them to a Google Sheet and email yourself a digest. Great for selling insurance, software, supplies or financing to brand-new contractors.\n\n### Setup (3 min)\n1. Create a free Apify account and copy your API token (Settings > Integrations).\n2. In the HTTP node, add a Header Auth credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN`.\n3. Connect the destination node and pick your sheet/channel.\n\nScraper: https://apify.com/rel8ble/us-contractor-license-scraper\nPay per result, billed to your own Apify account. Edit the JSON body to change filters.",
+        "height": 420,
+        "width": 380
+      },
+      "id": "node-6",
+      "name": "About this template",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -200,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "node-1",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.apify.com/v2/acts/rel8ble~us-contractor-license-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"states\": [\n    \"WA\",\n    \"OR\",\n    \"TX\",\n    \"CT\",\n    \"NY\"\n  ],\n  \"activeOnly\": true,\n  \"withPhoneOnly\": false,\n  \"businessesOnly\": false,\n  \"daysBack\": 1,\n  \"expiringWithinDays\": 0,\n  \"maxResultsPerSource\": 0,\n  \"maxResults\": 10\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "node-2",
+      "name": "Run rel8ble scraper (Apify API)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        470,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Apify token (Authorization: Bearer <token>)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "node-3",
+      "name": "Append to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        690,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "id": "node-4",
+      "name": "Bundle rows",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        910,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "",
+        "subject": "New contractor licences today: {{ $json.data.length }}",
+        "emailType": "text",
+        "message": "={{ $json.data.map(r => (r.businessName || r.name) + \" - \" + (r.city || \"\") + \" \" + (r.phone || \"\")).join(\"\\n\") }}",
+        "options": {}
+      },
+      "id": "node-5",
+      "name": "Email digest (Gmail)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1130,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Run rel8ble scraper (Apify API)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run rel8ble scraper (Apify API)": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append to Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Bundle rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bundle rows": {
+      "main": [
+        [
+          {
+            "node": "Email digest (Gmail)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

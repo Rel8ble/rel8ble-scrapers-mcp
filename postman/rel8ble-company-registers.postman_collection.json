@@ -1,0 +1,1516 @@
+{
+  "info": {
+    "name": "Rel8ble Scrapers - Company Registers & Funding Data",
+    "description": "Ready-to-run requests for 15 rel8ble scrapers on Apify (Company Registers & Funding Data).\n\n**Setup:** set the collection variable `APIFY_TOKEN` to your Apify API token (free account at https://apify.com, $5/month free credit). Every request runs an Actor and returns the scraped rows as JSON. You pay only per result, from your own Apify account.\n\nAll 153 rel8ble actors: https://apify.com/rel8ble  -  GitHub catalog: https://github.com/Rel8ble/rel8ble-scrapers-mcp",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "North Data Scraper & API - EU Company Register & Officers",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"companyNames\": [\n    \"Siemens AG\",\n    \"Zalando SE\",\n    \"Tesco PLC\"\n  ],\n  \"maxResultsPerSearch\": 10,\n  \"acceptFuzzyMatches\": false,\n  \"includeOfficers\": true,\n  \"includeHistory\": true,\n  \"includeFinancials\": true,\n  \"activeOnly\": false,\n  \"minRevenue\": 0,\n  \"minEmployees\": 0,\n  \"maxConcurrency\": 3,\n  \"maxRequestsPerMinute\": 0,\n  \"maxRequestRetries\": 6\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~northdata-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~northdata-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "North Data scraper and API for EU company register data: look up companies by name or URL on northdata.com. One row per company: register number, LEI, address, founded, status, officers, revenue, earnings, employees, history. No login, no start fee. $0.70 per 1,000. Weekly status checks.\n\n**Pricing:** pay per result ($0.70 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/northdata-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~northdata-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/northdata-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyNames\": [\n    \"Siemens AG\",\n    \"Zalando SE\",\n    \"Tesco PLC\"\n  ],\n  \"maxResultsPerSearch\": 10,\n  \"acceptFuzzyMatches\": false,\n  \"includeOfficers\": true,\n  \"includeHistory\": true,\n  \"includeFinancials\": true,\n  \"activeOnly\": false,\n  \"minRevenue\": 0,\n  \"minEmployees\": 0,\n  \"maxConcurrency\": 3,\n  \"maxRequestsPerMinute\": 0,\n  \"maxRequestRetries\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~northdata-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~northdata-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "North Data scraper and API for EU company register data: look up companies by name or URL on northdata.com. One row per company: register number, LEI, address, founded, status, officers, revenue, earnings, employees, history. No login, no start fee. $0.70 per 1,000. Weekly status checks.\n\n**Pricing:** pay per result ($0.70 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/northdata-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~northdata-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/northdata-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"name\": \"Cyberline Software SL\",\n    \"status\": \"active\",\n    \"legalForm\": \"SL\",\n    \"register\": \"Registro Mercantil B01992841\",\n    \"euid\": \"ES28065.081919532\",\n    \"lei\": null,\n    \"foundingDate\": \"2020-11-06\",\n    \"address\": \"C/ Fernando El Catolico 13-Bis, Madrid, Spain\",\n    \"street\": \"C/ Fernando El Catolico 13-Bis\",\n    \"postalCode\": null,\n    \"city\": \"Madrid\",\n    \"country\": \"Spain\",\n    \"countryCode\": \"ES\",\n    \"industry\": \"Other software publishing\",\n    \"corporatePurpose\": \"Engineering and development of computer programs. All those activities for the exercise of which the law requires special requirements that are not met by this Company are excluded.\",\n    \"revenue\": null,\n    \"revenueYear\": null,\n    \"earnings\": null,\n    \"earningsYear\": null,\n    \"employees\": null,\n    \"employeesYear\": null,\n    \"totalAssets\": null,\n    \"equity\": null,\n    \"currency\": null,\n    \"officers\": [\n      {\n        \"name\": \"Joaquin Jose Abad Rodriguez\",\n        \"role\": \"Director\",\n        \"city\": null,\n        \"type\": \"person\",\n        \"url\": \"https://www.northdata.com/Abad%20Rodriguez,%20Joaquin%20Jose,%20ES/_p4938717928620032\"\n      }\n    ],\n    \"formerNames\": [],\n    \"formerAddresses\": [],\n    \"tickers\": [],\n    \"identifiers\": [\n      {\n        \"source\": \"Regmer\",\n        \"sourceName\": \"Registro Mercantil\",\n        \"value\": \"Registro Mercantil B01992841\",\n        \"current\": true\n      },\n      {\n        \"source\": \"EUID\",\n        \"sourceName\": null,\n        \"value\": \"ES28065.081919532\",\n        \"current\": true\n      }\n    ],\n    \"financials\": [],\n    \"history\": [\n      {\n        \"date\": \"2020-11-06\",\n        \"event\": \"Registration\",\n        \"source\": \"Bormea\"\n      },\n      {\n        \"date\": \"2020-11-06\",\n        \"event\": \"City: Madrid, Spain\",\n        \"source\": \"Bormea\"\n      },\n      {\n        \"date\": \"2020-11-06\",\n        \"event\": \"Director Joaquin Jose Abad Rodriguez\",\n        \"source\": \"Bormea\"\n      },\n      {\n        \"date\": \"2020-11-06\",\n        \"event\": \"Capital: €3,000.00\",\n        \"source\": \"Bormea\"\n      }\n    ],\n    \"personEvents\": [],\n    \"marketingEvents\": [],\n    \"url\": \"https://www.northdata.com/Cyberline%20Software%20SL,%20Madrid/NIF%20B01992841\",\n    \"searchQuery\": \"software berlin\",\n    \"searchPosition\": 9,\n    \"matchScore\": 138.69789,\n    \"matchType\": null,\n    \"scrapedAt\": \"2026-10-28T00:51:35.956Z\"\n  },\n  {\n    \"name\": \"Merlin Software B.V.\",\n    \"status\": \"active\",\n    \"legalForm\": \"B.V.\",\n    \"register\": \"Crossroads Bank for Enterprises (KBO) 0779.548.517\",\n    \"euid\": \"BEKBOBCE.0779.548.517\",\n    \"lei\": null,\n    \"foundingDate\": \"2021-12-30\",\n    \"address\": \"Rue Joseph Dupont 75, 4050 Chaudfontaine, Belgium\",\n    \"street\": \"Rue Joseph Dupont 75\",\n    \"postalCode\": \"4050\",\n    \"city\": \"Chaudfontaine\",\n    \"country\": \"Belgium\",\n    \"countryCode\": \"BE\",\n    \"industry\": \"Verwaltung und Führung von Unternehmen und Betrieben; Unternehmensberatung\",\n    \"corporatePurpose\": null,\n    \"revenue\": null,\n    \"revenueYear\": null,\n    \"earnings\": -171311,\n    \"earningsYear\": 2025,\n    \"employees\": null,\n    \"employeesYear\": null,\n    \"totalAssets\": 1831679,\n    \"equity\": null,\n    \"currency\": \"€\",\n    \"officers\": [\n      {\n        \"name\": \"Sébastien Victor Nelly Bernard Grutman\",\n        \"role\": \"Director\",\n        \"city\": null,\n        \"type\": \"person\",\n        \"url\": \"https://www.northdata.com/Grutman,%20S%C3%A9bastien%20Victor%20Nelly%20Bernard,%20Verviers/pgu\"\n      },\n      {\n        \"name\": \"Clément Arthur Martin Bertrand Hannequart\",\n        \"role\": \"Director\",\n        \"city\": null,\n        \"type\": \"person\",\n        \"url\": \"https://www.northdata.com/Hannequart,%20Cl%C3%A9ment%20Arthur%20Martin%20Bertrand,%20Embourg/k5k\"\n      }\n    ],\n    \"formerNames\": [],\n    \"formerAddresses\": [],\n    \"tickers\": [],\n    \"identifiers\": [\n      {\n        \"source\": \"Kbo\",\n        \"sourceName\": \"Crossroads Bank for Enterprises (KBO)\",\n        \"value\": \"Crossroads Bank for Enterprises (KBO) 0779.548.517\",\n        \"current\": true\n      },\n      {\n        \"source\": \"EUID\",\n        \"sourceName\": null,\n        \"value\": \"BEKBOBCE.0779.548.517\",\n        \"current\": true\n      }\n    ],\n    \"financials\": [\n      {\n        \"metric\": \"Earnings\",\n        \"year\": 2022,\n        \"value\": -4897,\n        \"formatted\": \"€−4,897.00\",\n        \"currency\": \"€\",\n        \"estimate\": false,\n        \"consolidated\": false,\n        \"source\": \"Cbso 2024-00388911\"\n      },\n      {\n        \"metric\": \"Earnings\",\n        \"year\": 2023,\n        \"value\": -1019,\n        \"formatted\": \"€−1,019.00\",\n        \"currency\": \"€\",\n        \"estimate\": false,\n        \"consolidated\": false,\n        \"source\": \"Cbso 2025-00514856\"\n      },\n      {\n        \"metric\": \"Earnings\",\n        \"year\": 2024,\n        \"value\": -15287,\n        \"formatted\": \"€−15,287.00\",\n        \"currency\": \"€\",\n        \"estimate\": false,\n        \"consolidated\": false,\n        \"source\": \"Cbso 2026-00539943\"\n      },\n      {\n        \"metric\": \"Earnings\",\n        \"year\": 2025,\n        \"value\": -171311,\n        \"formatted\": \"€−171,311\",\n        \"currency\": \"€\",\n        \"estimate\": false,\n        \"consolidated\": false,\n        \"source\": \"Cbso 2026-00539943\"\n      },\n      {\n        \"metric\": \"Public funding\",\n        \"year\": 2023,\n        \"value\": 325334,\n        \"formatted\": \"€325,334\",\n        \"currency\": \"€\",\n        \"estimate\": false,\n        \"consolidated\": false,\n        \"source\": \"State Aid Transparency\"\n      }\n    ],\n    \"history\": [\n      {\n        \"date\": \"2025-06-05\",\n        \"event\": \"Word figurative mark: “Merlin“\",\n        \"source\": \"Euipotm\"\n      },\n      {\n        \"date\": \"2024-07-29\",\n        \"event\": \"State Aid: Walloon Decree on Innovation\",\n        \"source\": \"Sat\"\n      },\n      {\n        \"date\": \"2024-03-21\",\n        \"event\": \"Capital: €485,000\",\n        \"source\": \"Bire\"\n      },\n      {\n        \"date\": \"2023-10-20\",\n        \"event\": \"State Aid (€325,334): Walloon Decree on Innovation\",\n        \"source\": \"Sat\"\n      },\n      {\n        \"date\": \"2022-01-03\",\n        \"event\": \"Capital: €145,000\",\n        \"source\": \"Bire\"\n      }\n    ],\n    \"personEvents\": [],\n    \"marketingEvents\": [],\n    \"url\": \"https://www.northdata.com/Merlin%20Software%20B%C2%B7V%C2%B7,%20Chaudfontaine/KBO%200779.548.517\",\n    \"searchQuery\": \"software berlin\",\n    \"searchPosition\": 7,\n    \"matchScore\": 163.3786,\n    \"matchType\": null,\n    \"scrapedAt\": \"2026-10-28T00:51:37.358Z\"\n  },\n  {\n    \"name\": \"Würth Elektronik eiSos GmbH & Co. KG\",\n    \"status\": \"active\",\n    \"legalForm\": \"KG\",\n    \"register\": \"District Court of Stuttgart HRA 580801\",\n    \"euid\": \"DEB8534.HRA580801\",\n    \"lei\": null,\n    \"foundingDate\": \"2002-04-05\",\n    \"address\": \"Max-Eyth-Str. 1, 74638 Waldenburg, Germany\",\n    \"street\": \"Max-Eyth-Str. 1\",\n    \"postalCode\": \"74638\",\n    \"city\": \"Waldenburg\",\n    \"country\": \"Germany\",\n    \"countryCode\": \"DE\",\n    \"industry\": \"Manufacture of electronic components\",\n    \"corporatePurpose\": null,\n    \"revenue\": null,\n    \"revenueYear\": null,\n    \"earnings\": null,\n    \"earningsYear\": null,\n    \"employees\": null,\n    \"employeesYear\": null,\n    \"totalAssets\": null,\n    \"equity\": null,\n    \"currency\": null,\n    \"officers\": [],\n    \"formerNames\": [],\n    \"formerAddresses\": [],\n    \"tickers\": [],\n    \"identifiers\": [\n      {\n        \"source\": \"Ut\",\n        \"sourceName\": \"German Trade Register Company Profile\",\n        \"value\": \"District Court of Stuttgart HRA 580801\",\n        \"current\": true\n      },\n      {\n        \"source\": \"EUID\",\n        \"sourceName\": null,\n        \"value\": \"DEB8534.HRA580801\",\n        \"current\": true\n      }\n    ],\n    \"financials\": [],\n    \"history\": [\n      {\n        \"date\": \"2026-09-19\",\n        \"event\": \"Patent: Lichtemittierende Vorrichtung und Leuchte\",\n        \"source\": \"Dpmap\"\n      },\n      {\n        \"date\": \"2026-01-28\",\n        \"event\": \"Patent: Capacitive Divider Based Quasi-HOT-Swap Passive Start Methods …\",\n        \"source\": \"Epobase\"\n      },\n      {\n        \"date\": \"2025-09-13\",\n        \"event\": \"Patent: Arrangement with an LED device and method for establishing a …\",\n        \"source\": \"Dpmap\"\n      },\n      {\n        \"date\": \"2025-09-09\",\n        \"event\": \"Patent: shielding structure for inductor\",\n        \"source\": \"Epobase\"\n      },\n      {\n        \"date\": \"2025-07-31\",\n        \"event\": \"Wordmark: “MTYE“\",\n        \"source\": \"Euipotm\"\n      }\n    ],\n    \"personEvents\": [],\n    \"marketingEvents\": [],\n    \"url\": \"https://www.northdata.com/W%C3%BCrth%20Elektronik%20eiSos%20GmbH%20&%20Co%C2%B7%20KG,%20Waldenburg/Amtsgericht%20Stuttgart%20HRA%20580801\",\n    \"searchQuery\": \"Würth Elektronik eiSos GmbH & Co. KG\",\n    \"searchPosition\": 1,\n    \"matchScore\": null,\n    \"matchType\": \"exact\",\n    \"scrapedAt\": \"2026-10-28T00:51:44.658Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Companies House Scraper - UK Company Data & New Companies",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"companyNames\": [\n    \"bakery\"\n  ],\n  \"status\": [\n    \"active\"\n  ],\n  \"maxResults\": 10,\n  \"includeDetails\": false,\n  \"deepSearch\": true,\n  \"maxConcurrency\": 3,\n  \"maxRequestRetries\": 8\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~companies-house-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~companies-house-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Companies House scraper and API for UK company data: search by name, SIC code, town or postcode, status, type or incorporation date (new companies daily), past the 5,000 cap. One row per company: number, name, status, address, postcode, SIC codes. No API key, no start fee. $0.20 per 1,000.\n\n**Pricing:** pay per result ($0.20 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/companies-house-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~companies-house-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/companies-house-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyNames\": [\n    \"bakery\"\n  ],\n  \"status\": [\n    \"active\"\n  ],\n  \"maxResults\": 10,\n  \"includeDetails\": false,\n  \"deepSearch\": true,\n  \"maxConcurrency\": 3,\n  \"maxRequestRetries\": 8\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~companies-house-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~companies-house-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Companies House scraper and API for UK company data: search by name, SIC code, town or postcode, status, type or incorporation date (new companies daily), past the 5,000 cap. One row per company: number, name, status, address, postcode, SIC codes. No API key, no start fee. $0.20 per 1,000.\n\n**Pricing:** pay per result ($0.20 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/companies-house-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~companies-house-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/companies-house-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"companyNumber\": \"SP002714\",\n    \"companyName\": \"DUNBAR COMMUNITY BAKERY LIMITED\",\n    \"status\": \"active\",\n    \"statusLabel\": \"Active\",\n    \"statusDetail\": null,\n    \"companyType\": \"registered-society-non-jurisdictional\",\n    \"companyTypeLabel\": \"Registered society\",\n    \"companySubtype\": null,\n    \"incorporationDate\": null,\n    \"dissolutionDate\": null,\n    \"registeredOfficeAddress\": null,\n    \"postalCode\": null,\n    \"country\": null,\n    \"sicCodes\": [],\n    \"sicDescriptions\": [],\n    \"companyUrl\": \"https://find-and-update.company-information.service.gov.uk/company/SP002714\",\n    \"previousNames\": null,\n    \"accountsNextMadeUpTo\": null,\n    \"accountsNextDueBy\": null,\n    \"accountsLastMadeUpTo\": null,\n    \"accountsOverdue\": null,\n    \"confirmationStatementNextDate\": null,\n    \"confirmationStatementNextDueBy\": null,\n    \"confirmationStatementLastDate\": null,\n    \"confirmationStatementOverdue\": null,\n    \"overseasIncorporatedIn\": null,\n    \"overseasRegistrationNumber\": null,\n    \"overseasLegalForm\": null,\n    \"detailsScraped\": false,\n    \"sourceSearch\": \"name contains \\\"bakery\\\", status active\",\n    \"scrapedAt\": \"2026-10-20T00:32:17.149Z\"\n  },\n  {\n    \"companyNumber\": \"12488363\",\n    \"companyName\": \"JAPANESE BAKERY LONDON LTD\",\n    \"status\": \"active\",\n    \"statusLabel\": \"Active\",\n    \"statusDetail\": null,\n    \"companyType\": \"ltd\",\n    \"companyTypeLabel\": \"Private limited company\",\n    \"companySubtype\": null,\n    \"incorporationDate\": \"2020-02-27\",\n    \"dissolutionDate\": null,\n    \"registeredOfficeAddress\": \"28 Dorey House High Street Brentford England TW8 8LD\",\n    \"postalCode\": \"TW8 8LD\",\n    \"country\": \"England\",\n    \"sicCodes\": [\n      \"10710\",\n      \"47240\"\n    ],\n    \"sicDescriptions\": [\n      \"10710 - Manufacture of bread; manufacture of fresh pastry goods and cakes\",\n      \"47240 - Retail sale of bread, cakes, flour confectionery and sugar confectionery in specialised stores\"\n    ],\n    \"companyUrl\": \"https://find-and-update.company-information.service.gov.uk/company/12488363\",\n    \"previousNames\": null,\n    \"accountsNextMadeUpTo\": null,\n    \"accountsNextDueBy\": null,\n    \"accountsLastMadeUpTo\": null,\n    \"accountsOverdue\": null,\n    \"confirmationStatementNextDate\": null,\n    \"confirmationStatementNextDueBy\": null,\n    \"confirmationStatementLastDate\": null,\n    \"confirmationStatementOverdue\": null,\n    \"overseasIncorporatedIn\": null,\n    \"overseasRegistrationNumber\": null,\n    \"overseasLegalForm\": null,\n    \"detailsScraped\": false,\n    \"sourceSearch\": \"name contains \\\"bakery\\\", status active\",\n    \"scrapedAt\": \"2026-10-20T00:32:17.149Z\"\n  },\n  {\n    \"companyNumber\": \"SC548639\",\n    \"companyName\": \"BHAILE CRAFT BAKERY LTD\",\n    \"status\": \"active\",\n    \"statusLabel\": \"Active\",\n    \"statusDetail\": null,\n    \"companyType\": \"ltd\",\n    \"companyTypeLabel\": \"Private limited company\",\n    \"companySubtype\": null,\n    \"incorporationDate\": \"2016-10-26\",\n    \"dissolutionDate\": null,\n    \"registeredOfficeAddress\": \"10 Inverkar Road Ayr Scotland KA7 2JT\",\n    \"postalCode\": \"KA7 2JT\",\n    \"country\": \"Scotland\",\n    \"sicCodes\": [\n      \"10710\"\n    ],\n    \"sicDescriptions\": [\n      \"10710 - Manufacture of bread; manufacture of fresh pastry goods and cakes\"\n    ],\n    \"companyUrl\": \"https://find-and-update.company-information.service.gov.uk/company/SC548639\",\n    \"previousNames\": null,\n    \"accountsNextMadeUpTo\": null,\n    \"accountsNextDueBy\": null,\n    \"accountsLastMadeUpTo\": null,\n    \"accountsOverdue\": null,\n    \"confirmationStatementNextDate\": null,\n    \"confirmationStatementNextDueBy\": null,\n    \"confirmationStatementLastDate\": null,\n    \"confirmationStatementOverdue\": null,\n    \"overseasIncorporatedIn\": null,\n    \"overseasRegistrationNumber\": null,\n    \"overseasLegalForm\": null,\n    \"detailsScraped\": false,\n    \"sourceSearch\": \"name contains \\\"bakery\\\", status active\",\n    \"scrapedAt\": \"2026-10-20T00:32:17.149Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Australia Company Register Scraper - ASIC ACN & ABN List",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nameKeywords\": [\n    \"solar\"\n  ],\n  \"searchFormerNames\": false,\n  \"registeredWithinDays\": 30,\n  \"statuses\": [\n    \"REGD\"\n  ],\n  \"excludeSpecialPurpose\": false,\n  \"abnFilter\": \"any\",\n  \"modifiedSinceLastReport\": false,\n  \"includeFormerNames\": true,\n  \"sort\": \"newest\",\n  \"maxResults\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~australia-company-register/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~australia-company-register",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Australia company register scraper and API (ASIC open data): search 4M companies by name words, registration date, status, type or an ACN / ABN list. One row per company: ACN, ABN, name, former names, type, class, status, registration date, ABN Lookup link. No login or API key. $0.70 per 1,000.\n\n**Pricing:** pay per result ($0.70 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/australia-company-register\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~australia-company-register/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/australia-company-register"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nameKeywords\": [\n    \"solar\"\n  ],\n  \"searchFormerNames\": false,\n  \"registeredWithinDays\": 30,\n  \"statuses\": [\n    \"REGD\"\n  ],\n  \"excludeSpecialPurpose\": false,\n  \"abnFilter\": \"any\",\n  \"modifiedSinceLastReport\": false,\n  \"includeFormerNames\": true,\n  \"sort\": \"newest\",\n  \"maxResults\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~australia-company-register/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~australia-company-register",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Australia company register scraper and API (ASIC open data): search 4M companies by name words, registration date, status, type or an ACN / ABN list. One row per company: ACN, ABN, name, former names, type, class, status, registration date, ABN Lookup link. No login or API key. $0.70 per 1,000.\n\n**Pricing:** pay per result ($0.70 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/australia-company-register\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~australia-company-register/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/australia-company-register"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"acn\": \"704133746\",\n    \"acnFormatted\": \"704 133 746\",\n    \"acnCheckDigitValid\": true,\n    \"numberType\": \"ACN\",\n    \"name\": \"FORDAN SOLAR PTY LTD\",\n    \"formerNames\": [],\n    \"currentNameSince\": null,\n    \"abn\": null,\n    \"abnFormatted\": null,\n    \"companyType\": \"APTY\",\n    \"companyTypeDescription\": \"Australian proprietary company (Pty Ltd)\",\n    \"companyClass\": \"LMSH\",\n    \"companyClassDescription\": \"Limited by shares\",\n    \"subClass\": \"PROP\",\n    \"subClassDescription\": \"Proprietary other\",\n    \"status\": \"REGD\",\n    \"statusDescription\": \"Registered\",\n    \"isRegistered\": true,\n    \"registrationDate\": \"2026-11-13\",\n    \"companyAgeDays\": 4,\n    \"deregistrationDate\": null,\n    \"previousStateOfRegistration\": null,\n    \"stateRegistrationNumber\": null,\n    \"modifiedSinceLastReport\": true,\n    \"abrUrl\": null,\n    \"source\": \"ASIC company register (data.gov.au, CC BY 3.0 AU)\",\n    \"dataUpdatedAt\": \"2026-11-16\",\n    \"scrapedAt\": \"2026-11-17T18:03:34.761Z\"\n  },\n  {\n    \"acn\": \"704092259\",\n    \"acnFormatted\": \"704 092 259\",\n    \"acnCheckDigitValid\": true,\n    \"numberType\": \"ACN\",\n    \"name\": \"AMP UP SOLAR PTY LTD\",\n    \"formerNames\": [],\n    \"currentNameSince\": null,\n    \"abn\": null,\n    \"abnFormatted\": null,\n    \"companyType\": \"APTY\",\n    \"companyTypeDescription\": \"Australian proprietary company (Pty Ltd)\",\n    \"companyClass\": \"LMSH\",\n    \"companyClassDescription\": \"Limited by shares\",\n    \"subClass\": \"PROP\",\n    \"subClassDescription\": \"Proprietary other\",\n    \"status\": \"REGD\",\n    \"statusDescription\": \"Registered\",\n    \"isRegistered\": true,\n    \"registrationDate\": \"2026-11-12\",\n    \"companyAgeDays\": 5,\n    \"deregistrationDate\": null,\n    \"previousStateOfRegistration\": null,\n    \"stateRegistrationNumber\": null,\n    \"modifiedSinceLastReport\": true,\n    \"abrUrl\": null,\n    \"source\": \"ASIC company register (data.gov.au, CC BY 3.0 AU)\",\n    \"dataUpdatedAt\": \"2026-11-16\",\n    \"scrapedAt\": \"2026-11-17T18:03:34.761Z\"\n  },\n  {\n    \"acn\": \"704033796\",\n    \"acnFormatted\": \"704 033 796\",\n    \"acnCheckDigitValid\": true,\n    \"numberType\": \"ACN\",\n    \"name\": \"GJ SOLAR AND ELECTRICAL PTY LTD\",\n    \"formerNames\": [],\n    \"currentNameSince\": null,\n    \"abn\": \"51704033796\",\n    \"abnFormatted\": \"51 704 033 796\",\n    \"companyType\": \"APTY\",\n    \"companyTypeDescription\": \"Australian proprietary company (Pty Ltd)\",\n    \"companyClass\": \"LMSH\",\n    \"companyClassDescription\": \"Limited by shares\",\n    \"subClass\": \"PROP\",\n    \"subClassDescription\": \"Proprietary other\",\n    \"status\": \"REGD\",\n    \"statusDescription\": \"Registered\",\n    \"isRegistered\": true,\n    \"registrationDate\": \"2026-11-10\",\n    \"companyAgeDays\": 7,\n    \"deregistrationDate\": null,\n    \"previousStateOfRegistration\": null,\n    \"stateRegistrationNumber\": null,\n    \"modifiedSinceLastReport\": true,\n    \"abrUrl\": \"https://abr.business.gov.au/ABN/View?abn=51704033796\",\n    \"source\": \"ASIC company register (data.gov.au, CC BY 3.0 AU)\",\n    \"dataUpdatedAt\": \"2026-11-16\",\n    \"scrapedAt\": \"2026-11-17T18:03:34.761Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Poland KRS Company Register Scraper - New Polish Companies",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"days\": 1,\n  \"newOnly\": true,\n  \"registers\": [\n    \"P\"\n  ],\n  \"legalForms\": [\n    \"SPZOO\"\n  ],\n  \"pkdMainOnly\": true,\n  \"requireWebsite\": false,\n  \"requireEmail\": false,\n  \"minShareCapital\": 0,\n  \"activeOnly\": true,\n  \"maxItems\": 10,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~poland-krs-company-register/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~poland-krs-company-register",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Poland KRS company register scraper and API: new Polish companies registered each day and companies with fresh KRS entries, by voivodeship, town, legal form and PKD code. One row per company: KRS, NIP, REGON, address, website, e-mail, PKD, capital. Daily new-company feed, no login. $0.75 per 1,000.\n\n**Pricing:** pay per result ($0.75 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/poland-krs-company-register\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~poland-krs-company-register/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/poland-krs-company-register"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"days\": 1,\n  \"newOnly\": true,\n  \"registers\": [\n    \"P\"\n  ],\n  \"legalForms\": [\n    \"SPZOO\"\n  ],\n  \"pkdMainOnly\": true,\n  \"requireWebsite\": false,\n  \"requireEmail\": false,\n  \"minShareCapital\": 0,\n  \"activeOnly\": true,\n  \"maxItems\": 10,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~poland-krs-company-register/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~poland-krs-company-register",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Poland KRS company register scraper and API: new Polish companies registered each day and companies with fresh KRS entries, by voivodeship, town, legal form and PKD code. One row per company: KRS, NIP, REGON, address, website, e-mail, PKD, capital. Daily new-company feed, no login. $0.75 per 1,000.\n\n**Pricing:** pay per result ($0.75 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/poland-krs-company-register\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~poland-krs-company-register/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/poland-krs-company-register"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"krs\": \"0001279054\",\n    \"register\": \"P\",\n    \"registerName\": \"Register of entrepreneurs\",\n    \"name\": \"CAVATINA TECHNICAL SERVICES SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ\",\n    \"legalForm\": \"SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ\",\n    \"legalFormCode\": \"SPZOO\",\n    \"nip\": \"6793381252\",\n    \"regon\": null,\n    \"registeredAt\": \"2026-11-14\",\n    \"status\": \"active\",\n    \"statusDetail\": null,\n    \"lastEntryNo\": 2,\n    \"lastEntryDate\": \"2026-11-14\",\n    \"registryCourt\": null,\n    \"voivodeship\": \"MAŁOPOLSKIE\",\n    \"county\": \"KRAKÓW\",\n    \"municipality\": \"KRAKÓW\",\n    \"town\": \"KRAKÓW\",\n    \"street\": \"WIELICKA\",\n    \"buildingNo\": \"20\",\n    \"unitNo\": null,\n    \"postalCode\": \"30-552\",\n    \"postOffice\": \"KRAKÓW\",\n    \"country\": \"POLSKA\",\n    \"address\": \"WIELICKA 20, 30-552 KRAKÓW\",\n    \"website\": null,\n    \"email\": null,\n    \"eDeliveryAddress\": null,\n    \"shareCapital\": 5000,\n    \"shareCapitalCurrency\": \"PLN\",\n    \"pkdMain\": \"71.12.B\",\n    \"pkdMainDescription\": \"POZOSTAŁA DZIAŁALNOŚĆ W ZAKRESIE INŻYNIERII I ZWIĄZANE Z NIĄ DORADZTWO TECHNICZNE\",\n    \"pkdOther\": [\n      \"33.12.Z\",\n      \"33.14.Z\",\n      \"33.20.Z\",\n      \"43.21.Z\",\n      \"43.22.Z\"\n    ],\n    \"objectives\": null,\n    \"branches\": 0,\n    \"representationBody\": \"ZARZĄD\",\n    \"representationRule\": \"W PRZYPADKU ZARZĄDU WIELOOSOBOWEGO DO REPREZENTOWANIA SPÓŁKI I SKŁADANIA OŚWIADCZEŃ WOLI W JEJ IMIENIU UPOWAŻNIONY JEST KAŻDY Z CZŁONKÓW ZARZĄDU SAMODZIELNIE.\",\n    \"boardSize\": 2,\n    \"boardRoles\": [\n      \"PREZES ZARZĄDU\",\n      \"WICEPREZES ZARZĄDU\"\n    ],\n    \"supervisoryBoardSize\": null,\n    \"proxyCount\": 0,\n    \"shareholdersCount\": 1,\n    \"corporateShareholders\": [\n      {\n        \"name\": \"CAVATINA HOLDING SPÓŁKA AKCYJNA\",\n        \"krs\": \"0000690167\",\n        \"regon\": \"368028192\",\n        \"shares\": \"100 UDZIAŁÓW O ŁĄCZNEJ WARTOŚCI NOMINALNEJ 5.000,00 ZŁ\"\n      }\n    ],\n    \"isPublicBenefitOrganisation\": false,\n    \"enforcementDebtEntries\": 0,\n    \"lastFinancialStatementPeriod\": null,\n    \"lastFinancialStatementFiledAt\": null,\n    \"financialStatementsFiled\": 0,\n    \"extractStateDate\": \"2026-11-14\",\n    \"bulletinDate\": \"2026-11-14\",\n    \"sourceUrl\": \"https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0001279054?rejestr=P&format=json\",\n    \"scrapedAt\": \"2026-11-15T10:31:16.177Z\"\n  },\n  {\n    \"krs\": \"0001279046\",\n    \"register\": \"P\",\n    \"registerName\": \"Register of entrepreneurs\",\n    \"name\": \"KIWI INSURANCE SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ\",\n    \"legalForm\": \"SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ\",\n    \"legalFormCode\": \"SPZOO\",\n    \"nip\": \"1251818879\",\n    \"regon\": null,\n    \"registeredAt\": \"2026-11-13\",\n    \"status\": \"active\",\n    \"statusDetail\": null,\n    \"lastEntryNo\": 2,\n    \"lastEntryDate\": \"2026-11-13\",\n    \"registryCourt\": null,\n    \"voivodeship\": \"MAZOWIECKIE\",\n    \"county\": \"WOŁOMIŃSKI\",\n    \"municipality\": \"ZĄBKI\",\n    \"town\": \"ZĄBKI\",\n    \"street\": \"UL. WOLNOŚCI\",\n    \"buildingNo\": \"50\",\n    \"unitNo\": null,\n    \"postalCode\": \"05-091\",\n    \"postOffice\": \"ZĄBKI\",\n    \"country\": \"POLSKA\",\n    \"address\": \"UL. WOLNOŚCI 50, 05-091 ZĄBKI\",\n    \"website\": null,\n    \"email\": null,\n    \"eDeliveryAddress\": null,\n    \"shareCapital\": 5000,\n    \"shareCapitalCurrency\": \"PLN\",\n    \"pkdMain\": \"66.22.Z\",\n    \"pkdMainDescription\": \"DZIAŁALNOŚĆ AGENTÓW I BROKERÓW UBEZPIECZENIOWYCH\",\n    \"pkdOther\": [\n      \"64.99.Z\",\n      \"65.12.Z\",\n      \"66.19.Z\",\n      \"66.21.Z\",\n      \"66.29.Z\"\n    ],\n    \"objectives\": null,\n    \"branches\": 0,\n    \"representationBody\": \"ZARZĄD\",\n    \"representationRule\": \"DO SKŁADANIA OŚWIADCZEŃ W IMIENIU SPÓŁKI JEST UPOWAŻNIONY KAŻDY Z CZŁONKÓW ZARZĄDU SAMODZIELNIE.\",\n    \"boardSize\": 2,\n    \"boardRoles\": [\n      \"CZŁONEK ZARZĄDU\"\n    ],\n    \"supervisoryBoardSize\": null,\n    \"proxyCount\": 0,\n    \"shareholdersCount\": 2,\n    \"corporateShareholders\": [],\n    \"isPublicBenefitOrganisation\": false,\n    \"enforcementDebtEntries\": 0,\n    \"lastFinancialStatementPeriod\": null,\n    \"lastFinancialStatementFiledAt\": null,\n    \"financialStatementsFiled\": 0,\n    \"extractStateDate\": \"2026-11-13\",\n    \"bulletinDate\": \"2026-11-13\",\n    \"sourceUrl\": \"https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0001279046?rejestr=P&format=json\",\n    \"scrapedAt\": \"2026-11-15T10:31:16.305Z\"\n  },\n  {\n    \"krs\": \"0001279049\",\n    \"register\": \"P\",\n    \"registerName\": \"Register of entrepreneurs\",\n    \"name\": \"FTS GROUP SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ\",\n    \"legalForm\": \"SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ\",\n    \"legalFormCode\": \"SPZOO\",\n    \"nip\": null,\n    \"regon\": null,\n    \"registeredAt\": \"2026-11-13\",\n    \"status\": \"active\",\n    \"statusDetail\": null,\n    \"lastEntryNo\": 1,\n    \"lastEntryDate\": \"2026-11-13\",\n    \"registryCourt\": \"SĄD REJONOWY DLA KRAKOWA ŚRÓDMIEŚCIA W KRAKOWIE, XI WYDZIAŁ GOSPODARCZY KRAJOWEGO REJESTRU SĄDOWEGO\",\n    \"voivodeship\": \"MAŁOPOLSKIE\",\n    \"county\": \"KRAKÓW\",\n    \"municipality\": \"KRAKÓW\",\n    \"town\": \"KRAKÓW\",\n    \"street\": \"UL. WIELICKA\",\n    \"buildingNo\": \"111\",\n    \"unitNo\": \"7\",\n    \"postalCode\": \"30-552\",\n    \"postOffice\": \"KRAKÓW\",\n    \"country\": \"POLSKA\",\n    \"address\": \"UL. WIELICKA 111/7, 30-552 KRAKÓW\",\n    \"website\": null,\n    \"email\": null,\n    \"eDeliveryAddress\": null,\n    \"shareCapital\": 5000,\n    \"shareCapitalCurrency\": \"PLN\",\n    \"pkdMain\": \"43.35.Z\",\n    \"pkdMainDescription\": \"WYKONYWANIE POZOSTAŁYCH ROBÓT BUDOWLANYCH WYKOŃCZENIOWYCH\",\n    \"pkdOther\": [\n      \"41.00.A\",\n      \"41.00.B\",\n      \"43.24.Z\",\n      \"43.60.Z\",\n      \"73.11.Z\"\n    ],\n    \"objectives\": null,\n    \"branches\": 0,\n    \"representationBody\": \"ZARZĄD\",\n    \"representationRule\": \"W PRZYPADKU ZARZĄDU JEDNOOSOBOWEGO OŚWIADCZENIA W IMIENIU SPÓŁKI SKŁADA CZŁONEK ZARZĄDU. W PRZYPADKU ZARZĄDU SKŁADAJĄCEGO SIĘ Z DWÓCH LUB WIĘKSZEJ LICZBY OSÓB DO SKŁADANIA OŚWIADCZEŃ W IMIENIU SPÓŁKI JEST WYMAGANE WSPÓŁDZIAŁANIE DWÓCH CZŁONKÓW ZARZĄDU ALBO JEDNEGO CZŁONKA ZARZĄDU ŁĄCZNIE Z PROKURENT...\",\n    \"boardSize\": 1,\n    \"boardRoles\": [\n      \"PREZES ZARZĄDU\"\n    ],\n    \"supervisoryBoardSize\": null,\n    \"proxyCount\": 0,\n    \"shareholdersCount\": 1,\n    \"corporateShareholders\": [],\n    \"isPublicBenefitOrganisation\": false,\n    \"enforcementDebtEntries\": 0,\n    \"lastFinancialStatementPeriod\": null,\n    \"lastFinancialStatementFiledAt\": null,\n    \"financialStatementsFiled\": 0,\n    \"extractStateDate\": \"2026-11-13\",\n    \"bulletinDate\": \"2026-11-13\",\n    \"sourceUrl\": \"https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0001279049?rejestr=P&format=json\",\n    \"scrapedAt\": \"2026-11-15T10:31:16.420Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Taiwan Company Register Scraper & API - MOEA GCIS Industries",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"industries\": [\n    \"machinery-wholesale\"\n  ],\n  \"cities\": [\n    \"Taipei City\"\n  ],\n  \"activeOnly\": true,\n  \"maxResults\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~taiwan-company-register/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~taiwan-company-register",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Taiwan company register scraper and API (official MOEA open data): filter by business activity (158, e.g. machinery wholesale), city, district, name words, capital or tax ID. One row per company: tax ID, name, status, address, city, capital. No login. $0.80 per 1,000, lowest paid on 30 Nov 2026.\n\n**Pricing:** pay per result ($0.80 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/taiwan-company-register\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~taiwan-company-register/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/taiwan-company-register"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"industries\": [\n    \"machinery-wholesale\"\n  ],\n  \"cities\": [\n    \"Taipei City\"\n  ],\n  \"activeOnly\": true,\n  \"maxResults\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~taiwan-company-register/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~taiwan-company-register",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Taiwan company register scraper and API (official MOEA open data): filter by business activity (158, e.g. machinery wholesale), city, district, name words, capital or tax ID. One row per company: tax ID, name, status, address, city, capital. No login. $0.80 per 1,000, lowest paid on 30 Nov 2026.\n\n**Pricing:** pay per result ($0.80 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/taiwan-company-register\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~taiwan-company-register/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/taiwan-company-register"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"taxId\": \"00000954\",\n    \"name\": \"逵昌股份有限公司\",\n    \"status\": \"核准設立\",\n    \"statusEn\": \"Active\",\n    \"isActive\": true,\n    \"address\": \"臺北市中正區仁愛路2段71號2樓之6\",\n    \"city\": \"臺北市\",\n    \"cityEn\": \"Taipei City\",\n    \"district\": \"中正區\",\n    \"capitalTwd\": 5000000,\n    \"paidInCapitalTwd\": 5000000,\n    \"operatingCapitalTwd\": null,\n    \"industry\": \"Machinery wholesale\",\n    \"industryZh\": \"機械批發業\",\n    \"industryKey\": \"machinery-wholesale\",\n    \"dataGeneratedAt\": \"2026-11-01\",\n    \"sourceUrl\": \"https://data.gcis.nat.gov.tw/od/detail?oid=74EEB138-2E88-440A-B235-E9FA7EF538BC\",\n    \"scrapedAt\": \"2026-11-15T19:10:35.612Z\"\n  },\n  {\n    \"taxId\": \"00001975\",\n    \"name\": \"元森源有限公司\",\n    \"status\": \"核准設立\",\n    \"statusEn\": \"Active\",\n    \"isActive\": true,\n    \"address\": \"臺北市中山區松江路283號5樓\",\n    \"city\": \"臺北市\",\n    \"cityEn\": \"Taipei City\",\n    \"district\": \"中山區\",\n    \"capitalTwd\": 100000,\n    \"paidInCapitalTwd\": null,\n    \"operatingCapitalTwd\": null,\n    \"industry\": \"Machinery wholesale\",\n    \"industryZh\": \"機械批發業\",\n    \"industryKey\": \"machinery-wholesale\",\n    \"dataGeneratedAt\": \"2026-11-01\",\n    \"sourceUrl\": \"https://data.gcis.nat.gov.tw/od/detail?oid=74EEB138-2E88-440A-B235-E9FA7EF538BC\",\n    \"scrapedAt\": \"2026-11-15T19:10:35.613Z\"\n  },\n  {\n    \"taxId\": \"00004591\",\n    \"name\": \"台灣美來德股份有限公司\",\n    \"status\": \"核准設立\",\n    \"statusEn\": \"Active\",\n    \"isActive\": true,\n    \"address\": \"臺北市中山區南京東路2段50號7樓\",\n    \"city\": \"臺北市\",\n    \"cityEn\": \"Taipei City\",\n    \"district\": \"中山區\",\n    \"capitalTwd\": 5000000,\n    \"paidInCapitalTwd\": 5000000,\n    \"operatingCapitalTwd\": null,\n    \"industry\": \"Machinery wholesale\",\n    \"industryZh\": \"機械批發業\",\n    \"industryKey\": \"machinery-wholesale\",\n    \"dataGeneratedAt\": \"2026-11-01\",\n    \"sourceUrl\": \"https://data.gcis.nat.gov.tw/od/detail?oid=74EEB138-2E88-440A-B235-E9FA7EF538BC\",\n    \"scrapedAt\": \"2026-11-15T19:10:35.614Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Singapore ACRA Company Register Scraper - UEN & SSIC Search",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchTerms\": [\n    \"logistics\"\n  ],\n  \"nameStartsWith\": [\n    \"A\",\n    \"B\",\n    \"C\"\n  ],\n  \"liveOnly\": true,\n  \"sortOrder\": \"newest\",\n  \"maxResults\": 10,\n  \"maxRequestRetries\": 8\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~singapore-acra-company-register/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~singapore-acra-company-register",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Singapore ACRA company register scraper (data.gov.sg open data). Search by name words, UEN, SSIC code, entity type, registration date or postal sector. One row per entity: UEN, name, type, status, date, address, SSIC, officer count. Monthly new-company feed, no login. $0.80 per 1,000.\n\n**Pricing:** pay per result ($0.80 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/singapore-acra-company-register\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~singapore-acra-company-register/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/singapore-acra-company-register"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"searchTerms\": [\n    \"logistics\"\n  ],\n  \"nameStartsWith\": [\n    \"A\",\n    \"B\",\n    \"C\"\n  ],\n  \"liveOnly\": true,\n  \"sortOrder\": \"newest\",\n  \"maxResults\": 10,\n  \"maxRequestRetries\": 8\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~singapore-acra-company-register/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~singapore-acra-company-register",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Singapore ACRA company register scraper (data.gov.sg open data). Search by name words, UEN, SSIC code, entity type, registration date or postal sector. One row per entity: UEN, name, type, status, date, address, SSIC, officer count. Monthly new-company feed, no login. $0.80 per 1,000.\n\n**Pricing:** pay per result ($0.80 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/singapore-acra-company-register\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~singapore-acra-company-register/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/singapore-acra-company-register"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"uen\": \"202644627W\",\n    \"name\": \"A&A BROTHER'S LOGISTICS PTE. LTD.\",\n    \"entityType\": \"Local Company\",\n    \"companyType\": \"Exempt Private Company Limited by Shares\",\n    \"businessConstitution\": null,\n    \"accountingFirmConstitution\": null,\n    \"status\": \"Live Company\",\n    \"isLive\": true,\n    \"registrationDate\": \"2026-09-27\",\n    \"uenIssueDate\": \"2026-09-27\",\n    \"address\": \"154 HOUGANG STREET 11, #02-192, Singapore 530154\",\n    \"block\": \"154\",\n    \"street\": \"HOUGANG STREET 11\",\n    \"level\": \"02\",\n    \"unit\": \"192\",\n    \"building\": null,\n    \"postalCode\": \"530154\",\n    \"postalSector\": \"53\",\n    \"addressType\": \"LOCAL\",\n    \"primarySsicCode\": \"49231\",\n    \"primarySsicDivision\": \"49\",\n    \"primarySsicDescription\": null,\n    \"primaryActivity\": null,\n    \"secondarySsicCode\": null,\n    \"secondarySsicDescription\": null,\n    \"secondaryActivity\": null,\n    \"numberOfOfficers\": 1,\n    \"annualReturnDate\": null,\n    \"accountsDueDate\": \"2028-07-31\",\n    \"formerNames\": [],\n    \"auditFirms\": [],\n    \"issuanceAgency\": \"ACRA\",\n    \"searchQuery\": \"logistics\",\n    \"registerUpdatedAt\": \"2026-10-14T17:21:16+08:00\",\n    \"scrapedAt\": \"2026-11-15T18:41:50.622Z\"\n  },\n  {\n    \"uen\": \"202644598D\",\n    \"name\": \"ANBU TRANSPORT & LOGISTICS PTE. LTD.\",\n    \"entityType\": \"Local Company\",\n    \"companyType\": \"Exempt Private Company Limited by Shares\",\n    \"businessConstitution\": null,\n    \"accountingFirmConstitution\": null,\n    \"status\": \"Live Company\",\n    \"isLive\": true,\n    \"registrationDate\": \"2026-09-26\",\n    \"uenIssueDate\": \"2026-09-26\",\n    \"address\": \"10 JALAN BESAR, #15-01, SIM LIM TOWER, Singapore 208787\",\n    \"block\": \"10\",\n    \"street\": \"JALAN BESAR\",\n    \"level\": \"15\",\n    \"unit\": \"01\",\n    \"building\": \"SIM LIM TOWER\",\n    \"postalCode\": \"208787\",\n    \"postalSector\": \"20\",\n    \"addressType\": \"LOCAL\",\n    \"primarySsicCode\": \"49231\",\n    \"primarySsicDivision\": \"49\",\n    \"primarySsicDescription\": null,\n    \"primaryActivity\": null,\n    \"secondarySsicCode\": \"49232\",\n    \"secondarySsicDescription\": null,\n    \"secondaryActivity\": null,\n    \"numberOfOfficers\": 1,\n    \"annualReturnDate\": null,\n    \"accountsDueDate\": \"2028-07-31\",\n    \"formerNames\": [],\n    \"auditFirms\": [],\n    \"issuanceAgency\": \"ACRA\",\n    \"searchQuery\": \"logistics\",\n    \"registerUpdatedAt\": \"2026-10-14T17:21:16+08:00\",\n    \"scrapedAt\": \"2026-11-15T18:41:50.626Z\"\n  },\n  {\n    \"uen\": \"202643250E\",\n    \"name\": \"BRIGHT HAPPY SKY INTERNATIONAL LOGISTICS PTE. LTD.\",\n    \"entityType\": \"Local Company\",\n    \"companyType\": \"Private Company Limited by Shares\",\n    \"businessConstitution\": null,\n    \"accountingFirmConstitution\": null,\n    \"status\": \"Live Company\",\n    \"isLive\": true,\n    \"registrationDate\": \"2026-09-18\",\n    \"uenIssueDate\": \"2026-09-18\",\n    \"address\": \"112 ROBINSON ROAD, #03-01, ROBINSON 112, Singapore 068902\",\n    \"block\": \"112\",\n    \"street\": \"ROBINSON ROAD\",\n    \"level\": \"03\",\n    \"unit\": \"01\",\n    \"building\": \"ROBINSON 112\",\n    \"postalCode\": \"068902\",\n    \"postalSector\": \"06\",\n    \"addressType\": \"LOCAL\",\n    \"primarySsicCode\": \"52292\",\n    \"primarySsicDivision\": \"52\",\n    \"primarySsicDescription\": null,\n    \"primaryActivity\": null,\n    \"secondarySsicCode\": \"46900\",\n    \"secondarySsicDescription\": null,\n    \"secondaryActivity\": null,\n    \"numberOfOfficers\": 4,\n    \"annualReturnDate\": null,\n    \"accountsDueDate\": \"2028-03-31\",\n    \"formerNames\": [],\n    \"auditFirms\": [],\n    \"issuanceAgency\": \"ACRA\",\n    \"searchQuery\": \"logistics\",\n    \"registerUpdatedAt\": \"2026-10-14T17:21:16+08:00\",\n    \"scrapedAt\": \"2026-11-15T18:41:50.628Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Secretary of State New LLC Leads Scraper - NY, CO, CT",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"states\": [\n    \"NY\",\n    \"CO\",\n    \"CT\"\n  ],\n  \"lastDays\": 30,\n  \"activeOnly\": true,\n  \"domesticOnly\": false,\n  \"maxResultsPerState\": 5,\n  \"includeRegisteredAgents\": false,\n  \"includeEmails\": false,\n  \"maxRequestRetries\": 6\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~us-state-business-registry/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~us-state-business-registry",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Secretary of State new LLC leads scraper and API for New York, Colorado and Connecticut. Filter by formed in the last N days or dates, name words, company type, city, ZIP or NAICS. One row per company: registry ID, name, formed date, type, status, address. Daily new-LLC feed, $0.39 per 1,000.\n\n**Pricing:** pay per result ($0.39 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/us-state-business-registry\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~us-state-business-registry/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/us-state-business-registry"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"states\": [\n    \"NY\",\n    \"CO\",\n    \"CT\"\n  ],\n  \"lastDays\": 30,\n  \"activeOnly\": true,\n  \"domesticOnly\": false,\n  \"maxResultsPerState\": 5,\n  \"includeRegisteredAgents\": false,\n  \"includeEmails\": false,\n  \"maxRequestRetries\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~us-state-business-registry/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~us-state-business-registry",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Secretary of State new LLC leads scraper and API for New York, Colorado and Connecticut. Filter by formed in the last N days or dates, name words, company type, city, ZIP or NAICS. One row per company: registry ID, name, formed date, type, status, address. Daily new-LLC feed, $0.39 per 1,000.\n\n**Pricing:** pay per result ($0.39 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/us-state-business-registry\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~us-state-business-registry/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/us-state-business-registry"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"state\": \"NY\",\n    \"registryId\": \"8123759\",\n    \"name\": \"GHANA NURSES ASSOCIATION OF NEW YORK, USA, INC.\",\n    \"formedDate\": \"2026-11-04\",\n    \"entityCategory\": \"NONPROFIT\",\n    \"entityType\": \"DOMESTIC NOT-FOR-PROFIT CORPORATION\",\n    \"status\": \"Active\",\n    \"jurisdiction\": \"New York\",\n    \"addressKind\": \"service of process\",\n    \"street\": \"11 red oak lane\",\n    \"street2\": null,\n    \"city\": \"CORTLANDT MANOR\",\n    \"addressState\": \"NY\",\n    \"postalCode\": \"10567\",\n    \"county\": \"Westchester\",\n    \"naicsCode\": null,\n    \"naicsDescription\": null,\n    \"registeredAgentName\": null,\n    \"chairmanName\": null,\n    \"email\": null,\n    \"source\": \"https://data.ny.gov/d/n9v6-gdp6\"\n  },\n  {\n    \"state\": \"NY\",\n    \"registryId\": \"8123980\",\n    \"name\": \"IMPERIAL AUTO GROUP LLC\",\n    \"formedDate\": \"2026-11-04\",\n    \"entityCategory\": \"LLC\",\n    \"entityType\": \"DOMESTIC LIMITED LIABILITY COMPANY\",\n    \"status\": \"Active\",\n    \"jurisdiction\": \"New York\",\n    \"addressKind\": \"service of process\",\n    \"street\": \"2044 E13 TH ST APT 4C\",\n    \"street2\": null,\n    \"city\": \"BROOKLYN\",\n    \"addressState\": \"NY\",\n    \"postalCode\": \"11229\",\n    \"county\": \"New York\",\n    \"naicsCode\": null,\n    \"naicsDescription\": null,\n    \"registeredAgentName\": null,\n    \"chairmanName\": null,\n    \"email\": null,\n    \"source\": \"https://data.ny.gov/d/n9v6-gdp6\"\n  },\n  {\n    \"state\": \"NY\",\n    \"registryId\": \"8123981\",\n    \"name\": \"CAREPAIR TECHNOLOGY LLC\",\n    \"formedDate\": \"2026-11-04\",\n    \"entityCategory\": \"LLC\",\n    \"entityType\": \"DOMESTIC LIMITED LIABILITY COMPANY\",\n    \"status\": \"Active\",\n    \"jurisdiction\": \"New York\",\n    \"addressKind\": \"service of process\",\n    \"street\": \"228 Park Ave S #299561\",\n    \"street2\": null,\n    \"city\": \"New York\",\n    \"addressState\": \"NY\",\n    \"postalCode\": \"10003\",\n    \"county\": \"New York\",\n    \"naicsCode\": null,\n    \"naicsDescription\": null,\n    \"registeredAgentName\": null,\n    \"chairmanName\": null,\n    \"email\": null,\n    \"source\": \"https://data.ny.gov/d/n9v6-gdp6\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "France Company Data & SIRENE Scraper - SIREN, SIRET, NAF",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nafCodes\": [\n    \"62.01Z\"\n  ],\n  \"departments\": [\n    \"69\"\n  ],\n  \"activeOnly\": true,\n  \"excludeSoleTraders\": true,\n  \"excludeOptedOut\": true,\n  \"includeDirectors\": false,\n  \"includeEstablishments\": false,\n  \"sortBySize\": false,\n  \"maxResultsPerSearch\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~france-company-data/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~france-company-data",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "France company data and SIRENE scraper and API for B2B lead lists. Search by name words, NAF code, department, size or revenue range. One row per company: SIREN, SIRET, NAF, employees, revenue, VAT, directors, address, GPS, labels. Official register, no login. Weekly lead lists. $0.45 per 1,000.\n\n**Pricing:** pay per result ($0.45 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/france-company-data\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~france-company-data/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/france-company-data"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nafCodes\": [\n    \"62.01Z\"\n  ],\n  \"departments\": [\n    \"69\"\n  ],\n  \"activeOnly\": true,\n  \"excludeSoleTraders\": true,\n  \"excludeOptedOut\": true,\n  \"includeDirectors\": false,\n  \"includeEstablishments\": false,\n  \"sortBySize\": false,\n  \"maxResultsPerSearch\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~france-company-data/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~france-company-data",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "France company data and SIRENE scraper and API for B2B lead lists. Search by name words, NAF code, department, size or revenue range. One row per company: SIREN, SIRET, NAF, employees, revenue, VAT, directors, address, GPS, labels. Official register, no login. Weekly lead lists. $0.45 per 1,000.\n\n**Pricing:** pay per result ($0.45 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/france-company-data\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~france-company-data/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/france-company-data"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"siren\": \"519037253\",\n    \"siret\": \"51903725300043\",\n    \"name\": \"TRUSTTEAM\",\n    \"legalName\": \"TRUSTTEAM\",\n    \"acronym\": null,\n    \"tradeNames\": [\n      \"TRUSTTEAM\",\n      \"DSOFT\"\n    ],\n    \"status\": \"active\",\n    \"createdDate\": \"2009-12-23\",\n    \"closedDate\": null,\n    \"nafCode\": \"62.01Z\",\n    \"nafCode2025\": \"62.20H\",\n    \"nafSection\": \"J\",\n    \"legalFormCode\": \"5710\",\n    \"companySize\": \"PME\",\n    \"employeeBand\": \"100-199\",\n    \"employeeBandCode\": \"22\",\n    \"employeeBandYear\": 2024,\n    \"revenue\": 8904988,\n    \"netResult\": 1603916,\n    \"financialYear\": 2022,\n    \"vatNumbers\": [\n      \"FR65519037253\"\n    ],\n    \"address\": \"PARC D'ACTIVITES SAINT JACQUES 41 RUE ALBERT EINSTEIN 54320 MAXEVILLE\",\n    \"postalCode\": \"54320\",\n    \"city\": \"MAXEVILLE\",\n    \"department\": \"54\",\n    \"region\": \"44\",\n    \"latitude\": 48.7006371,\n    \"longitude\": 6.1223250588,\n    \"establishmentsTotal\": 14,\n    \"establishmentsOpen\": 12,\n    \"labels\": [],\n    \"soleTrader\": false,\n    \"commercialUseOptOut\": false,\n    \"matchedEstablishment\": {\n      \"siret\": \"51903725300118\",\n      \"isHeadOffice\": false,\n      \"name\": null,\n      \"address\": \"LE PARC TECHNOLOGIQUE DE LYON IMMEUBLE 333 COURS DU TROISIEME MILLENAIRE 69800 SAINT-PRIEST\",\n      \"postalCode\": \"69800\",\n      \"city\": \"SAINT-PRIEST\",\n      \"communeCode\": \"69290\",\n      \"region\": \"84\",\n      \"nafCode\": \"46.51Z\",\n      \"employeeBand\": \"No employees reported\",\n      \"status\": \"active\",\n      \"openedDate\": \"2024-07-01\",\n      \"latitude\": 45.7153970382947,\n      \"longitude\": 4.9319311582362\n    },\n    \"establishments\": [],\n    \"directors\": [],\n    \"directoryUrl\": \"https://annuaire-entreprises.data.gouv.fr/entreprise/519037253\",\n    \"searchQuery\": null,\n    \"position\": 2,\n    \"scrapedAt\": \"2026-11-04T18:39:55.109Z\"\n  },\n  {\n    \"siren\": \"445301039\",\n    \"siret\": \"44530103900027\",\n    \"name\": \"INLEED (IN-LEED)\",\n    \"legalName\": \"INLEED\",\n    \"acronym\": null,\n    \"tradeNames\": [\n      \"IN-LEED\"\n    ],\n    \"status\": \"active\",\n    \"createdDate\": \"2003-01-23\",\n    \"closedDate\": null,\n    \"nafCode\": \"62.01Z\",\n    \"nafCode2025\": \"62.10Y\",\n    \"nafSection\": \"J\",\n    \"legalFormCode\": \"5710\",\n    \"companySize\": \"PME\",\n    \"employeeBand\": \"20-49\",\n    \"employeeBandCode\": \"12\",\n    \"employeeBandYear\": 2024,\n    \"revenue\": 2107396,\n    \"netResult\": 4027,\n    \"financialYear\": 2025,\n    \"vatNumbers\": [\n      \"FR20445301039\"\n    ],\n    \"address\": \"PARC COMITEC 2 RUE JEAN-FRANCOIS CHAMPOLLION 18000 BOURGES\",\n    \"postalCode\": \"18000\",\n    \"city\": \"BOURGES\",\n    \"department\": \"18\",\n    \"region\": \"24\",\n    \"latitude\": 47.0972918771529,\n    \"longitude\": 2.39351787135985,\n    \"establishmentsTotal\": 10,\n    \"establishmentsOpen\": 6,\n    \"labels\": [],\n    \"soleTrader\": false,\n    \"commercialUseOptOut\": false,\n    \"matchedEstablishment\": {\n      \"siret\": \"44530103900068\",\n      \"isHeadOffice\": false,\n      \"name\": null,\n      \"address\": \"LES JARDINS D EOLE-IMM LE MELTEM 2 ALLEE DES SEQUOIAS 69760 LIMONEST\",\n      \"postalCode\": \"69760\",\n      \"city\": \"LIMONEST\",\n      \"communeCode\": \"69116\",\n      \"region\": \"84\",\n      \"nafCode\": \"62.01Z\",\n      \"employeeBand\": \"No employees reported\",\n      \"status\": \"closed\",\n      \"openedDate\": \"2008-10-29\",\n      \"latitude\": 45.8103512994108,\n      \"longitude\": 4.77640170907993\n    },\n    \"establishments\": [],\n    \"directors\": [],\n    \"directoryUrl\": \"https://annuaire-entreprises.data.gouv.fr/entreprise/445301039\",\n    \"searchQuery\": null,\n    \"position\": 11,\n    \"scrapedAt\": \"2026-11-04T18:39:55.243Z\"\n  },\n  {\n    \"siren\": \"794778977\",\n    \"siret\": \"79477897700049\",\n    \"name\": \"CELERES FRANCE\",\n    \"legalName\": \"CELERES FRANCE\",\n    \"acronym\": null,\n    \"tradeNames\": [],\n    \"status\": \"active\",\n    \"createdDate\": \"2013-08-07\",\n    \"closedDate\": null,\n    \"nafCode\": \"62.01Z\",\n    \"nafCode2025\": \"62.10Y\",\n    \"nafSection\": \"J\",\n    \"legalFormCode\": \"5710\",\n    \"companySize\": \"PME\",\n    \"employeeBand\": \"20-49\",\n    \"employeeBandCode\": \"12\",\n    \"employeeBandYear\": 2024,\n    \"revenue\": 5964000,\n    \"netResult\": 733543,\n    \"financialYear\": 2024,\n    \"vatNumbers\": [\n      \"FR22794778977\"\n    ],\n    \"address\": \"HOTEL D'ENTREPRISE DE LA COUME 1 CHEMIN DE LA COUME 09300 LAVELANET\",\n    \"postalCode\": \"09300\",\n    \"city\": \"LAVELANET\",\n    \"department\": \"09\",\n    \"region\": \"76\",\n    \"latitude\": 42.9393554812007,\n    \"longitude\": 1.84832097922406,\n    \"establishmentsTotal\": 10,\n    \"establishmentsOpen\": 6,\n    \"labels\": [],\n    \"soleTrader\": false,\n    \"commercialUseOptOut\": false,\n    \"matchedEstablishment\": {\n      \"siret\": \"79477897700106\",\n      \"isHeadOffice\": false,\n      \"name\": null,\n      \"address\": \"PARC JACQUARD - BAT D 10 RUE JACQUARD 69680 CHASSIEU\",\n      \"postalCode\": \"69680\",\n      \"city\": \"CHASSIEU\",\n      \"communeCode\": \"69271\",\n      \"region\": \"84\",\n      \"nafCode\": \"62.01Z\",\n      \"employeeBand\": \"No employees reported\",\n      \"status\": \"active\",\n      \"openedDate\": \"2026-06-22\",\n      \"latitude\": 45.729675405,\n      \"longitude\": 4.967643913\n    },\n    \"establishments\": [],\n    \"directors\": [],\n    \"directoryUrl\": \"https://annuaire-entreprises.data.gouv.fr/entreprise/794778977\",\n    \"searchQuery\": null,\n    \"position\": 13,\n    \"scrapedAt\": \"2026-11-04T18:39:55.305Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "SEC Form D Scraper - Funding Leads, Recently Funded Startups",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"lastDays\": 7,\n  \"excludeFunds\": true,\n  \"includeAmendments\": false,\n  \"newCompaniesOnly\": false,\n  \"minOfferingAmount\": 0,\n  \"minAmountSold\": 0,\n  \"includeRelatedPersons\": true,\n  \"maxResults\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~sec-form-d-funding-leads-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~sec-form-d-funding-leads-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "SEC Form D scraper and API for recently funded US companies and startup funding leads: filter by last N days or dates, state, industry and minimum raise. One row per Form D filing: company, amount raised, investor count, industry, address, phone, officers. Daily feed, no login. $0.90 per 1,000.\n\n**Pricing:** pay per result ($0.90 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/sec-form-d-funding-leads-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~sec-form-d-funding-leads-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/sec-form-d-funding-leads-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lastDays\": 7,\n  \"excludeFunds\": true,\n  \"includeAmendments\": false,\n  \"newCompaniesOnly\": false,\n  \"minOfferingAmount\": 0,\n  \"minAmountSold\": 0,\n  \"includeRelatedPersons\": true,\n  \"maxResults\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~sec-form-d-funding-leads-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~sec-form-d-funding-leads-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "SEC Form D scraper and API for recently funded US companies and startup funding leads: filter by last N days or dates, state, industry and minimum raise. One row per Form D filing: company, amount raised, investor count, industry, address, phone, officers. Daily feed, no login. $0.90 per 1,000.\n\n**Pricing:** pay per result ($0.90 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/sec-form-d-funding-leads-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~sec-form-d-funding-leads-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/sec-form-d-funding-leads-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"accessionNumber\": \"0002111552-26-000002\",\n    \"formType\": \"D\",\n    \"filedDate\": \"2026-11-03\",\n    \"isAmendment\": false,\n    \"previousAccessionNumber\": null,\n    \"companyName\": \"0xmd Inc.\",\n    \"cik\": \"0002111552\",\n    \"entityType\": \"Corporation\",\n    \"yearOfIncorporation\": 2024,\n    \"incorporatedWithinFiveYears\": true,\n    \"jurisdictionOfIncorporation\": \"CALIFORNIA\",\n    \"street\": \"17 BELLFLOWER\",\n    \"street2\": null,\n    \"city\": \"LAKE FOREST\",\n    \"state\": \"CA\",\n    \"stateName\": \"CALIFORNIA\",\n    \"zipCode\": \"92630\",\n    \"phone\": \"626-999-4585\",\n    \"previousNames\": [],\n    \"additionalIssuers\": [],\n    \"industryGroup\": \"Other Technology\",\n    \"isFund\": false,\n    \"fundType\": null,\n    \"revenueRange\": \"No Revenues\",\n    \"netAssetValueRange\": null,\n    \"exemptions\": [\n      \"Rule 506(c)\"\n    ],\n    \"firstSaleDate\": \"2026-10-28\",\n    \"firstSaleYetToOccur\": false,\n    \"securityTypes\": [\n      \"Equity\"\n    ],\n    \"isBusinessCombination\": false,\n    \"minimumInvestment\": 25000,\n    \"totalOfferingAmount\": 1000000,\n    \"offeringIsIndefinite\": false,\n    \"totalAmountSold\": 50000,\n    \"totalRemaining\": 950000,\n    \"percentSold\": 5,\n    \"investorsCount\": 1,\n    \"hasNonAccreditedInvestors\": false,\n    \"nonAccreditedInvestors\": null,\n    \"salesCommissions\": 0,\n    \"findersFees\": 0,\n    \"proceedsToOfficers\": 0,\n    \"salesRecipients\": [],\n    \"contactName\": \"Siu Lun Au\",\n    \"contactRoles\": [\n      \"Executive Officer\",\n      \"Director\",\n      \"Promoter\"\n    ],\n    \"relatedPersons\": [\n      {\n        \"name\": \"Siu Lun Au\",\n        \"roles\": [\n          \"Executive Officer\",\n          \"Director\",\n          \"Promoter\"\n        ],\n        \"clarification\": null,\n        \"city\": \"Lake Forest\",\n        \"state\": \"CA\"\n      },\n      {\n        \"name\": \"Suet Lee Ho\",\n        \"roles\": [\n          \"Executive Officer\",\n          \"Director\",\n          \"Promoter\"\n        ],\n        \"clarification\": null,\n        \"city\": \"Lake Forest\",\n        \"state\": \"CA\"\n      },\n      {\n        \"name\": \"0x Limited\",\n        \"roles\": [\n          \"Promoter\"\n        ],\n        \"clarification\": \"Parent company holding 55% of voting shares; technology and trademark licensor; participated in establishing the issuer.\",\n        \"city\": \"Hong Kong\",\n        \"state\": \"K3\"\n      }\n    ],\n    \"signerName\": \"Siu Lun Au\",\n    \"signerTitle\": \"Chairman of the Board and President\",\n    \"signatureDate\": \"2026-11-03\",\n    \"filingUrl\": \"https://www.sec.gov/Archives/edgar/data/2111552/000211155226000002/xslFormDX01/primary_doc.xml\",\n    \"xmlUrl\": \"https://www.sec.gov/Archives/edgar/data/2111552/000211155226000002/primary_doc.xml\",\n    \"scrapedAt\": \"2026-11-04T18:25:05.659Z\"\n  },\n  {\n    \"accessionNumber\": \"0001104659-26-121741\",\n    \"formType\": \"D\",\n    \"filedDate\": \"2026-11-03\",\n    \"isAmendment\": false,\n    \"previousAccessionNumber\": null,\n    \"companyName\": \"372 Lytle LLC\",\n    \"cik\": \"0002163309\",\n    \"entityType\": \"Limited Liability Company\",\n    \"yearOfIncorporation\": 2025,\n    \"incorporatedWithinFiveYears\": true,\n    \"jurisdictionOfIncorporation\": \"FLORIDA\",\n    \"street\": \"202 PALMETTO LANE\",\n    \"street2\": null,\n    \"city\": \"WEST PALM BEACH\",\n    \"state\": \"FL\",\n    \"stateName\": \"FLORIDA\",\n    \"zipCode\": \"33405\",\n    \"phone\": \"646-226-0428\",\n    \"previousNames\": [],\n    \"additionalIssuers\": [],\n    \"industryGroup\": \"Residential\",\n    \"isFund\": false,\n    \"fundType\": null,\n    \"revenueRange\": \"No Revenues\",\n    \"netAssetValueRange\": null,\n    \"exemptions\": [\n      \"Rule 506(b)\"\n    ],\n    \"firstSaleDate\": \"2026-10-29\",\n    \"firstSaleYetToOccur\": false,\n    \"securityTypes\": [\n      \"Equity\",\n      \"Debt\"\n    ],\n    \"isBusinessCombination\": false,\n    \"minimumInvestment\": 25000,\n    \"totalOfferingAmount\": 2250000,\n    \"offeringIsIndefinite\": false,\n    \"totalAmountSold\": 1675000,\n    \"totalRemaining\": 575000,\n    \"percentSold\": 74.4,\n    \"investorsCount\": 18,\n    \"hasNonAccreditedInvestors\": true,\n    \"nonAccreditedInvestors\": 0,\n    \"salesCommissions\": 0,\n    \"findersFees\": 0,\n    \"proceedsToOfficers\": 0,\n    \"salesRecipients\": [],\n    \"contactName\": \"Lee Fensterstock\",\n    \"contactRoles\": [\n      \"Executive Officer\"\n    ],\n    \"relatedPersons\": [\n      {\n        \"name\": \"Lee Fensterstock\",\n        \"roles\": [\n          \"Executive Officer\"\n        ],\n        \"clarification\": \"Manager\",\n        \"city\": \"West Palm Beach\",\n        \"state\": \"FL\"\n      },\n      {\n        \"name\": \"Gary Charles Granoff\",\n        \"roles\": [\n          \"Executive Officer\"\n        ],\n        \"clarification\": \"Assistant Manager\",\n        \"city\": \"Palm Beach\",\n        \"state\": \"FL\"\n      }\n    ],\n    \"signerName\": \"Gary C. Granoff\",\n    \"signerTitle\": \"Assistant Manager\",\n    \"signatureDate\": \"2026-11-03\",\n    \"filingUrl\": \"https://www.sec.gov/Archives/edgar/data/2163309/000110465926121741/xslFormDX01/primary_doc.xml\",\n    \"xmlUrl\": \"https://www.sec.gov/Archives/edgar/data/2163309/000110465926121741/primary_doc.xml\",\n    \"scrapedAt\": \"2026-11-04T18:25:06.303Z\"\n  },\n  {\n    \"accessionNumber\": \"0002162169-26-000001\",\n    \"formType\": \"D\",\n    \"filedDate\": \"2026-11-03\",\n    \"isAmendment\": false,\n    \"previousAccessionNumber\": null,\n    \"companyName\": \"AEQ OKC 3333 Council LLC\",\n    \"cik\": \"0002162169\",\n    \"entityType\": \"Limited Liability Company\",\n    \"yearOfIncorporation\": 2026,\n    \"incorporatedWithinFiveYears\": true,\n    \"jurisdictionOfIncorporation\": \"DELAWARE\",\n    \"street\": \"2050 N. STEMMONS FWY.\",\n    \"street2\": \"SUITE 7501\",\n    \"city\": \"DALLAS\",\n    \"state\": \"TX\",\n    \"stateName\": \"TEXAS\",\n    \"zipCode\": \"75207\",\n    \"phone\": \"214-616-9107\",\n    \"previousNames\": [],\n    \"additionalIssuers\": [],\n    \"industryGroup\": \"Other Real Estate\",\n    \"isFund\": false,\n    \"fundType\": null,\n    \"revenueRange\": \"Decline to Disclose\",\n    \"netAssetValueRange\": null,\n    \"exemptions\": [\n      \"Rule 506(b)\"\n    ],\n    \"firstSaleDate\": \"2026-10-21\",\n    \"firstSaleYetToOccur\": false,\n    \"securityTypes\": [\n      \"Equity\"\n    ],\n    \"isBusinessCombination\": false,\n    \"minimumInvestment\": 0,\n    \"totalOfferingAmount\": 1500000,\n    \"offeringIsIndefinite\": false,\n    \"totalAmountSold\": 1455000,\n    \"totalRemaining\": 45000,\n    \"percentSold\": 97,\n    \"investorsCount\": 8,\n    \"hasNonAccreditedInvestors\": false,\n    \"nonAccreditedInvestors\": null,\n    \"salesCommissions\": 0,\n    \"findersFees\": 0,\n    \"proceedsToOfficers\": 0,\n    \"salesRecipients\": [],\n    \"contactName\": \"Aventus Equity, LLC\",\n    \"contactRoles\": [\n      \"Executive Officer\",\n      \"Promoter\"\n    ],\n    \"relatedPersons\": [\n      {\n        \"name\": \"Faiz Ahmad Sayed\",\n        \"roles\": [\n          \"Director\",\n          \"Promoter\"\n        ],\n        \"clarification\": \"Mr. Sayed is the Managing Member of the Manager of the Issuer.\",\n        \"city\": \"DALLAS\",\n        \"state\": \"TX\"\n      },\n      {\n        \"name\": \"Aventus Equity, LLC\",\n        \"roles\": [\n          \"Executive Officer\",\n          \"Promoter\"\n        ],\n        \"clarification\": \"Aventus Equity, LLC is the Manager of the Issuer.\",\n        \"city\": \"DALLAS\",\n        \"state\": \"TX\"\n      }\n    ],\n    \"signerName\": \"Faiz Sayed\",\n    \"signerTitle\": \"Managing Member of the Manager of the Issuer\",\n    \"signatureDate\": \"2026-11-03\",\n    \"filingUrl\": \"https://www.sec.gov/Archives/edgar/data/2162169/000216216926000001/xslFormDX01/primary_doc.xml\",\n    \"xmlUrl\": \"https://www.sec.gov/Archives/edgar/data/2162169/000216216926000001/primary_doc.xml\",\n    \"scrapedAt\": \"2026-11-04T18:25:06.537Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "MacRAE's Blue Book Scraper - US/Canada Industrial Suppliers",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchTerms\": [\n    \"ball valves\"\n  ],\n  \"maxResultsPerSearch\": 10,\n  \"maxCategoriesPerSearch\": 3,\n  \"scrapeDetails\": true,\n  \"uniqueCompanies\": true,\n  \"requirePhone\": false,\n  \"requireWebsite\": false,\n  \"requireCertification\": false,\n  \"basedInStateOnly\": false,\n  \"maxConcurrency\": 4,\n  \"maxRequestRetries\": 6\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~macraes-blue-book-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~macraes-blue-book-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "MacRAE's Blue Book scraper and API: US and Canadian industrial suppliers by product, company or state. One row per supplier: company, phone, fax, address, website, business type, certifications, product headings. ThomasNet alternative. No login. $1.50 per 1,000; the other MacRAE's actor charges $20.\n\n**Pricing:** pay per result ($1.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/macraes-blue-book-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~macraes-blue-book-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/macraes-blue-book-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"searchTerms\": [\n    \"ball valves\"\n  ],\n  \"maxResultsPerSearch\": 10,\n  \"maxCategoriesPerSearch\": 3,\n  \"scrapeDetails\": true,\n  \"uniqueCompanies\": true,\n  \"requirePhone\": false,\n  \"requireWebsite\": false,\n  \"requireCertification\": false,\n  \"basedInStateOnly\": false,\n  \"maxConcurrency\": 4,\n  \"maxRequestRetries\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~macraes-blue-book-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~macraes-blue-book-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "MacRAE's Blue Book scraper and API: US and Canadian industrial suppliers by product, company or state. One row per supplier: company, phone, fax, address, website, business type, certifications, product headings. ThomasNet alternative. No login. $1.50 per 1,000; the other MacRAE's actor charges $20.\n\n**Pricing:** pay per result ($1.50 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/macraes-blue-book-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~macraes-blue-book-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/macraes-blue-book-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"companyName\": \"Modern Industrial\",\n    \"companyId\": \"1569999\",\n    \"phone\": \"888-517-2310\",\n    \"tollFreePhone\": null,\n    \"fax\": null,\n    \"website\": \"http://www.modernindustrial.com\",\n    \"street\": \"936 Market Street, Suite 205-2\",\n    \"city\": \"Fort Mill\",\n    \"state\": \"SC\",\n    \"postalCode\": \"29708\",\n    \"country\": \"USA\",\n    \"servingArea\": null,\n    \"businessActivities\": [\n      \"Distributor\"\n    ],\n    \"isManufacturer\": false,\n    \"isDistributor\": true,\n    \"certification\": null,\n    \"products\": [\n      \"Valves: ball\",\n      \"valves: check, ball type\",\n      \"check valves\",\n      \"coated wire: pvc\",\n      \"diaphragm valves\"\n    ],\n    \"productCodes\": [],\n    \"productCount\": 16,\n    \"featuredProducts\": [\n      {\n        \"name\": \"FITTINGS: CPVC\",\n        \"description\": \"Schedule 80 CPVC Fittings\",\n        \"url\": \"http://www.modernindustrial.com/plumbing/fittings/sch-80-cpvc-fittings/\"\n      },\n      {\n        \"name\": \"FORKLIFTS\",\n        \"description\": \"New & Used Forklift Quotes\",\n        \"url\": \"http://www.modernindustrial.com/material-handling/forklifts/\"\n      },\n      {\n        \"name\": \"PIPE: Clear PVC Plastic\",\n        \"description\": \"Clear PVC Pipe\",\n        \"url\": \"http://www.modernindustrial.com/plumbing/pipe/clear-pvc-pipe/\"\n      },\n      {\n        \"name\": \"PIPES: CPVC\",\n        \"description\": \"Schedule 80 CPVC Pipe\",\n        \"url\": \"http://www.modernindustrial.com/plumbing/pipe/schedule-80-cpvc-pipe/\"\n      },\n      {\n        \"name\": \"VALVES: Ball\",\n        \"description\": \"Ball Valves\",\n        \"url\": \"http://www.modernindustrial.com/plumbing/valves/pvc-ball-valves/\"\n      }\n    ],\n    \"description\": \"Modern Industrial is a leading distributor of all sorts of commercial and industrial products that contractors, engineers and skilled trades professionals need. Our focus is in plumbing products including PVC pipe, fittings, valves and related fluid management supplies. Visit our website or call us ...\",\n    \"linkedin\": null,\n    \"facebook\": \"https://www.facebook.com/MODindustrial\",\n    \"twitter\": \"https://twitter.com/industrialguys\",\n    \"youtube\": null,\n    \"instagram\": null,\n    \"videoUrls\": [],\n    \"logoUrl\": \"https://www.macraesbluebook.com/images/mbb/display/1569999.jpg\",\n    \"timeZone\": null,\n    \"listingType\": \"enhanced\",\n    \"detailsScraped\": true,\n    \"matchedCategory\": \"Ball Valves\",\n    \"matchedCategoryCode\": \"8322750\",\n    \"categorySupplierCount\": 411,\n    \"searchTerm\": \"ball valves\",\n    \"searchType\": \"keyword\",\n    \"stateFilter\": null,\n    \"profileUrl\": \"https://www.macraesbluebook.com/search/company.cfm?company=1569999\",\n    \"sourceUrl\": \"https://www.macraesbluebook.com/search/product_company_list.cfm?prod_code=8322750\",\n    \"position\": 1,\n    \"scrapedAt\": \"2026-11-02T18:47:19.460Z\"\n  },\n  {\n    \"companyName\": \"Metal Worx Express\",\n    \"companyId\": \"882614\",\n    \"phone\": \"267-401-1670\",\n    \"tollFreePhone\": null,\n    \"fax\": \"215-953-1670\",\n    \"website\": \"http://www.metalworxexpress.com\",\n    \"street\": \"109 Pike Road, Unit G\",\n    \"city\": \"Huntingdon Valley\",\n    \"state\": \"PA\",\n    \"postalCode\": \"19006\",\n    \"country\": \"USA\",\n    \"servingArea\": null,\n    \"businessActivities\": [\n      \"Distributor\",\n      \"Service\"\n    ],\n    \"isManufacturer\": false,\n    \"isDistributor\": true,\n    \"certification\": null,\n    \"products\": [\n      \"ALLOYS: Aluminum\",\n      \"ALLOYS: Stainless Steel\",\n      \"ALLOYS: Steel\",\n      \"ALUMINUM\",\n      \"ALUMINUM 2024 PLATE\"\n    ],\n    \"productCodes\": [\n      \"149400\",\n      \"158701\",\n      \"158850\",\n      \"166500\",\n      \"8746042\"\n    ],\n    \"productCount\": 266,\n    \"featuredProducts\": [\n      {\n        \"name\": \"ALLOYS: Aluminum\",\n        \"description\": \"We offer the following aluminum materials: Aluminum 1050 1100 2011 2014 2017 2024 2124 2219 3003 3105 5005 5052 5083 5086 5183 5205 5454 5657 5754 6061 6063 6082 6262 7022 7050 7075 7150 7175 7475 MIC-6\",\n        \"url\": \"http://www.metalworxexpress.com/materials-services/\"\n      },\n      {\n        \"name\": \"ALLOYS: Stainless Steel\",\n        \"description\": \"We carry a variety including round/half bar, rebar, true mill flat bar, shared/edged flat bar, hex bar, square bar, equal/unequal angle, channel and beams. All products are in accordance to industry standard carbon content. Products range from 300-304L, 316L depending.\",\n        \"url\": \"http://www.metalworxexpress.com/materials-services/\"\n      },\n      {\n        \"name\": \"ALLOYS: Steel\",\n        \"description\": \"Metal worx provides alloy steel and much more.\",\n        \"url\": \"http://www.metalworxexpress.com/materials-services/\"\n      },\n      {\n        \"name\": \"ALUMINUM\",\n        \"description\": \"Metal worx provides aluminum, aluminum alloys and various other metal products. We specialize in plasma cutting and saw cutting. Contact us for your metal needs and also plasma and saw cutting needs. Contact for details.\",\n        \"url\": \"http://www.metalworxexpress.com/materials-services/\"\n      },\n      {\n        \"name\": \"ALUMINUM 2024 PLATE\",\n        \"description\": \"Offerings such as: Aluminum 1050 1100 2011 2014 2017 2024 2124 2219 3003 3105 5005 5052 5083 5086 5183 5205 5454 5657 5754 6061 6063 6082 6262 7022 7050 7075 7150 7175 7475 MIC-6\",\n        \"url\": \"http://www.metalworxexpress.com/materials-services/\"\n      }\n    ],\n    \"description\": \"Metal Worx Express is a quality distributor of Stainless Steel, Aluminum, Carbon & Alloy Steel, Brass, Copper, Bronze, Nickel, Titanium and Cobalt Alloys. .\\nProvided in all material grades, sizes, product forms and specifications. Shapes include plate, sheet, bar, structural, tubing, pipe, fittings,...\",\n    \"linkedin\": \"https://www.linkedin.com/company/metal-worx-express\",\n    \"facebook\": \"https://www.facebook.com/Metal-Worx-Express-428431654022115/\",\n    \"twitter\": \"https://twitter.com/metalworxex\",\n    \"youtube\": null,\n    \"instagram\": null,\n    \"videoUrls\": [],\n    \"logoUrl\": \"https://www.macraesbluebook.com/images/mbb/display/882614.gif\",\n    \"timeZone\": null,\n    \"listingType\": \"enhanced\",\n    \"detailsScraped\": true,\n    \"matchedCategory\": \"Ball Valves\",\n    \"matchedCategoryCode\": \"8322750\",\n    \"categorySupplierCount\": 411,\n    \"searchTerm\": \"ball valves\",\n    \"searchType\": \"keyword\",\n    \"stateFilter\": null,\n    \"profileUrl\": \"https://www.macraesbluebook.com/search/company.cfm?company=882614\",\n    \"sourceUrl\": \"https://www.macraesbluebook.com/search/product_company_list.cfm?prod_code=8322750\",\n    \"position\": 2,\n    \"scrapedAt\": \"2026-11-02T18:47:19.532Z\"\n  },\n  {\n    \"companyName\": \"Global Hose & Industrial Sales Co. (SDVOSB)\",\n    \"companyId\": \"882220\",\n    \"phone\": \"615-262-2620\",\n    \"tollFreePhone\": null,\n    \"fax\": \"615-262-2660\",\n    \"website\": \"http://www.global-hose.com\",\n    \"street\": \"915 E. Trinity Lane\",\n    \"city\": \"Nashville\",\n    \"state\": \"TN\",\n    \"postalCode\": \"37207\",\n    \"country\": \"USA\",\n    \"servingArea\": null,\n    \"businessActivities\": [\n      \"Manufacturer\",\n      \"Distributor\",\n      \"Service\"\n    ],\n    \"isManufacturer\": true,\n    \"isDistributor\": true,\n    \"certification\": null,\n    \"products\": [\n      \"ACTUATORS: Air Or Hydraulic Powered\",\n      \"ACTUATORS: Valve\",\n      \"ADAPTERS: Brass Fittings\",\n      \"ADAPTERS: Hose\",\n      \"ADAPTERS: Metric\"\n    ],\n    \"productCodes\": [\n      \"49800\",\n      \"54600\",\n      \"56400\",\n      \"57750\",\n      \"57900\"\n    ],\n    \"productCount\": 244,\n    \"featuredProducts\": [],\n    \"description\": \"SDVOSB\\nHydraulic & Industrial Hose, Fittings, Accessories & Industrial Products for Application and Design in O.E.M., M.R.O. & end user fields. (Fluid Power, Flow Control & Power Transmission Products).\\nKey Products: Hydraulic & Industrial Hose, Fittings & Accessories, Custom Hose Assemblies, FDA Ap...\",\n    \"linkedin\": null,\n    \"facebook\": null,\n    \"twitter\": null,\n    \"youtube\": null,\n    \"instagram\": null,\n    \"videoUrls\": [],\n    \"logoUrl\": null,\n    \"timeZone\": \"Central\",\n    \"listingType\": \"basic\",\n    \"detailsScraped\": true,\n    \"matchedCategory\": \"Ball Valves\",\n    \"matchedCategoryCode\": \"8322750\",\n    \"categorySupplierCount\": 411,\n    \"searchTerm\": \"ball valves\",\n    \"searchType\": \"keyword\",\n    \"stateFilter\": null,\n    \"profileUrl\": \"https://www.macraesbluebook.com/search/company.cfm?company=882220\",\n    \"sourceUrl\": \"https://www.macraesbluebook.com/search/product_company_list.cfm?prod_code=8322750\",\n    \"position\": 3,\n    \"scrapedAt\": \"2026-11-02T18:47:19.550Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Finland Company Register Scraper - PRH / YTJ Business Data",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"industryCodes\": [\n    \"46\"\n  ],\n  \"towns\": [\n    \"Tampere\"\n  ],\n  \"activeOnly\": true,\n  \"requireWebsite\": false,\n  \"maxResultsPerSearch\": 10,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~finland-company-register/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~finland-company-register",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Finland company register scraper and API (PRH / YTJ open data): search by industry code, town, post code, company form, registration date or Business ID. One row per Finnish company: Y-tunnus, name, industry, website, address, VAT and employer flags. No login, no start fee. $0.45 per 1,000.\n\n**Pricing:** pay per result ($0.45 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/finland-company-register\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~finland-company-register/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/finland-company-register"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"industryCodes\": [\n    \"46\"\n  ],\n  \"towns\": [\n    \"Tampere\"\n  ],\n  \"activeOnly\": true,\n  \"requireWebsite\": false,\n  \"maxResultsPerSearch\": 10,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~finland-company-register/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~finland-company-register",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Finland company register scraper and API (PRH / YTJ open data): search by industry code, town, post code, company form, registration date or Business ID. One row per Finnish company: Y-tunnus, name, industry, website, address, VAT and employer flags. No login, no start fee. $0.45 per 1,000.\n\n**Pricing:** pay per result ($0.45 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/finland-company-register\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~finland-company-register/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/finland-company-register"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"businessId\": \"0190848-3\",\n    \"name\": \"Pelport, Mänttäri Ky\",\n    \"parallelNames\": [],\n    \"auxiliaryNames\": [],\n    \"previousNames\": [\n      \"Pelport, A. Mänttäri, kommandiittiyhtiö\"\n    ],\n    \"companyForm\": \"Limited partnership\",\n    \"companyFormFi\": \"Kommandiittiyhtiö\",\n    \"industryCode\": \"46412\",\n    \"industry\": \"Wholesale of other textile products\",\n    \"industryFi\": \"Muu tekstiilien tukkukauppa\",\n    \"website\": null,\n    \"street\": \"PYHÄJÄRVENKATU 5 C\",\n    \"careOf\": null,\n    \"postCode\": \"33200\",\n    \"city\": \"TAMPERE\",\n    \"postalAddress\": \"PYHÄJÄRVENKATU 5 C, 33200 TAMPERE\",\n    \"active\": true,\n    \"situations\": [],\n    \"tradeRegister\": true,\n    \"vatRegistered\": false,\n    \"employerRegister\": false,\n    \"prepaymentRegister\": false,\n    \"registrationDate\": \"1967-02-17\",\n    \"businessIdDate\": \"1978-03-15\",\n    \"endDate\": null,\n    \"euId\": null,\n    \"lastModified\": \"2025-12-31T07:39:20\",\n    \"registerUrl\": \"https://tietopalvelu.ytj.fi/yritys/0190848-3\",\n    \"searchLabel\": \"location=Tampere & mainBusinessLine=46\",\n    \"position\": 1,\n    \"scrapedAt\": \"2026-11-06T18:35:48.932Z\"\n  },\n  {\n    \"businessId\": \"0206142-1\",\n    \"name\": \"Tampereen Lämpöcenter Ky\",\n    \"parallelNames\": [],\n    \"auxiliaryNames\": [],\n    \"previousNames\": [\n      \"Tampereen Lämpöcenter P. Ansakorpi & Kumpp\"\n    ],\n    \"companyForm\": \"Limited partnership\",\n    \"companyFormFi\": \"Kommandiittiyhtiö\",\n    \"industryCode\": \"46810\",\n    \"industry\": \"Wholesale of solid, liquid and gaseous fuels and related products\",\n    \"industryFi\": \"Kiinteiden, nestemäisten ja kaasumaisten polttoaineiden ja vastaavien tuotteiden tukkukauppa\",\n    \"website\": null,\n    \"street\": \"Eturuskonkatu 1 B 9\",\n    \"careOf\": null,\n    \"postCode\": \"33720\",\n    \"city\": \"TAMPERE\",\n    \"postalAddress\": \"Eturuskonkatu 1 B 9, 33720 TAMPERE\",\n    \"active\": true,\n    \"situations\": [],\n    \"tradeRegister\": true,\n    \"vatRegistered\": false,\n    \"employerRegister\": false,\n    \"prepaymentRegister\": false,\n    \"registrationDate\": \"1978-04-14\",\n    \"businessIdDate\": \"1978-06-30\",\n    \"endDate\": null,\n    \"euId\": null,\n    \"lastModified\": \"2026-06-03T07:20:09\",\n    \"registerUrl\": \"https://tietopalvelu.ytj.fi/yritys/0206142-1\",\n    \"searchLabel\": \"location=Tampere & mainBusinessLine=46\",\n    \"position\": 2,\n    \"scrapedAt\": \"2026-11-06T18:35:48.937Z\"\n  },\n  {\n    \"businessId\": \"0206197-4\",\n    \"name\": \"Teittinen Hydraulics Oy\",\n    \"parallelNames\": [],\n    \"auxiliaryNames\": [\n      \"Insinööritoimisto J. Teittinen\"\n    ],\n    \"previousNames\": [\n      \"Insinööritoimisto J. Teittinen, kommandiittiyhtiö\"\n    ],\n    \"companyForm\": \"Limited company\",\n    \"companyFormFi\": \"Osakeyhtiö\",\n    \"industryCode\": \"46642\",\n    \"industry\": \"Wholesale of other machinery for use in industry\",\n    \"industryFi\": \"Muu teollisuuskäyttöön tarkoitettujen koneiden tukkukauppa\",\n    \"website\": null,\n    \"street\": \"HATANPÄÄN VALTATIE 34 A\",\n    \"careOf\": null,\n    \"postCode\": \"33100\",\n    \"city\": \"TAMPERE\",\n    \"postalAddress\": \"Hatanpään valtatie 34 A, 33100 TAMPERE\",\n    \"active\": true,\n    \"situations\": [],\n    \"tradeRegister\": true,\n    \"vatRegistered\": true,\n    \"employerRegister\": true,\n    \"prepaymentRegister\": true,\n    \"registrationDate\": \"1978-03-03\",\n    \"businessIdDate\": \"1978-06-30\",\n    \"endDate\": null,\n    \"euId\": \"FIFPRO.0206197-4\",\n    \"lastModified\": \"2025-12-31T07:39:20\",\n    \"registerUrl\": \"https://tietopalvelu.ytj.fi/yritys/0206197-4\",\n    \"searchLabel\": \"location=Tampere & mainBusinessLine=46\",\n    \"position\": 3,\n    \"scrapedAt\": \"2026-11-06T18:35:48.939Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Y Combinator Scraper & API - YC Companies & Founders",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"batches\": [\n    \"Summer 2024\"\n  ],\n  \"hiringOnly\": false,\n  \"topCompaniesOnly\": false,\n  \"nonprofitOnly\": false,\n  \"sortBy\": \"default\",\n  \"maxResults\": 10,\n  \"includeDetails\": false,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~yc-companies-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~yc-companies-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Y Combinator scraper and YC companies API. Filter YC startups by batch (W24, S25), status, industry, region, tag, team size, hiring. Get website, one-liner, team size, location, tags; optional founders and LinkedIn. New-batch monitoring. $0.03 per 1,000 with founders; whole directory about $0.19.\n\n**Pricing:** pay per result ($0.03 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/yc-companies-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~yc-companies-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/yc-companies-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"batches\": [\n    \"Summer 2024\"\n  ],\n  \"hiringOnly\": false,\n  \"topCompaniesOnly\": false,\n  \"nonprofitOnly\": false,\n  \"sortBy\": \"default\",\n  \"maxResults\": 10,\n  \"includeDetails\": false,\n  \"maxConcurrency\": 5,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~yc-companies-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~yc-companies-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Y Combinator scraper and YC companies API. Filter YC startups by batch (W24, S25), status, industry, region, tag, team size, hiring. Get website, one-liner, team size, location, tags; optional founders and LinkedIn. New-batch monitoring. $0.03 per 1,000 with founders; whole directory about $0.19.\n\n**Pricing:** pay per result ($0.03 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/yc-companies-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~yc-companies-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/yc-companies-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": 30355,\n    \"name\": \"assistant-ui\",\n    \"slug\": \"assistant-ui\",\n    \"ycUrl\": \"https://www.ycombinator.com/companies/assistant-ui\",\n    \"website\": \"https://assistant-ui.com\",\n    \"oneLiner\": \"Open Source React.js Library for AI Chat\",\n    \"longDescription\": \"assistant-ui helps frontend developers add AI chat to their apps. Our product is used by several dozen companies, like LangChain, Stack AI, Browser Use, and Athena Intelligence. We're building an open source Typescript/React library and a backend as a service, with first class integrations into popu...\",\n    \"batch\": \"Winter 2025\",\n    \"batchShort\": \"W25\",\n    \"status\": \"Active\",\n    \"stage\": \"Early\",\n    \"industry\": \"B2B\",\n    \"subindustry\": \"Infrastructure\",\n    \"industries\": [\n      \"B2B\",\n      \"Infrastructure\"\n    ],\n    \"tags\": [\n      \"Developer Tools\",\n      \"Generative AI\",\n      \"Chat\",\n      \"Web Development\",\n      \"AI Assistant\"\n    ],\n    \"regions\": [\n      \"United States of America\",\n      \"America / Canada\"\n    ],\n    \"locations\": \"San Francisco, CA, USA\",\n    \"teamSize\": 3,\n    \"launchedAt\": \"2025-02-06T20:25:28.000Z\",\n    \"isHiring\": false,\n    \"topCompany\": false,\n    \"nonprofit\": false,\n    \"formerNames\": [],\n    \"logoUrl\": \"https://bookface-images.s3.amazonaws.com/small_logos/11f41b527f94c63e7d0ee1e19db038344f713a8f.png\",\n    \"scrapedAt\": \"2026-10-08T00:25:34.092Z\",\n    \"yearFounded\": 2024,\n    \"city\": \"San Francisco\",\n    \"country\": \"US\",\n    \"linkedinUrl\": \"https://linkedin.com/company/assistant-ui\",\n    \"twitterUrl\": \"https://x.com/assistantui\",\n    \"facebookUrl\": null,\n    \"crunchbaseUrl\": null,\n    \"githubUrl\": \"https://github.com/assistant-ui\",\n    \"founders\": [\n      {\n        \"name\": \"Simon Farshid\",\n        \"title\": \"Founder/CEO\",\n        \"bio\": \"Simon is the Founder and CEO of assistant-ui. He previously co-founded READO, a book recommendation engine, and grew it to 140k MAUs. Simon started coding at age 12 and has won 8 hackathons in 5 countries.\",\n        \"linkedinUrl\": \"https://linkedin.com/in/simon-farshid\",\n        \"twitterUrl\": \"https://twitter.com/simonfarshid\",\n        \"isActive\": true\n      }\n    ],\n    \"founderCount\": 1,\n    \"openJobsCount\": 0,\n    \"openJobTitles\": [],\n    \"launchesCount\": 1,\n    \"latestLaunchTitle\": \"💬 assistant-ui - Open Source Typescript/React Library for AI Chat\",\n    \"newsCount\": 0,\n    \"demoDayVideoUrl\": null\n  },\n  {\n    \"id\": 30350,\n    \"name\": \"TrainLoop\",\n    \"slug\": \"trainloop\",\n    \"ycUrl\": \"https://www.ycombinator.com/companies/trainloop\",\n    \"website\": \"http://trainloop.ai\",\n    \"oneLiner\": \"Reasoning Fine-Tuning\",\n    \"longDescription\": \"TrainLoop makes it effortless for developers to supercharge LLM performance through reinforcement learning.\",\n    \"batch\": \"Winter 2025\",\n    \"batchShort\": \"W25\",\n    \"status\": \"Active\",\n    \"stage\": \"Early\",\n    \"industry\": \"B2B\",\n    \"subindustry\": \"Engineering, Product and Design\",\n    \"industries\": [\n      \"B2B\",\n      \"Engineering, Product and Design\"\n    ],\n    \"tags\": [\n      \"Developer Tools\",\n      \"Generative AI\",\n      \"Reinforcement Learning\"\n    ],\n    \"regions\": [\n      \"United States of America\",\n      \"America / Canada\"\n    ],\n    \"locations\": \"San Francisco, CA, USA\",\n    \"teamSize\": 6,\n    \"launchedAt\": \"2025-02-04T20:16:30.000Z\",\n    \"isHiring\": false,\n    \"topCompany\": false,\n    \"nonprofit\": false,\n    \"formerNames\": [\n      \"Phoenix\"\n    ],\n    \"logoUrl\": \"https://bookface-images.s3.amazonaws.com/small_logos/4fad47355d59021d6d855bc4b2dc95cbc0ef2f1a.png\",\n    \"scrapedAt\": \"2026-10-08T00:25:34.099Z\",\n    \"yearFounded\": 2025,\n    \"city\": \"San Francisco\",\n    \"country\": \"US\",\n    \"linkedinUrl\": \"https://www.linkedin.com/company/trainloopai/\",\n    \"twitterUrl\": \"https://x.com/TrainLoop_ai\",\n    \"facebookUrl\": null,\n    \"crunchbaseUrl\": null,\n    \"githubUrl\": \"https://github.com/TrainLoop\",\n    \"founders\": [\n      {\n        \"name\": \"Jackson Stokes\",\n        \"title\": \"Founder/CEO\",\n        \"bio\": \"Cofounder at TrainLoop, previously Google Gemini & AlphaFold performance \",\n        \"linkedinUrl\": \"https://www.linkedin.com/in/jacksonstokes/\",\n        \"twitterUrl\": null,\n        \"isActive\": true\n      },\n      {\n        \"name\": \"Mason Pierce\",\n        \"title\": \"Founder/CTO\",\n        \"bio\": \"My background is in applying AI models to business use-cases and have always found fine-tuning to be way harder than it should be - My mission is to unlock fine-tuning for all builders :)\",\n        \"linkedinUrl\": \"https://www.linkedin.com/in/malapier\",\n        \"twitterUrl\": \"https://x.com/mlpierce22\",\n        \"isActive\": true\n      }\n    ],\n    \"founderCount\": 2,\n    \"openJobsCount\": 0,\n    \"openJobTitles\": [],\n    \"launchesCount\": 1,\n    \"latestLaunchTitle\": \"TrainLoop: Unlock Next-Level Reasoning through Fine-Tuning\",\n    \"newsCount\": 0,\n    \"demoDayVideoUrl\": null\n  },\n  {\n    \"id\": 30351,\n    \"name\": \"Thirdlayer\",\n    \"slug\": \"thirdlayer\",\n    \"ycUrl\": \"https://www.ycombinator.com/companies/thirdlayer\",\n    \"website\": \"https://thirdlayer.inc\",\n    \"oneLiner\": \"Continual learning for enterprise AI\",\n    \"longDescription\": \"ThirdLayer is the learning and alignment layer for enterprise AI. We continuously ingest and structure messy organizational context, complex operational processes, and siloed, permission-sensitive data, then grade agents against the outcomes each company cares about. Every interaction becomes feedba...\",\n    \"batch\": \"Winter 2025\",\n    \"batchShort\": \"W25\",\n    \"status\": \"Active\",\n    \"stage\": \"Early\",\n    \"industry\": \"B2B\",\n    \"subindustry\": \"Productivity\",\n    \"industries\": [\n      \"B2B\",\n      \"Productivity\"\n    ],\n    \"tags\": [\n      \"Artificial Intelligence\",\n      \"Productivity\",\n      \"Consumer Products\",\n      \"AI\"\n    ],\n    \"regions\": [\n      \"United States of America\",\n      \"America / Canada\"\n    ],\n    \"locations\": \"San Francisco, CA, USA\",\n    \"teamSize\": 2,\n    \"launchedAt\": \"2025-01-18T16:29:49.000Z\",\n    \"isHiring\": true,\n    \"topCompany\": false,\n    \"nonprofit\": false,\n    \"formerNames\": [\n      \"Dexterity\",\n      \"Dex\",\n      \"Dexterity AI\",\n      \"Dexterity\",\n      \"Dex\"\n    ],\n    \"logoUrl\": \"https://bookface-images.s3.amazonaws.com/small_logos/e0d87f32109c76adfd7d671c77380aed15d429e2.png\",\n    \"scrapedAt\": \"2026-10-08T00:25:34.097Z\",\n    \"yearFounded\": 2025,\n    \"city\": \"San Francisco\",\n    \"country\": \"US\",\n    \"linkedinUrl\": \"https://www.linkedin.com/company/thirdlayerinc/\",\n    \"twitterUrl\": \"https://x.com/dexbythirdlayer\",\n    \"facebookUrl\": null,\n    \"crunchbaseUrl\": null,\n    \"githubUrl\": null,\n    \"founders\": [\n      {\n        \"name\": \"Regina Lin\",\n        \"title\": \"Founder/CEO\",\n        \"bio\": \"Regina is the co-founder & CEO of Dex. She studied Mathematics with a concurrent master&#x27;s in Computational Science at Harvard (dropped out). She previously co-founded Contour AI, a devOps tool for LLM evaluation, helped build the MVP an ecommerce marketplace with 40K+ customers and worked in va...\",\n        \"linkedinUrl\": \"https://linkedin.com/in/reginaclin\",\n        \"twitterUrl\": null,\n        \"isActive\": true\n      },\n      {\n        \"name\": \"Kevin Gu\",\n        \"title\": \"Founder\",\n        \"bio\": \"Co-founder of Dex. Prev Math & Stat at Harvard, quant/ML researcher at Jump Trading, IBM Research, QuantCo, Meta.\",\n        \"linkedinUrl\": \"https://linkedin.com/in/kevinrgu\",\n        \"twitterUrl\": null,\n        \"isActive\": true\n      }\n    ],\n    \"founderCount\": 2,\n    \"openJobsCount\": 5,\n    \"openJobTitles\": [\n      \"Founding Engineer\",\n      \"AI Engineer Intern\",\n      \"Full-Stack Engineer Intern\",\n      \"2026 Summer AI/ML Engineer Intern\",\n      \"Summer 2026 Full-Stack Engineer Intern\"\n    ],\n    \"launchesCount\": 1,\n    \"latestLaunchTitle\": \"Dex – Your AI Coworker for the Browser\",\n    \"newsCount\": 0,\n    \"demoDayVideoUrl\": null\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Latvia Company Register & Financials Scraper - UR Open Data",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"towns\": [\n    \"Liepāja\"\n  ],\n  \"companyTypes\": [\n    \"SIA\"\n  ],\n  \"sortOrder\": \"oldest\",\n  \"activeOnly\": true,\n  \"includeFinancials\": true,\n  \"minEmployees\": 0,\n  \"minTurnover\": 0,\n  \"maxResultsPerSearch\": 10,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~latvia-company-register/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~latvia-company-register",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Latvia company register scraper and API (UR open data): Latvian B2B company lists for Baltic leads by town, legal form and registration date, with financials. One row per company: reg. number, name, address, status, employees, turnover, profit. $0.90 per 1,000, lowest paid on 30 Nov 2026.\n\n**Pricing:** pay per result ($0.90 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/latvia-company-register\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~latvia-company-register/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/latvia-company-register"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"towns\": [\n    \"Liepāja\"\n  ],\n  \"companyTypes\": [\n    \"SIA\"\n  ],\n  \"sortOrder\": \"oldest\",\n  \"activeOnly\": true,\n  \"includeFinancials\": true,\n  \"minEmployees\": 0,\n  \"minTurnover\": 0,\n  \"maxResultsPerSearch\": 10,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~latvia-company-register/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~latvia-company-register",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Latvia company register scraper and API (UR open data): Latvian B2B company lists for Baltic leads by town, legal form and registration date, with financials. One row per company: reg. number, name, address, status, employees, turnover, profit. $0.90 per 1,000, lowest paid on 30 Nov 2026.\n\n**Pricing:** pay per result ($0.90 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/latvia-company-register\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~latvia-company-register/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/latvia-company-register"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"registrationNumber\": \"42102000550\",\n    \"name\": \"Sabiedrība ar ierobežotu atbildību \\\"GEIKO\\\"\",\n    \"nameInQuotes\": \"GEIKO\",\n    \"type\": \"SIA\",\n    \"typeLv\": \"Sabiedrība ar ierobežotu atbildību\",\n    \"typeEn\": \"Limited liability company (SIA)\",\n    \"register\": \"Commercial register\",\n    \"registered\": \"1991-03-06\",\n    \"terminated\": null,\n    \"active\": true,\n    \"status\": \"active\",\n    \"address\": \"Liepāja, Kūrmājas prospekts 23/25 - 1\",\n    \"postalCode\": \"LV-3401\",\n    \"town\": \"Liepāja\",\n    \"sepaCreditorId\": \"LV92ZZZ42102000550\",\n    \"financialYear\": 2025,\n    \"employees\": 21,\n    \"netTurnover\": 439387,\n    \"netIncome\": 1262,\n    \"totalAssets\": 307749,\n    \"equity\": 82431,\n    \"financials\": {\n      \"year\": 2025,\n      \"periodStart\": \"2025-01-01\",\n      \"periodEnd\": \"2025-12-31\",\n      \"consolidated\": false,\n      \"currency\": \"EUR\",\n      \"employees\": 21,\n      \"netTurnover\": 439387,\n      \"grossProfit\": 39452,\n      \"profitBeforeTax\": 1262,\n      \"netIncome\": 1262,\n      \"totalAssets\": 307749,\n      \"equity\": 82431,\n      \"cash\": 7025,\n      \"currentLiabilities\": 66809,\n      \"filedAt\": \"2026-05-25\"\n    },\n    \"financialsChecked\": true,\n    \"sourceUrl\": \"https://data.gov.lv/dati/lv/dataset/uz\",\n    \"searchLabel\": \"town=Liepāja\",\n    \"position\": 1,\n    \"scrapedAt\": \"2026-11-07T18:49:39.017Z\"\n  },\n  {\n    \"registrationNumber\": \"42102001166\",\n    \"name\": \"Sabiedrība ar ierobežotu atbildību \\\"VARAVĪKSNE\\\"\",\n    \"nameInQuotes\": \"VARAVĪKSNE\",\n    \"type\": \"SIA\",\n    \"typeLv\": \"Sabiedrība ar ierobežotu atbildību\",\n    \"typeEn\": \"Limited liability company (SIA)\",\n    \"register\": \"Commercial register\",\n    \"registered\": \"1991-03-30\",\n    \"terminated\": null,\n    \"active\": true,\n    \"status\": \"active\",\n    \"address\": \"Liepāja, Sakņu iela 6/8 - 26\",\n    \"postalCode\": \"LV-3405\",\n    \"town\": \"Liepāja\",\n    \"sepaCreditorId\": \"LV47ZZZ42102001166\",\n    \"financialYear\": 2025,\n    \"employees\": 0,\n    \"netTurnover\": 3600,\n    \"netIncome\": 583,\n    \"totalAssets\": 25206,\n    \"equity\": -17608,\n    \"financials\": {\n      \"year\": 2025,\n      \"periodStart\": \"2025-01-01\",\n      \"periodEnd\": \"2025-12-31\",\n      \"consolidated\": false,\n      \"currency\": \"EUR\",\n      \"employees\": 0,\n      \"netTurnover\": 3600,\n      \"grossProfit\": -4430,\n      \"profitBeforeTax\": 583,\n      \"netIncome\": 583,\n      \"totalAssets\": 25206,\n      \"equity\": -17608,\n      \"cash\": 970,\n      \"currentLiabilities\": 25118,\n      \"filedAt\": \"2026-05-27\"\n    },\n    \"financialsChecked\": true,\n    \"sourceUrl\": \"https://data.gov.lv/dati/lv/dataset/uz\",\n    \"searchLabel\": \"town=Liepāja\",\n    \"position\": 2,\n    \"scrapedAt\": \"2026-11-07T18:49:39.020Z\"\n  },\n  {\n    \"registrationNumber\": \"42103000026\",\n    \"name\": \"SIA LSEZ \\\"DUNA\\\"\",\n    \"nameInQuotes\": \"DUNA\",\n    \"type\": \"SIA\",\n    \"typeLv\": \"Sabiedrība ar ierobežotu atbildību\",\n    \"typeEn\": \"Limited liability company (SIA)\",\n    \"register\": \"Commercial register\",\n    \"registered\": \"1991-04-05\",\n    \"terminated\": null,\n    \"active\": true,\n    \"status\": \"active\",\n    \"address\": \"Liepāja, Atslēdznieku iela 29\",\n    \"postalCode\": \"LV-3401\",\n    \"town\": \"Liepāja\",\n    \"sepaCreditorId\": \"LV28ZZZ42103000026\",\n    \"financialYear\": 2025,\n    \"employees\": 21,\n    \"netTurnover\": 1143123,\n    \"netIncome\": -210726,\n    \"totalAssets\": 4767128,\n    \"equity\": 4646666,\n    \"financials\": {\n      \"year\": 2025,\n      \"periodStart\": \"2025-01-01\",\n      \"periodEnd\": \"2025-12-31\",\n      \"consolidated\": false,\n      \"currency\": \"EUR\",\n      \"employees\": 21,\n      \"netTurnover\": 1143123,\n      \"grossProfit\": 123523,\n      \"profitBeforeTax\": -195916,\n      \"netIncome\": -210726,\n      \"totalAssets\": 4767128,\n      \"equity\": 4646666,\n      \"cash\": 181220,\n      \"currentLiabilities\": 120462,\n      \"filedAt\": \"2026-05-11\"\n    },\n    \"financialsChecked\": true,\n    \"sourceUrl\": \"https://data.gov.lv/dati/lv/dataset/uz\",\n    \"searchLabel\": \"town=Liepāja\",\n    \"position\": 3,\n    \"scrapedAt\": \"2026-11-07T18:49:39.022Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Ecuador Company Register - New Companies & RUC (Supercias)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"newCompanies\",\n  \"daysBack\": 30,\n  \"provinces\": [\n    \"PICHINCHA\"\n  ],\n  \"activeOnly\": true,\n  \"onlyWithPhone\": false,\n  \"onlyWithRuc\": false,\n  \"sort\": \"newest\",\n  \"maxResults\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~ecuador-company-register/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~ecuador-company-register",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Ecuador company register scraper and API (official Supercias directory, 230,000 firms, updated daily): filter by incorporation date, province, city, company type, CIIU code or RUC list. One row per company: RUC, name, status, type, address, phone, capital, CIIU. Daily new firms. $0.80 per 1,000.\n\n**Pricing:** pay per result ($0.80 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/ecuador-company-register\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~ecuador-company-register/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/ecuador-company-register"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mode\": \"newCompanies\",\n  \"daysBack\": 30,\n  \"provinces\": [\n    \"PICHINCHA\"\n  ],\n  \"activeOnly\": true,\n  \"onlyWithPhone\": false,\n  \"onlyWithRuc\": false,\n  \"sort\": \"newest\",\n  \"maxResults\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~ecuador-company-register/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~ecuador-company-register",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Ecuador company register scraper and API (official Supercias directory, 230,000 firms, updated daily): filter by incorporation date, province, city, company type, CIIU code or RUC list. One row per company: RUC, name, status, type, address, phone, capital, CIIU. Daily new firms. $0.80 per 1,000.\n\n**Pricing:** pay per result ($0.80 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/ecuador-company-register\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~ecuador-company-register/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/ecuador-company-register"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"fileNumber\": \"765911\",\n    \"ruc\": null,\n    \"name\": \"EDERSPORTS S.A.S.\",\n    \"legalStatus\": \"ACTIVA\",\n    \"statusGroup\": \"active\",\n    \"isActive\": true,\n    \"incorporationDate\": \"2026-11-17\",\n    \"companyAgeDays\": 1,\n    \"companyType\": \"sas\",\n    \"companyTypeEs\": \"SOCIEDAD POR ACCIONES SIMPLIFICADA\",\n    \"companyTypeEn\": \"Simplified joint-stock company (S.A.S.)\",\n    \"country\": \"ECUADOR\",\n    \"region\": \"SIERRA\",\n    \"province\": \"PICHINCHA\",\n    \"canton\": \"QUITO\",\n    \"city\": \"QUITO\",\n    \"street\": \"Gonzáles Suarez\",\n    \"streetNumber\": \"N32-90\",\n    \"intersection\": \"Jacinto Bejarano\",\n    \"neighbourhood\": null,\n    \"address\": \"Gonzáles Suarez N32-90 y Jacinto Bejarano, QUITO, PICHINCHA\",\n    \"phone\": \"023318352\",\n    \"representativeRole\": \"GERENTE GENERAL\",\n    \"representativeIsCompany\": false,\n    \"representativeCompany\": null,\n    \"subscribedCapitalUsd\": 400,\n    \"ciiuSection\": \"R\",\n    \"ciiuSectionName\": \"Arts, entertainment and recreation\",\n    \"ciiuCode\": \"R9319.01\",\n    \"ciiuClass\": \"9319\",\n    \"lastFinancialStatementYear\": null,\n    \"initialBalanceFiled\": false,\n    \"initialBalanceDate\": null,\n    \"registerUpdatedAt\": \"2026-11-18T00:46:30-05:00\",\n    \"source\": \"https://mercadodevalores.supercias.gob.ec/reportes/directorioCompanias.jsf\",\n    \"attribution\": \"Superintendencia de Compañías, Valores y Seguros del Ecuador (SCVS) - Directorio de Compañías\",\n    \"scrapedAt\": \"2026-11-18T22:30:42.640Z\"\n  },\n  {\n    \"fileNumber\": \"765910\",\n    \"ruc\": null,\n    \"name\": \"IBCNEXUS INTEGRAL BUSINESS CONSULTING S.A.S.\",\n    \"legalStatus\": \"ACTIVA\",\n    \"statusGroup\": \"active\",\n    \"isActive\": true,\n    \"incorporationDate\": \"2026-11-17\",\n    \"companyAgeDays\": 1,\n    \"companyType\": \"sas\",\n    \"companyTypeEs\": \"SOCIEDAD POR ACCIONES SIMPLIFICADA\",\n    \"companyTypeEn\": \"Simplified joint-stock company (S.A.S.)\",\n    \"country\": \"ECUADOR\",\n    \"region\": \"SIERRA\",\n    \"province\": \"PICHINCHA\",\n    \"canton\": \"QUITO\",\n    \"city\": \"QUITO\",\n    \"street\": \"PASAJE B\",\n    \"streetNumber\": \"58-326\",\n    \"intersection\": \"ANGEL LUDEÑA\",\n    \"neighbourhood\": \"COTOCOLLAO\",\n    \"address\": \"PASAJE B 58-326 y ANGEL LUDEÑA, COTOCOLLAO, QUITO, PICHINCHA\",\n    \"phone\": \"022284453\",\n    \"representativeRole\": \"GERENTE GENERAL\",\n    \"representativeIsCompany\": false,\n    \"representativeCompany\": null,\n    \"subscribedCapitalUsd\": 1000,\n    \"ciiuSection\": \"M\",\n    \"ciiuSectionName\": \"Professional, scientific and technical activities\",\n    \"ciiuCode\": \"M6920.09\",\n    \"ciiuClass\": \"6920\",\n    \"lastFinancialStatementYear\": null,\n    \"initialBalanceFiled\": false,\n    \"initialBalanceDate\": null,\n    \"registerUpdatedAt\": \"2026-11-18T00:46:30-05:00\",\n    \"source\": \"https://mercadodevalores.supercias.gob.ec/reportes/directorioCompanias.jsf\",\n    \"attribution\": \"Superintendencia de Compañías, Valores y Seguros del Ecuador (SCVS) - Directorio de Compañías\",\n    \"scrapedAt\": \"2026-11-18T22:30:42.640Z\"\n  },\n  {\n    \"fileNumber\": \"765908\",\n    \"ruc\": null,\n    \"name\": \"FOURLEAVES S.A.S.\",\n    \"legalStatus\": \"ACTIVA\",\n    \"statusGroup\": \"active\",\n    \"isActive\": true,\n    \"incorporationDate\": \"2026-11-17\",\n    \"companyAgeDays\": 1,\n    \"companyType\": \"sas\",\n    \"companyTypeEs\": \"SOCIEDAD POR ACCIONES SIMPLIFICADA\",\n    \"companyTypeEn\": \"Simplified joint-stock company (S.A.S.)\",\n    \"country\": \"ECUADOR\",\n    \"region\": \"SIERRA\",\n    \"province\": \"PICHINCHA\",\n    \"canton\": \"QUITO\",\n    \"city\": \"QUITO\",\n    \"street\": \"Calle Leonidas Proaño\",\n    \"streetNumber\": null,\n    \"intersection\": null,\n    \"neighbourhood\": \"Nayón\",\n    \"address\": \"Calle Leonidas Proaño, Nayón, QUITO, PICHINCHA\",\n    \"phone\": \"023514478\",\n    \"representativeRole\": \"GERENTE GENERAL\",\n    \"representativeIsCompany\": false,\n    \"representativeCompany\": null,\n    \"subscribedCapitalUsd\": 4000,\n    \"ciiuSection\": \"G\",\n    \"ciiuSectionName\": \"Wholesale and retail trade; repair of motor vehicles\",\n    \"ciiuCode\": \"G4690.00\",\n    \"ciiuClass\": \"4690\",\n    \"lastFinancialStatementYear\": null,\n    \"initialBalanceFiled\": false,\n    \"initialBalanceDate\": null,\n    \"registerUpdatedAt\": \"2026-11-18T00:46:30-05:00\",\n    \"source\": \"https://mercadodevalores.supercias.gob.ec/reportes/directorioCompanias.jsf\",\n    \"attribution\": \"Superintendencia de Compañías, Valores y Seguros del Ecuador (SCVS) - Directorio de Compañías\",\n    \"scrapedAt\": \"2026-11-18T22:30:42.640Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Latvia Insolvency & Company Risk Scraper - UR Open Data",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"eventTypes\": [\n    \"insolvency\",\n    \"legal_protection\",\n    \"liquidation\"\n  ],\n  \"dateFrom\": \"30 days\",\n  \"onlyOpen\": false,\n  \"maxResults\": 10,\n  \"maxEventsPerCompany\": 0,\n  \"includeCompaniesWithoutEvents\": true,\n  \"includeCompanyDetails\": true,\n  \"maxRequestRetries\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.apify.com/v2/acts/rel8ble~latvia-insolvency-risk-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "apify",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "acts",
+            "rel8ble~latvia-insolvency-risk-scraper",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": "{{APIFY_TOKEN}}",
+              "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+            }
+          ]
+        },
+        "description": "Latvia insolvency and company risk monitor (UR open data): new bankruptcies, legal protection, liquidations, tax suspensions, bailiff liens, mergers and sanctions flags. Weekly feed or KYB check by reg. number. One row per event: company, date, court, outcome. No start fee. $0.80 per 1,000.\n\n**Pricing:** pay per result ($0.80 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/latvia-insolvency-risk-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~latvia-insolvency-risk-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/latvia-insolvency-risk-scraper"
+      },
+      "response": [
+        {
+          "name": "Example: 200 OK (sample rows)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventTypes\": [\n    \"insolvency\",\n    \"legal_protection\",\n    \"liquidation\"\n  ],\n  \"dateFrom\": \"30 days\",\n  \"onlyOpen\": false,\n  \"maxResults\": 10,\n  \"maxEventsPerCompany\": 0,\n  \"includeCompaniesWithoutEvents\": true,\n  \"includeCompanyDetails\": true,\n  \"maxRequestRetries\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/rel8ble~latvia-insolvency-risk-scraper/run-sync-get-dataset-items?token={{APIFY_TOKEN}}",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "rel8ble~latvia-insolvency-risk-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{APIFY_TOKEN}}",
+                  "description": "Your own Apify API token (Apify Console > Settings > Integrations). Free plan includes $5/month credit."
+                }
+              ]
+            },
+            "description": "Latvia insolvency and company risk monitor (UR open data): new bankruptcies, legal protection, liquidations, tax suspensions, bailiff liens, mergers and sanctions flags. Weekly feed or KYB check by reg. number. One row per event: company, date, court, outcome. No start fee. $0.80 per 1,000.\n\n**Pricing:** pay per result ($0.80 / 1k), billed to your own Apify account.\n\n**Actor page, full input reference and README:** https://apify.com/rel8ble/latvia-insolvency-risk-scraper\n\nRuns the Actor synchronously (up to 300 s) and returns the dataset items as JSON. For long runs use `POST /v2/acts/rel8ble~latvia-insolvency-risk-scraper/runs` and poll the run.\n\nAlso usable from AI agents via MCP: https://mcp.apify.com?tools=rel8ble/latvia-insolvency-risk-scraper"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"eventId\": \"liquidation:900338311\",\n    \"eventType\": \"liquidation\",\n    \"eventTitle\": \"Liquidation and termination of activity\",\n    \"eventSubtype\": \"LIQUIDATION\",\n    \"eventSubtypeLv\": \"Likvidācijas process\",\n    \"eventSubtypeEn\": \"Liquidation\",\n    \"eventDate\": \"2026-11-17\",\n    \"recordedAt\": \"2026-11-17T09:42:34\",\n    \"endDate\": null,\n    \"isOpen\": null,\n    \"registrationNumber\": \"40203701793\",\n    \"companyName\": \"SIA Vasilieff\",\n    \"legalForm\": \"SIA\",\n    \"legalFormLv\": \"Sabiedrība ar ierobežotu atbildību\",\n    \"companyAddress\": \"Rīga, Murjāņu iela 14 - 8\",\n    \"companyRegistered\": \"2025-12-02\",\n    \"companyStatus\": \"active\",\n    \"companyStruckOff\": null,\n    \"inRegister\": true,\n    \"details\": \"04.11.2026. dalībnieka lēmums Nr. 1/2026\",\n    \"outcomeLv\": null,\n    \"outcomeEn\": null,\n    \"court\": null,\n    \"courtCaseNumber\": null,\n    \"creditorClaimsDeadline\": null,\n    \"crossBorder\": null,\n    \"authority\": null,\n    \"caseNumber\": null,\n    \"relatedRegistrationNumber\": null,\n    \"relatedCompanyName\": null,\n    \"relation\": null,\n    \"sanctionsList\": null,\n    \"sanctionsProgram\": null,\n    \"sanctionsListedSince\": null,\n    \"sanctionsLegalBasis\": null,\n    \"sanctionsLegalBasisUrl\": null,\n    \"sourceDataset\": \"https://data.gov.lv/dati/lv/dataset/liquidations\",\n    \"searchLabel\": \"feed\",\n    \"scrapedAt\": \"2026-11-19T06:40:57.037Z\"\n  },\n  {\n    \"eventId\": \"liquidation:900338357\",\n    \"eventType\": \"liquidation\",\n    \"eventTitle\": \"Liquidation and termination of activity\",\n    \"eventSubtype\": \"LIQUIDATION\",\n    \"eventSubtypeLv\": \"Likvidācijas process\",\n    \"eventSubtypeEn\": \"Liquidation\",\n    \"eventDate\": \"2026-11-17\",\n    \"recordedAt\": \"2026-11-17T08:57:58\",\n    \"endDate\": null,\n    \"isOpen\": null,\n    \"registrationNumber\": \"40203491120\",\n    \"companyName\": \"SIA \\\"Runas centrs\\\"\",\n    \"legalForm\": \"SIA\",\n    \"legalFormLv\": \"Sabiedrība ar ierobežotu atbildību\",\n    \"companyAddress\": \"Rīga, Dzirciema iela 71 - 103\",\n    \"companyRegistered\": \"2023-06-15\",\n    \"companyStatus\": \"active\",\n    \"companyStruckOff\": null,\n    \"inRegister\": true,\n    \"details\": \"15.11.2026. dalībnieku sapulces protokols Nr. 2/2026\",\n    \"outcomeLv\": null,\n    \"outcomeEn\": null,\n    \"court\": null,\n    \"courtCaseNumber\": null,\n    \"creditorClaimsDeadline\": null,\n    \"crossBorder\": null,\n    \"authority\": null,\n    \"caseNumber\": null,\n    \"relatedRegistrationNumber\": null,\n    \"relatedCompanyName\": null,\n    \"relation\": null,\n    \"sanctionsList\": null,\n    \"sanctionsProgram\": null,\n    \"sanctionsListedSince\": null,\n    \"sanctionsLegalBasis\": null,\n    \"sanctionsLegalBasisUrl\": null,\n    \"sourceDataset\": \"https://data.gov.lv/dati/lv/dataset/liquidations\",\n    \"searchLabel\": \"feed\",\n    \"scrapedAt\": \"2026-11-19T06:40:57.046Z\"\n  },\n  {\n    \"eventId\": \"liquidation:900338358\",\n    \"eventType\": \"liquidation\",\n    \"eventTitle\": \"Liquidation and termination of activity\",\n    \"eventSubtype\": \"ACTIVITY_TERMINATED\",\n    \"eventSubtypeLv\": \"Darbības izbeigšana\",\n    \"eventSubtypeEn\": \"Activity terminated\",\n    \"eventDate\": \"2026-11-17\",\n    \"recordedAt\": \"2026-11-17T10:55:26\",\n    \"endDate\": null,\n    \"isOpen\": null,\n    \"registrationNumber\": \"40008007153\",\n    \"companyName\": \"Talsu Diabēta biedrība\",\n    \"legalForm\": \"BDR\",\n    \"legalFormLv\": \"Biedrība\",\n    \"companyAddress\": \"Talsu nov., Talsi, Lielā iela 27\",\n    \"companyRegistered\": \"1994-03-28\",\n    \"companyStatus\": \"active\",\n    \"companyStruckOff\": null,\n    \"inRegister\": true,\n    \"details\": \"Latvijas Republikas Uzņēmumu reģistra valsts notāra 19.08.2026. lēmums Nr. 6-24/67049\",\n    \"outcomeLv\": null,\n    \"outcomeEn\": null,\n    \"court\": null,\n    \"courtCaseNumber\": null,\n    \"creditorClaimsDeadline\": null,\n    \"crossBorder\": null,\n    \"authority\": null,\n    \"caseNumber\": null,\n    \"relatedRegistrationNumber\": null,\n    \"relatedCompanyName\": null,\n    \"relation\": null,\n    \"sanctionsList\": null,\n    \"sanctionsProgram\": null,\n    \"sanctionsListedSince\": null,\n    \"sanctionsLegalBasis\": null,\n    \"sanctionsLegalBasisUrl\": null,\n    \"sourceDataset\": \"https://data.gov.lv/dati/lv/dataset/liquidations\",\n    \"searchLabel\": \"feed\",\n    \"scrapedAt\": \"2026-11-19T06:40:57.050Z\"\n  }\n]"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "APIFY_TOKEN",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

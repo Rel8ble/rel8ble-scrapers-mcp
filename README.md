@@ -312,7 +312,7 @@ Combine several tools in one server by comma-separating them: `?tools=rel8ble/a,
 
 ## Code examples per scraper
 
-Standalone repos with a README, real sample rows and copy-paste Python / Node () scripts for single scrapers:
+Standalone repos with a README, real sample rows and copy-paste Python / Node (`apify-client`) scripts for single scrapers:
 
 - [go4worldbusiness-scraper](https://github.com/Rel8ble/go4worldbusiness-scraper) - go4WorldBusiness scraper and API
 - [product-hunt-scraper](https://github.com/Rel8ble/product-hunt-scraper) - Product Hunt scraper and API for daily launches and weekly, monthly or yearly leaderboards

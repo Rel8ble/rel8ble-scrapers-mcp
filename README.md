@@ -1,6 +1,6 @@
-# rel8ble Scrapers MCP: 153 web-scraping tools for AI agents
+# rel8ble Scrapers MCP: 158 web-scraping tools for AI agents
 
-**153 ready-to-call MCP tools** for lead generation, trade-fair exhibitor lists, company registers, B2B suppliers, e-commerce prices, jobs and real estate. Every tool is a production [Apify Actor](https://apify.com/rel8ble) exposed through Apify's hosted remote MCP server, so there is **nothing to install or host**. Point any MCP client (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Cline) at a URL and the agent can call the scraper directly.
+**158 ready-to-call MCP tools** for lead generation, trade-fair exhibitor lists, company registers, B2B suppliers, e-commerce prices, jobs and real estate. Every tool is a production [Apify Actor](https://apify.com/rel8ble) exposed through Apify's hosted remote MCP server, so there is **nothing to install or host**. Point any MCP client (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Cline) at a URL and the agent can call the scraper directly.
 
 - Remote MCP server: `https://mcp.apify.com` (Streamable HTTP). Select tools with `?tools=rel8ble/<actor-name>`.
 - Auth: your own Apify API token, sent as `Authorization: Bearer <YOUR_APIFY_TOKEN>` ([get one](https://console.apify.com/settings/integrations); Apify's free plan includes monthly credit).
@@ -226,6 +226,8 @@ Combine several tools in one server by comma-separating them: `?tools=rel8ble/a,
 | [Website Contact Details Scraper & Email Extractor - Phones](https://apify.com/rel8ble/website-contact-extractor) | Website contact details scraper and email extractor: company websites or domains in, one row per website out with emails, phones, LinkedIn, Facebook, Instagram, X and TikTok links, | $0.55 / 1k | `https://mcp.apify.com?tools=rel8ble/website-contact-extractor` |
 | [YellowPages.ca Scraper & API - Canada Business Leads, Phones](https://apify.com/rel8ble/yellowpages-ca-scraper) | YellowPages.ca scraper and API for Canadian business leads: search by term and city (plumber, Toronto ON) or paste yellowpages.ca URLs. | $0.50 / 1k | `https://mcp.apify.com?tools=rel8ble/yellowpages-ca-scraper` |
 | [Yellow Pages US Scraper & API: Business Leads, Phones, Email](https://apify.com/rel8ble/yellowpages-scraper) | Yellow Pages US scraper and API for business leads: keyword (plumber) plus US city or ZIP, or YellowPages URLs. | $0.95 / 1k | `https://mcp.apify.com?tools=rel8ble/yellowpages-scraper` |
+| [Empire Flippers Scraper - Businesses for Sale & Sold Comps](https://apify.com/rel8ble/empire-flippers-scraper) | Scrape Empire Flippers: online businesses for sale and ~2,700 sold deals (Amazon FBA, content sites, SaaS, eCommerce, YouTube). | $0.50 / 1k | `https://mcp.apify.com?tools=rel8ble/empire-flippers-scraper` |
+| [Google Maps Email Extractor - Business Leads with Emails](https://apify.com/rel8ble/google-maps-email-extractor) | Input: search terms ("dentist", "roofer") and locations ("Austin, TX"). | $1.20 / 1k | `https://mcp.apify.com?tools=rel8ble/google-maps-email-extractor` |
 
 ### Jobs & hiring data
 
@@ -309,6 +311,9 @@ Combine several tools in one server by comma-separating them: `?tools=rel8ble/a,
 | [Internet Archive Scraper - archive.org Books, PDFs & Media](https://apify.com/rel8ble/internet-archive-scraper) | Internet Archive scraper and archive.org search API: keywords, advanced queries, whole collections or item IDs, filtered by media type, year, language. | $0.19 / 1k | `https://mcp.apify.com?tools=rel8ble/internet-archive-scraper` |
 | [Telegram Channel Scraper & API - Messages, Views, No Login](https://apify.com/rel8ble/telegram-channel-scraper) | Telegram channel scraper and API, no login or API key: give it public channel names or t.me links, with an optional keyword and date cutoff. | $0.04 / 1k | `https://mcp.apify.com?tools=rel8ble/telegram-channel-scraper` |
 | [Website Tech Stack Detector - Wappalyzer & BuiltWith Lookup](https://apify.com/rel8ble/website-tech-stack-detector) | Website tech stack detector and BuiltWith / Wappalyzer alternative API for domain lists: one row per site with CMS, ecommerce platform, frameworks, analytics, ads, CDN, hosting, em | $0.20 / 1k | `https://mcp.apify.com?tools=rel8ble/website-tech-stack-detector` |
+| [Google Autocomplete Scraper & API - Keyword Suggestions](https://apify.com/rel8ble/google-autocomplete-scraper) | Google Autocomplete (Google Suggest) scraper and keyword suggestion API: | $0.04 / 1k | `https://mcp.apify.com?tools=rel8ble/google-autocomplete-scraper` |
+| [PDF Text Extractor & Parser API - Text, Metadata, E-mails](https://apify.com/rel8ble/pdf-text-extractor) | PDF to text API: PDF links in (bulk), full text, page count, metadata, links, e-mails, phones and keyword hits with page numbers out. | $1.50 / 1k | `https://mcp.apify.com?tools=rel8ble/pdf-text-extractor` |
+| [Bluesky Scraper - Posts, Profiles, Followers & Search](https://apify.com/rel8ble/bluesky-scraper) | Bluesky scraper and API: search posts by keyword, hashtag, author or domain; profiles with their posts; people search; followers / following; reply threads; a #journorequest feed (HARO alternative). | $0.45 / 1k | `https://mcp.apify.com?tools=rel8ble/bluesky-scraper` |
 
 ## Code examples per scraper
 
@@ -331,7 +336,7 @@ Apify's MCP server (`mcp.apify.com`) turns each Actor into an MCP tool whose par
 
 - Respect each website's terms and applicable law (GDPR etc.) when handling personal data.
 - Questions or a scraper request? Open an issue.
-- Catalog generated 2026-12-01 from the live Apify Store (153 public Actors by [rel8ble](https://apify.com/rel8ble)).
+- Catalog generated 2026-12-02 from the live Apify Store (158 public Actors by [rel8ble](https://apify.com/rel8ble)).
 
 ## License
 

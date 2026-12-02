@@ -1375,5 +1375,50 @@
     "price": "$0.40 / 1k",
     "mcpUrl": "https://mcp.apify.com?tools=rel8ble/spotahome-scraper",
     "storeUrl": "https://apify.com/rel8ble/spotahome-scraper"
+  },
+  {
+    "name": "google-autocomplete-scraper",
+    "title": "Google Autocomplete Scraper & API - Keyword Suggestions",
+    "category": "web-data",
+    "description": "Google Autocomplete (Google Suggest) scraper and keyword suggestion API: seed keywords in, one row per suggestion with relevance score, type, rank and search link; a-z, 0-9, question and preposition expansions, depth, YouTube / Images / News / Shopping, any language. $0.04 per 1,000, no start fee.",
+    "price": "$0.04 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/google-autocomplete-scraper",
+    "storeUrl": "https://apify.com/rel8ble/google-autocomplete-scraper"
+  },
+  {
+    "name": "empire-flippers-scraper",
+    "title": "Empire Flippers Scraper - Businesses for Sale & Sold Comps",
+    "category": "lead-gen",
+    "description": "Scrape Empire Flippers: online businesses for sale and ~2,700 sold deals (Amazon FBA, content sites, SaaS, eCommerce, YouTube). One row per listing: asking price, monthly profit, revenue, multiple, niche, monetization, age, trends, URL. No start fee. $0.03 per 1,000.",
+    "price": "$0.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/empire-flippers-scraper",
+    "storeUrl": "https://apify.com/rel8ble/empire-flippers-scraper"
+  },
+  {
+    "name": "pdf-text-extractor",
+    "title": "PDF Text Extractor & Parser API - Text, Metadata, E-mails",
+    "category": "web-data",
+    "description": "PDF to text API: PDF links in (bulk), full text, page count, metadata, links, e-mails, phones and keyword hits with page numbers out. Per-PDF or per-page rows for RAG, scanned-page flag, Google Drive / Dropbox links. $0.90 per 1,000 PDFs, no start fee.",
+    "price": "$1.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/pdf-text-extractor",
+    "storeUrl": "https://apify.com/rel8ble/pdf-text-extractor"
+  },
+  {
+    "name": "bluesky-scraper",
+    "title": "Bluesky Scraper - Posts, Profiles, Followers & Search",
+    "category": "web-data",
+    "description": "Bluesky scraper and API: search posts by keyword, hashtag, author or domain; profiles with their posts; people search; followers / following; reply threads; a #journorequest feed (HARO alternative). No login. $0.30 per 1,000 results (posts or accounts), no start fee.",
+    "price": "$0.45 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/bluesky-scraper",
+    "storeUrl": "https://apify.com/rel8ble/bluesky-scraper"
+  },
+  {
+    "name": "google-maps-email-extractor",
+    "title": "Google Maps Email Extractor - Business Leads with Emails",
+    "category": "lead-gen",
+    "description": "Input: search terms (\"dentist\", \"roofer\") and locations (\"Austin, TX\"). Output: one row per Google Maps place with name, category, rating, phone, website, address, plus emails, extra phones and Facebook / Instagram / LinkedIn links from the business website. $1.20 per 1,000 places.",
+    "price": "$1.20 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/google-maps-email-extractor",
+    "storeUrl": "https://apify.com/rel8ble/google-maps-email-extractor"
   }
 ]

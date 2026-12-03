@@ -1420,5 +1420,50 @@
     "price": "$1.20 / 1k",
     "mcpUrl": "https://mcp.apify.com?tools=rel8ble/google-maps-email-extractor",
     "storeUrl": "https://apify.com/rel8ble/google-maps-email-extractor"
+  },
+  {
+    "name": "npi-healthcare-leads-scraper",
+    "title": "NPI Registry Scraper - Healthcare Provider Leads with Phone",
+    "category": "lead-gen",
+    "description": "NPI Registry / NPPES scraper: US clinics, practices, pharmacies, home health agencies and doctors by specialty, city, state, ZIP or NPI, with phone, fax, address, licence, authorized official and new-NPI dates. No 1,200-row cap. $0.30 per 1,000, no start fee.",
+    "price": "$1.00 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/npi-healthcare-leads-scraper",
+    "storeUrl": "https://apify.com/rel8ble/npi-healthcare-leads-scraper"
+  },
+  {
+    "name": "grailed-scraper",
+    "title": "Grailed Scraper & API - Designer & Streetwear Listings, Prices",
+    "category": "classifieds",
+    "description": "Grailed scraper and API: search Grailed.com listings by keyword, designer, category, size, condition, price and seller region, or paste Grailed URLs. One row per listing: designer, size, condition, price, price drops, shipping, seller rating, photo, URL. $0.40 per 1,000 listings, no start fee.",
+    "price": "$0.40 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/grailed-scraper",
+    "storeUrl": "https://apify.com/rel8ble/grailed-scraper"
+  },
+  {
+    "name": "ecommerce-product-scraper",
+    "title": "E-commerce Product Scraper - Price, Stock & Variants Any Store",
+    "category": "ecommerce",
+    "description": "E-commerce product scraper for any online store: product or category URLs in, one row per product with price, list price, discount, stock, SKU, GTIN, brand, rating, images and variants. Shopify, WooCommerce, Magento + schema.org sites. Price tracking. $0.50 / 1,000.",
+    "price": "$0.90 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/ecommerce-product-scraper",
+    "storeUrl": "https://apify.com/rel8ble/ecommerce-product-scraper"
+  },
+  {
+    "name": "us-contractor-license-scraper",
+    "title": "US Contractor License Scraper - Licensed Contractor Leads",
+    "category": "lead-gen",
+    "description": "Licensed contractor leads from state licensing open data: WA L&I, OR CCB + BCD, TX TDLR, CT DCP, NY DOL. Business, licence no. / type / status / dates, trades (roofing, HVAC, electrical, plumbing, solar ...), phone, address, bond + insurance. $0.40 / 1,000.",
+    "price": "$1.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/us-contractor-license-scraper",
+    "storeUrl": "https://apify.com/rel8ble/us-contractor-license-scraper"
+  },
+  {
+    "name": "fmcsa-trucking-leads-scraper",
+    "title": "FMCSA Trucking Leads - USDOT Carriers with Email, Phone, MC",
+    "category": "lead-gen",
+    "description": "FMCSA carrier leads and USDOT / MC lookup: trucking companies, brokers and new authorities from the official FMCSA census with email, phone, officers, fleet, drivers, cargo, authority and insurance. Filter by state, ZIP, date, size. $0.30 per 1,000, no start fee.",
+    "price": "$2.00 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/fmcsa-trucking-leads-scraper",
+    "storeUrl": "https://apify.com/rel8ble/fmcsa-trucking-leads-scraper"
   }
 ]

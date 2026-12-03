@@ -1,6 +1,6 @@
-# rel8ble Scrapers MCP: 158 web-scraping tools for AI agents
+# rel8ble Scrapers MCP: 163 web-scraping tools for AI agents
 
-**158 ready-to-call MCP tools** for lead generation, trade-fair exhibitor lists, company registers, B2B suppliers, e-commerce prices, jobs and real estate. Every tool is a production [Apify Actor](https://apify.com/rel8ble) exposed through Apify's hosted remote MCP server, so there is **nothing to install or host**. Point any MCP client (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Cline) at a URL and the agent can call the scraper directly.
+**163 ready-to-call MCP tools** for lead generation, trade-fair exhibitor lists, company registers, B2B suppliers, e-commerce prices, jobs and real estate. Every tool is a production [Apify Actor](https://apify.com/rel8ble) exposed through Apify's hosted remote MCP server, so there is **nothing to install or host**. Point any MCP client (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Cline) at a URL and the agent can call the scraper directly.
 
 - Remote MCP server: `https://mcp.apify.com` (Streamable HTTP). Select tools with `?tools=rel8ble/<actor-name>`.
 - Auth: your own Apify API token, sent as `Authorization: Bearer <YOUR_APIFY_TOKEN>` ([get one](https://console.apify.com/settings/integrations); Apify's free plan includes monthly credit).
@@ -228,6 +228,9 @@ Combine several tools in one server by comma-separating them: `?tools=rel8ble/a,
 | [Yellow Pages US Scraper & API: Business Leads, Phones, Email](https://apify.com/rel8ble/yellowpages-scraper) | Yellow Pages US scraper and API for business leads: keyword (plumber) plus US city or ZIP, or YellowPages URLs. | $0.95 / 1k | `https://mcp.apify.com?tools=rel8ble/yellowpages-scraper` |
 | [Empire Flippers Scraper - Businesses for Sale & Sold Comps](https://apify.com/rel8ble/empire-flippers-scraper) | Scrape Empire Flippers: online businesses for sale and ~2,700 sold deals (Amazon FBA, content sites, SaaS, eCommerce, YouTube). | $0.50 / 1k | `https://mcp.apify.com?tools=rel8ble/empire-flippers-scraper` |
 | [Google Maps Email Extractor - Business Leads with Emails](https://apify.com/rel8ble/google-maps-email-extractor) | Input: search terms ("dentist", "roofer") and locations ("Austin, TX"). | $1.20 / 1k | `https://mcp.apify.com?tools=rel8ble/google-maps-email-extractor` |
+| [NPI Registry Scraper - Healthcare Provider Leads with Phone](https://apify.com/rel8ble/npi-healthcare-leads-scraper) | NPI Registry / NPPES scraper: | $1.00 / 1k | `https://mcp.apify.com?tools=rel8ble/npi-healthcare-leads-scraper` |
+| [US Contractor License Scraper - Licensed Contractor Leads](https://apify.com/rel8ble/us-contractor-license-scraper) | Licensed contractor leads from state licensing open data: | $1.50 / 1k | `https://mcp.apify.com?tools=rel8ble/us-contractor-license-scraper` |
+| [FMCSA Trucking Leads - USDOT Carriers with Email, Phone, MC](https://apify.com/rel8ble/fmcsa-trucking-leads-scraper) | FMCSA carrier leads and USDOT / MC lookup: | $2.00 / 1k | `https://mcp.apify.com?tools=rel8ble/fmcsa-trucking-leads-scraper` |
 
 ### Jobs & hiring data
 
@@ -275,6 +278,7 @@ Combine several tools in one server by comma-separating them: `?tools=rel8ble/a,
 | [OLX Scraper & API - Romania, Portugal, Bulgaria, Ukraine Ads](https://apify.com/rel8ble/olx-classifieds-scraper) | OLX.ro, OLX.pt, OLX.bg and OLX.ua scraper and API (Romania, Portugal, Bulgaria, Ukraine): search by keyword, category, city, URL, filter by price, seller and date. | $0.40 / 1k | `https://mcp.apify.com?tools=rel8ble/olx-classifieds-scraper` |
 | [TREFAC Scraper - Treasure Factory Japan Second-Hand Fashion](https://apify.com/rel8ble/trefac-scraper) | Scrape trefac.jp (Treasure Factory, Japan's second-hand fashion chain): title, brand, size, colour, price in JPY, sale badge, store, photos; optional model number, condition rank,  | $0.80 / 1k | `https://mcp.apify.com?tools=rel8ble/trefac-scraper` |
 | [Vinted Scraper & API - Listings, Prices, Brands, 23 Markets](https://apify.com/rel8ble/vinted-search-scraper) | Vinted scraper and API: search second-hand Vinted listings on 23 country sites by keyword, brand, size, condition, colour, category and price, or paste Vinted URLs. | $0.15 / 1k | `https://mcp.apify.com?tools=rel8ble/vinted-search-scraper` |
+| [Grailed Scraper & API - Designer & Streetwear Listings, Prices](https://apify.com/rel8ble/grailed-scraper) | Grailed scraper and API: | $0.40 / 1k | `https://mcp.apify.com?tools=rel8ble/grailed-scraper` |
 
 ### E-commerce, retail & grocery prices
 
@@ -291,6 +295,7 @@ Combine several tools in one server by comma-separating them: `?tools=rel8ble/a,
 | [Shopify Products Scraper & API - Prices, Variants, Stock](https://apify.com/rel8ble/shopify-store-products-scraper) | Shopify scraper and products API: give it Shopify store, collection or product URLs. | $0.12 / 1k | `https://mcp.apify.com?tools=rel8ble/shopify-store-products-scraper` |
 | [WooCommerce Products Scraper - Prices, Stock, SKUs, Variants](https://apify.com/rel8ble/woocommerce-store-products-scraper) | WooCommerce products scraper and API: paste store, category or product URLs, filter by keyword, category, price, sale or stock. | $0.45 / 1k | `https://mcp.apify.com?tools=rel8ble/woocommerce-store-products-scraper` |
 | [Woolworths Scraper: Australian Grocery Prices & Specials API](https://apify.com/rel8ble/woolworths-scraper) | Woolworths scraper and API: woolworths.com.au grocery prices by keyword, category, specials list, stock code or URL. | $0.19 / 1k | `https://mcp.apify.com?tools=rel8ble/woolworths-scraper` |
+| [E-commerce Product Scraper - Price, Stock & Variants Any Store](https://apify.com/rel8ble/ecommerce-product-scraper) | E-commerce product scraper for any online store: | $0.90 / 1k | `https://mcp.apify.com?tools=rel8ble/ecommerce-product-scraper` |
 
 ### Travel prices
 
@@ -336,7 +341,7 @@ Apify's MCP server (`mcp.apify.com`) turns each Actor into an MCP tool whose par
 
 - Respect each website's terms and applicable law (GDPR etc.) when handling personal data.
 - Questions or a scraper request? Open an issue.
-- Catalog generated 2026-12-02 from the live Apify Store (158 public Actors by [rel8ble](https://apify.com/rel8ble)).
+- Catalog generated 2026-12-03 from the live Apify Store (163 public Actors by [rel8ble](https://apify.com/rel8ble)).
 
 ## License
 

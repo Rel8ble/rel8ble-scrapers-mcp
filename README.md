@@ -1,5 +1,7 @@
 # rel8ble Scrapers MCP: 163 web-scraping tools for AI agents
 
+<a href="https://aiagentsdirectory.com" target="_blank"><img src="https://aiagentsdirectory.com/featured-badge.svg" alt="Featured on AI Agents Directory" height="40"></a>
+
 **163 ready-to-call MCP tools** for lead generation, trade-fair exhibitor lists, company registers, B2B suppliers, e-commerce prices, jobs and real estate. Every tool is a production [Apify Actor](https://apify.com/rel8ble) exposed through Apify's hosted remote MCP server, so there is **nothing to install or host**. Point any MCP client (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Cline) at a URL and the agent can call the scraper directly.
 
 - Remote MCP server: `https://mcp.apify.com` (Streamable HTTP). Select tools with `?tools=rel8ble/<actor-name>`.

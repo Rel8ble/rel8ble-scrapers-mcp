@@ -1465,5 +1465,50 @@
     "price": "$2.00 / 1k",
     "mcpUrl": "https://mcp.apify.com?tools=rel8ble/fmcsa-trucking-leads-scraper",
     "storeUrl": "https://apify.com/rel8ble/fmcsa-trucking-leads-scraper"
+  },
+  {
+    "name": "website-to-markdown-crawler",
+    "title": "Website to Markdown Crawler - Pages to Markdown for LLM & RAG",
+    "category": "web-data",
+    "description": "Website to Markdown crawler: page or site URLs in, clean LLM-ready Markdown out, one row per page with title, description, headings, word / token counts, dates and a change hash. Follows links or sitemaps, respects robots.txt. HTTP only. $0.30 / 1,000 pages.",
+    "price": "$0.30 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/website-to-markdown-crawler",
+    "storeUrl": "https://apify.com/rel8ble/website-to-markdown-crawler"
+  },
+  {
+    "name": "website-screenshot-api",
+    "title": "Website Screenshot API - Full Page & Mobile Screenshots",
+    "category": "web-data",
+    "description": "Website screenshot API: page URLs in, PNG or JPEG screenshots out, one row per URL with a direct image link. Full page or viewport, desktop / tablet / mobile, dark mode, cookie banners hidden. Bulk lists, failures free. $0.40 per 1,000 screenshots.",
+    "price": "$0.40 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/website-screenshot-api",
+    "storeUrl": "https://apify.com/rel8ble/website-screenshot-api"
+  },
+  {
+    "name": "url-to-pdf-converter",
+    "title": "URL to PDF Converter - Web Page & HTML to PDF API",
+    "category": "web-data",
+    "description": "URL to PDF converter: web page URLs in, print-quality PDFs out, one row per URL with a direct PDF link and page count. A4, Letter, Legal, A3, landscape, margins, backgrounds, print CSS or one long page. Cookie banners hidden, bulk lists, failures free. $1.80 / 1,000 PDFs.",
+    "price": "$1.80 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/url-to-pdf-converter",
+    "storeUrl": "https://apify.com/rel8ble/url-to-pdf-converter"
+  },
+  {
+    "name": "bulk-image-downloader",
+    "title": "Bulk Image Downloader - URLs, Pages, Datasets to Files",
+    "category": "web-data",
+    "description": "Bulk image downloader: image URLs, web pages or an Apify dataset in; image files saved to a key-value store out, with public file URL, width, height, format, bytes and SHA-256. Resize, JPEG / PNG / WebP / AVIF, size filters, dedupe. $0.50 per 1,000 images.",
+    "price": "$0.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/bulk-image-downloader",
+    "storeUrl": "https://apify.com/rel8ble/bulk-image-downloader"
+  },
+  {
+    "name": "google-maps-no-website-leads",
+    "title": "Google Maps No-Website Leads - Businesses Without a Website",
+    "category": "lead-gen",
+    "description": "Find local businesses with no website on Google Maps: search terms x cities in, one lead per business out with name, phone, address, category, rating, reviews and the Facebook / Instagram page they use instead. For web designers and agencies. $0.50 per 1,000 leads, scanned places free.",
+    "price": "$0.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/google-maps-no-website-leads",
+    "storeUrl": "https://apify.com/rel8ble/google-maps-no-website-leads"
   }
 ]

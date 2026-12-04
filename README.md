@@ -1,8 +1,8 @@
-# rel8ble Scrapers MCP: 163 web-scraping tools for AI agents
+# rel8ble Scrapers MCP: 168 web-scraping tools for AI agents
 
 <a href="https://aiagentsdirectory.com" target="_blank"><img src="https://aiagentsdirectory.com/featured-badge.svg" alt="Featured on AI Agents Directory" height="40"></a>
 
-**163 ready-to-call MCP tools** for lead generation, trade-fair exhibitor lists, company registers, B2B suppliers, e-commerce prices, jobs and real estate. Every tool is a production [Apify Actor](https://apify.com/rel8ble) exposed through Apify's hosted remote MCP server, so there is **nothing to install or host**. Point any MCP client (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Cline) at a URL and the agent can call the scraper directly.
+**168 ready-to-call MCP tools** for lead generation, trade-fair exhibitor lists, company registers, B2B suppliers, e-commerce prices, jobs and real estate. Every tool is a production [Apify Actor](https://apify.com/rel8ble) exposed through Apify's hosted remote MCP server, so there is **nothing to install or host**. Point any MCP client (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Cline) at a URL and the agent can call the scraper directly.
 
 - Remote MCP server: `https://mcp.apify.com` (Streamable HTTP). Select tools with `?tools=rel8ble/<actor-name>`.
 - Auth: your own Apify API token, sent as `Authorization: Bearer <YOUR_APIFY_TOKEN>` ([get one](https://console.apify.com/settings/integrations); Apify's free plan includes monthly credit).
@@ -233,6 +233,7 @@ Combine several tools in one server by comma-separating them: `?tools=rel8ble/a,
 | [NPI Registry Scraper - Healthcare Provider Leads with Phone](https://apify.com/rel8ble/npi-healthcare-leads-scraper) | NPI Registry / NPPES scraper: US clinics, practices, pharmacies, home health agencies and doctors by specialty, city, state, ZIP or NPI, with phone, fax, address, licence, authorized official and new-NPI dates. | $1.00 / 1k | `https://mcp.apify.com?tools=rel8ble/npi-healthcare-leads-scraper` |
 | [US Contractor License Scraper - Licensed Contractor Leads](https://apify.com/rel8ble/us-contractor-license-scraper) | Licensed contractor leads from state licensing open data: WA L&I, OR CCB + BCD, TX TDLR, CT DCP, NY DOL. | $1.50 / 1k | `https://mcp.apify.com?tools=rel8ble/us-contractor-license-scraper` |
 | [FMCSA Trucking Leads - USDOT Carriers with Email, Phone, MC](https://apify.com/rel8ble/fmcsa-trucking-leads-scraper) | FMCSA carrier leads and USDOT / MC lookup: trucking companies, brokers and new authorities from the official FMCSA census with email, phone, officers, fleet, drivers, cargo, authority and insurance. | $2.00 / 1k | `https://mcp.apify.com?tools=rel8ble/fmcsa-trucking-leads-scraper` |
+| [Google Maps No-Website Leads - Businesses Without a Website](https://apify.com/rel8ble/google-maps-no-website-leads) | Find local businesses with no website on Google Maps: search terms x cities in, one lead per business out with name, phone, address, category, rating, reviews and the Facebook / Instagram page they use instead. For web designers and agencies. $0.50 per 1,000 leads, scanned places free. | $0.50 / 1k | `https://mcp.apify.com?tools=rel8ble/google-maps-no-website-leads` |
 
 ### Jobs & hiring data
 
@@ -321,6 +322,10 @@ Combine several tools in one server by comma-separating them: `?tools=rel8ble/a,
 | [Google Autocomplete Scraper & API - Keyword Suggestions](https://apify.com/rel8ble/google-autocomplete-scraper) | Google Autocomplete (Google Suggest) scraper and keyword suggestion API: | $0.04 / 1k | `https://mcp.apify.com?tools=rel8ble/google-autocomplete-scraper` |
 | [PDF Text Extractor & Parser API - Text, Metadata, E-mails](https://apify.com/rel8ble/pdf-text-extractor) | PDF to text API: PDF links in (bulk), full text, page count, metadata, links, e-mails, phones and keyword hits with page numbers out. | $1.50 / 1k | `https://mcp.apify.com?tools=rel8ble/pdf-text-extractor` |
 | [Bluesky Scraper - Posts, Profiles, Followers & Search](https://apify.com/rel8ble/bluesky-scraper) | Bluesky scraper and API: search posts by keyword, hashtag, author or domain; profiles with their posts; people search; followers / following; reply threads; a #journorequest feed (HARO alternative). | $0.45 / 1k | `https://mcp.apify.com?tools=rel8ble/bluesky-scraper` |
+| [Website to Markdown Crawler - Pages to Markdown for LLM & RAG](https://apify.com/rel8ble/website-to-markdown-crawler) | Website to Markdown crawler: page or site URLs in, clean LLM-ready Markdown out, one row per page with title, description, headings, word / token counts, dates and a change hash. Follows links or sitemaps, respects robots.txt. HTTP only. $0.30 / 1,000 pages. | $0.30 / 1k | `https://mcp.apify.com?tools=rel8ble/website-to-markdown-crawler` |
+| [Website Screenshot API - Full Page & Mobile Screenshots](https://apify.com/rel8ble/website-screenshot-api) | Website screenshot API: page URLs in, PNG or JPEG screenshots out, one row per URL with a direct image link. Full page or viewport, desktop / tablet / mobile, dark mode, cookie banners hidden. Bulk lists, failures free. $0.40 per 1,000 screenshots. | $0.40 / 1k | `https://mcp.apify.com?tools=rel8ble/website-screenshot-api` |
+| [URL to PDF Converter - Web Page & HTML to PDF API](https://apify.com/rel8ble/url-to-pdf-converter) | URL to PDF converter: web page URLs in, print-quality PDFs out, one row per URL with a direct PDF link and page count. A4, Letter, Legal, A3, landscape, margins, backgrounds, print CSS or one long page. Cookie banners hidden, bulk lists, failures free. $1.80 / 1,000 PDFs. | $1.80 / 1k | `https://mcp.apify.com?tools=rel8ble/url-to-pdf-converter` |
+| [Bulk Image Downloader - URLs, Pages, Datasets to Files](https://apify.com/rel8ble/bulk-image-downloader) | Bulk image downloader: image URLs, web pages or an Apify dataset in; image files saved to a key-value store out, with public file URL, width, height, format, bytes and SHA-256. Resize, JPEG / PNG / WebP / AVIF, size filters, dedupe. $0.50 per 1,000 images. | $0.50 / 1k | `https://mcp.apify.com?tools=rel8ble/bulk-image-downloader` |
 
 ## Code examples per scraper
 
@@ -343,7 +348,7 @@ Apify's MCP server (`mcp.apify.com`) turns each Actor into an MCP tool whose par
 
 - Respect each website's terms and applicable law (GDPR etc.) when handling personal data.
 - Questions or a scraper request? Open an issue.
-- Catalog generated 2026-12-03 from the live Apify Store (163 public Actors by [rel8ble](https://apify.com/rel8ble)).
+- Catalog generated 2026-12-04 from the live Apify Store (168 public Actors by [rel8ble](https://apify.com/rel8ble)).
 
 ## License
 

@@ -1,8 +1,8 @@
-# rel8ble Scrapers MCP: 173 web-scraping tools for AI agents
+# rel8ble Scrapers MCP: 178 web-scraping tools for AI agents
 
 <a href="https://aiagentsdirectory.com" target="_blank"><img src="https://aiagentsdirectory.com/featured-badge.svg" alt="Featured on AI Agents Directory" height="40"></a>
 
-**173 ready-to-call MCP tools** for lead generation, trade-fair exhibitor lists, company registers, B2B suppliers, e-commerce prices, jobs and real estate. Every tool is a production [Apify Actor](https://apify.com/rel8ble) exposed through Apify's hosted remote MCP server, so there is **nothing to install or host**. Point any MCP client (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Cline) at a URL and the agent can call the scraper directly.
+**178 ready-to-call MCP tools** for lead generation, trade-fair exhibitor lists, company registers, B2B suppliers, e-commerce prices, jobs and real estate. Every tool is a production [Apify Actor](https://apify.com/rel8ble) exposed through Apify's hosted remote MCP server, so there is **nothing to install or host**. Point any MCP client (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Cline) at a URL and the agent can call the scraper directly.
 
 - Remote MCP server: `https://mcp.apify.com` (Streamable HTTP). Select tools with `?tools=rel8ble/<actor-name>`.
 - Auth: your own Apify API token, sent as `Authorization: Bearer <YOUR_APIFY_TOKEN>` ([get one](https://console.apify.com/settings/integrations); Apify's free plan includes monthly credit).
@@ -236,6 +236,7 @@ Combine several tools in one server by comma-separating them: `?tools=rel8ble/a,
 | [Google Maps No-Website Leads - Businesses Without a Website](https://apify.com/rel8ble/google-maps-no-website-leads) | Find local businesses with no website on Google Maps: search terms x cities in, one lead per business out with name, phone, address, category, rating, reviews and the Facebook / Instagram page they use instead. For web designers and agencies. $0.50 per 1,000 leads, scanned places free. | $0.50 / 1k | `https://mcp.apify.com?tools=rel8ble/google-maps-no-website-leads` |
 | [Bulk Email Validator - Syntax, MX, Disposable & Role Check](https://apify.com/rel8ble/email-validator) | Bulk email validator and list cleaner: syntax, domain, MX records + provider, disposable, role account, free provider, typo fix, SPF and DMARC, status and 0-100 score per email. DNS-only, no SMTP. $0.30 per 1,000 emails, no start fee. | $0.30 / 1k | `https://mcp.apify.com?tools=rel8ble/email-validator` |
 | [Phone Number Validator & Formatter - Bulk Check, Type, Country](https://apify.com/rel8ble/phone-number-validator) | Phone number validator: bulk-check up to 1M numbers offline with Google libphonenumber data. Valid / invalid + reason, E.164, international and national format, country, mobile / landline / toll-free / VoIP, original carrier, location, timezones, WhatsApp and tel links. $0.50 per 1,000. | $0.50 / 1k | `https://mcp.apify.com?tools=rel8ble/phone-number-validator` |
+| [Company Domain Finder - Name to Website, Bulk](https://apify.com/rel8ble/company-domain-finder) | Company domain finder: turn company names into official website domains in bulk, without Google. Checks name-based domains (.com, .io, .co, .net + country), DNS and each homepage's title, site name and copyright line. Domain, confidence, alternatives. $0.40 per 1,000 found, not-found free. | $0.40 / 1k | `https://mcp.apify.com?tools=rel8ble/company-domain-finder` |
 
 ### Jobs & hiring data
 
@@ -331,6 +332,10 @@ Combine several tools in one server by comma-separating them: `?tools=rel8ble/a,
 | [Domain WHOIS & DNS Lookup - Bulk RDAP, Expiry, MX, SSL](https://apify.com/rel8ble/domain-whois-dns-lookup) | Bulk domain WHOIS lookup via RDAP plus DNS and SSL check: registrar, creation and expiry date, days to expiry, nameservers, DNSSEC, MX, SPF, DMARC, email provider and SSL certificate expiry. $0.25 per 1,000 domains, no start fee. | $0.25 / 1k | `https://mcp.apify.com?tools=rel8ble/domain-whois-dns-lookup` |
 | [Image OCR - Extract Text from Images (Bulk Image to Text)](https://apify.com/rel8ble/image-ocr-text-extractor) | Image to text OCR in bulk: paste image URLs or a dataset, get extracted text, confidence, word and line counts, optional word / line boxes and hOCR per image. Tesseract, 100+ languages, English bundled. $1.50 / 1,000 images, failed images free. | $1.50 / 1k | `https://mcp.apify.com?tools=rel8ble/image-ocr-text-extractor` |
 | [RSS Feed Reader & Aggregator - RSS, Atom, JSON Feed to Dataset](https://apify.com/rel8ble/rss-feed-reader) | RSS feed reader and aggregator: RSS, Atom, RDF and JSON Feed URLs or plain websites (feeds auto-discovered) in, one clean row per item out. Date and keyword filters, dedupe, onlyNew monitoring, podcast tags, optional full article text. $0.50 / 1,000 items. | $0.50 / 1k | `https://mcp.apify.com?tools=rel8ble/rss-feed-reader` |
+| [Domain Availability Checker - Bulk Name Ideas x TLDs](https://apify.com/rel8ble/domain-availability-checker) | Bulk domain availability checker: test name ideas across many TLDs (keywords x TLDs, prefixes, suffixes) or a list of domains. Registry RDAP with WHOIS and DNS fallback; registrar and expiry date for taken names. $0.25 per 1,000 domains. | $0.25 / 1k | `https://mcp.apify.com?tools=rel8ble/domain-availability-checker` |
+| [Hacker News Scraper & API - Stories, Comments, Jobs](https://apify.com/rel8ble/hacker-news-scraper) | Hacker News scraper and API: search HN stories and comments by keyword, date and points, or export the front page, new, best, Ask HN, Show HN, jobs, user posts and full comment threads. Official HN + Algolia APIs, no browser. $0.10 per 1,000 results. | $0.10 / 1k | `https://mcp.apify.com?tools=rel8ble/hacker-news-scraper` |
+| [Bulk HTTP Request Sender - API Calls, Webhooks & Status](https://apify.com/rel8ble/bulk-http-request) | Send hundreds of HTTP requests in one run: GET, POST, PUT, PATCH, DELETE, HEAD with headers, JSON or form bodies, retries, concurrency and optional Apify Proxy. Get status, headers, redirects, timing and parsed JSON per request. $2 per 1,000 requests. | $2.00 / 1k | `https://mcp.apify.com?tools=rel8ble/bulk-http-request` |
+| [Dataset Transformer - Filter, Merge, Dedupe & Convert](https://apify.com/rel8ble/dataset-transformer) | Transform Apify datasets and JSON / JSONL / CSV file URLs without code: filter rows by field conditions, pick, rename and flatten fields, dedupe by key, merge sources, sort, and export CSV, JSON or Excel. $0.12 per 1,000 output rows. | $0.12 / 1k | `https://mcp.apify.com?tools=rel8ble/dataset-transformer` |
 
 ## Code examples per scraper
 
@@ -353,7 +358,7 @@ Apify's MCP server (`mcp.apify.com`) turns each Actor into an MCP tool whose par
 
 - Respect each website's terms and applicable law (GDPR etc.) when handling personal data.
 - Questions or a scraper request? Open an issue.
-- Catalog generated 2026-12-05 from the live Apify Store (173 public Actors by [rel8ble](https://apify.com/rel8ble)).
+- Catalog generated 2026-12-06 from the live Apify Store (178 public Actors by [rel8ble](https://apify.com/rel8ble)).
 
 ## License
 

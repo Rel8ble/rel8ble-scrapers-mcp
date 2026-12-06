@@ -1555,5 +1555,50 @@
     "price": "$0.50 / 1k",
     "mcpUrl": "https://mcp.apify.com?tools=rel8ble/rss-feed-reader",
     "storeUrl": "https://apify.com/rel8ble/rss-feed-reader"
+  },
+  {
+    "name": "company-domain-finder",
+    "title": "Company Domain Finder - Name to Website, Bulk",
+    "category": "lead-gen",
+    "description": "Company domain finder: turn company names into official website domains in bulk, without Google. Checks name-based domains (.com, .io, .co, .net + country), DNS and each homepage's title, site name and copyright line. Domain, confidence, alternatives. $0.40 per 1,000 found, not-found free.",
+    "price": "$0.40 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/company-domain-finder",
+    "storeUrl": "https://apify.com/rel8ble/company-domain-finder"
+  },
+  {
+    "name": "domain-availability-checker",
+    "title": "Domain Availability Checker - Bulk Name Ideas x TLDs",
+    "category": "web-data",
+    "description": "Bulk domain availability checker: test name ideas across many TLDs (keywords x TLDs, prefixes, suffixes) or a list of domains. Registry RDAP with WHOIS and DNS fallback; registrar and expiry date for taken names. $0.25 per 1,000 domains.",
+    "price": "$0.25 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/domain-availability-checker",
+    "storeUrl": "https://apify.com/rel8ble/domain-availability-checker"
+  },
+  {
+    "name": "hacker-news-scraper",
+    "title": "Hacker News Scraper & API - Stories, Comments, Jobs",
+    "category": "web-data",
+    "description": "Hacker News scraper and API: search HN stories and comments by keyword, date and points, or export the front page, new, best, Ask HN, Show HN, jobs, user posts and full comment threads. Official HN + Algolia APIs, no browser. $0.10 per 1,000 results.",
+    "price": "$0.10 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/hacker-news-scraper",
+    "storeUrl": "https://apify.com/rel8ble/hacker-news-scraper"
+  },
+  {
+    "name": "bulk-http-request",
+    "title": "Bulk HTTP Request Sender - API Calls, Webhooks & Status",
+    "category": "web-data",
+    "description": "Send hundreds of HTTP requests in one run: GET, POST, PUT, PATCH, DELETE, HEAD with headers, JSON or form bodies, retries, concurrency and optional Apify Proxy. Get status, headers, redirects, timing and parsed JSON per request. $2 per 1,000 requests.",
+    "price": "$2.00 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/bulk-http-request",
+    "storeUrl": "https://apify.com/rel8ble/bulk-http-request"
+  },
+  {
+    "name": "dataset-transformer",
+    "title": "Dataset Transformer - Filter, Merge, Dedupe & Convert",
+    "category": "web-data",
+    "description": "Transform Apify datasets and JSON / JSONL / CSV file URLs without code: filter rows by field conditions, pick, rename and flatten fields, dedupe by key, merge sources, sort, and export CSV, JSON or Excel. $0.12 per 1,000 output rows.",
+    "price": "$0.12 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/dataset-transformer",
+    "storeUrl": "https://apify.com/rel8ble/dataset-transformer"
   }
 ]

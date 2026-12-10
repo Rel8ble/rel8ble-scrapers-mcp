@@ -1600,5 +1600,140 @@
     "price": "$0.12 / 1k",
     "mcpUrl": "https://mcp.apify.com?tools=rel8ble/dataset-transformer",
     "storeUrl": "https://apify.com/rel8ble/dataset-transformer"
+  },
+  {
+    "name": "github-repo-scraper",
+    "title": "GitHub Repo Scraper & API - Search Repositories, Stars",
+    "category": "web-data",
+    "description": "GitHub repository scraper: search GitHub repos by keyword, language, topic, stars and dates, or export all repos of users and orgs. Stars, forks, watchers, issues, topics, license, last push, README. Official GitHub API, no browser. $0.45 per 1,000 repos.",
+    "price": "$0.45 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/github-repo-scraper",
+    "storeUrl": "https://apify.com/rel8ble/github-repo-scraper"
+  },
+  {
+    "name": "ssl-certificate-checker",
+    "title": "SSL Certificate Checker - Bulk Expiry & TLS Monitor",
+    "category": "web-data",
+    "description": "Bulk SSL certificate checker: expiry date and days left, issuer, SANs, chain, trust and host-name errors, TLS protocol, cipher and key for a list of domains. Optional HTTP-to-HTTPS redirect and HSTS check. $0.50 per 1,000 hosts.",
+    "price": "$0.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/ssl-certificate-checker",
+    "storeUrl": "https://apify.com/rel8ble/ssl-certificate-checker"
+  },
+  {
+    "name": "sitemap-url-extractor",
+    "title": "Sitemap URL Extractor - All URLs from XML Sitemaps",
+    "category": "web-data",
+    "description": "Sitemap URL extractor: domains, robots.txt or sitemap URLs in, every page URL out with lastmod, changefreq, priority, images, hreflang and news tags. Finds sitemaps, follows indexes, reads .gz and .txt, filters by pattern and date, optional status check. $0.25 per 1,000 URLs.",
+    "price": "$0.25 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/sitemap-url-extractor",
+    "storeUrl": "https://apify.com/rel8ble/sitemap-url-extractor"
+  },
+  {
+    "name": "broken-link-checker",
+    "title": "Broken Link Checker - Find 404s, Redirects & Dead Images",
+    "category": "web-data",
+    "description": "Crawl a website or check a URL list for broken links: status code, redirect chain, final URL, response time, source page and anchor text for every link and image. Respects robots.txt, no browser. $0.50 per 1,000 links checked.",
+    "price": "$0.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/broken-link-checker",
+    "storeUrl": "https://apify.com/rel8ble/broken-link-checker"
+  },
+  {
+    "name": "sec-edgar-filings-scraper",
+    "title": "SEC EDGAR Scraper & API - 10-K, 10-Q, 8-K Filings",
+    "category": "company-registers",
+    "description": "SEC EDGAR filings scraper and API: 10-K, 10-Q, 8-K, S-1, Form 4, Form D, 13F and every other form by ticker, CIK, company name, date range or full-text search. Filing date, period, accession no., 8-K items, document and index links. Official SEC endpoints. $0.20 per 1,000.",
+    "price": "$0.20 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/sec-edgar-filings-scraper",
+    "storeUrl": "https://apify.com/rel8ble/sec-edgar-filings-scraper"
+  },
+  {
+    "name": "us-building-permits-scraper",
+    "title": "US Building Permits Scraper - Contractor & Construction Leads",
+    "category": "lead-gen",
+    "description": "US building permit leads from city open data: Chicago, NYC, LA, SF, Seattle, Austin, Baton Rouge, Mesa, Cincinnati, Marin, Cambridge, Collin County, Corona, Calgary, Edmonton. Scope, job value, address, contractor + phone / email. Solar, roofing, HVAC, ADU tags.",
+    "price": "$1.00 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/us-building-permits-scraper",
+    "storeUrl": "https://apify.com/rel8ble/us-building-permits-scraper"
+  },
+  {
+    "name": "denmark-waste-register-scraper",
+    "title": "Denmark Waste Register Scraper - Affaldsregistret Companies",
+    "category": "certifications",
+    "description": "Denmark waste register scraper (Affaldsregistret): waste collectors, transporters, recycling facilities, brokers and dealers with CVR / VAT, P-number, address, e-mail, phone, website. Bulk keywords, municipalities, countries, CVR lookup. No browser.",
+    "price": "$0.30 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/denmark-waste-register-scraper",
+    "storeUrl": "https://apify.com/rel8ble/denmark-waste-register-scraper"
+  },
+  {
+    "name": "eu-vat-number-validator",
+    "title": "EU VAT Number Validator - Bulk VIES Check with Company Name",
+    "category": "company-registers",
+    "description": "EU VAT number validator: bulk-check VAT numbers from all 27 EU countries + Northern Ireland against the official EU VIES service. Valid / invalid, company name, address, postcode, city, consultation number. $1.00 per 1,000 checks, no start fee.",
+    "price": "$1.00 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/eu-vat-number-validator",
+    "storeUrl": "https://apify.com/rel8ble/eu-vat-number-validator"
+  },
+  {
+    "name": "seo-audit-crawler",
+    "title": "SEO Audit Crawler - Site Audit, Broken Links & On-Page Checker",
+    "category": "web-data",
+    "description": "SEO audit crawler: website URLs in, one row per page with a 0-100 score and issues (title, meta description, H1, canonical, noindex, hreflang, Open Graph, schema, alt text, duplicates, speed) plus a broken link check. Site report included. HTTP only. $0.80 / 1,000 pages.",
+    "price": "$2.40 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/seo-audit-crawler",
+    "storeUrl": "https://apify.com/rel8ble/seo-audit-crawler"
+  },
+  {
+    "name": "un-global-compact-participants-scraper",
+    "title": "UN Global Compact Participants Scraper - ESG Company List",
+    "category": "certifications",
+    "description": "UN Global Compact participants scraper: 25,000+ companies and SMEs that signed the UN Global Compact (ESG / sustainability commitment), newest first, with website, country, sector, ownership, status and COP due date. Filter by country, sector, join date. $0.80 per 1,000.",
+    "price": "$1.00 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/un-global-compact-participants-scraper",
+    "storeUrl": "https://apify.com/rel8ble/un-global-compact-participants-scraper"
+  },
+  {
+    "name": "tiktok-shop-scraper",
+    "title": "TikTok Shop Scraper - Products, Prices, Sold Counts, Shops",
+    "category": "ecommerce",
+    "description": "TikTok Shop scraper: search TikTok Shop US by keyword or paste search, category, store and product URLs. One row per product: title, price, discount, units sold, rating, reviews, shop, variants, image, URL. Optional description, specs, stock, shipping, shop stats. $1.00 per 1,000.",
+    "price": "$1.00 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/tiktok-shop-scraper",
+    "storeUrl": "https://apify.com/rel8ble/tiktok-shop-scraper"
+  },
+  {
+    "name": "article-extractor",
+    "title": "Article Extractor - News & Blog Text, Author, Date Scraper",
+    "category": "web-data",
+    "description": "Extract clean article text, title, author, publish date, tags and image from news and blog URLs, or pull every recent article of a site through its RSS feed, sitemap or page links. Date and keyword filters, Markdown output, robots.txt respected. $0.50 per 1,000 articles, no start fee.",
+    "price": "$0.50 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/article-extractor",
+    "storeUrl": "https://apify.com/rel8ble/article-extractor"
+  },
+  {
+    "name": "yaga-scraper",
+    "title": "Yaga Scraper & API - Preloved Fashion Listings & Prices",
+    "category": "classifieds",
+    "description": "Yaga scraper and API: search Yaga (South Africa, Estonia, Latvia, Kenya, Egypt) by keyword, brand, category, size, condition, colour and price, or list a shop. One row per listing: price, price drop, brand, size, condition, photos, likes, delivery cost, shop rating. $1 per 1,000.",
+    "price": "$1.00 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/yaga-scraper",
+    "storeUrl": "https://apify.com/rel8ble/yaga-scraper"
+  },
+  {
+    "name": "ted-tenders-scraper",
+    "title": "TED Tenders Scraper - EU Public Procurement & Contract Awards",
+    "category": "company-registers",
+    "description": "EU tender scraper for TED (Tenders Electronic Daily): open public tenders, planned purchases and contract awards with buyer contacts, deadlines, estimated values, CPV codes and winners. Keyword, country, CPV, value and date filters. $0.90 per 1,000 notices.",
+    "price": "$0.90 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/ted-tenders-scraper",
+    "storeUrl": "https://apify.com/rel8ble/ted-tenders-scraper"
+  },
+  {
+    "name": "prediction-markets-scraper",
+    "title": "Kalshi & Polymarket Scraper - Prediction Market Odds API",
+    "category": "web-data",
+    "description": "Kalshi and Polymarket scraper: live prediction market odds (implied probability), bid / ask, last price, 24h change, volume, liquidity, open interest and close time, one row per market. Keyword, category and volume filters. No login. $1.35 per 1,000 markets.",
+    "price": "$1.35 / 1k",
+    "mcpUrl": "https://mcp.apify.com?tools=rel8ble/prediction-markets-scraper",
+    "storeUrl": "https://apify.com/rel8ble/prediction-markets-scraper"
   }
 ]

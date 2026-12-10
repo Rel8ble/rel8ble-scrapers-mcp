@@ -1,8 +1,8 @@
-# rel8ble Scrapers MCP: 178 web-scraping tools for AI agents
+# rel8ble Scrapers MCP: 193 web-scraping tools for AI agents
 
 <a href="https://aiagentsdirectory.com" target="_blank"><img src="https://aiagentsdirectory.com/featured-badge.svg" alt="Featured on AI Agents Directory" height="40"></a>
 
-**178 ready-to-call MCP tools** for lead generation, trade-fair exhibitor lists, company registers, B2B suppliers, e-commerce prices, jobs and real estate. Every tool is a production [Apify Actor](https://apify.com/rel8ble) exposed through Apify's hosted remote MCP server, so there is **nothing to install or host**. Point any MCP client (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Cline) at a URL and the agent can call the scraper directly.
+**193 ready-to-call MCP tools** for lead generation, trade-fair exhibitor lists, company registers, B2B suppliers, e-commerce prices, jobs and real estate. Every tool is a production [Apify Actor](https://apify.com/rel8ble) exposed through Apify's hosted remote MCP server, so there is **nothing to install or host**. Point any MCP client (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Cline) at a URL and the agent can call the scraper directly.
 
 - Remote MCP server: `https://mcp.apify.com` (Streamable HTTP). Select tools with `?tools=rel8ble/<actor-name>`.
 - Auth: your own Apify API token, sent as `Authorization: Bearer <YOUR_APIFY_TOKEN>` ([get one](https://console.apify.com/settings/integrations); Apify's free plan includes monthly credit).
@@ -93,16 +93,16 @@ Combine several tools in one server by comma-separating them: `?tools=rel8ble/a,
 ## Catalog
 
 - [Trade fair & exhibitor lists](#trade-fair--exhibitor-lists) (19)
-- [Company registers & government business data](#company-registers--government-business-data) (15)
+- [Company registers & government business data](#company-registers--government-business-data) (18)
 - [B2B suppliers, wholesale & sourcing](#b2b-suppliers-wholesale--sourcing) (33)
-- [Certifications, compliance & regulator registries](#certifications-compliance--regulator-registries) (19)
-- [Lead generation & business directories](#lead-generation--business-directories) (14)
+- [Certifications, compliance & regulator registries](#certifications-compliance--regulator-registries) (21)
+- [Lead generation & business directories](#lead-generation--business-directories) (24)
 - [Jobs & hiring data](#jobs--hiring-data) (10)
 - [Real estate & property](#real-estate--property) (12)
-- [Classifieds & second-hand marketplaces](#classifieds--second-hand-marketplaces) (10)
-- [E-commerce, retail & grocery prices](#e-commerce-retail--grocery-prices) (11)
+- [Classifieds & second-hand marketplaces](#classifieds--second-hand-marketplaces) (12)
+- [E-commerce, retail & grocery prices](#e-commerce-retail--grocery-prices) (13)
 - [Travel prices](#travel-prices) (2)
-- [Search, news, reviews, social & web data](#search-news-reviews-social--web-data) (8)
+- [Search, news, reviews, social & web data](#search-news-reviews-social--web-data) (29)
 
 ### Trade fair & exhibitor lists
 
@@ -147,6 +147,9 @@ Combine several tools in one server by comma-separating them: `?tools=rel8ble/a,
 | [Taiwan Company Register Scraper & API - MOEA GCIS Industries](https://apify.com/rel8ble/taiwan-company-register) | Taiwan company register scraper and API (official MOEA open data): filter by business activity (158, e.g. | $0.80 / 1k | `https://mcp.apify.com?tools=rel8ble/taiwan-company-register` |
 | [Secretary of State New LLC Leads Scraper - NY, CO, CT](https://apify.com/rel8ble/us-state-business-registry) | Secretary of State new LLC leads scraper and API for New York, Colorado and Connecticut. | $0.39 / 1k | `https://mcp.apify.com?tools=rel8ble/us-state-business-registry` |
 | [Y Combinator Scraper & API - YC Companies & Founders](https://apify.com/rel8ble/yc-companies-scraper) | Y Combinator scraper and YC companies API. | $0.03 / 1k | `https://mcp.apify.com?tools=rel8ble/yc-companies-scraper` |
+| [SEC EDGAR Scraper & API - 10-K, 10-Q, 8-K Filings](https://apify.com/rel8ble/sec-edgar-filings-scraper) | SEC EDGAR filings scraper and API: 10-K, 10-Q, 8-K, S-1, Form 4, Form D, 13F and every other form by ticker, CIK, company name, date range or full-text search. Filing date, period, accession no., 8-K items, document and index links. Official SEC endpoints. $0.20 per 1,000. | $0.20 / 1k | `https://mcp.apify.com?tools=rel8ble/sec-edgar-filings-scraper` |
+| [EU VAT Number Validator - Bulk VIES Check with Company Name](https://apify.com/rel8ble/eu-vat-number-validator) | EU VAT number validator: bulk-check VAT numbers from all 27 EU countries + Northern Ireland against the official EU VIES service. Valid / invalid, company name, address, postcode, city, consultation number. $1.00 per 1,000 checks, no start fee. | $1.00 / 1k | `https://mcp.apify.com?tools=rel8ble/eu-vat-number-validator` |
+| [TED Tenders Scraper - EU Public Procurement & Contract Awards](https://apify.com/rel8ble/ted-tenders-scraper) | EU tender scraper for TED (Tenders Electronic Daily): open public tenders, planned purchases and contract awards with buyer contacts, deadlines, estimated values, CPV codes and winners. Keyword, country, CPV, value and date filters. $0.90 per 1,000 notices. | $0.90 / 1k | `https://mcp.apify.com?tools=rel8ble/ted-tenders-scraper` |
 
 ### B2B suppliers, wholesale & sourcing
 
@@ -209,6 +212,8 @@ Combine several tools in one server by comma-separating them: `?tools=rel8ble/a,
 | [UK Food Hygiene Ratings Scraper & API - FSA FHRS Leads](https://apify.com/rel8ble/uk-food-hygiene-ratings-scraper) | UK food hygiene ratings scraper and API (FSA FHRS) for food business leads. | $0.25 / 1k | `https://mcp.apify.com?tools=rel8ble/uk-food-hygiene-ratings-scraper` |
 | [UK Scrap Metal Dealer Scraper: Licensed Yards & Car Breakers](https://apify.com/rel8ble/uk-scrap-metal-dealers-scraper) | UK scrap metal dealer scraper: every licensed scrap metal yard, mobile collector and car breaker (ATF) in England from the official public registers. | $0.02 / 1k | `https://mcp.apify.com?tools=rel8ble/uk-scrap-metal-dealers-scraper` |
 | [UK Waste Sites & Carriers Scraper - EA Permits & Recyclers](https://apify.com/rel8ble/uk-waste-sites-scraper) | UK waste sites and waste carriers scraper: every Environment Agency permitted waste site in England (transfer stations, MRFs, metal recycling, landfill, composting) plus registered | $0.02 / 1k | `https://mcp.apify.com?tools=rel8ble/uk-waste-sites-scraper` |
+| [Denmark Waste Register Scraper - Affaldsregistret Companies](https://apify.com/rel8ble/denmark-waste-register-scraper) | Denmark waste register scraper (Affaldsregistret): waste collectors, transporters, recycling facilities, brokers and dealers with CVR / VAT, P-number, address, e-mail, phone, website. Bulk keywords, municipalities, countries, CVR lookup. No browser. | $0.30 / 1k | `https://mcp.apify.com?tools=rel8ble/denmark-waste-register-scraper` |
+| [UN Global Compact Participants Scraper - ESG Company List](https://apify.com/rel8ble/un-global-compact-participants-scraper) | UN Global Compact participants scraper: 25,000+ companies and SMEs that signed the UN Global Compact (ESG / sustainability commitment), newest first, with website, country, sector, ownership, status and COP due date. Filter by country, sector, join date. $0.80 per 1,000. | $1.00 / 1k | `https://mcp.apify.com?tools=rel8ble/un-global-compact-participants-scraper` |
 
 ### Lead generation & business directories
 
@@ -237,6 +242,7 @@ Combine several tools in one server by comma-separating them: `?tools=rel8ble/a,
 | [Bulk Email Validator - Syntax, MX, Disposable & Role Check](https://apify.com/rel8ble/email-validator) | Bulk email validator and list cleaner: syntax, domain, MX records + provider, disposable, role account, free provider, typo fix, SPF and DMARC, status and 0-100 score per email. DNS-only, no SMTP. $0.30 per 1,000 emails, no start fee. | $0.30 / 1k | `https://mcp.apify.com?tools=rel8ble/email-validator` |
 | [Phone Number Validator & Formatter - Bulk Check, Type, Country](https://apify.com/rel8ble/phone-number-validator) | Phone number validator: bulk-check up to 1M numbers offline with Google libphonenumber data. Valid / invalid + reason, E.164, international and national format, country, mobile / landline / toll-free / VoIP, original carrier, location, timezones, WhatsApp and tel links. $0.50 per 1,000. | $0.50 / 1k | `https://mcp.apify.com?tools=rel8ble/phone-number-validator` |
 | [Company Domain Finder - Name to Website, Bulk](https://apify.com/rel8ble/company-domain-finder) | Company domain finder: turn company names into official website domains in bulk, without Google. Checks name-based domains (.com, .io, .co, .net + country), DNS and each homepage's title, site name and copyright line. Domain, confidence, alternatives. $0.40 per 1,000 found, not-found free. | $0.40 / 1k | `https://mcp.apify.com?tools=rel8ble/company-domain-finder` |
+| [US Building Permits Scraper - Contractor & Construction Leads](https://apify.com/rel8ble/us-building-permits-scraper) | US building permit leads from city open data: Chicago, NYC, LA, SF, Seattle, Austin, Baton Rouge, Mesa, Cincinnati, Marin, Cambridge, Collin County, Corona, Calgary, Edmonton. Scope, job value, address, contractor + phone / email. Solar, roofing, HVAC, ADU tags. | $1.00 / 1k | `https://mcp.apify.com?tools=rel8ble/us-building-permits-scraper` |
 
 ### Jobs & hiring data
 
@@ -285,6 +291,7 @@ Combine several tools in one server by comma-separating them: `?tools=rel8ble/a,
 | [TREFAC Scraper - Treasure Factory Japan Second-Hand Fashion](https://apify.com/rel8ble/trefac-scraper) | Scrape trefac.jp (Treasure Factory, Japan's second-hand fashion chain): title, brand, size, colour, price in JPY, sale badge, store, photos; optional model number, condition rank,  | $0.80 / 1k | `https://mcp.apify.com?tools=rel8ble/trefac-scraper` |
 | [Vinted Scraper & API - Listings, Prices, Brands, 23 Markets](https://apify.com/rel8ble/vinted-search-scraper) | Vinted scraper and API: search second-hand Vinted listings on 23 country sites by keyword, brand, size, condition, colour, category and price, or paste Vinted URLs. | $0.15 / 1k | `https://mcp.apify.com?tools=rel8ble/vinted-search-scraper` |
 | [Grailed Scraper & API - Designer & Streetwear Listings, Prices](https://apify.com/rel8ble/grailed-scraper) | Grailed scraper and API: search Grailed.com listings by keyword, designer, category, size, condition, price and seller region, or paste Grailed URLs. | $0.40 / 1k | `https://mcp.apify.com?tools=rel8ble/grailed-scraper` |
+| [Yaga Scraper & API - Preloved Fashion Listings & Prices](https://apify.com/rel8ble/yaga-scraper) | Yaga scraper and API: search Yaga (South Africa, Estonia, Latvia, Kenya, Egypt) by keyword, brand, category, size, condition, colour and price, or list a shop. One row per listing: price, price drop, brand, size, condition, photos, likes, delivery cost, shop rating. $1 per 1,000. | $1.00 / 1k | `https://mcp.apify.com?tools=rel8ble/yaga-scraper` |
 
 ### E-commerce, retail & grocery prices
 
@@ -302,6 +309,7 @@ Combine several tools in one server by comma-separating them: `?tools=rel8ble/a,
 | [WooCommerce Products Scraper - Prices, Stock, SKUs, Variants](https://apify.com/rel8ble/woocommerce-store-products-scraper) | WooCommerce products scraper and API: paste store, category or product URLs, filter by keyword, category, price, sale or stock. | $0.45 / 1k | `https://mcp.apify.com?tools=rel8ble/woocommerce-store-products-scraper` |
 | [Woolworths Scraper: Australian Grocery Prices & Specials API](https://apify.com/rel8ble/woolworths-scraper) | Woolworths scraper and API: woolworths.com.au grocery prices by keyword, category, specials list, stock code or URL. | $0.19 / 1k | `https://mcp.apify.com?tools=rel8ble/woolworths-scraper` |
 | [E-commerce Product Scraper - Price, Stock & Variants Any Store](https://apify.com/rel8ble/ecommerce-product-scraper) | E-commerce product scraper for any online store: product or category URLs in, one row per product with price, list price, discount, stock, SKU, GTIN, brand, rating, images and variants. | $0.90 / 1k | `https://mcp.apify.com?tools=rel8ble/ecommerce-product-scraper` |
+| [TikTok Shop Scraper - Products, Prices, Sold Counts, Shops](https://apify.com/rel8ble/tiktok-shop-scraper) | TikTok Shop scraper: search TikTok Shop US by keyword or paste search, category, store and product URLs. One row per product: title, price, discount, units sold, rating, reviews, shop, variants, image, URL. Optional description, specs, stock, shipping, shop stats. $1.00 per 1,000. | $1.00 / 1k | `https://mcp.apify.com?tools=rel8ble/tiktok-shop-scraper` |
 
 ### Travel prices
 
@@ -336,6 +344,13 @@ Combine several tools in one server by comma-separating them: `?tools=rel8ble/a,
 | [Hacker News Scraper & API - Stories, Comments, Jobs](https://apify.com/rel8ble/hacker-news-scraper) | Hacker News scraper and API: search HN stories and comments by keyword, date and points, or export the front page, new, best, Ask HN, Show HN, jobs, user posts and full comment threads. Official HN + Algolia APIs, no browser. $0.10 per 1,000 results. | $0.10 / 1k | `https://mcp.apify.com?tools=rel8ble/hacker-news-scraper` |
 | [Bulk HTTP Request Sender - API Calls, Webhooks & Status](https://apify.com/rel8ble/bulk-http-request) | Send hundreds of HTTP requests in one run: GET, POST, PUT, PATCH, DELETE, HEAD with headers, JSON or form bodies, retries, concurrency and optional Apify Proxy. Get status, headers, redirects, timing and parsed JSON per request. $2 per 1,000 requests. | $2.00 / 1k | `https://mcp.apify.com?tools=rel8ble/bulk-http-request` |
 | [Dataset Transformer - Filter, Merge, Dedupe & Convert](https://apify.com/rel8ble/dataset-transformer) | Transform Apify datasets and JSON / JSONL / CSV file URLs without code: filter rows by field conditions, pick, rename and flatten fields, dedupe by key, merge sources, sort, and export CSV, JSON or Excel. $0.12 per 1,000 output rows. | $0.12 / 1k | `https://mcp.apify.com?tools=rel8ble/dataset-transformer` |
+| [GitHub Repo Scraper & API - Search Repositories, Stars](https://apify.com/rel8ble/github-repo-scraper) | GitHub repository scraper: search GitHub repos by keyword, language, topic, stars and dates, or export all repos of users and orgs. Stars, forks, watchers, issues, topics, license, last push, README. Official GitHub API, no browser. $0.45 per 1,000 repos. | $0.45 / 1k | `https://mcp.apify.com?tools=rel8ble/github-repo-scraper` |
+| [SSL Certificate Checker - Bulk Expiry & TLS Monitor](https://apify.com/rel8ble/ssl-certificate-checker) | Bulk SSL certificate checker: expiry date and days left, issuer, SANs, chain, trust and host-name errors, TLS protocol, cipher and key for a list of domains. Optional HTTP-to-HTTPS redirect and HSTS check. $0.50 per 1,000 hosts. | $0.50 / 1k | `https://mcp.apify.com?tools=rel8ble/ssl-certificate-checker` |
+| [Sitemap URL Extractor - All URLs from XML Sitemaps](https://apify.com/rel8ble/sitemap-url-extractor) | Sitemap URL extractor: domains, robots.txt or sitemap URLs in, every page URL out with lastmod, changefreq, priority, images, hreflang and news tags. Finds sitemaps, follows indexes, reads .gz and .txt, filters by pattern and date, optional status check. $0.25 per 1,000 URLs. | $0.25 / 1k | `https://mcp.apify.com?tools=rel8ble/sitemap-url-extractor` |
+| [Broken Link Checker - Find 404s, Redirects & Dead Images](https://apify.com/rel8ble/broken-link-checker) | Crawl a website or check a URL list for broken links: status code, redirect chain, final URL, response time, source page and anchor text for every link and image. Respects robots.txt, no browser. $0.50 per 1,000 links checked. | $0.50 / 1k | `https://mcp.apify.com?tools=rel8ble/broken-link-checker` |
+| [SEO Audit Crawler - Site Audit, Broken Links & On-Page Checker](https://apify.com/rel8ble/seo-audit-crawler) | SEO audit crawler: website URLs in, one row per page with a 0-100 score and issues (title, meta description, H1, canonical, noindex, hreflang, Open Graph, schema, alt text, duplicates, speed) plus a broken link check. Site report included. HTTP only. $0.80 / 1,000 pages. | $2.40 / 1k | `https://mcp.apify.com?tools=rel8ble/seo-audit-crawler` |
+| [Article Extractor - News & Blog Text, Author, Date Scraper](https://apify.com/rel8ble/article-extractor) | Extract clean article text, title, author, publish date, tags and image from news and blog URLs, or pull every recent article of a site through its RSS feed, sitemap or page links. Date and keyword filters, Markdown output, robots.txt respected. $0.50 per 1,000 articles, no start fee. | $0.50 / 1k | `https://mcp.apify.com?tools=rel8ble/article-extractor` |
+| [Kalshi & Polymarket Scraper - Prediction Market Odds API](https://apify.com/rel8ble/prediction-markets-scraper) | Kalshi and Polymarket scraper: live prediction market odds (implied probability), bid / ask, last price, 24h change, volume, liquidity, open interest and close time, one row per market. Keyword, category and volume filters. No login. $1.35 per 1,000 markets. | $1.35 / 1k | `https://mcp.apify.com?tools=rel8ble/prediction-markets-scraper` |
 
 ## Code examples per scraper
 
@@ -358,7 +373,7 @@ Apify's MCP server (`mcp.apify.com`) turns each Actor into an MCP tool whose par
 
 - Respect each website's terms and applicable law (GDPR etc.) when handling personal data.
 - Questions or a scraper request? Open an issue.
-- Catalog generated 2026-12-06 from the live Apify Store (178 public Actors by [rel8ble](https://apify.com/rel8ble)).
+- Catalog generated 2026-12-10 from the live Apify Store (193 public Actors by [rel8ble](https://apify.com/rel8ble)).
 
 ## License
 

@@ -1,5 +1,11 @@
 [
   {
+    "slug": "alibaba-supplier-prices-to-google-sheets",
+    "name": "Daily Alibaba supplier prices to Google Sheets",
+    "actor": "alibaba-supplier-store-scraper",
+    "desc": "Every morning, read the product list of the Alibaba suppliers you buy from and append price, MOQ and units sold to a Google Sheet, so price changes are easy to spot."
+  },
+  {
     "slug": "new-contractor-licenses-to-google-sheets-and-email",
     "name": "New contractor licences to Google Sheets and email digest",
     "actor": "us-contractor-license-scraper",

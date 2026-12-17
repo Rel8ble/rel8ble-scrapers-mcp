@@ -1,0 +1,151 @@
+{
+  "name": "Daily Alibaba supplier prices to Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Daily Alibaba supplier prices to Google Sheets\n\nEvery morning, read the product list of the Alibaba suppliers you buy from and append price, MOQ and units sold to a Google Sheet, so price changes are easy to spot.\n\n### Setup (3 min)\n1. Create a free Apify account and copy your API token (Settings > API & Integrations).\n2. In the HTTP node, add a Header Auth credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN`.\n3. Put your suppliers' store links in `storeUrls`.\n4. Connect Google Sheets and pick your sheet.\n\nScraper: https://apify.com/rel8ble/alibaba-supplier-store-scraper\nPay per result, billed to your own Apify account.",
+        "height": 420,
+        "width": 380
+      },
+      "id": "node-4",
+      "name": "About this template",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -200,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "node-1",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.apify.com/v2/acts/rel8ble~alibaba-supplier-store-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"storeUrls\": [\n    \"https://alextechnology.en.alibaba.com/productlist.html\"\n  ],\n  \"maxProductsPerStore\": 100\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "node-2",
+      "name": "Run rel8ble scraper (Apify API)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        470,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Apify token (Authorization: Bearer <token>)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "node-3",
+      "name": "Append to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        910,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const day = new Date().toISOString().slice(0, 10);\nreturn $input.all().map(({ json: p }) => ({ json: {\n  day,\n  supplier: p.supplierName,\n  product: p.title,\n  priceMin: p.priceMin,\n  priceMax: p.priceMax,\n  currency: p.currency,\n  moq: p.moq,\n  moqUnit: p.moqUnit,\n  soldLast180Days: p.soldLast180Days,\n  productId: p.productId,\n  url: p.url,\n} }));"
+      },
+      "id": "node-5",
+      "name": "Keep price columns",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        690,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Run rel8ble scraper (Apify API)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run rel8ble scraper (Apify API)": {
+      "main": [
+        [
+          {
+            "node": "Keep price columns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep price columns": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

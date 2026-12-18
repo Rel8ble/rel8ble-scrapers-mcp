@@ -1,0 +1,154 @@
+{
+  "name": "Weekly German company register check to Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Weekly German company register check to Google Sheets\n\nEvery Monday, look up your customers, suppliers or leads in North Data and append register number, status, address, officers, revenue and employees to a Google Sheet, so closures and director changes show up.\n\n### Setup (3 min)\n1. Create a free Apify account and copy your API token (Settings > API & Integrations).\n2. In the HTTP node, add a Header Auth credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN`.\n3. Put your company names in `companyNames` (add the legal form, e.g. GmbH, SE).\n4. Connect Google Sheets and pick your sheet.\n\nScraper: https://apify.com/rel8ble/northdata-scraper\nPay per result, billed to your own Apify account.",
+        "height": 420,
+        "width": 380
+      },
+      "id": "node-4",
+      "name": "About this template",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -200,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "node-1",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.apify.com/v2/acts/rel8ble~northdata-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"companyNames\": [\n    \"Siemens AG\",\n    \"Zalando SE\",\n    \"BioNTech SE\"\n  ],\n  \"includeOfficers\": true,\n  \"includeHistory\": false\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "node-2",
+      "name": "Run rel8ble scraper (Apify API)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        470,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Apify token (Authorization: Bearer <token>)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "node-3",
+      "name": "Append to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        910,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const day = new Date().toISOString().slice(0, 10);\nreturn $input.all().map(({ json: c }) => ({ json: {\n  day,\n  searched: c.searchQuery,\n  name: c.name,\n  status: c.status,\n  legalForm: c.legalForm,\n  register: c.register,\n  lei: c.lei,\n  address: c.address,\n  city: c.city,\n  country: c.country,\n  revenue: c.revenue,\n  revenueYear: c.revenueYear,\n  employees: c.employees,\n  officers: (c.officers || []).map(o => o.name || o).join(\"; \"),\n  url: c.url,\n} }));"
+      },
+      "id": "node-5",
+      "name": "Keep register columns",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        690,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Run rel8ble scraper (Apify API)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run rel8ble scraper (Apify API)": {
+      "main": [
+        [
+          {
+            "node": "Keep register columns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep register columns": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

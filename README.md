@@ -379,6 +379,7 @@ Import a file in n8n with Workflows > Import from File, add your Apify token, an
 - [New remote jobs to Slack](n8n/remote-jobs-to-slack.json) - Posts new remote job openings matching your keywords to a Slack channel each morning, for job seekers, recruiters and community managers.
 - [Rightmove new property listings email alert](n8n/rightmove-new-listings-email-alert.json) - Daily email with UK property listings from Rightmove for your saved search, for investors, agents and buyers who want listings before the portals send them.
 - [Enrich a list of websites with emails, phones and socials](n8n/website-contacts-enrichment-google-sheets.json) - Paste company websites into the JSON body, get back emails, phone numbers and social profiles for each and append them to Google Sheets.
+- [Weekly German company register check to Google Sheets](n8n/northdata-company-register-check-to-google-sheets.json) - Every Monday, look up your customers, suppliers or leads in North Data and append register number, status, address, officers, revenue and employees to a Google Sheet, so closures and director changes show up.
 
 ## How it works
 

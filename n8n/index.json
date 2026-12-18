@@ -58,5 +58,11 @@
     "name": "Enrich a list of websites with emails, phones and socials",
     "actor": "website-contact-extractor",
     "desc": "Paste company websites into the JSON body, get back emails, phone numbers and social profiles for each and append them to Google Sheets."
+  },
+  {
+    "slug": "northdata-company-register-check-to-google-sheets",
+    "name": "Weekly German company register check to Google Sheets",
+    "actor": "northdata-scraper",
+    "desc": "Every Monday, look up your customers, suppliers or leads in North Data and append register number, status, address, officers, revenue and employees to a Google Sheet, so closures and director changes show up."
   }
 ]

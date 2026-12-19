@@ -1,0 +1,164 @@
+{
+  "name": "Alibaba supplier prices to Google Sheets (daily)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Alibaba supplier prices to Google Sheets (daily)\n\nEvery morning this workflow opens the Alibaba product pages (or whole supplier stores) you watch and appends one row per product to a Google Sheet: price range, the first three quantity price tiers, MOQ, sample price, units sold, lead time and Trade Assurance. Build a pivot or a chart on the sheet and you see every price move by supplier.\n\n### Setup (3 min)\n1. Create a free Apify account and copy your API token (Settings > API & Integrations).\n2. In the HTTP node, add a Header Auth credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN`.\n3. Edit the JSON body: put product URLs, product IDs or supplier store links in `productUrls` (or keywords in `searchTerms`). Keep `maxProductsPerStore` small at first: you pay per product.\n4. Connect Google Sheets and pick your spreadsheet + tab. Columns are created from the first run.\n\nScraper: https://apify.com/rel8ble/alibaba-product-details-scraper\nPay per product, billed to your own Apify account. No Alibaba login needed.",
+        "height": 480,
+        "width": 420
+      },
+      "id": "note-1",
+      "name": "About this template",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "node-1",
+      "name": "Every day at 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/rel8ble~alibaba-product-details-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "clean",
+              "value": "true"
+            },
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"productUrls\": [\n    \"https://www.alibaba.com/product-detail/ALOVA-Latest-Model-Bluetooth-6-0_1601511059774.html\",\n    \"https://alextechnology.en.alibaba.com/\"\n  ],\n  \"searchTerms\": [],\n  \"maxProductsPerSearch\": 20,\n  \"maxProductsPerStore\": 20,\n  \"includeAds\": false\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "node-2",
+      "name": "Scrape Alibaba product details (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        470,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Apify token (Authorization: Bearer <token>)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const day = new Date().toISOString().slice(0, 10);\nconst tier = (p, i) => (Array.isArray(p.priceTiers) && p.priceTiers[i]) ? p.priceTiers[i] : {};\nreturn $input.all()\n  .filter(({ json: p }) => p && p.productId)\n  .map(({ json: p }) => {\n    const t1 = tier(p, 0), t2 = tier(p, 1), t3 = tier(p, 2);\n    return { json: {\n      day,\n      productId: p.productId,\n      product: p.title,\n      supplier: p.supplierName,\n      supplierCountry: p.supplierCountryCode,\n      verifiedSupplier: p.verifiedSupplier,\n      priceMin: p.priceMin,\n      priceMax: p.priceMax,\n      currency: p.currency,\n      priceUnit: p.priceUnit,\n      tier1MinQty: t1.minQuantity ?? '', tier1Price: t1.price ?? '',\n      tier2MinQty: t2.minQuantity ?? '', tier2Price: t2.price ?? '',\n      tier3MinQty: t3.minQuantity ?? '', tier3Price: t3.price ?? '',\n      moq: p.moq,\n      moqUnit: p.moqUnit,\n      samplePrice: p.samplePrice,\n      soldCount: p.soldCount,\n      leadTimeDaysFirstTier: (Array.isArray(p.leadTimes) && p.leadTimes[0]) ? p.leadTimes[0].days : '',\n      tradeAssurance: p.tradeAssurance,\n      url: p.url,\n      scrapedAt: p.scrapedAt,\n    } };\n  });"
+      },
+      "id": "node-3",
+      "name": "Keep price columns",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        690,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "node-4",
+      "name": "Append to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        910,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Every day at 08:00": {
+      "main": [
+        [
+          {
+            "node": "Scrape Alibaba product details (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrape Alibaba product details (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Keep price columns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep price columns": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

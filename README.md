@@ -380,6 +380,7 @@ Import a file in n8n with Workflows > Import from File, add your Apify token, an
 - [Rightmove new property listings email alert](n8n/rightmove-new-listings-email-alert.json) - Daily email with UK property listings from Rightmove for your saved search, for investors, agents and buyers who want listings before the portals send them.
 - [Enrich a list of websites with emails, phones and socials](n8n/website-contacts-enrichment-google-sheets.json) - Paste company websites into the JSON body, get back emails, phone numbers and social profiles for each and append them to Google Sheets.
 - [Weekly German company register check to Google Sheets](n8n/northdata-company-register-check-to-google-sheets.json) - Every Monday, look up your customers, suppliers or leads in North Data and append register number, status, address, officers, revenue and employees to a Google Sheet, so closures and director changes show up.
+- [Alibaba product price tiers to Google Sheets (daily)](n8n/alibaba-product-prices-to-google-sheets.json) - Every morning, open the Alibaba product pages or supplier stores you watch and append price range, the first three quantity price tiers, MOQ, sample price, units sold and lead time to a Google Sheet. Uses the [Alibaba Product Details Scraper](https://apify.com/rel8ble/alibaba-product-details-scraper).
 
 ## How it works
 

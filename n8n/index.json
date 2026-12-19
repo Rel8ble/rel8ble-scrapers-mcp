@@ -64,5 +64,11 @@
     "name": "Weekly German company register check to Google Sheets",
     "actor": "northdata-scraper",
     "desc": "Every Monday, look up your customers, suppliers or leads in North Data and append register number, status, address, officers, revenue and employees to a Google Sheet, so closures and director changes show up."
+  },
+  {
+    "slug": "alibaba-product-prices-to-google-sheets",
+    "name": "Alibaba product price tiers to Google Sheets (daily)",
+    "actor": "alibaba-product-details-scraper",
+    "desc": "Every morning, open the Alibaba product pages or supplier stores you watch and append price range, the first three quantity price tiers, MOQ, sample price, units sold and lead time to a Google Sheet, one row per product per day."
   }
 ]

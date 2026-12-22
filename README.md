@@ -381,6 +381,7 @@ Import a file in n8n with Workflows > Import from File, add your Apify token, an
 - [Enrich a list of websites with emails, phones and socials](n8n/website-contacts-enrichment-google-sheets.json) - Paste company websites into the JSON body, get back emails, phone numbers and social profiles for each and append them to Google Sheets.
 - [Weekly German company register check to Google Sheets](n8n/northdata-company-register-check-to-google-sheets.json) - Every Monday, look up your customers, suppliers or leads in North Data and append register number, status, address, officers, revenue and employees to a Google Sheet, so closures and director changes show up.
 - [Alibaba product price tiers to Google Sheets (daily)](n8n/alibaba-product-prices-to-google-sheets.json) - Every morning, open the Alibaba product pages or supplier stores you watch and append price range, the first three quantity price tiers, MOQ, sample price, units sold and lead time to a Google Sheet. Uses the [Alibaba Product Details Scraper](https://apify.com/rel8ble/alibaba-product-details-scraper).
+- [Alibaba supplier shortlist to Google Sheets (weekly)](n8n/alibaba-supplier-shortlist-to-google-sheets.json) - Every Monday, search Alibaba for the products you source and append suppliers ranked by rating and reviews, with years on Alibaba, on-time shipment score, response rate, price range and lowest MOQ. Uses the [Alibaba Supplier Search Scraper](https://apify.com/rel8ble/alibaba-supplier-search-scraper).
 
 ## How it works
 

@@ -70,5 +70,11 @@
     "name": "Alibaba product price tiers to Google Sheets (daily)",
     "actor": "alibaba-product-details-scraper",
     "desc": "Every morning, open the Alibaba product pages or supplier stores you watch and append price range, the first three quantity price tiers, MOQ, sample price, units sold and lead time to a Google Sheet, one row per product per day."
+  },
+  {
+    "slug": "alibaba-supplier-shortlist-to-google-sheets",
+    "name": "Alibaba supplier shortlist to Google Sheets (weekly)",
+    "actor": "alibaba-supplier-search-scraper",
+    "desc": "Every Monday, search Alibaba for the products you source and append suppliers ranked by rating and reviews, with years on Alibaba, on-time shipment score, response rate, price range and lowest MOQ."
   }
 ]

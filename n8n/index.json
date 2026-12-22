@@ -76,5 +76,11 @@
     "name": "Alibaba supplier shortlist to Google Sheets (weekly)",
     "actor": "alibaba-supplier-search-scraper",
     "desc": "Every Monday, search Alibaba for the products you source and append suppliers ranked by rating and reviews, with years on Alibaba, on-time shipment score, response rate, price range and lowest MOQ."
+  },
+  {
+    "slug": "alibaba-supplier-new-products-to-google-sheets",
+    "name": "New products from Alibaba suppliers to Google Sheets (weekly)",
+    "actor": "alibaba-supplier-store-scraper",
+    "desc": "Every Monday, read the store catalogs of the Alibaba suppliers you follow and append only products not seen before, with price, MOQ, certificates, category and link."
   }
 ]

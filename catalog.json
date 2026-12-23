@@ -30,8 +30,8 @@
     "name": "alibaba-supplier-store-scraper",
     "title": "Alibaba Supplier Scraper & API - Store Catalogs, MOQ, Prices",
     "category": "b2b-suppliers",
-    "description": "Alibaba supplier scraper: every product an Alibaba supplier store lists, by store URL, product URL or keyword. One row per product: price, MOQ, certificates, sold count, store category, plus supplier verification, rating, years, staff, rankings and capabilities. $0.80 per 1,000, no start fee.",
-    "price": "$0.80 / 1k",
+    "description": "Alibaba supplier scraper: every product an Alibaba supplier store lists, by store URL, product URL or keyword. One row per product: price, MOQ, certificates, sold count, store category, plus supplier verification, rating, years, staff, rankings and capabilities. $1.08 per 1,000, no start fee.",
+    "price": "$1.08 / 1k",
     "mcpUrl": "https://mcp.apify.com?tools=rel8ble/alibaba-supplier-store-scraper",
     "storeUrl": "https://apify.com/rel8ble/alibaba-supplier-store-scraper"
   },

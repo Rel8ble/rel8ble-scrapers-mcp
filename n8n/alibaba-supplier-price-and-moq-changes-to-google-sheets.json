@@ -1,0 +1,167 @@
+{
+  "name": "Alibaba supplier price and MOQ changes to Google Sheets (weekly)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Alibaba supplier price and MOQ changes to Google Sheets (weekly)\n\nEvery Monday this workflow reads the store catalogs of the Alibaba suppliers you buy from and appends only what moved since last week: products whose price, MOQ or ready-to-ship status changed (old and new value side by side) and new products. The first run only saves the baseline, so the sheet stays empty that week.\n\n### Setup (3 min)\n1. Create a free Apify account and copy your API token (Settings > API & Integrations).\n2. In the HTTP node, add a Header Auth credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN`.\n3. Put your suppliers' store links in `storeUrls`. Every product read is billed on each run, changed or not, so try one small store first.\n4. Connect Google Sheets and pick your spreadsheet + tab.\n5. Activate the workflow. The comparison lives in your Apify account, so n8n has nothing to remember.\n\nScraper: https://apify.com/rel8ble/alibaba-supplier-store-scraper\nPay per product, billed to your own Apify account. No Alibaba login needed.",
+        "height": 560,
+        "width": 420
+      },
+      "id": "note-1",
+      "name": "About this template",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "node-1",
+      "name": "Every Monday at 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/rel8ble~alibaba-supplier-store-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "clean",
+              "value": "true"
+            },
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"storeUrls\": [\n    \"https://alextechnology.en.alibaba.com/productlist.html\"\n  ],\n  \"maxProductsPerStore\": 0,\n  \"trackChanges\": true\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "node-2",
+      "name": "Read supplier catalogs (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        470,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Apify token (Authorization: Bearer <token>)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const today = new Date().toISOString().slice(0, 10);\nreturn $input.all()\n  .map(({ json }) => json)\n  .filter((p) => p && (p.changeStatus === 'changed' || p.changeStatus === 'new'))\n  .map((p) => ({ json: {\n    date: today,\n    status: p.changeStatus,\n    changed: (p.changedFields ?? []).join(', '),\n    supplier: p.supplierName,\n    product: p.title,\n    priceMin: p.priceMin ?? '',\n    previousPriceMin: p.previousPriceMin ?? '',\n    priceMax: p.priceMax ?? '',\n    previousPriceMax: p.previousPriceMax ?? '',\n    currency: p.currency ?? '',\n    moq: p.moq ?? '',\n    previousMoq: p.previousMoq ?? '',\n    readyToShip: p.readyToShip,\n    productId: p.productId,\n    url: p.url,\n  } }));"
+      },
+      "id": "node-3",
+      "name": "Keep changes and build rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        910,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "node-4",
+      "name": "Append to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1130,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Every Monday at 08:00": {
+      "main": [
+        [
+          {
+            "node": "Read supplier catalogs (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read supplier catalogs (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Keep changes and build rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep changes and build rows": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

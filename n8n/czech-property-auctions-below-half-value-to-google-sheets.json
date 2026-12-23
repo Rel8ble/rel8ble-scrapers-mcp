@@ -1,0 +1,163 @@
+{
+  "name": "Czech property auctions at half the appraisal or less to Google Sheets (daily)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Czech property auctions at half the appraisal or less to Google Sheets (daily)\n\nEvery morning this workflow reads upcoming flat and house auctions on Portál dražeb (the Czech Chamber of Executors' auction portal) whose minimum bid is at most half of the appraisal, and appends only the ones you have not seen before.\n\n### Setup (3 min)\n1. Create a free Apify account and copy your API token (Settings > API & Integrations).\n2. In the HTTP node, add a Header Auth credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN`.\n3. Change `maxBidPctOfEstimate`, `categories` or add `locations` (e.g. `[\"Praha\"]`) in the JSON body.\n4. Connect Google Sheets and pick your spreadsheet + tab.\n5. Activate the workflow.\n\n`onlyNew` makes the scraper skip auctions an earlier run with the same filters already returned, so each one is billed once.\n\nMinimum bid is where bidding starts, not the final price. Read the decree and valuation report before bidding.\n\nScraper: https://apify.com/rel8ble/portal-drazeb-scraper\nPay per auction, billed to your own Apify account.",
+        "height": 560,
+        "width": 420
+      },
+      "id": "note-1",
+      "name": "About this template",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "node-1",
+      "name": "Every day at 07:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/rel8ble~portal-drazeb-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "clean",
+              "value": "true"
+            },
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"listings\": [\n    \"upcoming\"\n  ],\n  \"categories\": [\n    \"flat\",\n    \"house\"\n  ],\n  \"maxBidPctOfEstimate\": 50,\n  \"onlyNew\": true\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "node-2",
+      "name": "Get new auctions (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        470,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Apify token (Authorization: Bearer <token>)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all()\n  .map(({ json }) => json)\n  .filter((a) => a && a.auctionId)\n  .map((a) => ({ json: {\n    found: new Date().toISOString().slice(0, 10),\n    type: a.categoryEn ?? '',\n    city: a.city ?? '',\n    region: a.region ?? '',\n    appraisalCzk: a.estimatedPrice ?? '',\n    minimumBidCzk: a.minimumBid ?? '',\n    bidPctOfAppraisal: a.minimumBidPctOfEstimate ?? '',\n    depositCzk: a.cautionDeposit ?? '',\n    startsAt: a.startAt ?? '',\n    title: a.title,\n    decreePdf: (a.documents ?? []).find((d) => d.type === 'auction_decree')?.url ?? '',\n    valuationPdf: (a.documents ?? []).find((d) => d.type === 'expert_report')?.url ?? '',\n    url: a.url,\n  } }));"
+      },
+      "id": "node-3",
+      "name": "Build rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        690,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "node-4",
+      "name": "Append to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        910,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Every day at 07:00": {
+      "main": [
+        [
+          {
+            "node": "Get new auctions (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get new auctions (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Build rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build rows": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

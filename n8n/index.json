@@ -82,5 +82,11 @@
     "name": "New products from Alibaba suppliers to Google Sheets (weekly)",
     "actor": "alibaba-supplier-store-scraper",
     "desc": "Every Monday, read the store catalogs of the Alibaba suppliers you follow and append only products not seen before, with price, MOQ, certificates, category and link."
+  },
+  {
+    "slug": "czech-property-auctions-below-half-value-to-google-sheets",
+    "name": "Czech property auctions at half the appraisal or less to Google Sheets (daily)",
+    "actor": "portal-drazeb-scraper",
+    "desc": "Every morning, find upcoming Czech flat and house auctions whose minimum bid is at most half of the appraisal, and append only new ones with deposit, start time and links to the decree and valuation PDFs."
   }
 ]

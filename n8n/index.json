@@ -100,5 +100,11 @@
     "name": "Company register changes (insolvency, address, directors) to Google Sheets (weekly)",
     "actor": "northdata-scraper",
     "desc": "Every Monday, check your customers or suppliers against North Data and append only companies whose status, name, address, register entry, officers or latest figures changed since last week, with the old values."
+  },
+  {
+    "slug": "czech-auction-price-drops-to-google-sheets",
+    "name": "Czech property auctions: new, cheaper or rescheduled, to Google Sheets (daily)",
+    "actor": "portal-drazeb-scraper",
+    "desc": "Every morning, append only the Czech flats and houses at auction that are new or whose minimum bid, date, deposit or status changed since the last run, with the old bid and date."
   }
 ]

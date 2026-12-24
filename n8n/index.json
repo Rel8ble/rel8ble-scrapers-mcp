@@ -94,5 +94,11 @@
     "name": "Alibaba supplier price and MOQ changes to Google Sheets (weekly)",
     "actor": "alibaba-supplier-store-scraper",
     "desc": "Every Monday, compare the store catalogs of the Alibaba suppliers you buy from with last week and append only products whose price, MOQ or stock status changed, old and new value side by side, plus new products."
+  },
+  {
+    "slug": "company-register-changes-to-google-sheets",
+    "name": "Company register changes (insolvency, address, directors) to Google Sheets (weekly)",
+    "actor": "northdata-scraper",
+    "desc": "Every Monday, check your customers or suppliers against North Data and append only companies whose status, name, address, register entry, officers or latest figures changed since last week, with the old values."
   }
 ]

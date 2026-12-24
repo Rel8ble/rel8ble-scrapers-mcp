@@ -1,0 +1,167 @@
+{
+  "name": "Company register changes (insolvency, address, directors) to Google Sheets (weekly)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Company register changes (insolvency, address, directors) to Google Sheets (weekly)\n\nEvery Monday this workflow looks up your company list on North Data and appends only what moved since last week: status (for example active to in liquidation), name, address, register entry, latest figures, and officers who joined or left. The first run only saves the values to compare with, so the sheet stays empty that week.\n\n### Setup (3 min)\n1. Create a free Apify account and copy your API token (Settings > API & Integrations).\n2. In the HTTP node, add a Header Auth credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN`.\n3. Put your companies in `companyNames`, with the legal form (GmbH, AG, PLC). Every company found is billed on each run, changed or not. The node waits up to 5 minutes; split longer lists over several HTTP nodes.\n4. Connect Google Sheets and pick your spreadsheet + tab.\n5. Activate the workflow. The comparison lives in your Apify account, so n8n has nothing to remember.\n\nScraper: https://apify.com/rel8ble/northdata-scraper\nPay per company, billed to your own Apify account. No North Data login needed. Officer names are personal data: have a legitimate purpose for keeping them.",
+        "height": 560,
+        "width": 420
+      },
+      "id": "note-1",
+      "name": "About this template",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "node-1",
+      "name": "Every Monday at 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/rel8ble~northdata-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "clean",
+              "value": "true"
+            },
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"companyNames\": [\n    \"Siemens AG\",\n    \"Zalando SE\",\n    \"Tesco PLC\"\n  ],\n  \"includeHistory\": false,\n  \"includeFinancials\": false,\n  \"trackChanges\": true\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "node-2",
+      "name": "Check companies (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        470,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Apify token (Authorization: Bearer <token>)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const today = new Date().toISOString().slice(0, 10);\nreturn $input.all()\n  .map(({ json }) => json)\n  .filter((c) => c && c.changeStatus === 'changed')\n  .map((c) => ({ json: {\n    date: today,\n    company: c.name,\n    changed: (c.changedFields ?? []).join(', '),\n    status: c.status ?? '',\n    previousStatus: c.previousValues?.status ?? '',\n    address: c.address ?? '',\n    previousAddress: c.previousValues?.address ?? '',\n    previousName: c.previousValues?.name ?? '',\n    officersAdded: (c.officersAdded ?? []).join('; '),\n    officersRemoved: (c.officersRemoved ?? []).join('; '),\n    register: c.register ?? '',\n    euid: c.euid ?? '',\n    url: c.url,\n  } }));"
+      },
+      "id": "node-3",
+      "name": "Keep changes and build rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        910,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "node-4",
+      "name": "Append to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1130,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Every Monday at 08:00": {
+      "main": [
+        [
+          {
+            "node": "Check companies (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check companies (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Keep changes and build rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep changes and build rows": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

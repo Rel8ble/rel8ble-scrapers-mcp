@@ -354,8 +354,8 @@
     "name": "northdata-scraper",
     "title": "North Data Scraper & API - EU Company Register & Officers",
     "category": "company-registers",
-    "description": "North Data scraper and API for EU company register data: look up companies by name or URL on northdata.com. One row per company: register number, LEI, address, founded, status, officers, revenue, earnings, employees, history. No login, no start fee. $0.70 per 1,000. Weekly status checks.",
-    "price": "$0.70 / 1k",
+    "description": "North Data scraper and API for EU company register data: look up companies by name or URL on northdata.com. One row per company: register number, LEI, address, founded, status, officers, revenue, earnings, employees, history. No login, no start fee. $1.00 per 1,000. Weekly status checks.",
+    "price": "$1.00 / 1k",
     "mcpUrl": "https://mcp.apify.com?tools=rel8ble/northdata-scraper",
     "storeUrl": "https://apify.com/rel8ble/northdata-scraper"
   },

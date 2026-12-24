@@ -106,5 +106,11 @@
     "name": "Czech property auctions: new, cheaper or rescheduled, to Google Sheets (daily)",
     "actor": "portal-drazeb-scraper",
     "desc": "Every morning, append only the Czech flats and houses at auction that are new or whose minimum bid, date, deposit or status changed since the last run, with the old bid and date."
+  },
+  {
+    "slug": "supplier-insolvency-alert-to-slack",
+    "name": "Supplier insolvency and address-change alerts to Slack (weekly)",
+    "actor": "northdata-scraper",
+    "desc": "Every Monday, check your suppliers or customers against North Data and post one Slack message per company whose status, name, address or register entry changed, old value next to new."
   }
 ]

@@ -1,0 +1,159 @@
+{
+  "name": "Supplier insolvency and address-change alerts to Slack (weekly)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Supplier insolvency and address-change alerts to Slack (weekly)\n\nEvery Monday this workflow looks up your suppliers or customers on North Data and posts one Slack message per company whose status, name, address or register entry changed since last week, with the old value next to the new one. Officer and revenue changes are left out to keep the channel quiet. The first run only saves the values to compare with, so nothing is posted that week.\n\n### Setup (3 min)\n1. Create a free Apify account and copy your API token (Settings > API & Integrations).\n2. In the HTTP node, add a Header Auth credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN`.\n3. Put your companies in `companyNames`, with the legal form (GmbH, AG, PLC). Every company found is billed on each run, changed or not. The node waits up to 5 minutes; split longer lists over several HTTP nodes.\n4. Connect Slack and pick the channel.\n5. Activate the workflow.\n\nIt reports what the register index shows, which can lag the court filing. Check the linked page before you act.\n\nScraper: https://apify.com/rel8ble/northdata-scraper\nPay per company, billed to your own Apify account. No North Data login needed.",
+        "height": 560,
+        "width": 420
+      },
+      "id": "note-1",
+      "name": "About this template",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "node-1",
+      "name": "Every Monday at 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/rel8ble~northdata-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "clean",
+              "value": "true"
+            },
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"companyNames\": [\n    \"Siemens AG\",\n    \"Zalando SE\",\n    \"Tesco PLC\"\n  ],\n  \"includeOfficers\": false,\n  \"includeHistory\": false,\n  \"includeFinancials\": false,\n  \"trackChanges\": true\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "node-2",
+      "name": "Check companies (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        470,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Apify token (Authorization: Bearer <token>)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const watch = ['status', 'name', 'address', 'register'];\nreturn $input.all()\n  .map(({ json }) => json)\n  .filter((c) => c && c.changeStatus === 'changed')\n  .map((c) => ({ c, fields: (c.changedFields ?? []).filter((f) => watch.includes(f)) }))\n  .filter(({ fields }) => fields.length)\n  .map(({ c, fields }) => ({ json: {\n    company: c.name,\n    url: c.url,\n    text: [`*${c.name}* changed on the company register`, ...fields.map((f) => `• ${f}: ${c.previousValues?.[f] ?? '(none)'} → ${c[f] ?? '(none)'}`), c.url].join('\\n'),\n  } }));"
+      },
+      "id": "node-3",
+      "name": "Keep changes and write messages",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        910,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {}
+      },
+      "id": "node-4",
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1130,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Every Monday at 08:00": {
+      "main": [
+        [
+          {
+            "node": "Check companies (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check companies (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Keep changes and write messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep changes and write messages": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

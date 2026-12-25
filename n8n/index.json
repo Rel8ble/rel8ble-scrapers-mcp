@@ -112,5 +112,11 @@
     "name": "Supplier insolvency and address-change alerts to Slack (weekly)",
     "actor": "northdata-scraper",
     "desc": "Every Monday, check your suppliers or customers against North Data and post one Slack message per company whose status, name, address or register entry changed, old value next to new."
+  },
+  {
+    "slug": "alibaba-price-and-moq-alerts-to-slack",
+    "name": "Alibaba price and MOQ change alerts to Slack",
+    "actor": "alibaba-product-details-scraper",
+    "desc": "Every morning, check the Alibaba products you watch and post one Slack message per product whose price, tiers, MOQ, sample price or lead time changed, old value next to new."
   }
 ]

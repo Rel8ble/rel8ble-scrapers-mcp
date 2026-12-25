@@ -1,0 +1,156 @@
+{
+  "name": "Alibaba price and MOQ change alerts to Slack (daily)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Alibaba price and MOQ change alerts to Slack (daily)\n\nEvery morning this workflow opens the Alibaba products you watch and posts one Slack message per product whose price, price tiers, MOQ, sample price or lead time changed since the last run, old value next to new, plus the units sold in between when Alibaba shows a sold counter. The first run only saves the values to compare with, so nothing is posted that day.\n\n### Setup (3 min)\n1. Create a free Apify account and copy your API token (Settings > API & Integrations).\n2. In the HTTP node, add a Header Auth credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN`.\n3. Put your product URLs or IDs in `productUrls`. Every product read is billed on each run, changed or not. The node waits up to 5 minutes; split longer lists over several HTTP nodes.\n4. Connect Slack and pick the channel.\n5. Activate the workflow.\n\nScraper: https://apify.com/rel8ble/alibaba-product-details-scraper\nPay per product, billed to your own Apify account. No Alibaba login needed.",
+        "height": 560,
+        "width": 420
+      },
+      "id": "note-1",
+      "name": "About this template",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "node-1",
+      "name": "Every day at 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/rel8ble~alibaba-product-details-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "clean",
+              "value": "true"
+            },
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"productUrls\": [\n    \"1601511059774\",\n    \"1601531090300\",\n    \"1601617846699\"\n  ],\n  \"trackChanges\": true\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "node-2",
+      "name": "Check Alibaba products (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        470,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Apify token (Authorization: Bearer <token>)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const watch = ['priceMin', 'priceMax', 'priceTiers', 'moq', 'samplePrice', 'leadTimes'];\nconst show = (v) => v === null || v === undefined ? '(none)' : Array.isArray(v) ? v.map((t) => t.price !== undefined ? `${t.minQuantity}+: $${t.price}` : `${t.minQuantity}+: ${t.days} days`).join(', ') : v;\nreturn $input.all()\n  .map(({ json }) => json)\n  .filter((p) => p && p.changeStatus === 'changed')\n  .map((p) => ({ p, fields: (p.changedFields ?? []).filter((f) => watch.includes(f)) }))\n  .filter(({ fields }) => fields.length)\n  .map(({ p, fields }) => ({ json: {\n    productId: p.productId,\n    url: p.url,\n    text: [`*${p.title}* (${p.supplierName ?? 'supplier not shown'})`, ...fields.map((f) => `• ${f}: ${show(p.previousValues?.[f])} → ${show(p[f])}`), ...(p.soldSinceLastCheck ? [`• sold since last check: ${p.soldSinceLastCheck}`] : []), p.url].join('\\n'),\n  } }));"
+      },
+      "id": "node-3",
+      "name": "Keep changes and write messages",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        910,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {}
+      },
+      "id": "node-4",
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1130,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Keep changes and write messages": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every day at 08:00": {
+      "main": [
+        [
+          {
+            "node": "Check Alibaba products (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Alibaba products (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Keep changes and write messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

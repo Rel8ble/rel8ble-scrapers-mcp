@@ -76,7 +76,7 @@
     "title": "Alibaba Product Details Scraper & API - Prices, MOQ, Monitor",
     "category": "b2b-suppliers",
     "description": "Scrape Alibaba product prices, MOQ, price tiers, SKUs, specs and supplier info from any product URL, store URL or keyword. Track price, MOQ and sales changes between runs. Bulk URLs, one row per product, CSV/Excel/JSON, API and MCP-ready. No login, no start fee. $2.00 per 1,000 products.",
-    "price": "$0.95 / 1k",
+    "price": "$2.00 / 1k",
     "mcpUrl": "https://mcp.apify.com?tools=rel8ble/alibaba-product-details-scraper",
     "storeUrl": "https://apify.com/rel8ble/alibaba-product-details-scraper"
   },

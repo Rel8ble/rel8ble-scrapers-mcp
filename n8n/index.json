@@ -118,5 +118,11 @@
     "name": "Alibaba price and MOQ change alerts to Slack",
     "actor": "alibaba-product-details-scraper",
     "desc": "Every morning, check the Alibaba products you watch and post one Slack message per product whose price, tiers, MOQ, sample price or lead time changed, old value next to new."
+  },
+  {
+    "slug": "global-sources-factory-shortlist-to-google-sheets",
+    "name": "Verified factory shortlist from Global Sources to Google Sheets",
+    "actor": "global-sources-scraper",
+    "desc": "Every Monday, search Global Sources for your products, keep verified manufacturers with a low MOQ and append them to a Google Sheet, ranked by supplier level and FOB price."
   }
 ]

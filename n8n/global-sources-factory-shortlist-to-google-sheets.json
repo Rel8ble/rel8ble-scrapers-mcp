@@ -1,0 +1,154 @@
+{
+  "name": "Verified factory shortlist from Global Sources to Google Sheets (weekly)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Verified factory shortlist from Global Sources to Google Sheets (weekly)\n\nEvery Monday this workflow searches Global Sources for your products, keeps verified manufacturers with a low MOQ, sorts them by supplier rank and price, and appends one row per product to a Google Sheet: FOB price, MOQ, lead time, port, supplier, country, rank and links.\n\n### Setup (3 min)\n1. Create a free Apify account and copy your API token (Settings > API & Integrations).\n2. In the HTTP node, add a Header Auth credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN`.\n3. Edit the JSON body: your keywords in `searchTerms`, your limit in `maxMoq`. Add `supplierLocations` (for example [\"Vietnam\", \"India\"]) to search other countries. You pay per product, so keep `maxResultsPerSearch` small at first.\n4. Connect Google Sheets and pick your spreadsheet + tab. Columns are created from the first run.\n\nScraper: https://apify.com/rel8ble/global-sources-scraper\nPay per product, billed to your own Apify account.",
+        "height": 560,
+        "width": 420
+      },
+      "id": "note-1",
+      "name": "About this template",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "node-1",
+      "name": "Every Monday at 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/rel8ble~global-sources-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"searchTerms\": [\n    \"bluetooth speaker\",\n    \"led strip light\"\n  ],\n  \"verifiedManufacturerOnly\": true,\n  \"maxMoq\": 500,\n  \"maxResultsPerSearch\": 25\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "node-2",
+      "name": "Search Global Sources (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        470,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Apify token (Authorization: Bearer <token>)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const day = new Date().toISOString().slice(0, 10);\nreturn $input.all()\n  .map(({ json }) => json)\n  .filter((p) => p && p.productId)\n  .sort((a, b) => (b.supplierLevel ?? 0) - (a.supplierLevel ?? 0) || (a.priceMin ?? Infinity) - (b.priceMin ?? Infinity))\n  .map((p) => ({ json: {\n    day,\n    keyword: p.searchTerm,\n    product: p.title,\n    fobPriceMin: p.priceMin,\n    fobPriceMax: p.priceMax,\n    currency: p.currency,\n    moq: p.moq,\n    moqUnit: p.moqUnit,\n    leadTimeDays: p.leadTimeDays,\n    fobPort: p.fobPort,\n    supplier: p.supplierName,\n    supplierCountry: p.supplierLocation,\n    supplierRank: p.supplierLevel ? 'P' + p.supplierLevel : '',\n    yearsOnGlobalSources: p.supplierYearsOnGlobalSources,\n    verifiedManufacturer: p.verifiedManufacturer,\n    supplierUrl: p.supplierUrl,\n    productUrl: p.url,\n  } }));"
+      },
+      "id": "node-3",
+      "name": "Rank suppliers",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        690,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "node-4",
+      "name": "Append to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        910,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Every Monday at 08:00": {
+      "main": [
+        [
+          {
+            "node": "Search Global Sources (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Global Sources (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Rank suppliers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rank suppliers": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

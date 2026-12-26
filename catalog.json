@@ -1495,9 +1495,9 @@
   },
   {
     "name": "bulk-image-downloader",
-    "title": "Bulk Image Downloader - URLs, Pages, Datasets to Files",
+    "title": "Bulk Image Downloader - URLs & Web Pages to Files or ZIP",
     "category": "web-data",
-    "description": "Bulk image downloader: image URLs, web pages or an Apify dataset in; image files saved to a key-value store out, with public file URL, width, height, format, bytes and SHA-256. Resize, JPEG / PNG / WebP / AVIF, size filters, dedupe. $0.50 per 1,000 images.",
+    "description": "Bulk image downloader: image URLs, web pages or an Apify dataset in; image files saved to a key-value store out, with public file URL, width, height, format, bytes and SHA-256. Optional ZIP download, resize, JPEG / PNG / WebP / AVIF. $0.50 per 1,000 images.",
     "price": "$0.50 / 1k",
     "mcpUrl": "https://mcp.apify.com?tools=rel8ble/bulk-image-downloader",
     "storeUrl": "https://apify.com/rel8ble/bulk-image-downloader"

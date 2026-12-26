@@ -453,7 +453,7 @@
     "name": "portal-drazeb-scraper",
     "title": "Portal Drazeb Scraper & API - Czech Auctions, Property, Cars",
     "category": "real-estate",
-    "description": "Portál dražeb (portaldrazeb.cz) scraper and Czech auctions API: filter by auction type (flats, houses, land, cars), region, price, date or keyword. One row per auction (dražba): appraisal, minimum bid, % of appraisal, deposit, date, GPS, photos, documents.: $1.00 per 1,000.",
+    "description": "Portál dražeb (portaldrazeb.cz) scraper and Czech auctions API: filter by auction type (flats, houses, land, cars), region, price, date or keyword. One row per auction (dražba): appraisal, minimum bid, % of appraisal, deposit, date, GPS, photos, documents. $1.00 per 1,000.",
     "price": "$1.00 / 1k",
     "mcpUrl": "https://mcp.apify.com?tools=rel8ble/portal-drazeb-scraper",
     "storeUrl": "https://apify.com/rel8ble/portal-drazeb-scraper"
@@ -480,7 +480,7 @@
     "name": "eu-ecolabel-products-scraper",
     "title": "EU Ecolabel Scraper - Certified Products & Licence Holders",
     "category": "certifications",
-    "description": "EU Ecolabel scraper and API: filter the European Commission catalogue by product group, country, company or text. One row per certified product or licence holder: licence number, holder, VAT, criteria, expiry, countries sold, EAN, image, link. No login.: $1.00 per 1,000.",
+    "description": "EU Ecolabel scraper and API: filter the European Commission catalogue by product group, country, company or text. One row per certified product or licence holder: licence number, holder, VAT, criteria, expiry, countries sold, EAN, image, link. No login. $1.00 per 1,000.",
     "price": "$1.00 / 1k",
     "mcpUrl": "https://mcp.apify.com?tools=rel8ble/eu-ecolabel-products-scraper",
     "storeUrl": "https://apify.com/rel8ble/eu-ecolabel-products-scraper"
@@ -534,7 +534,7 @@
     "name": "global-sources-supplier-scraper",
     "title": "Global Sources Supplier Scraper & API - China Manufacturers",
     "category": "b2b-suppliers",
-    "description": "Global Sources supplier scraper and API: search by product keyword, filter by location, type, ranking or certificate. One row per verified supplier: name, website, location, business type, employees, export markets, certificates, P0-P6 ranking. No login.: $2.00 per 1,000.",
+    "description": "Global Sources supplier scraper and API: search by product keyword, filter by location, type, ranking or certificate. One row per verified supplier: name, website, location, business type, employees, export markets, certificates, P0-P6 ranking. No login. $2.00 per 1,000.",
     "price": "$2.00 / 1k",
     "mcpUrl": "https://mcp.apify.com?tools=rel8ble/global-sources-supplier-scraper",
     "storeUrl": "https://apify.com/rel8ble/global-sources-supplier-scraper"
@@ -588,7 +588,7 @@
     "name": "messe-berlin-exhibitors-scraper",
     "title": "Messe Berlin Exhibitor List Scraper: ITB, InnoTrans, IFA",
     "category": "trade-fairs",
-    "description": "Messe Berlin exhibitor list scraper for ITB Berlin, InnoTrans, FRUIT LOGISTICA, Gruene Woche, ILA and IFA (or all six), with country and keyword filters. One row per exhibitor: company, website, phone, address, country, hall, stand, products, categories.: $1.50 per 1,000.",
+    "description": "Messe Berlin exhibitor list scraper for ITB Berlin, InnoTrans, FRUIT LOGISTICA, Gruene Woche, ILA and IFA (or all six), with country and keyword filters. One row per exhibitor: company, website, phone, address, country, hall, stand, products, categories. $1.50 per 1,000.",
     "price": "$1.50 / 1k",
     "mcpUrl": "https://mcp.apify.com?tools=rel8ble/messe-berlin-exhibitors-scraper",
     "storeUrl": "https://apify.com/rel8ble/messe-berlin-exhibitors-scraper"
@@ -633,7 +633,7 @@
     "name": "rx-exhibitors-scraper",
     "title": "RX Reed Exhibitions Exhibitor List Scraper: WTM, IBTM, FIBO",
     "category": "trade-fairs",
-    "description": "RX (Reed Exhibitions) exhibitor list scraper: WTM London, IBTM World, IFTM, FIBO, EuroBLECH, PSI, all shows or any RX directory URL. One row per exhibitor: company, website, phone, company e-mail, country, stand, brands, categories. No login.: $1.50 per 1,000.",
+    "description": "RX (Reed Exhibitions) exhibitor list scraper: WTM London, IBTM World, IFTM, FIBO, EuroBLECH, PSI, all shows or any RX directory URL. One row per exhibitor: company, website, phone, company e-mail, country, stand, brands, categories. No login. $1.50 per 1,000.",
     "price": "$1.50 / 1k",
     "mcpUrl": "https://mcp.apify.com?tools=rel8ble/rx-exhibitors-scraper",
     "storeUrl": "https://apify.com/rel8ble/rx-exhibitors-scraper"
@@ -660,7 +660,7 @@
     "name": "deutsche-messe-exhibitors-scraper",
     "title": "Hannover Messe Exhibitor List Scraper - Deutsche Messe Fairs",
     "category": "trade-fairs",
-    "description": "Hannover Messe exhibitor scraper for Deutsche Messe fairs (HANNOVER MESSE, LIGNA, INTERSCHUTZ, DOMOTEX, Surface Technology or all) with country, keyword or type filters. One row per exhibitor: company, phone, website, address, business type, employees, stand.: $1.50 per 1,000.",
+    "description": "Hannover Messe exhibitor scraper for Deutsche Messe fairs (HANNOVER MESSE, LIGNA, INTERSCHUTZ, DOMOTEX, Surface Technology or all) with country, keyword or type filters. One row per exhibitor: company, phone, website, address, business type, employees, stand. $1.50 per 1,000.",
     "price": "$1.50 / 1k",
     "mcpUrl": "https://mcp.apify.com?tools=rel8ble/deutsche-messe-exhibitors-scraper",
     "storeUrl": "https://apify.com/rel8ble/deutsche-messe-exhibitors-scraper"
@@ -687,7 +687,7 @@
     "name": "seccionamarilla-scraper",
     "title": "Sección Amarilla Scraper & API - Mexican Business Leads",
     "category": "lead-gen",
-    "description": "Sección Amarilla scraper and API for Mexico B2B leads: search by category or keyword, state or city, or Sección Amarilla URLs. One row per business: name, phone, WhatsApp, email, website, address, coordinates, hours, services. No login.: $1.50 per 1,000.",
+    "description": "Sección Amarilla scraper and API for Mexico B2B leads: search by category or keyword, state or city, or Sección Amarilla URLs. One row per business: name, phone, WhatsApp, email, website, address, coordinates, hours, services. No login. $1.50 per 1,000.",
     "price": "$1.50 / 1k",
     "mcpUrl": "https://mcp.apify.com?tools=rel8ble/seccionamarilla-scraper",
     "storeUrl": "https://apify.com/rel8ble/seccionamarilla-scraper"

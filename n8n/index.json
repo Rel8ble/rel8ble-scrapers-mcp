@@ -124,5 +124,11 @@
     "name": "Verified factory shortlist from Global Sources to Google Sheets",
     "actor": "global-sources-scraper",
     "desc": "Every Monday, search Global Sources for your products, keep verified manufacturers with a low MOQ and append them to a Google Sheet, ranked by supplier level and FOB price."
+  },
+  {
+    "slug": "global-sources-price-and-moq-changes-to-google-sheets",
+    "name": "Global Sources price and MOQ changes to Google Sheets (weekly)",
+    "actor": "global-sources-scraper",
+    "desc": "Every Monday, search Global Sources for your products, keep verified manufacturers with a low MOQ and append them to a Google Sheet, ranked by supplier level and FOB price."
   }
 ]

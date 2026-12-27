@@ -129,6 +129,6 @@
     "slug": "global-sources-price-and-moq-changes-to-google-sheets",
     "name": "Global Sources price and MOQ changes to Google Sheets (weekly)",
     "actor": "global-sources-scraper",
-    "desc": "Every Monday, search Global Sources for your products, keep verified manufacturers with a low MOQ and append them to a Google Sheet, ranked by supplier level and FOB price."
+    "desc": "Every Monday, repeat a Global Sources product search and append only products whose FOB price, MOQ or lead time changed since last week, plus products not met before."
   }
 ]

@@ -130,5 +130,11 @@
     "name": "Global Sources price and MOQ changes to Google Sheets (weekly)",
     "actor": "global-sources-scraper",
     "desc": "Every Monday, repeat a Global Sources product search and append only products whose FOB price, MOQ or lead time changed since last week, plus products not met before."
+  },
+  {
+    "slug": "competitor-store-price-changes-to-google-sheets",
+    "name": "Competitor store price and stock changes to Google Sheets (daily)",
+    "actor": "ecommerce-product-scraper",
+    "desc": "Every morning, read a competitor's online store through its sitemap and append only products whose price or stock changed, plus new products."
   }
 ]

@@ -1,0 +1,164 @@
+{
+  "name": "Competitor store price and stock changes to Google Sheets (daily)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Competitor store price and stock changes to Google Sheets (daily)\n\nEvery morning this workflow reads a competitor's online store (product pages come from the store's own sitemap) and appends only products whose price or stock changed, old and new value side by side, plus products it had not met before. The first run fills the sheet with the starting prices.\n\n### Setup (3 min)\n1. Create a free Apify account and copy your API token (Settings > API & Integrations).\n2. In the HTTP node, add a Header Auth credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN`.\n3. Put the store in `storeUrls` and give `changeTrackingStore` its own name. Try 5 products first: some stores refuse automated page requests, and many Shopify stores do.\n4. Connect Google Sheets and pick your spreadsheet + tab.\n5. Activate the workflow. The last prices live in your Apify account, so n8n has nothing to remember.\n\nThis call waits up to 5 minutes, so keep it to a few hundred products per run.\n\nScraper: https://apify.com/rel8ble/ecommerce-product-scraper\nPay per product saved, billed to your own Apify account. Unchanged products are not charged.",
+        "height": 560,
+        "width": 420
+      },
+      "id": "note-1",
+      "name": "About this template",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "node-1",
+      "name": "Every day at 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/rel8ble~ecommerce-product-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "clean",
+              "value": "true"
+            },
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"storeUrls\": [\n    \"https://www.pishop.us\"\n  ],\n  \"maxProductsPerStore\": 200,\n  \"maxConcurrency\": 3,\n  \"includeDescription\": false,\n  \"changeTrackingStore\": \"competitor-pishop\",\n  \"onlyChangedProducts\": true\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "node-2",
+      "name": "Read the store (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        470,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Apify token (Authorization: Bearer <token>)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const today = new Date().toISOString().slice(0, 10);\nreturn $input.all()\n  .map(({ json }) => json)\n  .filter((p) => p && (p.changeStatus === 'changed' || p.changeStatus === 'new'))\n  .map((p) => ({ json: {\n    date: today,\n    status: p.changeStatus,\n    store: p.store,\n    product: p.name,\n    sku: p.sku ?? '',\n    price: p.price ?? '',\n    previousPrice: p.previousPrice ?? '',\n    priceChangePercent: p.priceChangePercent ?? '',\n    currency: p.currency ?? '',\n    availability: p.availability ?? '',\n    previousAvailability: p.previousAvailability ?? '',\n    url: p.finalUrl,\n  } }));"
+      },
+      "id": "node-3",
+      "name": "Build rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        910,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "node-4",
+      "name": "Append to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1130,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Every day at 08:00": {
+      "main": [
+        [
+          {
+            "node": "Read the store (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the store (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Build rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build rows": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

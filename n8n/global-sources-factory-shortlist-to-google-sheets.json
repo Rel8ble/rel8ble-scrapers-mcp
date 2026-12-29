@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Verified factory shortlist from Global Sources to Google Sheets (weekly)\n\nEvery Monday this workflow searches Global Sources for your products, keeps verified manufacturers with a low MOQ, sorts them by supplier rank and price, and appends one row per product to a Google Sheet: FOB price, MOQ, lead time, port, supplier, country, rank and links.\n\n### Setup (3 min)\n1. Create a free Apify account and copy your API token (Settings > API & Integrations).\n2. In the HTTP node, add a Header Auth credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN`.\n3. Edit the JSON body: your keywords in `searchTerms`, your limit in `maxMoq`. Add `supplierLocations` (for example [\"Vietnam\", \"India\"]) to search other countries. You pay per product, so keep `maxResultsPerSearch` small at first.\n4. Connect Google Sheets and pick your spreadsheet + tab. Columns are created from the first run.\n\nScraper: https://apify.com/rel8ble/global-sources-scraper\nPay per product, billed to your own Apify account.",
+        "content": "## Verified factory shortlist from Global Sources to Google Sheets (weekly)\n\nEvery Monday this workflow searches Global Sources for your products, keeps verified manufacturers with a low MOQ, sorts them by supplier rank and price, and appends one row per product to a Google Sheet: FOB price, MOQ, lead time, port, supplier, country, rank and links.\n\n### Setup (3 min)\n1. Create a free Apify account and copy your API token (Settings > API & Integrations).\n2. In the HTTP node, add a Header Auth credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN`.\n3. `maxProductsPerSupplier: 1` makes every row a different factory. Edit the JSON body: your keywords in `searchTerms`, your limit in `maxMoq`. Add `supplierLocations` (for example [\"Vietnam\", \"India\"]) to search other countries. You pay per product, so keep `maxResultsPerSearch` small at first.\n4. Connect Google Sheets and pick your spreadsheet + tab. Columns are created from the first run.\n\nScraper: https://apify.com/rel8ble/global-sources-scraper\nPay per product, billed to your own Apify account.",
         "height": 560,
         "width": 420
       },
@@ -47,7 +47,7 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"searchTerms\": [\n    \"bluetooth speaker\",\n    \"led strip light\"\n  ],\n  \"verifiedManufacturerOnly\": true,\n  \"maxMoq\": 500,\n  \"maxResultsPerSearch\": 25\n}",
+        "jsonBody": "{\n  \"searchTerms\": [\n    \"bluetooth speaker\",\n    \"led strip light\"\n  ],\n  \"verifiedManufacturerOnly\": true,\n  \"maxMoq\": 500,\n  \"maxResultsPerSearch\": 25,\n  \"maxProductsPerSupplier\": 1\n}",
         "options": {
           "timeout": 300000
         }

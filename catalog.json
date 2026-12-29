@@ -39,7 +39,7 @@
     "name": "global-sources-scraper",
     "title": "Global Sources Scraper & API: Products, MOQ & Suppliers",
     "category": "b2b-suppliers",
-    "description": "Global Sources scraper and API for GlobalSources.com products: keywords with price, MOQ, supplier country, manufacturer and certificate filters. One row per product: FOB price, MOQ, lead time, FOB port, supplier, ranking, verified badges, URL. $2.70 per 1,000, no start fee.",
+    "description": "Scrape GlobalSources.com products by keyword: FOB price, MOQ, lead time, port, supplier rank and verified badges. One row per supplier for factory shortlists, or track price and MOQ changes. Filters before you pay. $2.70 per 1,000.",
     "price": "$2.70 / 1k",
     "mcpUrl": "https://mcp.apify.com?tools=rel8ble/global-sources-scraper",
     "storeUrl": "https://apify.com/rel8ble/global-sources-scraper"

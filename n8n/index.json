@@ -136,5 +136,11 @@
     "name": "Competitor store price and stock changes to Google Sheets (daily)",
     "actor": "ecommerce-product-scraper",
     "desc": "Every morning, read a competitor's online store through its sitemap and append only products whose price or stock changed, plus new products."
+  },
+  {
+    "slug": "vinted-new-listings-and-price-drops-to-google-sheets",
+    "name": "Vinted new listings and price drops to Google Sheets (hourly)",
+    "actor": "vinted-search-scraper",
+    "desc": "Every hour, check a Vinted search and append only listings not met before and listings whose price changed, with the old price next to the new one."
   }
 ]

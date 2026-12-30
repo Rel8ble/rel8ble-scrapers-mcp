@@ -10,9 +10,9 @@
   },
   {
     "name": "vinted-search-scraper",
-    "title": "Vinted Scraper & API - Listings, Prices, Brands, 23 Markets",
+    "title": "Vinted Scraper & Monitor API - New Listings, Price Drops",
     "category": "classifieds",
-    "description": "Vinted scraper and API: search second-hand Vinted listings on 23 country sites by keyword, brand, size, condition, colour, category and price, or paste Vinted URLs. One row per listing: title, brand, size, condition, price, total with fee, photos, favourites, URL. No start fee. $0.50 per 1,000.",
+    "description": "Scrape Vinted listings on 23 country sites by keyword, brand, size, condition, price or Vinted URL: title, brand, size, price, total with fee, photos, favourites. Monitor a search: only new listings and price drops. Bulk, JSON/CSV/Excel, API and MCP-ready for AI agents. $0.50 per 1,000.",
     "price": "$0.50 / 1k",
     "mcpUrl": "https://mcp.apify.com?tools=rel8ble/vinted-search-scraper",
     "storeUrl": "https://apify.com/rel8ble/vinted-search-scraper"

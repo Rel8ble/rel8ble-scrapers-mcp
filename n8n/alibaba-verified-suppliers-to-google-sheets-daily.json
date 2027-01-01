@@ -1,0 +1,164 @@
+{
+  "name": "Alibaba verified suppliers to Google Sheets (daily)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Alibaba verified suppliers to Google Sheets (daily)\n\nEvery morning this workflow searches Alibaba for the products you source, keeps suppliers with the Verified badge (inspected by SGS, TUV or similar) and appends the ones it has not met before to a Google Sheet: business type, years on Alibaba, inspection company, rating, response rate, price range, lowest MOQ and store link. Day one fills the sheet; after that you only get new arrivals.\n\n### Setup (3 min)\n1. Create a free Apify account and copy your API token (Settings > API & Integrations).\n2. In the HTTP node, add a Header Auth credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN`.\n3. Edit the JSON body: put your products in `searchTerms`. Optional filters: `manufacturersOnly`, `supplierCountry`, `minYearsOnAlibaba`, `minRating`, `maxMoq`.\n4. Connect Google Sheets and pick your spreadsheet + tab. Columns are created from the first run.\n5. Activate the workflow. The memory of suppliers already met only works on scheduled runs; a manual test run appends every supplier.\n\nScraper: https://apify.com/rel8ble/alibaba-supplier-search-scraper\nPay per supplier returned by the search ($1.08 per 1,000, billed to your own Apify account): the body above returns up to 40 a day, about $0.043. No Alibaba login needed.",
+        "height": 560,
+        "width": 420
+      },
+      "id": "note-1",
+      "name": "About this template",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "node-1",
+      "name": "Every day at 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/rel8ble~alibaba-supplier-search-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "clean",
+              "value": "true"
+            },
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"searchTerms\": [\n    \"yoga mat\",\n    \"resistance bands\"\n  ],\n  \"maxSuppliersPerSearch\": 20,\n  \"verifiedSuppliersOnly\": true,\n  \"includeAds\": false\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "node-2",
+      "name": "Search Alibaba suppliers (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        470,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Apify token (Authorization: Bearer <token>)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Remembers supplier IDs between runs, so each supplier is appended once.\n// n8n keeps this memory only for an active (scheduled) workflow, not for manual test runs.\nconst store = $getWorkflowStaticData('global');\nstore.seen = store.seen || {};\nconst today = new Date().toISOString().slice(0, 10);\nconst fresh = $input.all()\n  .map(({ json }) => json)\n  .filter((s) => s && s.supplierId && !store.seen[s.supplierId]);\nfor (const s of fresh) store.seen[s.supplierId] = today;\nreturn fresh\n  .sort((a, b) => (b.responseRatePct ?? 0) - (a.responseRatePct ?? 0) || (b.rating ?? 0) - (a.rating ?? 0))\n  .map((s) => ({ json: {\n    firstSeen: today,\n    searchTerm: s.searchTerm ?? '',\n    supplier: s.supplierName,\n    country: s.country ?? '',\n    businessType: (s.businessType ?? []).join(', '),\n    manufacturer: s.isManufacturer,\n    yearsOnAlibaba: s.yearsOnAlibaba ?? '',\n    inspectedBy: s.verifiedBy ?? '',\n    tradeAssurance: s.tradeAssurance ?? '',\n    rating: s.rating ?? '',\n    reviews: s.reviewCount ?? '',\n    responseRatePct: s.responseRatePct ?? '',\n    staff: s.employees ?? '',\n    priceMin: s.productPriceMin ?? '',\n    priceMax: s.productPriceMax ?? '',\n    lowestMoq: s.lowestMoq ?? '',\n    mainProducts: s.mainProducts ?? '',\n    supplierUrl: s.supplierUrl,\n    contactUrl: s.contactSupplierUrl ?? '',\n  } }));"
+      },
+      "id": "node-3",
+      "name": "Keep suppliers not met before",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        690,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "node-4",
+      "name": "Append to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        910,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Every day at 08:00": {
+      "main": [
+        [
+          {
+            "node": "Search Alibaba suppliers (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Alibaba suppliers (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Keep suppliers not met before",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep suppliers not met before": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
